@@ -874,6 +874,79 @@ details[open]>summary .brhint{display:none}
 .rcdet[open]>summary::after{transform:rotate(-135deg);margin-top:5px}
 .rcdet>.grp,.rcdet>.lbsv{margin-top:10px}
 @media (max-width:360px){.rchero .utdial{width:118px}.rchero .utrcx>b{font-size:28px}}
+
+/* ===== Meteo del layover (home) v1.2.35 ===== */
+#hWx:empty{display:none}
+#hWx{margin:2px 0 8px}
+.lw{position:relative;border-radius:24px;overflow:hidden;color:#fff;padding:14px 0 12px;box-shadow:0 12px 30px rgba(11,37,69,.22);background:linear-gradient(165deg,#5a95d8 0%,#3a6fbf 55%,#2a559c 100%)}
+.lw-sun{background:linear-gradient(165deg,#47a0f2 0%,#2a76dc 55%,#1c58b8 100%)}
+.lw-ov,.lw-fog{background:linear-gradient(165deg,#8191a8 0%,#5f7089 55%,#46546b 100%)}
+.lw-dz,.lw-rn{background:linear-gradient(165deg,#5e7a9c 0%,#425c7e 55%,#2e4462 100%)}
+.lw-sn{background:linear-gradient(165deg,#9fb8d6 0%,#7593bb 55%,#56739d 100%)}
+.lw-ts{background:linear-gradient(165deg,#5a5a8c 0%,#3b3b6b 55%,#262650 100%)}
+.lw.lwn{background:linear-gradient(165deg,#22336b 0%,#141f48 55%,#0b1330 100%)}
+.lwh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 16px;font-size:11px;letter-spacing:.14em;font-weight:700}
+.lwh span{opacity:.85;white-space:nowrap}
+.lwh b{font:600 12.5px var(--ff);letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lwm{display:flex;align-items:center;gap:10px;padding:6px 16px 4px}
+.lwm>.lwico{flex:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.18))}
+.lwt{display:flex;flex-direction:column;line-height:1;flex:none}
+.lwt b{font:700 52px/1 var(--ff);letter-spacing:-.02em}
+.lwt small{font-size:12px;opacity:.88;margin-top:5px;white-space:nowrap}
+.lwd{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;padding-left:4px}
+.lwd b{font:700 16px var(--ff)}
+.lwd small{font-size:12.5px;opacity:.92}
+.lwp{display:flex;flex-wrap:wrap;gap:6px;padding:4px 16px 10px}
+.lwp span{display:inline-flex;align-items:center;gap:5px;font:600 12px var(--fb);background:rgba(255,255,255,.17);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:99px;padding:5px 10px}
+.lwg{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0 8px;border-top:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.06)}
+.lwg::-webkit-scrollbar{display:none}
+.lwgsv{display:block}
+.lwgsv .nt{fill:rgba(3,10,30,.22)}
+.lwgsv .dsep{stroke:rgba(255,255,255,.35);stroke-width:1}
+.lwgsv .dlab{fill:#fff;font:800 9.5px Inter,-apple-system,sans-serif;letter-spacing:.06em;opacity:.92}
+.lwgsv .hlab{fill:rgba(255,255,255,.88);font:600 10.5px Inter,-apple-system,sans-serif;text-anchor:middle}
+.lwgsv .tar{fill:rgba(255,255,255,.14)}
+.lwgsv .tln{fill:none;stroke:#fff;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.lwgsv .tpt{fill:#fff}
+.lwgsv .tlab{fill:#fff;font:700 11px Inter,-apple-system,sans-serif;text-anchor:middle}
+.lwgsv .rbar{fill:#8fd0ff}
+.lwgsv .sbar{fill:#fff}
+.lwgsv .plab{fill:#dff3ff;font:700 9px Inter,-apple-system,sans-serif;text-anchor:middle}
+.lwgsv .wlab{fill:rgba(255,255,255,.8);font:600 9.5px Inter,-apple-system,sans-serif;text-anchor:middle}
+.lwgsv .warr{fill:rgba(255,255,255,.9)}
+.lwgsv .base{stroke:rgba(255,255,255,.3);stroke-width:1}
+.lwgsv .mk{stroke:#fff;stroke-width:1.4;stroke-dasharray:3 3;opacity:.85}
+.lwgsv .mkb{fill:#fff}
+.lwgsv .mkt{fill:#0B2545;font:800 9px Inter,-apple-system,sans-serif;text-anchor:middle;letter-spacing:.02em}
+.lwlg{display:flex;flex-wrap:wrap;gap:4px 12px;padding:7px 16px 0;font:600 10.5px var(--fb);opacity:.85}
+.lwlg span{display:inline-flex;align-items:center;gap:5px}
+.lwlg i{display:inline-block;width:12px;height:8px;border-radius:2px}
+.lwlg i.t{height:2px;background:#fff}
+.lwlg i.r{background:#8fd0ff}
+.lwlg i.s{background:#fff}
+.lwlg i.n{background:rgba(3,10,30,.35)}
+.lwdays{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px 16px 2px}
+.lwdays::-webkit-scrollbar{display:none}
+.lwdays span{flex:1 0 auto;min-width:74px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 6px;border-radius:14px;background:rgba(255,255,255,.13)}
+.lwdays em{font:800 10px var(--fb);font-style:normal;letter-spacing:.08em;opacity:.92}
+.lwdays b{font:700 15px var(--ff)}
+.lwdays b i{font-style:normal;font-weight:600;opacity:.75;font-size:13px}
+.lwdays small{font-size:11px;opacity:.88}
+.lwf{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px 0;font-size:11px}
+.lwf span{opacity:.82;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lwf a{color:#fff}
+.lwwin{flex:none;text-decoration:none;font:700 12.5px var(--fb);background:rgba(255,255,255,.2);border-radius:99px;padding:6px 12px}
+.lwsk .lwm i{width:76px;height:60px;border-radius:16px;background:rgba(255,255,255,.18);animation:lwpulse 1.2s ease-in-out infinite alternate}
+.lwna p{margin:8px 16px 2px;font-size:13.5px;opacity:.92}
+@keyframes lwpulse{to{opacity:.45}}
+@keyframes lwspin{to{transform:rotate(360deg)}}
+@keyframes lwfall{0%{transform:translateY(-3px);opacity:0}30%{opacity:1}100%{transform:translateY(5px);opacity:0}}
+@keyframes lwfloat{from{transform:translateX(-2px)}to{transform:translateX(3px)}}
+.lwico .lwray.lwan{transform-box:fill-box;transform-origin:center;animation:lwspin 26s linear infinite}
+.lwico .lwdr.lwan>*{animation:lwfall 1.4s ease-in infinite}
+.lwico .lwcl.lwan{animation:lwfloat 4s ease-in-out infinite alternate}
+@media (prefers-reduced-motion:reduce){.lwico .lwan,.lwico .lwan>*{animation:none!important}}
+@media (max-width:360px){.lwt b{font-size:44px}.lwm>.lwico{width:62px;height:62px}}
 </style>
 </head>
 <body>
@@ -882,7 +955,7 @@ details[open]>summary .brhint{display:none}
 <section id="p-home">
 <div class="htop"><div class="hbrand"><img id="lg2" alt="" width="36" height="36"><b>Rotate</b><span class="hver" id="hVer"></span><button class="hok" id="hok" type="button" hidden aria-label="Online · System status OK"><i></i></button></div><div class="hq"><button class="hqb" type="button" data-go="acc" aria-label="Account" title="Account"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.4-4 4.4-6 8-6s6.6 2 8 6"/></svg></button><button class="hqb" type="button" data-go="set" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><button class="hqb" type="button" data-go="dati" aria-label="Backup" title="Backup"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.5-8.97A6 6 0 0 1 18 8.5a4 4 0 0 1-.5 9.5"/><path d="M12 12v8M9 15l3-3 3 3"/></svg><i id="hqDot" hidden></i></button></div></div>
 <div class="hp" id="hpRow" hidden><div class="netc" id="net"><span class="sem" id="sem"></span><span id="nt"></span></div><button class="netc nb" id="sst" type="button"><span class="sem" id="sem2"></span><span id="sstT">System status</span></button></div>
-<div class="hhi"><h2 id="hHi">Rotate</h2></div> <button class="nx" id="hNext" type="button"></button> <div class="wks" id="hWeek"></div> <nav class="hnav" aria-label="Sections"><button type="button" id="hnRo"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Roster</span></button><button type="button" data-go="cl"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span>CrewLink</span></button><button type="button" data-go="log"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v16H6.5A1.5 1.5 0 0 0 5 20.5z"/><path d="M5 20.5A1.5 1.5 0 0 0 6.5 22H19v-3M9 8h6M9 12h6"/></svg><span>Logbook</span></button><button type="button" data-go="ut"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg><span>Utilities</span></button></nav> <button class="netc" id="gdh" hidden style="border:0;background:none;color:var(--org);font:inherit;margin:6px auto 0"></button>
+<div class="hhi"><h2 id="hHi">Rotate</h2></div> <button class="nx" id="hNext" type="button"></button> <div class="wks" id="hWeek"></div> <div id="hWx" aria-live="polite"></div> <nav class="hnav" aria-label="Sections"><button type="button" id="hnRo"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Roster</span></button><button type="button" data-go="cl"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span>CrewLink</span></button><button type="button" data-go="log"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v16H6.5A1.5 1.5 0 0 0 5 20.5z"/><path d="M5 20.5A1.5 1.5 0 0 0 6.5 22H19v-3M9 8h6M9 12h6"/></svg><span>Logbook</span></button><button type="button" data-go="ut"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg><span>Utilities</span></button></nav> <button class="netc" id="gdh" hidden style="border:0;background:none;color:var(--org);font:inherit;margin:6px auto 0"></button>
 </section>
 <section id="p-cl" hidden>
 <div class="clhero"><a class="clht" href="https://crewlink.ita-airways.com/crewlink/clApp?crewlinkService=crewlinkForCrew&amp;crewlinkOperation=loadMainFrameSet" target="_blank" rel="noopener noreferrer"><b>CrewLink<svg class="clx-e" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></b><span>ITA Airways crew portal</span></a><div class="clhq"><a href="https://crewlink.ita-airways.com/crewlink/clApp?crewlinkService=checkIn&amp;crewlinkOperation=default" target="_blank" rel="noopener noreferrer"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg></i><span><b>Check-in</b><small>Sign in for duty</small></span></a><a href="https://crewlink.ita-airways.com/crewlink/clApp?crewlinkService=notification&amp;crewlinkOperation=default" target="_blank" rel="noopener noreferrer"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></i><span><b>Notifications</b><small>Company messages</small></span></a></div></div>
@@ -1012,8 +1085,8 @@ details[open]>summary .brhint{display:none}
 
 <div id="brief" role="dialog" aria-modal="true" aria-label="Flight briefing" hidden></div>
 <script>
-const VER="v1.2.34";
-const BUILD="202611282345";
+const VER="v1.2.35";
+const BUILD="202611282355";
 let THEME="auto";try{THEME=localStorage.getItem("rot_theme")||"auto"}catch(e){}
 function themeApply(){const r=document.documentElement;if(THEME=="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",THEME);try{bgColors();bgDraw(performance.now())}catch(e){}}
 themeApply();
@@ -2476,6 +2549,106 @@ function homeRender(){{const v=$("#hVer");if(v)v.textContent=/^Beta/i.test(VER)?
  const W=$("#hWeek");W.innerHTML=w;W.querySelectorAll("[data-wk]").forEach(b=>b.onclick=()=>hOpenDay(b.dataset.wk));
 
 }
+/* ===== Meteo del prossimo layover: modello ECMWF 9 km (lo stesso di default su Windy) via Open-Meteo, CC BY 4.0 ===== */
+const LWK="rot_lwx",LWTTL=2*36e5;
+const LWD={0:["Clear sky","Sereno"],1:["Mainly clear","Poco nuvoloso"],2:["Partly cloudy","Parzialmente nuvoloso"],3:["Overcast","Coperto"],45:["Fog","Nebbia"],48:["Freezing fog","Nebbia gelata"],51:["Light drizzle","Pioviggine debole"],53:["Drizzle","Pioviggine"],55:["Heavy drizzle","Pioviggine intensa"],56:["Freezing drizzle","Pioviggine gelata"],57:["Freezing drizzle","Pioviggine gelata"],61:["Light rain","Pioggia debole"],63:["Rain","Pioggia"],65:["Heavy rain","Pioggia forte"],66:["Freezing rain","Pioggia gelata"],67:["Freezing rain","Pioggia gelata"],71:["Light snow","Neve debole"],73:["Snow","Neve"],75:["Heavy snow","Neve forte"],77:["Snow grains","Nevischio"],80:["Light showers","Rovesci deboli"],81:["Showers","Rovesci"],82:["Violent showers","Rovesci violenti"],85:["Snow showers","Rovesci di neve"],86:["Heavy snow showers","Forti rovesci di neve"],95:["Thunderstorm","Temporale"],96:["Thunderstorm, hail","Temporale con grandine"],99:["Thunderstorm, hail","Temporale con grandine"]};
+const lwKind=c=>c==null?"pc":c<=1?"sun":c==2?"pc":c==3?"ov":c<=48?"fog":c<=57?"dz":c<=67||(c>=80&&c<=82)?"rn":c<=77||c==85||c==86?"sn":"ts";
+const lwDesc=c=>{const d=LWD[c];return d?tt(d[0],d[1]):""};
+/* icone meteo disegnate a mano: sole/luna, nuvole, gocce, fiocchi, fulmine */
+function lwIco(k,day,sz,anim){const A=anim?" lwan":"",cl=(x,y,s,f)=>"<g transform='translate("+x+" "+y+") scale("+s+")'><circle cx='-9' cy='3' r='8' fill='"+f+"'/><circle cx='1' cy='-3' r='11' fill='"+f+"'/><circle cx='11' cy='3' r='7.5' fill='"+f+"'/><rect x='-17' y='3' width='35' height='9' rx='4.5' fill='"+f+"'/></g>";
+ const sun=(x,y,s)=>"<g transform='translate("+x+" "+y+") scale("+s+")'><g class='lwray"+A+"' stroke='#FFC23D' stroke-width='3.2' stroke-linecap='round'>"+[0,45,90,135,180,225,270,315].map(a=>{const r=a*Math.PI/180;return"<line x1='"+(15*Math.cos(r)).toFixed(1)+"' y1='"+(15*Math.sin(r)).toFixed(1)+"' x2='"+(20*Math.cos(r)).toFixed(1)+"' y2='"+(20*Math.sin(r)).toFixed(1)+"'/>"}).join("")+"</g><circle r='10.5' fill='#FFC93C'/><circle r='10.5' fill='none' stroke='#FFB020' stroke-width='1.5'/></g>";
+ const moon=(x,y,s)=>"<g transform='translate("+x+" "+y+") scale("+s+")'><path d='M4 -12a12 12 0 1 0 9 19A10 10 0 0 1 4 -12z' fill='#F3E7B3'/></g>";
+ const drops=(n,c)=>"<g class='lwdr"+A+"' stroke='"+c+"' stroke-width='3' stroke-linecap='round'>"+[[22,46],[32,49],[42,46]].slice(0,n).map((p,i)=>"<line x1='"+p[0]+"' y1='"+p[1]+"' x2='"+(p[0]-3)+"' y2='"+(p[1]+7)+"' style='animation-delay:"+(i*.35)+"s'/>").join("")+"</g>";
+ const flakes="<g class='lwdr"+A+"' fill='#fff'>"+[[22,48],[32,52],[42,48]].map((p,i)=>"<circle cx='"+p[0]+"' cy='"+p[1]+"' r='2.6' style='animation-delay:"+(i*.4)+"s'/>").join("")+"</g>";
+ let g="";
+ if(k=="sun")g=day?sun(32,32,1.1):moon(30,32,1.25);
+ else if(k=="pc")g=(day?sun(23,24,.78):moon(22,24,.85))+"<g class='lwcl"+A+"'>"+cl(36,36,.95,"#fff")+"</g>";
+ else if(k=="ov")g=cl(26,26,.75,"#C9D5E6")+"<g class='lwcl"+A+"'>"+cl(34,36,1,"#F4F7FB")+"</g>";
+ else if(k=="fog")g=cl(32,26,.95,"#E6ECF4")+"<g stroke='#E6ECF4' stroke-width='3' stroke-linecap='round'><line x1='14' y1='46' x2='50' y2='46'/><line x1='19' y1='53' x2='45' y2='53'/></g>";
+ else if(k=="dz")g=cl(32,28,1,"#EEF3F9")+drops(3,"#8FD0FF");
+ else if(k=="rn")g=cl(32,28,1,"#E3EAF3")+drops(3,"#5DB4FF");
+ else if(k=="sn")g=cl(32,28,1,"#EEF3F9")+flakes;
+ else g=cl(32,27,1,"#B8C3D6")+"<path d='M33 38l-7 11h6l-3 9 10-13h-6l4-7z' fill='#FFD43B'/>"+drops(2,"#5DB4FF");
+ return"<svg class='lwico' viewBox='0 0 64 64' width='"+sz+"' height='"+sz+"' aria-hidden='true'>"+g+"</svg>"}
+/* destinazione e durata del layover del prossimo volo */
+function lwTarget(){const now=Date.now(),t=new Date(),yd=new Date(t.getFullYear(),t.getMonth(),t.getDate()-1),yk=key(yd.getFullYear(),yd.getMonth(),yd.getDate()),base=loadMetaRO().base||"FCO";
+ /* il prossimo giorno con voli (anche se prima c'è una riserva o un servizio a terra) */
+ for(const k of Object.keys(days).filter(k=>k>=yk).sort().slice(0,60)){const E=(days[k]||{}).ev||[],fl=E.filter(e=>e.t=="fl");if(!fl.length)continue;
+  const l=fl[fl.length-1];let end=null;try{end=hUtc(l.to,k,l.arr,l.plus);if(end<=hUtc(l.from,k,l.dep))end+=864e5}catch(e){}if(end==null||end<now)continue;
+  const A=AIR[l.to];if(!A||A[1]==null||A[2]==null)return null;
+  let n=0;for(let i=1;i<10;i++){const d=new Date(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8)+i),D2=days[key(d.getFullYear(),d.getMonth(),d.getDate())];if(D2&&D2.lay)n++;else break}
+  let nights=n,stay=null;if(l.to!=base||n){try{const d=new Date(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8)+n+1),k2=key(d.getFullYear(),d.getMonth(),d.getDate()),E2=(days[k2]||{ev:[]}).ev,f2=E2.find(e=>e.t=="fl"&&e.from==l.to);
+   if(f2){nights=n+1;const c2=E2.find(e=>(e.t=="ci"||e.t=="pr")&&(e.ap||l.to)==l.to),r2=hUtc(l.to,k2,c2?c2.h:f2.dep);if(r2>end)stay=r2-end}}catch(e){}}
+  const home=l.to==base,lay=!!stay&&!home,t0=end,t1=lay?t0+stay:t0+(home?6:12)*36e5;
+  return{ap:l.to,name:A[0],la:A[1],lo:A[2],tz:A[3]||"UTC",t0,t1,lay,home,fn:l.fn,nights}}
+ return null}
+const lwFmt=(ms,tz,o)=>{try{return new Intl.DateTimeFormat(LOC(),Object.assign({timeZone:tz},o)).format(new Date(ms))}catch(e){return""}};
+const lwDay=(ms,tz)=>{try{return new Intl.DateTimeFormat("en-CA",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(ms))}catch(e){return new Date(ms).toISOString().slice(0,10)}};
+const lwKey=T=>T.ap+"|"+lwDay(T.t0-36e5,T.tz)+"|"+lwDay(T.t1+36e5,T.tz);
+function lwCache(T){let C=null;try{C=JSON.parse(localStorage.getItem(LWK)||"null")}catch(e){}return C&&C.key==lwKey(T)?C:null}
+async function lwGet(T){const key=lwKey(T),[,st,en]=key.split("|");
+ const u="https://api.open-meteo.com/v1/forecast?latitude="+T.la+"&longitude="+T.lo+"&hourly=temperature_2m,apparent_temperature,precipitation,snowfall,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,snowfall_sum,wind_speed_10m_max&timezone="+encodeURIComponent(T.tz)+"&start_date="+st+"&end_date="+en;
+ for(const m of ["ecmwf_ifs",""]){const c=new AbortController(),to=setTimeout(()=>c.abort(),9000);
+  try{const r=await fetch(u+(m?"&models="+m:""),{signal:c.signal});if(!r.ok)continue;const j=await r.json(),H=j&&j.hourly;
+   if(!H||!Array.isArray(H.time)||!H.temperature_2m||H.temperature_2m.filter(v=>v!=null).length<H.time.length*.6)continue;
+   const C={key,at:Date.now(),m:m||"best_match",j};try{localStorage.setItem(LWK,JSON.stringify(C))}catch(e){}return C}catch(e){}finally{clearTimeout(to)}}
+ return null}
+function lwHtml(T,C){const j=C.j,H=j.hourly,D=j.daily||{},off=(j.utc_offset_seconds||0)*1000,tz=T.tz,now=Date.now();
+ const R=H.time.map((t,i)=>({u:Date.parse(t+":00Z")-off,t:H.temperature_2m[i],a:(H.apparent_temperature||[])[i],p:(H.precipitation||[])[i]||0,s:(H.snowfall||[])[i]||0,c:(H.weather_code||[])[i],w:(H.wind_speed_10m||[])[i],wd:(H.wind_direction_10m||[])[i],g:(H.wind_gusts_10m||[])[i],d:(H.is_day||[])[i]!==0})).filter(r=>r.t!=null);
+ if(!R.length)return lwNa(T);
+ const a0=Math.max(T.t0,Math.min(now,T.t1)),W=R.filter(r=>r.u>=T.t0-36e5&&r.u<=T.t1+36e5),WW=W.length?W:R;
+ const near=x=>WW.reduce((b,r)=>Math.abs(r.u-x)<Math.abs(b.u-x)?r:b,WW[0]),h0=near(a0),live=now>=T.t0&&now<=T.t1;
+ const tmin=Math.min(...WW.map(r=>r.t)),tmax=Math.max(...WW.map(r=>r.t)),rain=WW.reduce((x,r)=>x+Math.max(0,r.p-r.s*.7),0),snow=WW.reduce((x,r)=>x+r.s,0),gmax=Math.max(0,...WW.map(r=>r.g||r.w||0)),sunny=WW.filter(r=>r.d&&r.c!=null&&r.c<=1).length;
+ const k0=lwKind(h0.c),dg=Math.round;
+ /* consigli per la valigia */
+ const P=[];if(rain>=1||WW.some(r=>r.p-r.s>=.5))P.push(["rn",tt("Umbrella","Ombrello")+" · "+(rain<10?rain.toFixed(1):dg(rain))+" mm"]);
+ if(snow>=.5)P.push(["sn",tt("Snow","Neve")+" · "+(snow<10?snow.toFixed(1):dg(snow))+" cm"]);
+ if(tmin<=5)P.push(["cold",(tmin<=-5?tt("Very cold","Molto freddo"):tt("Cold","Freddo"))+" · "+dg(tmin)+"°"]);
+ if(tmax>=30)P.push(["hot",tt("Hot","Caldo")+" · "+dg(tmax)+"°"]);
+ if(gmax>=50)P.push(["wind",tt("Strong wind","Vento forte")+" · "+dg(gmax)+" km/h"]);
+ if(!P.length&&sunny>=3)P.push(["sun",tt("Sunny spells","Sole")]);
+ const PI={rn:"<svg viewBox='0 0 24 24' width='15' height='15'><path d='M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9zM12 12v7a2 2 0 0 1-4 0' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round'/></svg>",sn:"<svg viewBox='0 0 24 24' width='15' height='15'><path d='M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7' stroke='currentColor' stroke-width='2' stroke-linecap='round'/></svg>",cold:"<svg viewBox='0 0 24 24' width='15' height='15'><path d='M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z' fill='none' stroke='currentColor' stroke-width='2'/></svg>",hot:"<svg viewBox='0 0 24 24' width='15' height='15'><path d='M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z' fill='none' stroke='currentColor' stroke-width='2'/><circle cx='12' cy='17' r='2' fill='currentColor'/></svg>",wind:"<svg viewBox='0 0 24 24' width='15' height='15'><path d='M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h7' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round'/></svg>",sun:"<svg viewBox='0 0 24 24' width='15' height='15'><circle cx='12' cy='12' r='4' fill='currentColor'/><path d='M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2' stroke='currentColor' stroke-width='2' stroke-linecap='round'/></svg>"};
+ /* meteogramma: ore locali, icone, curva della temperatura, pioggia e neve, notte in ombra, arrivo e ripartenza */
+ const span=T.t1-T.t0,st=span<=30*36e5?1:span<=60*36e5?2:3,lh=u=>+lwFmt(u,tz,{hour:"2-digit",hourCycle:"h23"});
+ const S=WW.filter(r=>lh(r.u)%st==0),CW=46,n=S.length,GW=n*CW,TY0=121,TY1=66,ty=t=>TY0-(tmax==tmin?.5:(t-tmin)/(tmax-tmin))*(TY0-TY1),xs=i=>i*CW+CW/2;
+ let g="<svg class='lwgsv' viewBox='0 0 "+GW+" 178' width='"+GW+"' height='178' aria-hidden='true'>";
+ S.forEach((r,i)=>{if(!r.d)g+="<rect x='"+i*CW+"' y='0' width='"+CW+"' height='178' class='nt'/>"});
+ let pd="";S.forEach((r,i)=>{const dl=lwDay(r.u,tz);if(i&&dl!=lwDay(S[i-1].u,tz)){g+="<line x1='"+i*CW+"' y1='0' x2='"+i*CW+"' y2='178' class='dsep'/>"}
+  if(!i||dl!=pd){g+="<text x='"+(i*CW+5)+"' y='11' class='dlab'>"+esc(lwFmt(r.u,tz,{weekday:"short",day:"numeric"}).replace(".","").toUpperCase())+"</text>";pd=dl}});
+ S.forEach((r,i)=>{g+="<text x='"+xs(i)+"' y='27' class='hlab'>"+p2(lh(r.u))+"</text><g transform='translate("+(xs(i)-14)+" 31)'>"+lwIco(lwKind(r.c),r.d,28).replace("<svg class='lwico'","<svg")+"</g>"});
+ const pts=S.map((r,i)=>[xs(i),ty(r.t)]);let ln="";pts.forEach((p,i)=>{ln+=(i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)});
+ if(pts.length)g+="<path d='"+ln+" L"+pts[pts.length-1][0].toFixed(1)+" "+TY0+" L"+pts[0][0].toFixed(1)+" "+TY0+" Z' class='tar'/><path d='"+ln+"' class='tln'/>";
+ S.forEach((r,i)=>{const lab=st>1||i%2==0||r.t==tmax||r.t==tmin;g+="<circle cx='"+xs(i)+"' cy='"+ty(r.t).toFixed(1)+"' r='3.2' class='tpt'/>"+(lab?"<text x='"+xs(i)+"' y='"+(ty(r.t)-7).toFixed(1)+"' class='tlab'>"+dg(r.t)+"°</text>":"")});
+ S.forEach((r,i)=>{const sp=S.slice(i,i+1).concat(WW.filter(q=>q.u>r.u&&q.u<r.u+st*36e5)).reduce((x,q)=>x+q.p,0),ss=S.slice(i,i+1).concat(WW.filter(q=>q.u>r.u&&q.u<r.u+st*36e5)).reduce((x,q)=>x+q.s,0);
+  if(sp>=.1){const h=Math.max(3,Math.min(1,sp/(4*st))*26);g+="<rect x='"+(xs(i)-8)+"' y='"+(156-h).toFixed(1)+"' width='16' height='"+h.toFixed(1)+"' rx='3' class='"+(ss>sp*.4?"sbar":"rbar")+"'/>"+(sp>=.3?"<text x='"+xs(i)+"' y='"+(152-h).toFixed(1)+"' class='plab'>"+(sp<10?sp.toFixed(1):dg(sp))+"</text>":"")}
+  if(r.w!=null)g+=(r.wd!=null?"<g transform='translate("+(xs(i)-9)+" 168) rotate("+((r.wd+180)%360)+")'><path d='M0 -5.5L3.6 3.2 0 1.4-3.6 3.2z' class='warr'/></g>":"")+"<text x='"+(xs(i)+(r.wd!=null?5:0))+"' y='172' class='wlab'>"+dg(r.w)+"</text>"});
+ g+="<line x1='0' y1='156.5' x2='"+GW+"' y2='156.5' class='base'/>";
+ const mx=u=>n?Math.max(2,Math.min(GW-2,((u-S[0].u)/(st*36e5))*CW+CW/2)):0;
+ [[T.t0,tt("ARR","ARR")],[T.lay?T.t1:null,tt("DEP","DEP")]].forEach(([u,l])=>{if(u==null||!n||u<S[0].u-st*36e5||u>S[n-1].u+st*36e5)return;const x=mx(u),bx=Math.max(28,Math.min(GW-28,x));g+="<line x1='"+x.toFixed(1)+"' y1='16' x2='"+x.toFixed(1)+"' y2='158' class='mk'/><rect x='"+(bx-26).toFixed(1)+"' y='132' width='52' height='16' rx='8' class='mkb'/><text x='"+bx.toFixed(1)+"' y='143.5' class='mkt'>"+l+" "+lwFmt(u,tz,{hour:"2-digit",minute:"2-digit",hourCycle:"h23"})+"</text>"});
+ g+="</svg>";
+ /* riepilogo per giorno */
+ const dd=(D.time||[]).map((d,i)=>({d,c:(D.weather_code||[])[i],x:(D.temperature_2m_max||[])[i],m:(D.temperature_2m_min||[])[i],p:(D.precipitation_sum||[])[i]||0,s:(D.snowfall_sum||[])[i]||0})).filter(x=>x.x!=null);
+ const dy=dd.length>1?"<div class='lwdays'>"+dd.map(x=>{const t=Date.parse(x.d+"T12:00:00Z");return"<span><em>"+esc(new Date(t).toLocaleDateString(LOC(),{weekday:"short",day:"numeric",timeZone:"UTC"}).replace(".","").toUpperCase())+"</em>"+lwIco(lwKind(x.c),true,30)+"<b>"+dg(x.x)+"°<i> "+dg(x.m)+"°</i></b><small>"+(x.s>=.5?dg(x.s)+" cm":x.p>=.5?(x.p<10?x.p.toFixed(1):dg(x.p))+" mm":"—")+"</small></span>"}).join("")+"</div>":"";
+ const city=(CITY[T.ap]?cityN(T.ap):T.name)||T.ap,dur=Math.round((T.t1-T.t0)/36e5);
+ const ttl=T.lay?tt("LAYOVER WEATHER","METEO DEL LAYOVER"):tt("WEATHER ON ARRIVAL","METEO ALL'ARRIVO"),sub=T.lay?(T.nights?T.nights+" "+tt(T.nights==1?"night":"nights",T.nights==1?"notte":"notti"):dur+" h"):lwFmt(T.t0,tz,{day:"numeric",month:"short"});
+ const wl="https://www.windy.com/"+T.la.toFixed(3)+"/"+T.lo.toFixed(3)+"?"+T.la.toFixed(3)+","+T.lo.toFixed(3)+",9";
+ return"<div class='lw lw-"+k0+(h0.d?"":" lwn")+"'><div class='lwh'><span>"+ttl+"</span><b>"+esc(String(city).toUpperCase())+" · "+esc(String(sub).toUpperCase())+"</b></div>"
+  +"<div class='lwm'>"+lwIco(k0,h0.d,76,true)+"<span class='lwt'><b>"+dg(h0.t)+"°</b>"+(h0.a!=null?"<small>"+tt("feels ","percepiti ")+dg(h0.a)+"°</small>":"")+"</span><span class='lwd'><b>"+esc(lwDesc(h0.c))+"</b><small>"+(live?tt("now in ","adesso a ")+esc(city):tt("on arrival · ","all'arrivo · ")+esc(lwFmt(T.t0,tz,{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"})))+"</small><small>min "+dg(tmin)+"° · max "+dg(tmax)+"°</small></span></div>"
+  +(P.length?"<div class='lwp'>"+P.map(p=>"<span>"+PI[p[0]]+esc(p[1])+"</span>").join("")+"</div>":"")
+  +"<div class='lwg'>"+g+"</div><div class='lwlg'><span><i class='t'></i>°C</span><span><i class='r'></i>"+tt("rain","pioggia")+" mm</span><span><i class='s'></i>"+tt("snow","neve")+"</span><span>"+tt("wind","vento")+" km/h</span><span><i class='n'></i>"+tt("night","notte")+"</span></div>"+dy
+  +"<div class='lwf'><span>"+(C.m=="ecmwf_ifs"?"ECMWF 9 km":tt("Best model","Modello migliore"))+" · <a href='https://open-meteo.com/' target='_blank' rel='noopener noreferrer'>Open-Meteo</a> · "+tt("updated ","aggiornato ")+esc(new Date(C.at).toLocaleTimeString(LOC(),{hour:"2-digit",minute:"2-digit"}))+"</span><a class='lwwin' href='"+wl+"' target='_blank' rel='noopener noreferrer'>Windy ↗</a></div></div>"}
+function lwSkel(T){return"<div class='lw lw-ov lwsk'><div class='lwh'><span>"+(T.lay?tt("LAYOVER WEATHER","METEO DEL LAYOVER"):tt("WEATHER ON ARRIVAL","METEO ALL'ARRIVO"))+"</span><b>"+esc(String((CITY[T.ap]?cityN(T.ap):T.name)||T.ap).toUpperCase())+"</b></div><div class='lwm'><i></i><span class='lwd'><b>"+tt("Loading the forecast…","Carico le previsioni…")+"</b></span></div></div>"}
+function lwNa(T){const far=T.t0>Date.now()+15*864e5,city=(CITY[T.ap]?cityN(T.ap):T.name)||T.ap;
+ return"<div class='lw lw-ov lwna'><div class='lwh'><span>"+tt("WEATHER","METEO")+"</span><b>"+esc(String(city).toUpperCase())+"</b></div><p>"+(far?tt("The forecast arrives 15 days before: from ","Le previsioni arrivano 15 giorni prima: dal ")+esc(new Date(T.t0-15*864e5).toLocaleDateString(LOC(),{day:"numeric",month:"long"})):navigator.onLine===false?tt("No connection: the forecast will arrive when you are online.","Senza connessione: le previsioni arrivano quando sei online."):tt("Forecast not available right now.","Previsioni non disponibili in questo momento."))+"</p></div>"}
+let lwBusy=false,lwSig="",lwFail=0;
+function lwRender(){const el=$("#hWx");if(!el)return;let T=null;try{T=lwTarget()}catch(e){}if(!T){if(el.innerHTML)el.innerHTML="";lwSig="";return}
+ if(T.t0>Date.now()+15*864e5){if(el.innerHTML)el.innerHTML="";lwSig="";return}
+ const C=lwCache(T),sg=(C?C.at:"none")+"|"+lwKey(T)+"|"+LANG+"|"+THEME;
+ if(sg!=lwSig){el.innerHTML=C?lwHtml(T,C):lwSkel(T);lwSig=sg}
+ if((!C||Date.now()-C.at>LWTTL)&&!lwBusy&&navigator.onLine!==false&&Date.now()-lwFail>15*6e4){lwBusy=true;lwGet(T).then(C2=>{lwBusy=false;if(!C2)lwFail=Date.now();const el2=$("#hWx");if(!el2)return;if(C2){el2.innerHTML=lwHtml(T,C2);lwSig=C2.at+"|"+lwKey(T)+"|"+LANG+"|"+THEME}else if(!C){el2.innerHTML=lwNa(T);lwSig="na|"+lwKey(T)}},()=>{lwBusy=false})}
+ else if(!C&&(navigator.onLine===false||lwFail)&&!lwBusy){const sg="na|"+lwKey(T)+"|"+LANG;if(sg!=lwSig){el.innerHTML=lwNa(T);lwSig=sg}}}
+{const _hR=homeRender;homeRender=function(){const r=_hR.apply(this,arguments);try{lwRender()}catch(e){}return r}}
+addEventListener("online",()=>{if(PG=="home")try{lwRender()}catch(e){}});
 /* ===== Utilities: riposi in volo, recency, busta paga, contatti, stats ===== */
 const UTP=["rest","rc","bp","ct","stats"];var utFrom=false;
 function utRender(){const X=$("#utx");if(!X)return;const t=new Date(),now=Date.now(),mt=loadMetaRO(),U=x=>{const d=new Date(x);return p2(d.getUTCHours())+":"+p2(d.getUTCMinutes())};
@@ -3659,6 +3832,7 @@ function drUi(){const m=loadMeta(),n=(m.name||"").trim(),ini=n?n.split(/\s+/).ma
 
 /* ===== Changelog ===== */
 const CHLOG=[
+ ["v1.2.35","28/11/2026",["Home: under the week, the weather of the next layover, for the whole stay: on arrival, hour by hour (temperature, rain and snow, night shaded, wind) up to the next departure, day by day, with tips for the suitcase (umbrella, cold, snow, wind). Model ECMWF 9 km, the one Windy shows by default, from Open-Meteo; the Windy button opens the same place in Windy. When the next flight lands at base, it shows the weather on arrival."],["Home: sotto la settimana, il meteo del prossimo layover per tutta la sosta: all'arrivo, ora per ora (temperatura, pioggia e neve, notte in ombra, vento) fino alla ripartenza, giorno per giorno, con i consigli per la valigia (ombrello, freddo, neve, vento). Modello ECMWF 9 km, quello che Windy mostra di default, da Open-Meteo; il pulsante Windy apre lo stesso posto su Windy. Se il prossimo volo rientra alla base, mostra il meteo all'arrivo."]],
  ["v1.2.34","28/11/2026",["New Utilities: the next long flight over the photo of its destination, with the route drawn as an arc and the rest shifts of the pilots along it (tap it to open In-flight rest already filled with that flight); Recency as a cockpit dial with the days left and three green lights for takeoffs and landings; the payslip as a card; flight hours with the curve of the last 6 months; quick call to Crew Control, Dispatch and OCC.", "Recency page simpler: the same dial at the top; PF or PM is asked only for the flights that count, 3 at a time; the list of the last 90 days and Add event are folded at the bottom."],["Nuova Utilities: il prossimo volo lungo sulla foto della destinazione, con la rotta disegnata ad arco e i turni di riposo dei piloti lungo l'arco (toccalo per aprire Riposi in volo già compilato con quel volo); la Recency come uno strumento di bordo, con i giorni che restano e tre luci verdi per decolli e atterraggi; la busta paga come una carta; le ore di volo con la curva degli ultimi 6 mesi; chiamata rapida a Crew Control, Dispatch e OCC.", "Pagina Recency più semplice: in alto lo stesso quadrante; PF o PM viene chiesto solo per i voli che contano, 3 alla volta; l'elenco degli ultimi 90 giorni e Aggiungi evento sono chiusi in fondo."]],
  ["v1.2.33","28/11/2026",["New look for Logbook: a card like the boarding pass with total hours, flights, hours of the period and night; cards for the flights to complete, the logbook PDF and the simulator session; the latest flights at a glance. In the list, complete flights stay closed on one line (tap to open them) and the missing fields are marked with a dot.", "New look for Stats: the same card with total hours, flights, km, airports and routes; EASA flight time limits as bars with the hours left; hours per month as columns, tap a month to see its hours; career totals, destinations, fleet and PF/PM in the same style.", "Backup › Backup on file: Export backup (save it in Files or iCloud Drive) and Restore backup, with a confirmation. The file has no crew lists and no OFP.", "Rotate starts in the language of the phone.", "Destination photos, route map and globe stay available offline after an update.", "Easier to read: clearer colours in In-flight rest (PF/PM), Recency and Backup; the orange and red texts of the briefing are readable in dark mode with the Automatic theme too. A new user's Recency no longer shows red; the status dot tells VoiceOver its real state.", "NOTAM: an anemometer of another runway is no longer among the NOTAM to read.", "Privacy page updated (OFP, backups, services contacted), also in Italian."],["Nuovo aspetto del Logbook: una tessera come la carta d'imbarco con ore totali, voli, ore del periodo e notte; schede per i voli da completare, il logbook in PDF e la sessione al simulatore; gli ultimi voli a colpo d'occhio. Nell'elenco i voli completi restano chiusi su una riga (toccali per aprirli) e i campi mancanti hanno un pallino.", "Nuovo aspetto di Stats: la stessa tessera con ore totali, voli, km, aeroporti e rotte; i limiti EASA di tempo di volo come barre con le ore che restano; le ore per mese a colonne, tocca un mese per vederne le ore; totali di carriera, destinazioni, flotta e PF/PM nello stesso stile.", "Backup › Backup su file: Esporta backup (salvalo in File o iCloud Drive) e Ripristina backup, con conferma. Il file non contiene equipaggi né OFP.", "Rotate si apre nella lingua del telefono.", "Foto delle destinazioni, mappa della rotta e globo restano disponibili offline anche dopo un aggiornamento.", "Più leggibile: colori più chiari in Riposi in volo (PF/PM), Recency e Backup; i testi arancioni e rossi del briefing si leggono anche in modalità scura con il tema Automatico. La Recency di un nuovo utente non è più rossa; il pallino di stato dice a VoiceOver lo stato reale.", "NOTAM: l'anemometro di un'altra pista non è più tra i NOTAM da leggere.", "Pagina privacy aggiornata (OFP, backup, servizi contattati), anche in italiano."]],
  ["v1.2.32","28/11/2026",["Route map in a Google style: flat map with land cover, light relief, borders and the names of countries and seas (no roads); route in blue, pinch and drag in full screen, where the SkyVector button now lives. NOTAM by runway: in each airport choose the runway in use (the OFP one is preselected) and the list to read in the window changes; they come by topic (runway, procedures, taxiway, radio aids and lights, aerodrome) with a title in plain words, everything else in the big list."],["Mappa della rotta in stile Google: mappa piatta con vegetazione, rilievo leggero, confini e nomi di paesi e mari (senza strade); rotta in blu, a tutto schermo si pizzica e si trascina, e lì c'è ora il pulsante SkyVector. NOTAM per pista: in ogni aeroporto scegli la pista in uso (quella dell'OFP è già scelta) e cambia l'elenco da leggere nella finestra; arrivano per argomento (pista, procedure, taxiway, radioaiuti e luci, aeroporto) con un titolo in chiaro, tutto il resto nell'elenco grande."]],
