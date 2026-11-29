@@ -311,7 +311,7 @@ body{font-family:var(--fb);letter-spacing:-.005em}
 .wd.td{background:var(--hero);color:#fff}.wd.td span{color:rgba(255,255,255,.75)}
 .hcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .hc{display:flex;flex-direction:column;gap:6px;min-height:96px;background:var(--card);border:0;border-radius:18px;padding:14px;color:var(--tx);font:inherit;text-align:left;cursor:pointer;box-shadow:var(--sh)}.hc:active,.wd:active,.nx:active{opacity:.75}
-.hnav{position:fixed;z-index:50;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));width:calc(min(100vw,560px) - 24px);box-sizing:border-box;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:6px;margin:0;background:color-mix(in srgb,var(--card) 86%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);border-radius:22px;box-shadow:0 10px 30px rgba(11,37,69,.16),0 0 0 .5px color-mix(in srgb,var(--tx) 10%,transparent)}#p-home{padding-bottom:calc(96px + env(safe-area-inset-bottom))}#p-home .hhi{margin-top:22px;margin-bottom:16px}.hnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;padding:11px 2px 10px;border:0;border-radius:15px;background:none;color:var(--tx);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}.hnav button svg{flex:none;width:24px;height:24px;color:var(--ac)}.hnav button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hnav button:active{background:var(--sel)}
+.hnav{position:fixed;z-index:50;left:50%;transform:translateX(-50%);bottom:max(8px,calc(env(safe-area-inset-bottom) - 16px));width:calc(min(100vw,560px) - 24px);box-sizing:border-box;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:6px;margin:0;background:color-mix(in srgb,var(--card) 86%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);border-radius:22px;box-shadow:0 10px 30px rgba(11,37,69,.16),0 0 0 .5px color-mix(in srgb,var(--tx) 10%,transparent)}#p-home{padding-bottom:calc(96px + env(safe-area-inset-bottom))}#p-home .hhi{margin-top:22px;margin-bottom:16px}.hnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;padding:11px 2px 10px;border:0;border-radius:15px;background:none;color:var(--tx);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}.hnav button svg{flex:none;width:24px;height:24px;color:var(--ac)}.hnav button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hnav button:active{background:var(--sel)}
 #hpRow{display:none!important}.hok[data-st="mid"] i{background:var(--org);box-shadow:0 0 0 3px color-mix(in srgb,var(--org) 22%,transparent)}.hok[data-st="off"] i{background:var(--red);box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 22%,transparent)}
 .utg{margin-top:4px}.utg .hc:last-child:nth-child(odd){grid-column:1/-1}
 @media (max-width:385px){.htop .hq{gap:6px}.htop .hqb{width:40px;height:40px}.htop .hbrand{gap:8px}.htop .hbrand b{font-size:19px}.htop .hver{font-size:13.5px}}@media (max-width:370px){.htop .hq{gap:4px}.htop .hqb{width:38px;height:38px}}@media (max-width:350px){.htop .hbrand b{display:none}.htop .hver{margin-left:0}}
@@ -935,26 +935,35 @@ details[open]>summary .brhint{display:none}
 
 /* ===== Home: prossimi servizi ===== */
 #hProf:empty{display:none}
-#p-home{padding-bottom:calc(54px + env(safe-area-inset-bottom))}
-.hpl2{background:var(--card);border-radius:22px;box-shadow:var(--sh);padding:13px 16px 6px}
-.hph2{display:flex;justify-content:space-between;align-items:center;margin:0 2px 2px}
+/* main ha già 48px in fondo: questo + 48 = lo spazio della barra in basso (posizione + 77) più 12px, così la home non scorre per niente quando tutto ci sta */
+#p-home{padding-bottom:calc(max(8px,calc(env(safe-area-inset-bottom) - 16px)) + 41px)}
+.hpl2{background:var(--card);border-radius:22px;box-shadow:var(--sh);padding:11px 14px 4px}
+.hph2{display:flex;justify-content:space-between;align-items:center;margin:0 2px}
 .hph2 span{font:700 10.5px/1.2 var(--fb);letter-spacing:.12em;color:var(--tx2)}
-.hpro{border:0;background:none;font:600 12.5px var(--fb);color:var(--ac);padding:6px 0 6px 12px;cursor:pointer}
-.hpr{display:flex;align-items:center;gap:12px;width:100%;border:0;border-top:1px solid var(--sep);background:none;color:var(--tx);font:inherit;text-align:left;padding:10px 2px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hpro{border:0;background:none;font:600 12.5px/1.2 var(--fb);color:var(--ac);padding:5px 0 5px 12px;cursor:pointer}
+.hpr{display:flex;align-items:center;gap:11px;width:100%;border:0;border-top:1px solid var(--sep);background:none;color:var(--tx);font:inherit;text-align:left;padding:6px 2px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .hpr:first-of-type{border-top:0}
 .hpr:active{background:var(--sel);border-radius:12px}
-.hpd{flex:none;width:38px;text-align:center}
-.hpd small{display:block;font:700 10px/1.2 var(--fb);letter-spacing:.08em;color:var(--tx2)}
-.hpd b{display:block;font:700 20px/1.1 var(--ff)}
-.hpi2{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:#fff}
-.hpi2 svg{width:18px;height:18px}
+.hpd{flex:none;width:34px;text-align:center}
+.hpd small{display:block;font:700 9.5px/1.2 var(--fb);letter-spacing:.08em;color:var(--tx2)}
+.hpd b{display:block;font:700 18px/1.05 var(--ff)}
+.hpi2{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;color:#fff}
+.hpi2 svg{width:16px;height:16px}
 .hpx2{flex:1;min-width:0}
-.hpx2 b{display:block;font:600 14.5px/1.25 var(--fb);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hpx2 small{display:block;font:500 11.5px/1.35 var(--fb);color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.hpx2 b{display:block;font:600 14px/1.2 var(--fb);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hpx2 small{display:block;font:500 11px/1.3 var(--fb);color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
 .hpy{flex:none;text-align:right}
-.hpy small{display:block;font:600 10px/1.2 var(--fb);color:var(--tx2);letter-spacing:.06em;text-transform:uppercase}
-.hpy b{font:700 15px var(--ff);font-variant-numeric:tabular-nums}
+.hpy small{display:block;font:600 9.5px/1.2 var(--fb);color:var(--tx2);letter-spacing:.06em;text-transform:uppercase}
+.hpy b{display:block;font:700 14px/1.15 var(--ff);font-variant-numeric:tabular-nums}
 .hpe{margin:8px 2px 12px;font:500 13px/1.4 var(--fb);color:var(--tx2)}
+.hpb2{display:block;width:100%;margin:-7px 0 11px;padding:0 4px;border:0;border-radius:0;background:none;box-shadow:none;color:var(--tx);font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .15s}
+.hpb2:active{opacity:.6}
+.hpbt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 6px}
+.hpbt>span{font:700 10.5px/1.2 var(--fb);letter-spacing:.12em;color:var(--tx2);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hpbt em{flex:none;font:500 12.5px/1 var(--fb);font-style:normal;color:var(--tx2);font-variant-numeric:tabular-nums}
+.hpbt em b{font:700 15px var(--ff);color:var(--tx)}
+.hpbb{position:relative;display:block;height:6px;margin:0;border-radius:99px;overflow:hidden;background:color-mix(in srgb,var(--ac) 24%,transparent)}
+.hpbb i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--ac)}
 .hpin .hpr{animation:hpri .5s cubic-bezier(.2,.8,.2,1) both}
 .hpin .hpr:nth-of-type(2){animation-delay:.06s}.hpin .hpr:nth-of-type(3){animation-delay:.12s}.hpin .hpr:nth-of-type(4){animation-delay:.18s}.hpin .hpr:nth-of-type(5){animation-delay:.24s}
 @keyframes hpri{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -1098,8 +1107,8 @@ details[open]>summary .brhint{display:none}
 
 <div id="brief" role="dialog" aria-modal="true" aria-label="Flight briefing" hidden></div>
 <script>
-const VER="v1.2.37";
-const BUILD="202611292125";
+const VER="v1.2.38";
+const BUILD="202611300016";
 let THEME="auto";try{THEME=localStorage.getItem("rot_theme")||"auto"}catch(e){}
 function themeApply(){const r=document.documentElement;if(THEME=="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",THEME);try{bgColors();bgDraw(performance.now())}catch(e){}}
 themeApply();
@@ -2641,22 +2650,45 @@ function hpRow(it){const now=Date.now(),d=hpD0(it.k),wd=d.toLocaleDateString(LOC
  return'<button type="button" class="hpr" data-k="'+it.k+'" aria-label="'+esc(d.toLocaleDateString(LOC(),{weekday:"long",day:"numeric",month:"long"})+": "+ti+", "+su+(rv?", "+rl+" "+rv:""))+'">'
   +'<span class="hpd"><small>'+esc(wd)+'</small><b>'+d.getDate()+'</b></span><span class="hpi2" style="background:'+(hpCol[kind]||"var(--ac)")+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+(hpIco[kind]||hpIco.gd)+'</svg></span>'
   +'<span class="hpx2"><b>'+esc(ti)+'</b><small>'+esc(su)+'</small></span>'+(rv?'<span class="hpy"><small>'+esc(rl)+'</small><b>'+esc(rv)+'</b></span>':'')+'</button>'}
-/* quante righe: lo spazio fra la settimana e la barra in basso, da 2 a 5 */
-function hpRows(){const wk=document.getElementById("hWeek"),r=wk?wk.getBoundingClientRect():{bottom:420},nav=document.querySelector(".hnav"),nb=nav?nav.getBoundingClientRect():null,nt=nb&&nb.height?nb.top:innerHeight-90,av=nt-14-(r.bottom+scrollY+14);
- return Math.max(2,Math.min(5,Math.floor((av-46)/58)))}
+/* ore di volo del mese, striscia sottile sotto la settimana: volate (blu pieno) su programmate nel roster (blu chiaro); il volo in corso conta per la parte già volata */
+function hpHours(){const t=new Date(),now=Date.now(),a=Date.UTC(t.getFullYear(),t.getMonth(),1),b=Date.UTC(t.getFullYear(),t.getMonth()+1,1);
+ let F=[];try{F=lbFlights().filter(f=>!f.sim&&f.t0>=a&&f.t0<b)}catch(e){}
+ const plan=F.reduce((x,f)=>x+f.blk,0);if(!plan)return"";
+ const done=Math.min(plan,Math.round(F.reduce((x,f)=>x+(f.t1<=now?f.blk:f.t0<now?(now-f.t0)/6e4:0),0))),mn=t.toLocaleDateString(LOC(),{month:"long"});
+ return'<button type="button" class="hpb2" aria-label="'+esc(tt("Flight hours in "+mn+": "+fm(done)+" flown of "+fm(plan)+" scheduled","Ore di volo di "+mn+": "+fm(done)+" volate su "+fm(plan)+" programmate"))+'">'
+  +'<span class="hpbt"><span>'+esc(tt("Flight hours · ","Ore di volo · ")+mn)+'</span><em><b>'+fm(done)+'</b> / '+fm(plan)+'</em></span>'
+  +'<span class="hpbb" aria-hidden="true"><i style="width:'+(done/plan*100).toFixed(1)+'%"></i></span></button>'}
+/* niente sotto la barra in basso: restano solo le righe che ci stanno intere. Misuro la pagina com'è davvero
+   (dopo caratteri e foto, senza le animazioni d'ingresso) e rimisuro quando qualcosa sopra cambia altezza */
+function hpBot(el){let y=el.offsetHeight,e=el;while(e){y+=e.offsetTop;e=e.offsetParent}return y}
+function hpFit(){const host=document.getElementById("hProf");if(!host||!host.firstChild||(typeof PG!="undefined"&&PG!="home"))return;
+ const nav=document.querySelector(".hnav"),nb=nav&&nav.offsetHeight?nav.getBoundingClientRect():null,lim=(nb?nb.top:innerHeight-96)-12;
+ const bar=host.querySelector(".hpb2"),sec=host.querySelector(".hpl2"),R=sec?[...sec.querySelectorAll(".hpr,.hpe")]:[];
+ [bar,sec].concat(R).forEach(e=>{if(e)e.style.display=""});
+ if(bar&&hpBot(bar)>lim)bar.style.display="none";
+ if(sec){const pb=parseFloat(getComputedStyle(sec).paddingBottom)||0;let cut=false,n=0;
+  R.forEach(r=>{if(!cut&&hpBot(r)+pb>lim)cut=true;r.style.display=cut?"none":"";if(!cut)n++});
+  if(!n)sec.style.display="none"}}
 function hpRender(){const host=document.getElementById("hProf");if(!host)return;
  if(!Object.keys(days).length){host.innerHTML="";hpSig="";return}
  if(typeof PG!="undefined"&&PG!="home")return;
- const n=hpRows(),all=hpItems(),its=all.slice(0,n),lk=Object.keys(days).sort().pop(),ld=lk?hpD0(lk):null,nm=ld?new Date(ld.getFullYear(),ld.getMonth()+1,1).toLocaleDateString(LOC(),{month:"long"}):"",
+ const its=hpItems().slice(0,5),lk=Object.keys(days).sort().pop(),ld=lk?hpD0(lk):null,nm=ld?new Date(ld.getFullYear(),ld.getMonth()+1,1).toLocaleDateString(LOC(),{month:"long"}):"",
   endN=ld?'<p class="hpe">'+esc(tt("The imported roster ends on ","Il roster importato finisce ")+ld.toLocaleDateString(LOC(),{weekday:"short",day:"numeric",month:"short"}).replace(/\./g,"")+tt(": import the "+nm+" duty plan.",": importa il duty plan di "+nm+"."))+'</p>':"",
-  body=its.map(hpRow).join("")+(its.length<n?endN:""),
-  sig=[LANG,n,body].join("|");if(sig==hpSig&&host.firstChild)return;
- const first=!host.firstChild;hpSig=sig;
- host.innerHTML='<section class="hpl2'+(first&&!hRM()?' hpin':'')+'" aria-label="'+esc(tt("Next duties","Prossimi servizi"))+'"><div class="hph2"><span>'+esc(tt("NEXT DUTIES","PROSSIMI SERVIZI"))+'</span><button type="button" class="hpro">Roster ›</button></div>'+body+'</section>';
- host.querySelectorAll(".hpr").forEach(b=>b.onclick=()=>hOpenDay(b.dataset.k));
- const ro=host.querySelector(".hpro");if(ro)ro.onclick=()=>{const t=new Date();view=new Date(t.getFullYear(),t.getMonth(),1);go("roster");render()}}
+  hrs=hpHours(),body=its.map(hpRow).join("")+(its.length<5?endN:""),
+  sig=[LANG,hrs,body].join("|");
+ if(sig!=hpSig||!host.firstChild){const first=!host.firstChild;hpSig=sig;
+  host.innerHTML=hrs+(body?'<section class="hpl2'+(first&&!hRM()?' hpin':'')+'" aria-label="'+esc(tt("Next duties","Prossimi servizi"))+'"><div class="hph2"><span>'+esc(tt("NEXT DUTIES","PROSSIMI SERVIZI"))+'</span><button type="button" class="hpro">Roster ›</button></div>'+body+'</section>':'');
+  host.querySelectorAll(".hpr").forEach(b=>b.onclick=()=>hOpenDay(b.dataset.k));
+  const hb=host.querySelector(".hpb2");if(hb)hb.onclick=()=>go("stats");
+  const ro=host.querySelector(".hpro");if(ro)ro.onclick=()=>{const t=new Date();view=new Date(t.getFullYear(),t.getMonth(),1);go("roster");render()}}
+ hpFit()}
 {const _hR=homeRender;homeRender=function(){const r=_hR.apply(this,arguments);try{hpRender()}catch(e){console.error(e)}return r}}
-window.addEventListener("resize",()=>{setTimeout(()=>{try{if(PG=="home")hpRender()}catch(e){}},150)});
+/* rimisuro quando cambia lo spazio: rotazione, caratteri arrivati dopo, carta d'imbarco o settimana che cambiano altezza */
+{const rf=()=>{try{if(PG=="home")hpFit()}catch(e){}};
+ window.addEventListener("resize",()=>{setTimeout(()=>{try{if(PG=="home")hpRender()}catch(e){}},150)});
+ window.addEventListener("load",rf);
+ try{if(document.fonts){document.fonts.ready.then(rf);document.fonts.addEventListener("loadingdone",rf)}}catch(e){}
+ try{if(window.ResizeObserver){const ro=new ResizeObserver(rf);["hNext","hWeek","hHi"].forEach(id=>{const e=document.getElementById(id);if(e)ro.observe(e)})}}catch(e){}}
 
 /* ===== Utilities: riposi in volo, recency, busta paga, contatti, stats ===== */
 const UTP=["rest","rc","bp","ct","stats"];var utFrom=false;
@@ -3857,6 +3889,7 @@ function drUi(){const m=loadMeta(),n=(m.name||"").trim(),ini=n?n.split(/\s+/).ma
 
 /* ===== Changelog ===== */
 const CHLOG=[
+ ["v1.2.38","30/11/2026",["Home: Next duties never end up under the bottom bar any more. Only the duties that fit whole are shown, measured once the app fonts have loaded (before, the last one could slip under the bar).", "The bottom bar sits lower, just above the iPhone home line, and the duty rows are more compact: up to 4 next duties on a 6.1-inch iPhone, more on the larger ones.", "Under the week, the flight hours of the month as a thin bar: flown out of those scheduled in the roster (a flight in progress counts for the part already flown). Tap it to open Stats."],["Home: i Prossimi servizi non finiscono più sotto la barra in basso. Restano solo quelli che ci stanno interi, misurati quando i caratteri dell'app sono caricati (prima l'ultimo poteva scivolare sotto la barra).", "La barra in basso è più giù, appena sopra la linea dell'iPhone, e le righe dei servizi sono più compatte: fino a 4 prossimi servizi su un iPhone da 6,1 pollici, di più su quelli grandi.", "Sotto la settimana, le ore di volo del mese in una barra sottile: volate su quelle programmate nel roster (il volo in corso conta per la parte già volata). Toccala per aprire le Statistiche."]],
  ["v1.2.37","29/11/2026",["Home: under the week, Next duties: the flights, simulator, standby and days off that come after the boarding pass, each with date, route and report time. Tap one to open it in the Roster, already expanded.", "Roster: a day opened from the home page or from the week stays open in its month (it no longer closes by itself after 5 seconds).", "Utilities: In-flight rest on a looping video of a jet over the clouds, with its contrails (a still image with Reduce Motion or Low Power Mode; it also plays offline). The route arc with the rest shifts is now at the bottom of the card.", "Recency on a photo of a runway at sunset (credits in Settings › Rotate App › Photo credits).", "Payslip as a graphite card as wide as the page, with the estimated net and how the gross splits into net, IRPEF, INPS and other; flight hours below, also full width."],["Home: sotto la settimana, Prossimi servizi: i voli, il simulatore, gli standby e i giorni liberi che vengono dopo la carta d'imbarco, ognuno con data, tratta e orario di presentazione. Toccane uno per aprirlo nel Roster, già espanso.", "Roster: il giorno aperto dalla home o dalla settimana resta aperto nel suo mese (non si chiude più da solo dopo 5 secondi).", "Utilities: Riposi in volo su un video in loop di un jet sopra le nuvole, con le scie di condensa (immagine ferma con Riduci movimento o Risparmio energetico; funziona anche offline). L'arco della rotta con i turni di riposo ora è in fondo alla scheda.", "Recency sulla foto di una pista al tramonto (crediti in Impostazioni › Rotate App › Crediti foto).", "Busta paga come una carta grafite larga quanto la pagina, con il netto stimato e come si divide il lordo tra netto, IRPEF, INPS e altro; sotto le ore di volo, anche loro a tutta larghezza."]],
  ["v1.2.34","28/11/2026",["New Utilities: the next long flight over the photo of its destination, with the route drawn as an arc and the rest shifts of the pilots along it (tap it to open In-flight rest already filled with that flight); Recency as a cockpit dial with the days left and three green lights for takeoffs and landings; the payslip as a card; flight hours with the curve of the last 6 months; quick call to Crew Control, Dispatch and OCC.", "Recency page simpler: the same dial at the top; PF or PM is asked only for the flights that count, 3 at a time; the list of the last 90 days and Add event are folded at the bottom."],["Nuova Utilities: il prossimo volo lungo sulla foto della destinazione, con la rotta disegnata ad arco e i turni di riposo dei piloti lungo l'arco (toccalo per aprire Riposi in volo già compilato con quel volo); la Recency come uno strumento di bordo, con i giorni che restano e tre luci verdi per decolli e atterraggi; la busta paga come una carta; le ore di volo con la curva degli ultimi 6 mesi; chiamata rapida a Crew Control, Dispatch e OCC.", "Pagina Recency più semplice: in alto lo stesso quadrante; PF o PM viene chiesto solo per i voli che contano, 3 alla volta; l'elenco degli ultimi 90 giorni e Aggiungi evento sono chiusi in fondo."]],
  ["v1.2.33","28/11/2026",["New look for Logbook: a card like the boarding pass with total hours, flights, hours of the period and night; cards for the flights to complete, the logbook PDF and the simulator session; the latest flights at a glance. In the list, complete flights stay closed on one line (tap to open them) and the missing fields are marked with a dot.", "New look for Stats: the same card with total hours, flights, km, airports and routes; EASA flight time limits as bars with the hours left; hours per month as columns, tap a month to see its hours; career totals, destinations, fleet and PF/PM in the same style.", "Backup › Backup on file: Export backup (save it in Files or iCloud Drive) and Restore backup, with a confirmation. The file has no crew lists and no OFP.", "Rotate starts in the language of the phone.", "Destination photos, route map and globe stay available offline after an update.", "Easier to read: clearer colours in In-flight rest (PF/PM), Recency and Backup; the orange and red texts of the briefing are readable in dark mode with the Automatic theme too. A new user's Recency no longer shows red; the status dot tells VoiceOver its real state.", "NOTAM: an anemometer of another runway is no longer among the NOTAM to read.", "Privacy page updated (OFP, backups, services contacted), also in Italian."],["Nuovo aspetto del Logbook: una tessera come la carta d'imbarco con ore totali, voli, ore del periodo e notte; schede per i voli da completare, il logbook in PDF e la sessione al simulatore; gli ultimi voli a colpo d'occhio. Nell'elenco i voli completi restano chiusi su una riga (toccali per aprirli) e i campi mancanti hanno un pallino.", "Nuovo aspetto di Stats: la stessa tessera con ore totali, voli, km, aeroporti e rotte; i limiti EASA di tempo di volo come barre con le ore che restano; le ore per mese a colonne, tocca un mese per vederne le ore; totali di carriera, destinazioni, flotta e PF/PM nello stesso stile.", "Backup › Backup su file: Esporta backup (salvalo in File o iCloud Drive) e Ripristina backup, con conferma. Il file non contiene equipaggi né OFP.", "Rotate si apre nella lingua del telefono.", "Foto delle destinazioni, mappa della rotta e globo restano disponibili offline anche dopo un aggiornamento.", "Più leggibile: colori più chiari in Riposi in volo (PF/PM), Recency e Backup; i testi arancioni e rossi del briefing si leggono anche in modalità scura con il tema Automatico. La Recency di un nuovo utente non è più rossa; il pallino di stato dice a VoiceOver lo stato reale.", "NOTAM: l'anemometro di un'altra pista non è più tra i NOTAM da leggere.", "Pagina privacy aggiornata (OFP, backup, servizi contattati), anche in italiano."]],
