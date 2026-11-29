@@ -3,7 +3,7 @@
 // - librerie e caratteri: copia salvata, aggiornata in background
 // - foto delle destinazioni, mappa della rotta, globo e video dei riposi: in una cache a parte che gli aggiornamenti non cancellano
 // - meteo, Google Drive, portali: sempre e solo dalla rete (mai in cache)
-const CACHE = "rotate-v1.2.34"; // keep equal to VER in index.html
+const CACHE = "rotate-v1.2.37"; // keep equal to VER in index.html
 const IMG = "rotate-img-1";     // immagini e dati di mappa: restano tra una versione e l'altra
 const WARM = ["./img/map/terrain.webp?v=1", "./img/map/world.json?v=1", "./img/earth-night.webp?v=1"];
 const CORE = ["./", "./manifest.json", "./icon-180.png", "./icon-192.png", "./icon-512.png"];
