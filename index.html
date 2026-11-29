@@ -896,45 +896,35 @@ details[open]>summary .brhint{display:none}
 
 
 
-/* ===== Home: la scena del volo ===== */
+
+
+
+/* ===== Home: prossimi servizi ===== */
 #hProf:empty{display:none}
 #p-home{padding-bottom:calc(54px + env(safe-area-inset-bottom))}
-.hpc{position:relative;border-radius:22px;overflow:hidden;background:var(--card);box-shadow:var(--sh);cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none;isolation:isolate}
-.hpc:focus-visible{box-shadow:0 0 0 3px var(--ac)}
-.hpc:active{opacity:.94}
-.hpw{position:relative;overflow:hidden}
-.hpw>svg{display:block;position:absolute;left:0;top:0}
-.hpch{position:absolute;left:12px;top:11px;display:flex;align-items:center;height:24px;padding:0 10px;border-radius:99px;font:700 10.5px/1 var(--fb);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;background:rgba(255,255,255,.82);color:#0B2545;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis}
-.hpch.nt{background:rgba(10,18,38,.55);color:#EAF0F8}
-.hpi{padding:12px 18px 15px;border-top:1px solid var(--sep)}
-.hpi .nxt b i{font:700 11px var(--fb);font-style:normal;color:var(--ac);margin-left:4px;letter-spacing:0}
-.hpsign{font:700 9.5px var(--ff);fill:#fff;letter-spacing:.12em}
-.hpdr{animation:hpdr linear infinite}
-@keyframes hpdr{from{transform:translateX(0)}to{transform:translateX(calc(-1 * var(--dw)))}}
-.hpbob{animation:hpbob 5s ease-in-out infinite}
-@keyframes hpbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.8px)}}
-.hpfr{animation:hpfr 17s linear infinite}
-@keyframes hpfr{from{transform:translateX(0)}to{transform:translateX(calc(-1.75 * var(--dw)))}}
-.hpbc,.hpsb{opacity:0}
-.hp-air .hpbc{animation:hpbk 1.3s steps(1,end) infinite}
-.hp-air .hpsb{animation:hpbk 1.7s steps(1,end) infinite;animation-delay:.45s}
-.hpob{animation:hpbk 2.2s steps(1,end) infinite}
-@keyframes hpbk{0%,70%{opacity:0}71%,84%{opacity:1}85%,100%{opacity:0}}
-.hpw .tw{animation:hptw 3.4s ease-in-out infinite}
-@keyframes hptw{0%,100%{fill-opacity:1}50%{fill-opacity:.15}}
-.hpjt{transform-origin:var(--jx) 0}
-.hpin-fade{animation:hpfd .6s ease-out}
-@keyframes hpfd{from{opacity:0}to{opacity:1}}
-.hpin-taxi{animation:hptaxi 2.6s cubic-bezier(.12,.7,.22,1) both}
-@keyframes hptaxi{from{transform:translateX(calc(.75 * var(--dw)))}to{transform:translateX(0)}}
-.hpin-jb .hpjt{animation:hpjt .9s .25s cubic-bezier(.3,.8,.3,1) both}
-.hpin-jb .hpjc{animation:hpjc .9s .25s cubic-bezier(.3,.8,.3,1) both}
-.hpin-jb2 .hpjt{animation:hpjt .9s 2.45s cubic-bezier(.3,.8,.3,1) both}
-.hpin-jb2 .hpjc{animation:hpjc .9s 2.45s cubic-bezier(.3,.8,.3,1) both}
-.hpin-cn{animation:hpfd .5s 3.1s ease-out both}
-@keyframes hpjt{from{transform:scaleX(.72)}to{transform:scaleX(1)}}
-@keyframes hpjc{from{transform:translateX(var(--jd))}to{transform:translateX(0)}}
-@media (prefers-reduced-motion:reduce){.hpdr,.hpbob,.hpfr,.hp-air .hpbc,.hp-air .hpsb,.hpob,.hpw .tw,.hpin-fade,.hpin-taxi,.hpin-jb .hpjt,.hpin-jb .hpjc,.hpin-jb2 .hpjt,.hpin-jb2 .hpjc,.hpin-cn{animation:none}}
+.hpl2{background:var(--card);border-radius:22px;box-shadow:var(--sh);padding:13px 16px 6px}
+.hph2{display:flex;justify-content:space-between;align-items:center;margin:0 2px 2px}
+.hph2 span{font:700 10.5px/1.2 var(--fb);letter-spacing:.12em;color:var(--tx2)}
+.hpro{border:0;background:none;font:600 12.5px var(--fb);color:var(--ac);padding:6px 0 6px 12px;cursor:pointer}
+.hpr{display:flex;align-items:center;gap:12px;width:100%;border:0;border-top:1px solid var(--sep);background:none;color:var(--tx);font:inherit;text-align:left;padding:10px 2px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hpr:first-of-type{border-top:0}
+.hpr:active{background:var(--sel);border-radius:12px}
+.hpd{flex:none;width:38px;text-align:center}
+.hpd small{display:block;font:700 10px/1.2 var(--fb);letter-spacing:.08em;color:var(--tx2)}
+.hpd b{display:block;font:700 20px/1.1 var(--ff)}
+.hpi2{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:#fff}
+.hpi2 svg{width:18px;height:18px}
+.hpx2{flex:1;min-width:0}
+.hpx2 b{display:block;font:600 14.5px/1.25 var(--fb);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hpx2 small{display:block;font:500 11.5px/1.35 var(--fb);color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.hpy{flex:none;text-align:right}
+.hpy small{display:block;font:600 10px/1.2 var(--fb);color:var(--tx2);letter-spacing:.06em;text-transform:uppercase}
+.hpy b{font:700 15px var(--ff);font-variant-numeric:tabular-nums}
+.hpe{margin:8px 2px 12px;font:500 13px/1.4 var(--fb);color:var(--tx2)}
+.hpin .hpr{animation:hpri .5s cubic-bezier(.2,.8,.2,1) both}
+.hpin .hpr:nth-of-type(2){animation-delay:.06s}.hpin .hpr:nth-of-type(3){animation-delay:.12s}.hpin .hpr:nth-of-type(4){animation-delay:.18s}.hpin .hpr:nth-of-type(5){animation-delay:.24s}
+@keyframes hpri{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.hpin .hpr{animation:none}}
 /* ===== fine profilo ===== */
 </style>
 </head>
@@ -2503,12 +2493,9 @@ function smoothTo(y){if(hScr)hScr.finish();if(hRM()){window.scrollTo(0,y);return
 document.addEventListener("pointerdown",()=>{if(hmT||HANIM.length)hMergeFinal();if(hScr)hScr.finish();if(hDayFin)hDayFin(true)},true);
 $("#hok").onclick=()=>{if(navigator.onLine===false){toast("Offline",tt("No connection: Rotate works with the saved data","Senza connessione: Rotate funziona con i dati salvati"),1);return}$("#sst").onclick()};
 $("#hnRo").onclick=()=>{const t=new Date();view=new Date(t.getFullYear(),t.getMonth(),1);go("roster");render()};
-let hDayT=0;
-function hOpenDay(k){const[y,m]=k.split("-").map(Number),t=new Date();view=new Date(y,m-1,1);sel=k;go("roster");render();
- requestAnimationFrame(()=>{const c=document.querySelector("#p-roster .cal");if(c)smoothTo(Math.max(0,c.getBoundingClientRect().top+window.scrollY-6))});
- clearTimeout(hDayT);
- const fin=now=>{clearTimeout(hDayT);hDayFin=null;if(PG!="roster"||sel!=k)return;sel=null;view=new Date(t.getFullYear(),t.getMonth(),1);render();if(now)window.scrollTo(0,0);else smoothTo(0)};
- hDayFin=fin;hDayT=setTimeout(()=>fin(false),5000)}
+function hOpenDay(k){const[y,m]=k.split("-").map(Number);view=new Date(y,m-1,1);sel=k;go("roster");render();
+ /* il giorno resta espanso nel suo mese, senza chiusura automatica: porto in vista la sua settimana */
+ requestAnimationFrame(()=>{const c=document.querySelector('#p-roster .c[data-k="'+k+'"]')||document.querySelector("#p-roster .cal");if(c)smoothTo(Math.max(0,c.getBoundingClientRect().top+window.scrollY-70))})}
 /* foto delle destinazioni sulla carta d'imbarco: img/dest/<città>.webp (Wikimedia Commons, crediti in img/dest/credits.json) */
 const DPH={FCO:"rome",MXP:"milan",LIN:"milan",BGY:"bergamo",VCE:"venice",NAP:"naples",FLR:"florence",BLQ:"bologna",TRN:"turin",BRI:"bari",CTA:"catania",PMO:"palermo",CAG:"cagliari",OLB:"olbia",PSA:"pisa",GOA:"genoa",VRN:"verona",AHO:"alghero",SUF:"calabria",NCE:"nice",CDG:"paris",ORY:"paris",LHR:"london",FRA:"frankfurt",MUC:"munich",BER:"berlin",ZRH:"zurich",GVA:"geneva",VIE:"vienna",AMS:"amsterdam",BRU:"brussels",MAD:"madrid",BCN:"barcelona",LIS:"lisbon",ATH:"athens",IST:"istanbul",MLA:"malta",TLV:"telaviv",CAI:"cairo",DXB:"dubai",DOH:"doha",RUH:"riyadh",MRU:"mauritius",JNB:"johannesburg",ACC:"accra",DKR:"dakar",NBO:"nairobi",ADD:"addisababa",ALG:"algiers",TUN:"tunis",DEL:"delhi",BOM:"mumbai",NRT:"tokyo",HND:"tokyo",KIX:"osaka",ICN:"seoul",PEK:"beijing",PVG:"shanghai",HKG:"hongkong",SIN:"singapore",BKK:"bangkok",JFK:"newyork",EWR:"newyork",BOS:"boston",IAD:"washington",DCA:"washington",PHL:"philadelphia",MIA:"miami",FLL:"fortlauderdale",MCO:"orlando",ATL:"atlanta",YYZ:"toronto",YUL:"montreal",ORD:"chicago",IAH:"houston",DFW:"dallas",MEX:"mexicocity",DEN:"denver",LAX:"losangeles",SFO:"sanfrancisco",SEA:"seattle",LAS:"lasvegas",PTY:"panama",BOG:"bogota",LIM:"lima",SCL:"santiago",EZE:"buenosaires",GRU:"saopaulo",GIG:"rio",CCS:"caracas",HAV:"havana",PUJ:"puntacana"};
 const DPHY={venice:45,turin:55,calabria:40,paris:35,munich:40,geneva:40,madrid:40,barcelona:45,lisbon:55,istanbul:45,malta:45,cairo:55,nairobi:40,beijing:45,shanghai:55,hongkong:45,bangkok:45,newyork:40,washington:55,toronto:45,chicago:45,seattle:45,santiago:85,rio:55,havana:55,milan:45};
@@ -2538,11 +2525,10 @@ function homeRender(){{const v=$("#hVer");if(v)v.textContent=/^Beta/i.test(VER)?
  const W=$("#hWeek");W.innerHTML=w;W.querySelectorAll("[data-wk]").forEach(b=>b.onclick=()=>hOpenDay(b.dataset.wk));
 
 }
-/* ===== Home: la scena del volo, sotto la settimana =====
-   Segue il volo della carta d'imbarco: prima della partenza l'aereo è parcheggiato al finger dell'aeroporto di partenza,
-   in volo è tra le nuvole con il cielo vero del punto in cui si trova (giorno, alba, tramonto, notte: lbSun sulla rotta),
-   dopo l'atterraggio rulla fino al finger dell'altro aeroporto e il finger si aggancia. Sotto, una riga di dati che non
-   ripete la carta d'imbarco. In volo la posizione è stimata dagli orari del roster (non è un tracciamento). */
+/* ===== Home: i prossimi servizi, sotto la settimana =====
+   I servizi che vengono dopo quello della carta d'imbarco (che quindi non si ripete): voli con tratta, orari e layover,
+   simulatore, standby e servizi a terra, giorni liberi raggruppati. Toccando una riga si apre il Roster con quel giorno
+   espanso, nel suo mese. Il numero di righe segue lo spazio libero fino alla barra in basso. */
 let hpSig="";
 const hpK=d=>key(d.getFullYear(),d.getMonth(),d.getDate()),
  hpD0=k=>{const[y,m,d]=k.split("-").map(Number);return new Date(y,m-1,d)},
@@ -2585,163 +2571,58 @@ function hpDuties(){const t=new Date(),k0=hpK(new Date(t.getFullYear(),t.getMont
   if(g){const ap=g.ap||base,s=sf(()=>hUtc(ap,k,g.s));let e2=sf(()=>hUtc(ap,k,g.e));if(s!=null&&e2!=null){while(e2<=s)e2+=864e5;out.push({kind:gKind(g.c),k,start:s,end:e2,ap,c:g.c})}}}
  if(cur)close(lastT(cur)+18e5);
  return out.sort((a,b)=>a.start-b.start)}
-/* luna: posizione e fase con le formule ridotte (circa un grado), per disegnarla dove davvero è sopra l'orizzonte */
-function hpMoon(lat,lon,ms){const d=ms/864e5+2440587.5-2451545,r=lbRad,L=r((218.316+13.176396*d)%360),M=r((134.963+13.064993*d)%360),F=r((93.272+13.22935*d)%360),
- l=L+r(6.289)*Math.sin(M),b=r(5.128)*Math.sin(F),e=r(23.4397),ra=Math.atan2(Math.sin(l)*Math.cos(e)-Math.tan(b)*Math.sin(e),Math.cos(l)),
- dec=Math.asin(Math.sin(b)*Math.cos(e)+Math.cos(b)*Math.sin(e)*Math.sin(l)),H=r((280.46061837+360.98564736629*d)%360)+r(lon)-ra,ph=r(lat),
- alt=Math.asin(Math.sin(ph)*Math.sin(dec)+Math.cos(ph)*Math.cos(dec)*Math.cos(H)),g=r((357.529+.98560028*d)%360),ls=r((280.459+.98564736*d)%360)+r(1.915)*Math.sin(g)+r(.02)*Math.sin(2*g),el=l-ls;
- return{alt:lbDeg(alt),k:(1-Math.cos(el))/2,wax:Math.sin(el)>0}}
-const HPZ=[[-18,[9,20,52]],[-12,[14,29,72]],[-8,[26,45,100]],[-4,[52,76,142]],[0,[86,120,186]],[6,[104,152,222]],[20,[86,144,228]]],
- HPH=[[-18,[20,34,76]],[-12,[33,48,98]],[-8,[74,68,124]],[-4,[190,118,138]],[-1,[246,158,116]],[3,[250,198,148]],[8,[238,226,212]],[20,[212,230,250]]],
- HPZD=[[-18,[5,11,30]],[-12,[9,18,48]],[-8,[18,31,72]],[-4,[36,52,100]],[0,[56,78,128]],[6,[52,90,148]],[20,[42,80,142]]],
- HPHD=[[-18,[13,22,52]],[-12,[21,32,70]],[-8,[48,46,88]],[-4,[122,76,98]],[-1,[166,104,88]],[3,[164,126,100]],[8,[104,116,136]],[20,[80,108,152]]];
-function hpPal(K,el){if(el<=K[0][0])return K[0][1].slice();const z=K[K.length-1];if(el>=z[0])return z[1].slice();
- for(let i=1;i<K.length;i++)if(el<=K[i][0]){const a=K[i-1],b=K[i],f=(el-a[0])/(b[0]-a[0]);return a[1].map((v,j)=>Math.round(v+(b[1][j]-v)*f))}return z[1].slice()}
-const hpLum=c=>(.2126*c[0]+.7152*c[1]+.0722*c[2])/255,hpRgb=c=>"rgb("+c.join(",")+")",hpMix=(a,b,f)=>a.map((v,i)=>Math.round(v+(b[i]-v)*f));
-/* ===== la scena: aereo al finger, in volo tra le nuvole, atterrato al finger dell'altro aeroporto ===== */
-const hpOffM=(ms,ap)=>{try{const P=new Intl.DateTimeFormat("en-US",{timeZone:hpTz(ap),hourCycle:"h23",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric"}).formatToParts(new Date(ms)),g=t=>+P.find(x=>x.type==t).value;return Math.round((Date.UTC(g("year"),g("month")-1,g("day"),g("hour")%24,g("minute"))-Math.floor(ms/6e4)*6e4)/6e4)}catch(e){return 0}},
- hpNM=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,LANG=="it"?".":",")+" NM",
- hpWide=ac=>/^(33|34|35|38|74|76|77|78)/.test(String(ac||""));
-/* dov'è l'aereo adesso: in volo, al finger prima della partenza (o fra due tratte), oppure appena atterrato */
-function hpState(){const now=Date.now(),FL=[];hpDuties().forEach(u=>{if(u.kind=="fl")u.fl.forEach((f,i)=>{if(!f.dh)FL.push(Object.assign({u,i},f))})});if(!FL.length)return null;
- const cur=FL.find(f=>now>=f.t0&&now<f.t1);if(cur)return{mode:"air",f:cur,ap:cur.to};
- const nx=FL.find(f=>f.t0>now),ls=[...FL].reverse().find(f=>f.t1<=now);
- if(ls&&nx&&nx.from==ls.to&&nx.u==ls.u&&nx.t0-now<5*36e5)return{mode:"gate",turn:1,f:nx,ap:nx.from,ls};
- if(ls&&now-ls.t1<3*36e5)return{mode:"land",f:ls,ap:ls.to,nx};
- if(nx)return{mode:"gate",f:nx,ap:nx.from};
- return{mode:"land",f:ls,ap:ls.to,old:1}}
-/* aereo visto di lato, muso a destra; scatola 0..200 x 0..64, ruote a terra a y=63 */
-function hpAC(id,o){const nt=o.night;let w="";for(let x=63;x<=168;x+=4.3){if(Math.abs(x-131)<3.2||Math.abs(x-65.7)<2.4)continue;w+='<rect x="'+x.toFixed(1)+'" y="25.4" width="1.9" height="2.5" rx=".9"/>'}
- return'<path d="M57 22.2 L25.5 3.2 Q22 1.2 18.4 1.6 L12.6 2.4 Q10.2 2.8 11.2 5 L31 22.2 Z" fill="url(#'+id+'tl)"/>'
-  +'<path d="M45 28.4 L15.6 22.2 Q12.6 21.7 11.6 23 L12.4 24.4 L37.6 30.6 Z" fill="url(#'+id+'en)"/>'
-  +'<path d="M197.4 31 C197.4 25.6 192.8 21.8 184.2 21.6 L45 21.6 C33.4 21.6 22.2 23.6 10.2 26.8 C7.6 27.5 6.8 29.2 8.6 30.3 C18.6 33.6 30.6 36.8 46.6 38.8 L184.2 39.5 C192.8 39.5 197.4 36 197.4 31 Z" fill="url(#'+id+'fu)"/>'
-  +'<path d="M50 32.7 L183 33.1" stroke="url(#'+id+'tl)" stroke-width="1.15" opacity=".55"/>'
-  +'<g class="hpwin" fill="'+(nt?"#ffd98f":"#2a3d5c")+'" opacity="'+(nt?.95:.82)+'">'+w+'</g>'
-  +'<g fill="none" stroke="'+(nt?"#7d8aa3":"#a3b2c8")+'" stroke-width=".55"><rect x="170.6" y="23.3" width="4.6" height="10.6" rx="1.5"/><rect x="129" y="23.3" width="4.4" height="10.6" rx="1.5"/><rect x="63.6" y="23.6" width="4.2" height="10.2" rx="1.5"/></g>'
-  +'<path d="M186.4 24.4 L192.6 25 L194.6 27.3 L187.2 27.3 Z" fill="'+(nt?"#0b1429":"#1b2a46")+'"/>'
-  +'<path d="M133 35.4 L104.6 35.4 L83 42.8 Q81.8 43.6 83.6 43.8 L92.4 43.8 L121 38.2 Z" fill="url(#'+id+'en)"/>'
-  +'<path d="M129 37 L137.4 37 L135.6 41.2 L125 41.2 Z" fill="url(#'+id+'en)"/>'
-  +'<path d="M142 45 C142 41.8 140.4 40.2 137 40.2 L118.6 40.2 C116 40.2 114.4 41.8 113.8 44.4 L113 46.8 C113.8 49 115.8 50 118.6 50 L137 50 C140.4 50 142 48.2 142 45 Z" fill="url(#'+id+'en)"/>'
-  +'<ellipse cx="141.4" cy="45.1" rx="1.7" ry="4.7" fill="#1e2b45"/><path d="M113.6 42.6 L110 45 L113.6 47.4 Z" fill="#8d99ae"/>'
-  +(o.gear?'<g><path d="M181 39 L181.6 56" stroke="#7d8aa3" stroke-width="1.7"/><circle cx="181.6" cy="59" r="4" fill="#253047"/><circle cx="181.6" cy="59" r="1.5" fill="#97a3b8"/><path d="M107 38.8 L107 54" stroke="#7d8aa3" stroke-width="2.4"/>'
-   +'<circle cx="102.6" cy="58" r="5" fill="#253047"/><circle cx="111.6" cy="58" r="5" fill="#253047"/><circle cx="102.6" cy="58" r="1.8" fill="#97a3b8"/><circle cx="111.6" cy="58" r="1.8" fill="#97a3b8"/></g>':'')
-  +'<circle class="hpbc" cx="113" cy="21.3" r="1.35" fill="#ff4545"/><circle class="hpsb" cx="11.4" cy="27.6" r="1.3" fill="#fff"/><circle class="hpnv" cx="84" cy="43.3" r="1.15" fill="#ff5a5a"/>'}
-/* sfumature comuni: cielo (zenit -> orizzonte), fusoliera, coda, motori, nuvole, sole */
-function hpDefs(id,el,dk,nt,H,hy){const z=hpPal(dk?HPZD:HPZ,el),h=hpPal(dk?HPHD:HPH,el),f=Math.min(1,hy/H),lit=!nt,tw=el>-7&&el<4;
- return'<linearGradient id="'+id+'sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+hpRgb(z)+'"/><stop offset="'+(f*.62).toFixed(3)+'" stop-color="'+hpRgb(hpMix(z,h,.45))+'"/><stop offset="'+f.toFixed(3)+'" stop-color="'+hpRgb(h)+'"/><stop offset="1" stop-color="'+hpRgb(h)+'"/></linearGradient>'
-  +'<linearGradient id="'+id+'fu" x1="0" y1="0" x2="0" y2="1">'+(lit?'<stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#f1f5fa"/><stop offset="1" stop-color="#cfd8e5"/>':'<stop offset="0" stop-color="#b9c4d6"/><stop offset=".55" stop-color="#8f9cb4"/><stop offset="1" stop-color="#5d6a83"/>')+'</linearGradient>'
-  +'<linearGradient id="'+id+'tl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+(lit?"#1F5BD6":"#173f8f")+'"/><stop offset="1" stop-color="'+(lit?"#4A90E2":"#2f5ea6")+'"/></linearGradient>'
-  +'<linearGradient id="'+id+'en" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+(lit?"#eef2f7":"#a3aec1")+'"/><stop offset="1" stop-color="'+(lit?"#c2ccdb":"#66728a")+'"/></linearGradient>'
-  +'<radialGradient id="'+id+'cw"><stop offset="0" stop-color="'+(nt?"#4a5676":tw?hpRgb(hpMix([255,255,255],h,.35)):"#fff")+'" stop-opacity=".98"/><stop offset=".62" stop-color="'+(nt?"#3a4663":tw?hpRgb(hpMix([255,255,255],h,.45)):"#f5f8fc")+'" stop-opacity=".85"/><stop offset="1" stop-color="'+(nt?"#323d58":"#eef3f9")+'" stop-opacity="0"/></radialGradient>'
-  +'<radialGradient id="'+id+'sg"><stop offset="0" stop-color="#fff6d8"/><stop offset=".2" stop-color="#ffe3a0" stop-opacity=".75"/><stop offset="1" stop-color="#ffc46a" stop-opacity="0"/></radialGradient>'
-  +'<radialGradient id="'+id+'mg"><stop offset="0" stop-color="#eef3ff" stop-opacity=".45"/><stop offset="1" stop-color="#eef3ff" stop-opacity="0"/></radialGradient>'
-  +'<radialGradient id="'+id+'lg" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#ffe7b0" stop-opacity=".55"/><stop offset="1" stop-color="#ffe7b0" stop-opacity="0"/></radialGradient>'}
-/* nuvola fatta di sbuffi; il gruppo che le contiene scorre verso sinistra e si ripete senza stacchi */
-function hpCloud(id,x,y,r,o){const P=[[0,0,1],[-.95,.25,.7],[1,.2,.78],[-.3,-.45,.72],[.5,-.32,.64],[1.75,.42,.5],[-1.7,.45,.46]];return'<g opacity="'+o.toFixed(2)+'" transform="translate(0 '+(y*.42).toFixed(1)+') scale(1 .58)">'+P.map(p=>'<circle cx="'+(x+p[0]*r).toFixed(1)+'" cy="'+(y+p[1]*r).toFixed(1)+'" r="'+(p[2]*r).toFixed(1)+'" fill="url(#'+id+'cw)"/>').join("")+'</g>'}
-function hpDrift(W,inner,sec,cls){return'<g class="hpdr'+(cls?" "+cls:"")+'" style="--dw:'+W+'px;animation-duration:'+sec+'s"><g>'+inner+'</g><g transform="translate('+W+' 0)">'+inner+'</g></g>'}
-function hpStars(R,W,y1,n,dn){let s="";for(let i=0;i<n;i++){const o=(.3+R()*.7)*dn;s+='<circle cx="'+(R()*W).toFixed(1)+'" cy="'+(3+R()*y1).toFixed(1)+'" r="'+(.4+R()*.8).toFixed(2)+'" fill="#fff" opacity="'+o.toFixed(2)+'"'+(R()<.3?' class="tw" style="animation-delay:-'+(R()*3.4).toFixed(2)+'s"':"")+'/>'}return s}
-function hpMoonSvg(id,x,y,m,r){const k=m.k,rx=(r*Math.abs(1-2*k)).toFixed(2),w=m.wax;return'<circle cx="'+x+'" cy="'+y+'" r="'+(r*3.4)+'" fill="url(#'+id+'mg)"/><circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#fff" opacity=".1"/>'
- +'<path d="M'+x+','+(y-r)+'A'+r+','+r+' 0 0 '+(w?1:0)+' '+x+','+(y+r)+'A'+rx+','+r+' 0 0 '+(w?(k<.5?0:1):(k<.5?1:0))+' '+x+','+(y-r)+'Z" fill="#f4f1e6"/>'}
-/* al finger: terminal con la scritta dell'aeroporto, finger agganciato alla porta, torre, faro, piazzale; il cielo è quello vero di quell'ora */
-function hpGate(S,W,Hs,id,dk){const ap=S.ap,A=AIR[ap]||AIR[loadMetaRO().base||"FCO"]||[0,41.8,12.25],now=Date.now(),el=lbSun(A[1],A[2],now),nt=el<-4,deep=el<-9,yg=Math.round(Hs*.85);
- const wide=hpWide(S.f&&S.f.ac),k=wide?1:.84,s=Math.min(W*.64/200,(yg-Hs*.3)/63)*k,xn=Math.round(W*.33),X0=xn+197.4*s,Y0=yg+1-63*s,R=hpRnd(ap.charCodeAt(0)*131+ap.charCodeAt(1)*17+(ap.charCodeAt(2)||0));
- let g='<svg width="'+W+'" height="'+Hs+'" viewBox="0 0 '+W+' '+Hs+'" style="--dw:'+W+'px" aria-hidden="true"><defs>'+hpDefs(id,el,dk,nt,Hs,yg)
-  +'<linearGradient id="'+id+'ap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+(nt?"#1b2539":dk?"#2a3550":"#cdd5e1")+'"/><stop offset="1" stop-color="'+(nt?"#111827":dk?"#202a40":"#bcc6d4")+'"/></linearGradient>'
-  +'<linearGradient id="'+id+'tm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+(nt?"#26324a":dk?"#3a4763":"#e3e9f1")+'"/><stop offset="1" stop-color="'+(nt?"#1c263b":dk?"#2e3a55":"#cfd8e4")+'"/></linearGradient></defs>'
-  +'<rect width="'+W+'" height="'+yg+'" fill="url(#'+id+'sk)"/>';
- /* cielo: stelle e luna di notte, sole di giorno, qualche nuvola che scorre */
- if(deep)g+=hpStars(R,W,yg*.6,Math.round(W/9),Math.min(1,(-el-9)/6));
- if(nt){const m=hpMoon(A[1],A[2],now);if(m.alt>0&&m.k>.04)g+=hpMoonSvg(id,Math.round(W*.8),Math.round(Hs*.15),m,5.5)}
- else{const y=Math.max(22,yg-18-Math.min(1,el/55)*(yg-60));g+='<circle cx="'+Math.round(W*.9)+'" cy="'+y.toFixed(1)+'" r="26" fill="url(#'+id+'sg)"/><circle cx="'+Math.round(W*.9)+'" cy="'+y.toFixed(1)+'" r="6" fill="#fff7de"/>'}
- let cl="";for(let i=0;i<3;i++)cl+=hpCloud(id,(i+.2+R()*.6)/3*W,Hs*(.12+R()*.2),8+R()*7,nt?.5:.75);g+=hpDrift(W,cl,70);
- /* città lontana sull'orizzonte */
- let sk="";for(let x=W*.28;x<W;){const w=5+R()*11,h=3+R()*13;sk+='<rect x="'+x.toFixed(1)+'" y="'+(yg-h).toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+h.toFixed(1)+'"/>';if(nt&&R()<.5)sk+='<rect x="'+(x+1+R()*(w-3)).toFixed(1)+'" y="'+(yg-h+1.5+R()*(h-3)).toFixed(1)+'" width="1.1" height="1.1" fill="#ffd590"/>';x+=w+R()*3}
- g+='<g fill="'+(nt?"#1d2840":dk?"#3b4a66":"#b9c8dc")+'" opacity=".9">'+sk+'</g>';
- /* torre di controllo e faro del piazzale */
- const tx=Math.round(W*.6),tc=nt?"#2a3650":dk?"#4a5876":"#9fb0c8";
- g+='<g><rect x="'+(tx-3)+'" y="'+Math.round(Hs*.24)+'" width="6" height="'+(yg-Math.round(Hs*.24))+'" fill="'+tc+'"/><path d="M'+(tx-11)+' '+Math.round(Hs*.24)+' L'+(tx+11)+' '+Math.round(Hs*.24)+' L'+(tx+8)+' '+Math.round(Hs*.17)+' L'+(tx-8)+' '+Math.round(Hs*.17)+' Z" fill="'+(nt?"#7fe0c0":"#cfe2f5")+'" opacity="'+(nt?.75:1)+'"/><rect x="'+(tx-12)+'" y="'+(Math.round(Hs*.24)-1)+'" width="24" height="3" fill="'+tc+'"/><rect x="'+(tx-9)+'" y="'+(Math.round(Hs*.17)-3)+'" width="18" height="3" fill="'+tc+'"/><path d="M'+tx+' '+(Math.round(Hs*.17)-3)+' V'+(Math.round(Hs*.17)-12)+'" stroke="'+tc+'" stroke-width="1.2"/><circle class="hpob" cx="'+tx+'" cy="'+(Math.round(Hs*.17)-12)+'" r="1.4" fill="#ff4545"/></g>';
- const px=Math.round(W*.9);g+='<g><path d="M'+px+' '+yg+' V'+Math.round(Hs*.2)+'" stroke="'+tc+'" stroke-width="2"/><rect x="'+(px-7)+'" y="'+(Math.round(Hs*.2)-3)+'" width="14" height="4" rx="1" fill="'+tc+'"/>'+(nt?'<path d="M'+(px-7)+' '+(Math.round(Hs*.2)+1)+' L'+(px+7)+' '+(Math.round(Hs*.2)+1)+' L'+(px+48)+' '+yg+' L'+(px-48)+' '+yg+' Z" fill="url(#'+id+'lg)"/>':"")+'</g>';
- /* piazzale con la linea gialla di guida */
- g+='<rect y="'+yg+'" width="'+W+'" height="'+(Hs-yg)+'" fill="url(#'+id+'ap)"/><path d="M'+(xn-14)+' '+(yg+5)+' H'+W+'" stroke="#E3B341" stroke-width="1.6" opacity="'+(nt?.55:.85)+'"/><path d="M'+(xn-2)+' '+(yg+2.5)+' V'+(yg+8)+'" stroke="#fff" stroke-width="2" opacity=".75"/>';
- /* terminal con la facciata a vetri e la scritta dell'aeroporto */
- const xT=Math.round(W*.2),yT=Math.round(Hs*.36);let gl="";for(let y=yT+9;y<yg-6;y+=11)for(let x=4;x<xT-4;x+=10){const lit=nt&&R()<.72;gl+='<rect x="'+x+'" y="'+y+'" width="8" height="9" rx="1" fill="'+(lit?"#ffd98f":nt?"#2b3753":dk?"#56688a":"#bed3ec")+'" opacity="'+(lit?(.55+R()*.45).toFixed(2):(nt?.9:.85))+'"/>'}
- g+='<g><rect x="-4" y="'+yT+'" width="'+(xT+4)+'" height="'+(yg-yT)+'" fill="url(#'+id+'tm)"/>'+gl+'<rect x="-6" y="'+(yT-5)+'" width="'+(xT+12)+'" height="7" rx="2" fill="'+(nt?"#3a4762":"#6f7f9c")+'"/>'
-  +'<rect x="8" y="'+(yT-21)+'" width="44" height="15" rx="3.5" fill="#0B2545"/><text x="30" y="'+(yT-10.2)+'" text-anchor="middle" class="hpsign">'+esc(ap)+'</text></g>';
- /* finger: dal terminal passa dietro il muso fino alla porta anteriore (sul lato che non si vede), con la colonna e le ruote */
- const dx=X0-173.2*s,dy=Y0+23.3*s,dh=10.6*s,y1=dy-1.5,h=dh+3,y0=y1-5,cx=dx-12;
- g+='<g class="hpjb" style="--jx:'+xT+'px;--jd:'+(-.28*(cx-xT)).toFixed(1)+'px"><g class="hpjt"><path d="M'+xT+' '+y0.toFixed(1)+' L'+cx.toFixed(1)+' '+y1.toFixed(1)+' L'+cx.toFixed(1)+' '+(y1+h).toFixed(1)+' L'+xT+' '+(y0+h).toFixed(1)+' Z" fill="'+(nt?"#3a4762":dk?"#55647f":"#e4e9f0")+'"/>'
-  +'<path d="M'+(xT+3)+' '+(y0+h*.42).toFixed(1)+' L'+(cx-2).toFixed(1)+' '+(y1+h*.42).toFixed(1)+'" stroke="'+(nt?"#ffd98f":"#9fb0c8")+'" stroke-width="2.4" stroke-dasharray="4 2" opacity="'+(nt?.8:.9)+'"/></g>'
-  +'<g class="hpjc"><rect x="'+cx.toFixed(1)+'" y="'+(y1-2).toFixed(1)+'" width="13" height="'+(h+4).toFixed(1)+'" rx="2" fill="'+(nt?"#46546f":dk?"#61708c":"#d3dbe6")+'"/><rect x="'+(cx+12).toFixed(1)+'" y="'+(y1-.5).toFixed(1)+'" width="3.2" height="'+(h+1).toFixed(1)+'" rx="1" fill="#2a3448"/>'
-  +'</g>'+(()=>{const kx=xT+(xn-xT)*.62,ky=y0+(y1-y0)*((kx-xT)/Math.max(1,cx-xT))+h;return'<rect x="'+(kx-1.6).toFixed(1)+'" y="'+ky.toFixed(1)+'" width="3.2" height="'+(yg-ky-3).toFixed(1)+'" fill="#8592a8"/><rect x="'+(kx-6).toFixed(1)+'" y="'+(yg-5.5).toFixed(1)+'" width="12" height="2.4" rx="1" fill="#6d7a92"/><circle cx="'+(kx-3.4).toFixed(1)+'" cy="'+(yg-2.2)+'" r="2.4" fill="#2b3446"/><circle cx="'+(kx+3.4).toFixed(1)+'" cy="'+(yg-2.2)+'" r="2.4" fill="#2b3446"/>'})()+'</g>';
- /* aereo con il muso verso il terminal */
- g+='<g class="hptx"><g transform="translate('+X0.toFixed(1)+' '+Y0.toFixed(1)+') scale('+(-s).toFixed(4)+' '+s.toFixed(4)+')"><ellipse cx="112" cy="63.4" rx="86" ry="2.4" fill="#000" opacity="'+(nt?.3:.13)+'"/>'+hpAC(id,{night:nt,gear:1})+'</g></g>';
- /* prima della partenza, il trattore del pushback davanti al carrello anteriore */
- if(S.mode=="gate"&&!S.turn){const gx=X0-181.6*s,tx2=gx-30*s;g+='<g><path d="M'+(gx-3).toFixed(1)+' '+(yg-3)+' H'+(tx2+20*s).toFixed(1)+'" stroke="#56627a" stroke-width="1.6"/><rect x="'+(tx2-4*s).toFixed(1)+'" y="'+(yg-8.5*s).toFixed(1)+'" width="'+(24*s).toFixed(1)+'" height="'+(6*s).toFixed(1)+'" rx="'+(1.6*s).toFixed(1)+'" fill="#E3B341"/><rect x="'+(tx2+1*s).toFixed(1)+'" y="'+(yg-13*s).toFixed(1)+'" width="'+(8*s).toFixed(1)+'" height="'+(5*s).toFixed(1)+'" rx="'+(1.2*s).toFixed(1)+'" fill="'+(nt?"#ffd98f":"#2a3d5c")+'" opacity=".85"/><circle cx="'+(tx2+1.5*s).toFixed(1)+'" cy="'+(yg-2.2*s).toFixed(1)+'" r="'+(2.4*s).toFixed(1)+'" fill="#253047"/><circle cx="'+(tx2+14*s).toFixed(1)+'" cy="'+(yg-2.2*s).toFixed(1)+'" r="'+(2.4*s).toFixed(1)+'" fill="#253047"/></g>'}
- /* coni di sicurezza */
- const cone=x=>'<path d="M'+x+' '+(yg+7)+' l3.2 -9 l3.2 9 Z" fill="#F08A24"/><path d="M'+(x+1.5)+' '+(yg+2.6)+' h3.4" stroke="#fff" stroke-width="1.2"/>';g+='<g class="hpcn">'+cone(Math.round(xn+30*s))+cone(Math.round(X0-125*s))+'</g>';
- return g+'</svg>'}
-/* in volo: cielo nel punto stimato dell'aereo, mare di nuvole che scorre, scie; di notte stelle, luna e luci di navigazione */
-function hpAir(S,W,Hs,id,dk){const f=S.f,now=Date.now(),q=Math.min(1,Math.max(0,(now-f.t0)/(f.t1-f.t0))),A=AIR[loadMetaRO().base||"FCO"]||[0,41.8,12.25];
- let p=f.A||f.B||A;if(f.A&&f.B){const g=lbGc(f.A,f.B,q);p=[0,g[0],g[1]]}const el=lbSun(p[1],p[2],now)+3.2,nt=el<-4,deep=el<-8,hy=Math.round(Hs*.7),R=hpRnd(Math.floor(f.t0/6e4)|0);
- const wide=hpWide(f.ac),s=W*(wide?.6:.52)/200,xc=Math.round(W*.47),yc=Math.round(Hs*.4);
- let g='<svg width="'+W+'" height="'+Hs+'" viewBox="0 0 '+W+' '+Hs+'" style="--dw:'+W+'px" aria-hidden="true"><defs>'+hpDefs(id,el,dk,nt,Hs,hy)
-  +'<linearGradient id="'+id+'ct" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="'+(nt?.35:.75)+'"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>'
-  +'<rect width="'+W+'" height="'+Hs+'" fill="url(#'+id+'sk)"/>';
- if(deep)g+=hpStars(R,W,hy*.85,Math.round(W/6),Math.min(1,(-el-8)/6));
- if(nt){const m=hpMoon(p[1],p[2],now);if(m.alt>0&&m.k>.04)g+=hpMoonSvg(id,Math.round(W*.8),Math.round(Hs*.2),m,6)}
- else{const y=Math.max(24,hy-8-Math.min(1,el/50)*(hy-40));g+='<circle cx="'+Math.round(W*.8)+'" cy="'+y.toFixed(1)+'" r="34" fill="url(#'+id+'sg)"/><circle cx="'+Math.round(W*.8)+'" cy="'+y.toFixed(1)+'" r="7" fill="#fff7de"/>'}
- /* nuvole lontane in quota, poi il mare di nuvole in tre strati a velocità diverse */
- let far="";for(let i=0;i<4;i++)far+=hpCloud(id,(i+.3+R()*.5)/4*W,Hs*(.16+R()*.3),6+R()*6,nt?.35:.55);g+=hpDrift(W,far,90);
- const deck=(y,r,o,n)=>{let c="";for(let i=0;i<n;i++){const x=(i+R()*.6)/n*W;c+=hpCloud(id,x,y+(R()-.5)*r*.5,r*(.8+R()*.5),o)}return c};
- g+=hpDrift(W,deck(hy+4,16,nt?.75:.9,7),60)+hpDrift(W,deck(hy+20,22,nt?.85:.95,6),38)+hpDrift(W,deck(hy+42,28,1,5),24);
- /* scie dai motori */
- const ex=xc-100*s+113*s,ey=yc-30*s+45*s;g+='<g class="hpbob"><path d="M0 '+(ey-1).toFixed(1)+' H'+ex.toFixed(1)+'" stroke="url(#'+id+'ct)" stroke-width="'+(1.6*s/ .9).toFixed(2)+'"/><path d="M0 '+(ey+3*s).toFixed(1)+' H'+(ex-6*s).toFixed(1)+'" stroke="url(#'+id+'ct)" stroke-width="'+(1.1*s/.9).toFixed(2)+'" opacity=".6"/>'
-  +'<g transform="translate('+(xc-100*s).toFixed(1)+' '+(yc-30*s).toFixed(1)+') rotate(-1.5 100 30) scale('+s.toFixed(4)+')">'+hpAC(id,{night:nt,gear:0})+'</g></g>';
- /* una nuvola che passa davanti, ogni tanto */
- g+='<g class="hpfr">'+hpCloud(id,W*1.2,yc+30*s,14,nt?.7:.9)+'</g>';
- return g+'</svg>'}
-/* la riga dei dati: niente di quello che c'è già nella carta d'imbarco */
-function hpInfo(S){const now=Date.now(),f=S.f,c=[],P=(l,v,o)=>c.push(Object.assign({l,v},o||{}));
- if(S.mode=="air"){P(tt("To arrival","All'arrivo"),hpDur(f.t1-now),{ac:1});P(tt("Time in ","Ora a ")+hpCity(f.to),hpTm(now,f.to),{tz:hpOff(now,f.to)});
-  const nt=f.A&&f.B?lbNight(f.A,f.B,f.t0,f.t1):0;if(nt>=5)P(tt("At night","Di notte"),hpHM(nt));else P(tt("Flown","Volato"),hpDur(now-f.t0))}
- else if(S.mode=="gate"){const blk=hpHM((f.t1-f.t0)/6e4);
-  if(S.turn){P(tt("Take-off","Decollo"),hpTm(f.t0,f.from),{ac:1});P(tt("To","Verso"),hpCity(f.to));P(tt("Flight time","Volo"),blk)}
-  else{P(tt("Flight time","Volo"),blk);const nm=Math.round(hpDist(f.A,f.B));if(nm)P(tt("Distance","Distanza"),hpNM(nm));
-   const d=hpOffM(f.t1,f.to)-hpOffM(f.t0,f.from);if(d){const h=Math.abs(d)/60;P(tt("Time zone","Fuso"),(d>0?"+":"−")+(h%1?String(h.toFixed(1)).replace(".",LANG=="it"?",":"."):h)+"h")}
-   else if(f.u&&f.u.end)P(tt("Duty ends","Fine servizio"),hpTm(f.u.end,f.u.fl[f.u.fl.length-1].to))}}
- else{P(tt("Local time","Ora locale"),hpTm(now,S.ap),{ac:1,tz:hpOff(now,S.ap)});if(!S.old)P(tt("Landed at","Atterrato alle"),hpTm(f.t1,f.to));
-  const t0=now,rs=hpRS(S.ap,t0,t0+864e5);if(rs.s&&(!rs.r||rs.s<rs.r))P(tt("Sunset","Tramonto"),hpTm(rs.s,S.ap));else if(rs.r)P(tt("Sunrise","Alba"),hpTm(rs.r,S.ap))}
- return c.slice(0,3)}
-const hpInfoH=inf=>inf.map(i=>'<div class="nxt"><small>'+esc(i.l)+'</small><b'+(i.ac?' class="ac"':'')+'>'+esc(i.v)+(i.tz?'<i>'+esc(i.tz)+'</i>':'')+'</b></div>').join("");
-function hpLabel(S){const c=hpCity(S.ap);return S.mode=="air"?tt("In flight","In volo"):S.mode=="gate"||S.old?(S.turn?tt("Stop in ","Scalo a ")+c:tt("At the gate · ","Al finger · ")+c):tt("Landed in ","Atterrato a ")+c}
-/* altezza del sole dove si trova l'aereo (in volo, con l'orizzonte più basso della quota) */
-function hpEl(S){const now=Date.now(),f=S.f,B=AIR[loadMetaRO().base||"FCO"]||[0,41.8,12.25];if(S.mode=="air"){const q=Math.min(1,Math.max(0,(now-f.t0)/(f.t1-f.t0)));let p=f.A||f.B||B;if(f.A&&f.B){const g=lbGc(f.A,f.B,q);p=[0,g[0],g[1]]}return lbSun(p[1],p[2],now)+3.2}const A=AIR[S.ap]||B;return lbSun(A[1],A[2],now)}
-/* altezza: riempie lo spazio fra la settimana e la barra in basso, senza far scorrere la pagina se c'è posto */
-function hpHeight(){const wk=document.getElementById("hWeek"),r=wk?wk.getBoundingClientRect():{bottom:420},nav=document.querySelector(".hnav"),nb=nav?nav.getBoundingClientRect():null,nt=nb&&nb.height?nb.top:innerHeight-90;
- return Math.round(Math.max(212,Math.min(330,nt-14-(r.bottom+scrollY+14))))}
-let hpS=null;
-function hpRender(force){const host=document.getElementById("hProf");if(!host)return;
+/* i servizi dopo quello della carta d'imbarco: voli, simulatore, standby, a terra, e i giorni liberi raggruppati */
+const hpWin={sby:["Standby","Standby"],rsv:["Reserve","Riserva"],gd:["Ground duty","Servizio a terra"],trn:["Training","Addestramento"],med:["Medical","Visita medica"],sim:["Simulator","Simulatore"]},
+ hpCol={fl:"var(--blue)",dh:"var(--lb)",sim:"var(--ind)",sby:"var(--org)",rsv:"var(--yel)",gd:"var(--pur)",trn:"var(--ind)",med:"var(--red)",off:"var(--grn)",leave:"var(--pink)",sick:"var(--pink)"},
+ hpIco={fl:'<path fill="currentColor" transform="rotate(45 12 12)" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/>',
+  sim:'<path fill="currentColor" d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-6v2h3v2H7v-2h3v-2H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2v8h14V7z"/>',
+  sby:'<path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/>',
+  gd:'<path fill="currentColor" d="M9 3h6l1 3h4a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4zm1.4 2-.4 1h4l-.4-1zM5 8v10h14V8z"/>',
+  med:'<path fill="currentColor" d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/>',
+  off:'<circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g>',
+  leave:'<path fill="currentColor" d="M12.6 7.2c2.6-2.7 6.2-2.4 8.4-.6-2.7-.4-4.9.4-6.4 1.8 2.7-.6 5.3.4 6.5 2.6-2.5-1-5-.9-6.8.1l1.7 10.9h-2.1L12.3 11c-1.9-.9-4.4-.8-6.8.3 1.1-2.3 3.6-3.4 6.3-2.9-1.6-1.4-3.8-2.1-6.4-1.6 2.1-1.9 5.6-2.3 8.2.4z"/>'};
+hpIco.dh=hpIco.fl;hpIco.rsv=hpIco.sby;hpIco.trn=hpIco.sim;hpIco.sick=hpIco.med;
+function hpItems(){const now=Date.now(),DU=hpDuties(),N=hpSf(()=>hNext()),base=loadMetaRO().base||"FCO",out=[];
+ const isBP=u=>!!(N&&u.k==N.k&&!!N.fl==(u.kind=="fl")),bp=DU.find(isBP);let after=Math.max(now,bp?bp.end:now);
+ DU.forEach((u,i)=>{if(isBP(u)||u.end<=now||u.start<after-6e4)return;const nx=DU[i+1];out.push({k:u.k,t:u.start,u,nx})});
+ /* giorni liberi (anche ferie e malattia) dopo il servizio della carta d'imbarco, raggruppati se consecutivi */
+ const d0=new Date(after),start=new Date(d0.getFullYear(),d0.getMonth(),d0.getDate()+1);let g=null;
+ for(let i=0;i<35;i++){const d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i),k=hpK(d),D=days[k];if(!D)break;
+  const E=D.ev||[],busy=E.some(e=>e.t=="fl"||e.t=="sm"||e.t=="ci"||e.t=="co"||(e.t=="gr"&&e.s&&e.e)),gr=E.find(e=>e.t=="gr"),kd=gr?gKind(gr.c):"";
+  const kind=busy||D.lay||(gr&&gr.c=="X")?"":kd=="leave"?"leave":kd=="sick"?"sick":kd=="off"||kd=="rest"?"off":"";
+  if(kind&&g&&g.kind==kind&&g.last==hpAdd(k,-1)){g.n++;g.last=k;continue}
+  if(kind){g={k,last:k,t:d.getTime(),kind,n:1};out.push(g)}else g=null}
+ return out.sort((a,b)=>a.t-b.t)}
+function hpRow(it){const now=Date.now(),d=hpD0(it.k),wd=d.toLocaleDateString(LOC(),{weekday:"short"}).replace(".","").toUpperCase(),u=it.u,base=loadMetaRO().base||"FCO";let kind,ti,su,rl="",rv="";
+ const rel=k=>{const n=Math.round((hpD0(k)-hpD0(hpK(new Date())))/864e5);return n<=0?tt("today","oggi"):n==1?tt("tomorrow","domani"):tt("in "+n+" days","tra "+n+" giorni")};
+ if(u&&u.kind=="fl"){const F=u.fl,a=F[0].from,z=F[F.length-1].to,dh=F.every(f=>f.dh);kind=dh?"dh":"fl";
+  if(F.length==1||a!=z){ti=hpCity(a)+" → "+hpCity(z)}else{const o=[];F.forEach(f=>{if(f.to!=a&&f.to!=base&&!o.includes(f.to))o.push(f.to)});ti=o.length?o.slice(0,2).map(hpCity).join(" · ")+(o.length>2?" +"+(o.length-2):""):hpCity(a)}
+  su=(F.length==1?(dh?"DH ":"")+F[0].fn:F.length+" "+tt("sectors","tratte"))+" · "+hpTm(F[0].t0,a)+" → "+hpTm(F[F.length-1].t1,z);
+  if(z!=base&&it.nx&&it.nx.kind=="fl"&&it.nx.fl[0].from==z){const n=Math.max(1,Math.round((it.nx.start-u.end)/864e5));su+=" · layover "+n+" "+(n==1?tt("night","notte"):tt("nights","notti"))}
+  rl=tt("Report","Pres.");rv=hpTm(u.start,u.ap)}
+ else if(u){kind=u.kind;const w=hpWin[u.kind]||hpWin.gd;ti=tt(w[0],w[1])+(u.kind=="sim"&&u.c?" "+u.c:"");su=hpTm(u.start,u.ap)+" → "+hpTm(u.end,u.ap)+(u.ap?" · "+u.ap:"");rl=tt("Start","Inizio");rv=hpTm(u.start,u.ap)}
+ else{kind=it.kind;const L=it.kind=="leave"?tt("Vacation","Ferie"):it.kind=="sick"?tt("Sick leave","Malattia"):it.n>1?it.n+" "+tt("days off","giorni liberi"):tt("Day off","Giorno libero");
+  ti=L;su=rel(it.k)+(it.n>1?" · "+tt("until ","fino a ")+hpD0(it.last).toLocaleDateString(LOC(),{weekday:"short",day:"numeric"}).replace(".",""):"")}
+ if(u&&now<u.start&&!rl)rl="";
+ return'<button type="button" class="hpr" data-k="'+it.k+'" aria-label="'+esc(d.toLocaleDateString(LOC(),{weekday:"long",day:"numeric",month:"long"})+": "+ti+", "+su+(rv?", "+rl+" "+rv:""))+'">'
+  +'<span class="hpd"><small>'+esc(wd)+'</small><b>'+d.getDate()+'</b></span><span class="hpi2" style="background:'+(hpCol[kind]||"var(--ac)")+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+(hpIco[kind]||hpIco.gd)+'</svg></span>'
+  +'<span class="hpx2"><b>'+esc(ti)+'</b><small>'+esc(su)+'</small></span>'+(rv?'<span class="hpy"><small>'+esc(rl)+'</small><b>'+esc(rv)+'</b></span>':'')+'</button>'}
+/* quante righe: lo spazio fra la settimana e la barra in basso, da 2 a 5 */
+function hpRows(){const wk=document.getElementById("hWeek"),r=wk?wk.getBoundingClientRect():{bottom:420},nav=document.querySelector(".hnav"),nb=nav?nav.getBoundingClientRect():null,nt=nb&&nb.height?nb.top:innerHeight-90,av=nt-14-(r.bottom+scrollY+14);
+ return Math.max(2,Math.min(5,Math.floor((av-46)/58)))}
+function hpRender(){const host=document.getElementById("hProf");if(!host)return;
  if(!Object.keys(days).length){host.innerHTML="";hpSig="";return}
  if(typeof PG!="undefined"&&PG!="home")return;
- const S=hpState();if(!S){host.innerHTML="";hpSig="";return}
- const wk=document.getElementById("hWeek"),w=Math.round((wk&&wk.clientWidth)||host.clientWidth),Hc=hpHeight(),dk=hpDark();if(!w)return;
- /* il cielo cambia piano: ridisegno se cambia lo stato o l'altezza del sole di qualche grado */
- const el=hpEl(S),sig=[S.mode,S.ap,S.f.fn,S.f.t0,S.turn?1:0,S.old?1:0,LANG,dk,w,Hc,Math.round(el/3)].join("|");
- if(!force&&sig==hpSig&&host.querySelector(".hpc")){hpS=S;hpLive();return}
- const prev=hpS,first=!host.querySelector(".hpc");hpSig=sig;hpS=S;
- let c=host.querySelector(".hpc");if(!c){host.innerHTML='<div class="hpc" role="button" tabindex="0"></div>';c=host.querySelector(".hpc");
-  c.onclick=()=>{if(hpS&&hpS.f&&hpS.f.u)hOpenDay(hpS.f.u.k)};c.onkeydown=e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();c.click()}}}
- const inf=hpInfo(S),Hs=Math.max(140,Hc-64),id="hp"+(Math.random()*1e6|0),svg=S.mode=="air"?hpAir(S,w,Hs,id,dk):hpGate(S,w,Hs,id,dk),night=el<-4;
- c.className="hpc hp-"+S.mode;c.setAttribute("aria-label",hpLabel(S)+". "+inf.map(i=>i.l+" "+i.v+(i.tz?" ("+i.tz+")":"")).join(", ")+". "+tt("Tap to open in Roster.","Tocca per aprire nel Roster."));
- c.innerHTML='<div class="hpw" style="height:'+Hs+'px">'+svg+'<span class="hpch'+(night?" nt":"")+'">'+esc(hpLabel(S))+'</span></div><div class="nxs hpi">'+hpInfoH(inf)+'</div>';
- /* animazioni d'ingresso: dopo l'atterraggio l'aereo rulla fino al finger e il finger si aggancia */
- if(!hRM()&&(first||force||(prev&&prev.mode!=S.mode))){const tx=c.querySelector(".hptx"),jb=c.querySelector(".hpjb");
-  if(S.mode=="land"&&!S.old&&tx){tx.classList.add("hpin-taxi");if(jb)jb.classList.add("hpin-jb2");const cn=c.querySelector(".hpcn");if(cn)cn.classList.add("hpin-cn")}else if(jb)jb.classList.add("hpin-jb");
-  const w2=c.querySelector(".hpw");w2.classList.add("hpin-fade")}}
-function hpLive(){const host=document.getElementById("hProf");if(!host||!hpS)return;const r=host.querySelector(".hpi");if(r){const h=hpInfoH(hpInfo(hpS));if(r.innerHTML!=h)r.innerHTML=h}}
+ const n=hpRows(),all=hpItems(),its=all.slice(0,n),lk=Object.keys(days).sort().pop(),ld=lk?hpD0(lk):null,nm=ld?new Date(ld.getFullYear(),ld.getMonth()+1,1).toLocaleDateString(LOC(),{month:"long"}):"",
+  endN=ld?'<p class="hpe">'+esc(tt("The imported roster ends on ","Il roster importato finisce ")+ld.toLocaleDateString(LOC(),{weekday:"short",day:"numeric",month:"short"}).replace(/\./g,"")+tt(": import the "+nm+" duty plan.",": importa il duty plan di "+nm+"."))+'</p>':"",
+  body=its.map(hpRow).join("")+(its.length<n?endN:""),
+  sig=[LANG,n,body].join("|");if(sig==hpSig&&host.firstChild)return;
+ const first=!host.firstChild;hpSig=sig;
+ host.innerHTML='<section class="hpl2'+(first&&!hRM()?' hpin':'')+'" aria-label="'+esc(tt("Next duties","Prossimi servizi"))+'"><div class="hph2"><span>'+esc(tt("NEXT DUTIES","PROSSIMI SERVIZI"))+'</span><button type="button" class="hpro">Roster ›</button></div>'+body+'</section>';
+ host.querySelectorAll(".hpr").forEach(b=>b.onclick=()=>hOpenDay(b.dataset.k));
+ const ro=host.querySelector(".hpro");if(ro)ro.onclick=()=>{const t=new Date();view=new Date(t.getFullYear(),t.getMonth(),1);go("roster");render()}}
 {const _hR=homeRender;homeRender=function(){const r=_hR.apply(this,arguments);try{hpRender()}catch(e){console.error(e)}return r}}
 window.addEventListener("resize",()=>{setTimeout(()=>{try{if(PG=="home")hpRender()}catch(e){}},150)});
-try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{try{if(PG=="home")hpRender()}catch(e){}})}catch(e){}
 
 /* ===== Utilities: riposi in volo, recency, busta paga, contatti, stats ===== */
 const UTP=["rest","rc","bp","ct","stats"];var utFrom=false;
