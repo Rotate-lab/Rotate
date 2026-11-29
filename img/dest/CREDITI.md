@@ -95,3 +95,9 @@ Foto da [Wikimedia Commons](https://commons.wikimedia.org), ritagliate a 960×40
 ## Globo di Stats
 
 `img/earth-night.webp`: [The earth at night](https://commons.wikimedia.org/wiki/File:The_earth_at_night.jpg), NASA Earth Observatory (dati Suomi NPP, 2012), pubblico dominio. Ridotta a 4096×2048 e compressa in WebP.
+
+## Altre foto dell'app
+
+| Uso | Foto | Autore | Licenza |
+|---|---|---|---|
+| Recency (Utilities) | [SJO_runway_sunset.jpg](https://commons.wikimedia.org/wiki/File:SJO_runway_sunset.jpg) | kitmasterbloke | CC BY 4.0 |
