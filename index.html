@@ -884,44 +884,55 @@ details[open]>summary .brhint{display:none}
 
 
 
+
+
+
+
+
+
 /* ===== Home: profilo della giornata ===== */
 #hProf:empty{display:none}
+#p-home{padding-bottom:calc(54px + env(safe-area-inset-bottom))}
 .hpx{position:relative}
-.hpn{position:absolute;z-index:2;top:-6px;left:50%;width:14px;height:14px;margin-left:-7px;background:var(--card);border-radius:3px 0 0 0;transform:rotate(45deg);box-shadow:-1px -1px 2px rgba(11,37,69,.05);transition:left .45s cubic-bezier(.3,1.3,.45,1)}
+.hpn{position:absolute;z-index:2;top:-9px;left:50%;width:18px;height:3px;margin-left:-9px;border-radius:2px;background:var(--ac);transition:left .45s cubic-bezier(.3,1.3,.45,1)}
 .hpc{position:relative;border-radius:22px;overflow:hidden;background:var(--card);box-shadow:var(--sh);cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none;isolation:isolate}
 .hpc:focus-visible{box-shadow:0 0 0 3px var(--ac)}
 .hpc:active{opacity:.94}
-.hph{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;height:58px;padding:11px 16px 9px}
-.hpt,.hpr{display:flex;flex-direction:column;min-width:0}
-.hpr{align-items:flex-end;text-align:right;flex:none}
-.hph small{font:700 10.5px/1.25 var(--fb);letter-spacing:.1em;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hpt b{font:700 19px/1.2 var(--ff);letter-spacing:-.01em;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hpr b{font:600 16px/1.2 var(--ff);margin-top:4px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .hpw{position:relative;overflow:hidden}
 .hpw>svg{display:block;position:absolute;left:0;top:0}
-.hpl{position:relative;height:40px}
-.hpdl{position:absolute;top:6px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;white-space:nowrap;transition:opacity .35s}
-.hpdl b{font:700 12.5px/1.15 var(--ff);letter-spacing:.02em}
+.hpl{position:relative}
+.hpdl{position:absolute;top:3px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;white-space:nowrap;transition:opacity .35s}
+.hpdl b{font:700 12px/1.2 var(--ff);letter-spacing:.03em;color:var(--tx)}
 .hpdl small{font:500 10.5px/1.35 var(--fb);color:var(--tx2);font-variant-numeric:tabular-nums}
 .hpdl small i{font-style:normal;font-weight:700;color:var(--ac);margin-left:3px}
-.hpdt{transition:opacity .35s}
-.hpgt,.hpgr{transition:opacity .35s}
+.hpdl.hr small{font-size:10px;opacity:.8}
+.hpi{margin:0 18px;padding:11px 0 15px;border-top:1px solid var(--sep)}
+.hpi .nxt b i{font:700 11px var(--fb);font-style:normal;color:var(--ac);margin-left:4px;letter-spacing:0}
+.hpdt,.hpgt,.hpgr{transition:opacity .35s}
 .hpc.hpin .hpdt:not(.hpon),.hpc.hpin .hpdl:not(.hpon),.hpc.hpin .hpgt:not(.hpon),.hpc.hpin .hpgr:not(.hpon){opacity:0}
-.hpch{position:absolute;top:9px;display:flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:99px;font:700 10.5px/1 var(--fb);letter-spacing:.01em;white-space:nowrap;background:rgba(255,255,255,.8);color:#0B2545;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-variant-numeric:tabular-nums}
-.hpch[hidden]{display:none}
-.hpch u{width:1px;height:10px;background:currentColor;opacity:.3;margin:0 3px}
-.hpcl{left:10px}.hpcr{right:10px}
-.hpta{position:absolute;transform:translate(-50%,-100%);font:700 9.5px/1 var(--fb);padding:3px 5px;border-radius:6px;background:rgba(255,255,255,.82);color:#0B2545;font-style:normal;font-variant-numeric:tabular-nums;pointer-events:none}
+.hpta{position:absolute;transform:translate(-50%,-100%);font:700 9.5px/1 var(--fb);padding:3px 5px;border-radius:6px;background:var(--sel);color:var(--tx2);font-style:normal;font-variant-numeric:tabular-nums;pointer-events:none}
+.hpgd{stroke:var(--sep);stroke-width:1.4}
+.hpdu{stroke:var(--ac);stroke-width:2.4;stroke-linecap:round;opacity:.4}
+.hpfs{stop-color:var(--ac)}
 .hpfl{transition:opacity .5s}
 .hpbase{transition:opacity .6s}
-.hpb{fill:#0B2545}
-.hpp.nt .hpb{fill:#fff}
-.hpws{fill:#fff;opacity:.85}
-.hpp.nt .hpws{fill:#0B2545;opacity:.7}
+.hpbs{fill:none;stroke:var(--ac);stroke-width:1.6;stroke-linecap:round;opacity:.5}
+.hpgl{fill:none;stroke:var(--ac);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;opacity:.08}
+.hplv{fill:none;stroke:var(--ac);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.hplv.dh{stroke-width:1.6}
+.hpgr{stroke:var(--ac);stroke-width:3;stroke-linecap:round;opacity:.45}
+.hpdt .o{fill:var(--ac);opacity:.13}
+.hpdt .i{fill:var(--card);stroke:var(--ac);stroke-width:1.7}
+.hpnw line{stroke:var(--ac);stroke-width:1;stroke-dasharray:2 3;opacity:.55}
+.hpnw circle{fill:var(--ac)}
+.hpsr{fill:#5A6B85}
+.hpsn{fill:#F3A847}
+.hpsa{fill:none;stroke:#E39B2D;stroke-width:1.4;stroke-dasharray:2 4;stroke-linecap:round;opacity:.6}
+.hpmb{fill:#5A6B85;opacity:.12}
+.hpmn{fill:#5A6B85;opacity:.75}
+.hpb{fill:var(--tx)}
+.hpws{fill:var(--card);opacity:.9}
 .hpwt{font:700 10px var(--fb);fill:#fff;letter-spacing:.05em}
-.hpcd{animation:hpcd 26s ease-in-out infinite alternate}
-@keyframes hpcd{from{transform:translateX(6px)}to{transform:translateX(-12px)}}
-#p-home{padding-bottom:calc(54px + env(safe-area-inset-bottom))}
 .hpbk{opacity:0}
 .hpp.nt .hpbk{animation:hpbk 1.3s steps(1,end) infinite}
 .hpp.nt .hpst{animation-delay:.3s}
@@ -929,10 +940,10 @@ details[open]>summary .brhint{display:none}
 .hpw .tw{animation:hptw 3.4s ease-in-out infinite}
 @keyframes hptw{0%,100%{fill-opacity:1}50%{fill-opacity:.15}}
 .wd.hpsel{box-shadow:0 0 0 2px var(--ac),var(--sh)}
-:root[data-theme="dark"] .hpb{fill:#fff}:root[data-theme="dark"] .hpws{fill:#0B2545;opacity:.7}:root[data-theme="dark"] .hpch{background:rgba(10,18,38,.58);color:#EAF0F8}:root[data-theme="dark"] .hpta{background:rgba(10,18,38,.62);color:#EAF0F8}:root[data-theme="dark"] .hpn{box-shadow:-1px -1px 0 0 #22304A}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hpb{fill:#fff}:root:not([data-theme="light"]) .hpws{fill:#0B2545;opacity:.7}:root:not([data-theme="light"]) .hpch{background:rgba(10,18,38,.58);color:#EAF0F8}:root:not([data-theme="light"]) .hpta{background:rgba(10,18,38,.62);color:#EAF0F8}:root:not([data-theme="light"]) .hpn{box-shadow:-1px -1px 0 0 #22304A}}
-@media (prefers-reduced-motion:reduce){.hpw .tw,.hpp.nt .hpbk,.hpcd{animation:none}.hpn{transition:none}}
-@media (max-width:360px){.hpt b{font-size:17px}.hpr b{font-size:14.5px}.hph{padding:11px 14px 9px}}
+:root[data-theme="dark"] .hpsr{fill:#fff}:root[data-theme="dark"] .hpmb{fill:#fff;opacity:.08}:root[data-theme="dark"] .hpmn{fill:#F4F1E6;opacity:1}:root[data-theme="dark"] .hpgl{opacity:.12}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hpsr{fill:#fff}:root:not([data-theme="light"]) .hpmb{fill:#fff;opacity:.08}:root:not([data-theme="light"]) .hpmn{fill:#F4F1E6;opacity:1}:root:not([data-theme="light"]) .hpgl{opacity:.12}}
+@media (prefers-reduced-motion:reduce){.hpw .tw,.hpp.nt .hpbk{animation:none}.hpn{transition:none}}
+@media (max-width:360px){.hpi{margin:0 14px}}
 /* ===== fine profilo ===== */
 </style>
 </head>
@@ -2537,11 +2548,13 @@ function homeRender(){{const v=$("#hVer");if(v)v.textContent=/^Beta/i.test(VER)?
 
 }
 /* ===== Home: il profilo della giornata, sotto la settimana =====
-   Le tratte del giorno viste di lato (salita, crociera, discesa) con i tempi a terra, sopra un cielo calcolato lungo la rotta:
-   per ogni istante si prende la posizione stimata dell'aereo (o l'aeroporto, a terra) e l'altezza del sole (lbSun), da cui
-   giorno, alba e tramonto, notte. Tocca un giorno della settimana per vederlo qui; toccalo di nuovo, o tocca la carta, per
-   aprirlo nel Roster. Durante il servizio l'aereo sta nel punto stimato dagli orari del roster (non è un tracciamento). */
-let hpSel=null,hpSig="",hpV=null,hpG=null,hpRaf=0,hpTm1=0,hpTm2=0;
+   Le tratte del giorno viste di lato (salita, crociera, discesa) con i tempi a terra; dietro, notte e alba come sfumature
+   leggere, calcolate con l'altezza del sole (lbSun) nel punto in cui si trova l'aereo. Nello stile delle altre carte della home
+   e senza ripetere quello che c'è già nella carta d'imbarco: qui solo fine servizio, ore di volo e di notte, distanza, scali,
+   tempi a terra, tempo all'arrivo in volo, ora locale nel layover, alba e tramonto nei giorni liberi.
+   Di base mostra il giorno della carta d'imbarco; tocca un altro giorno della settimana per vederlo qui, toccalo di nuovo (o
+   tocca la carta) per aprirlo nel Roster. In volo l'aereo sta nel punto stimato dagli orari del roster (non è un tracciamento). */
+let hpSel=null,hpUser="",hpSig="",hpV=null,hpG=null,hpRaf=0,hpTm1=0,hpTm2=0;
 const hpK=d=>key(d.getFullYear(),d.getMonth(),d.getDate()),
  hpD0=k=>{const[y,m,d]=k.split("-").map(Number);return new Date(y,m-1,d)},
  hpAdd=(k,n)=>{const d=hpD0(k);return hpK(new Date(d.getFullYear(),d.getMonth(),d.getDate()+n))},
@@ -2552,10 +2565,14 @@ const hpK=d=>key(d.getFullYear(),d.getMonth(),d.getDate()),
  hpCity=ia=>String((CITY[ia]?cityN(ia):(AIR[ia]||[])[0])||ia).replace(/\s+(Fiumicino|Ciampino|Malpensa|Linate|Orio al Serio|Charles de Gaulle|Orly|Heathrow|Gatwick|Stansted|JFK|Newark|Narita|Haneda|Barajas|Dulles|O'Hare|Pearson|Kastrup|Schiphol|Ben Gurion)$/i,""),
  hpDark=()=>{const t=document.documentElement.dataset.theme;try{return t=="dark"||(t!="light"&&matchMedia("(prefers-color-scheme: dark)").matches)}catch(e){return t=="dark"}},
  hpRnd=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},
- hpDist=(A,B)=>{if(!A||!B)return 400;const p1=lbRad(A[1]),q1=lbRad(B[1]);return 3440*2*Math.asin(Math.min(1,Math.sqrt(Math.sin((q1-p1)/2)**2+Math.cos(p1)*Math.cos(q1)*Math.sin(lbRad(B[2]-A[2])/2)**2)))};
+ hpSf=f=>{try{return f()}catch(e){return null}},
+ hpDist=(A,B)=>{if(!A||!B)return 0;const p1=lbRad(A[1]),q1=lbRad(B[1]);return 3440*2*Math.asin(Math.min(1,Math.sqrt(Math.sin((q1-p1)/2)**2+Math.cos(p1)*Math.cos(q1)*Math.sin(lbRad(B[2]-A[2])/2)**2)))};
 /* differenza di fuso dell'aeroporto rispetto al telefono, per esempio "−6h" */
 function hpOff(ms,ap){try{const P=new Intl.DateTimeFormat("en-US",{timeZone:hpTz(ap),hourCycle:"h23",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric"}).formatToParts(new Date(ms)),g=t=>+P.find(x=>x.type==t).value;
  const d=Math.round((Date.UTC(g("year"),g("month")-1,g("day"),g("hour")%24,g("minute"))-Math.floor(ms/6e4)*6e4)/6e4)+new Date(ms).getTimezoneOffset();if(!d)return"";const h=Math.abs(d)/60;return(d>0?"+":"−")+(h%1?String(h.toFixed(1)).replace(".",LANG=="it"?",":"."):h)+"h"}catch(e){return""}}
+/* alba e tramonto (sole a −0,83°) in un aeroporto fra t0 e t1 */
+function hpRS(ap,t0,t1){const A=AIR[ap]||AIR[loadMetaRO().base||"FCO"];if(!A)return{};const o={};let pe=lbSun(A[1],A[2],t0);
+ for(let t=t0+3e5;t<=t1;t+=3e5){const e=lbSun(A[1],A[2],t),z=-.83;if((pe-z)*(e-z)<0){const x=t-3e5+3e5*(z-pe)/(e-pe);if(e>pe&&!o.r)o.r=x;else if(e<pe&&!o.s)o.s=x}pe=e}return o}
 /* forma di una tratta vista di lato (q da 0 a 1): salita che si addolcisce in crociera, discesa morbida; sui voli lunghi un
    piccolo "step climb" a metà crociera. L'altezza è indicativa (dipende dalla distanza), non è il livello di volo reale. */
 function hpShape(f,q){if(q<=0||q>=1)return 0;const b=Math.max(20,(f.t1-f.t0)/6e4);let c=Math.min(.44,Math.max(.15,27/b)),d=Math.min(.52,Math.max(.19,36/b));const s=c+d;if(s>.95){c*=.95/s;d*=.95/s}
@@ -2585,174 +2602,154 @@ function hpDuties(){const t=new Date(),k0=hpK(new Date(t.getFullYear(),t.getMont
   if(g){const ap=g.ap||base,s=sf(()=>hUtc(ap,k,g.s));let e2=sf(()=>hUtc(ap,k,g.e));if(s!=null&&e2!=null){while(e2<=s)e2+=864e5;out.push({kind:gKind(g.c),k,start:s,end:e2,ap,c:g.c})}}}
  if(cur)close(lastT(cur)+18e5);
  return out.sort((a,b)=>a.start-b.start)}
-/* cosa mostrare per il giorno k: il servizio di quel giorno, oppure lo stato (libero, layover...) con l'anteprima del prossimo servizio */
-function hpView(k){const D0=hpD0(k).getTime(),D1=hpD0(hpAdd(k,1)).getTime(),DU=hpDuties(),base=loadMetaRO().base||"FCO",tk=hpK(new Date());
- const st=DU.filter(u=>u.start>=D0&&u.start<D1),ov=DU.filter(u=>u.start<D1&&u.end>D0),u=st.find(x=>x.kind=="fl")||st[0]||ov.find(x=>x.kind=="fl")||ov[0];
- if(u)return{k,mode:"duty",u,today:k==tk,nx:DU.find(y=>y.start>=u.end)||null,open:k};
- const nx=DU.find(y=>y.start>=D0)||null,pv=[...DU].reverse().find(y=>y.end<=D1)||null,D=days[k],E=(D&&D.ev)||[],g=E.find(e=>e.t=="gr");
- const la=pv&&pv.kind=="fl"?pv.fl[pv.fl.length-1].to:null;let s="none";
- if(la&&la!=base&&nx&&nx.kind=="fl"&&nx.fl[0].from==la)s="lay";else if(g)s=gKind(g.c);else if(E.length)s="rest";
- return{k,mode:"rest",u:nx,st:s,lay:s=="lay"?la:null,pv,today:k==tk,open:nx&&s!="none"?nx.k:k}}
-const hpDayL=k=>{const t=new Date(),tk=hpK(t);if(k==tk)return tt("TODAY","OGGI");if(k==hpAdd(tk,1))return tt("TOMORROW","DOMANI");return hpD0(k).toLocaleDateString(LOC(),{weekday:"short",day:"numeric"}).replace(/\./g,"").toUpperCase()};
-const hpWin={sby:["Standby","Standby"],rsv:["Reserve","Riserva"],gd:["Ground duty","Servizio a terra"],trn:["Training","Addestramento"],med:["Medical","Visita medica"],sim:["Simulator","Simulatore"]};
-function hpRoute(u){const F=u.fl,base=loadMetaRO().base||"FCO",a=F[0].from,z=F[F.length-1].to;if(F.length==1)return hpCity(a)+" → "+hpCity(z);
- if(a==z){const o=[];F.forEach(f=>{if(f.to!=a&&f.to!=base&&!o.includes(f.to))o.push(f.to)});return o.length?o.slice(0,2).map(hpCity).join(" · ")+(o.length>2?" +"+(o.length-2):""):hpCity(a)}
- return hpCity(a)+" → "+hpCity(z)}
-/* testi della carta (cambiano con l'ora: si aggiornano ogni minuto senza ridisegnare) */
-function hpHead(V){const now=Date.now(),u=V.u,dl=hpDayL(V.k);let kick=dl,title="",cap="",val="";
- if(V.mode=="duty"&&u.kind=="fl"){const n=u.fl.length,lab=n==1?(u.fl[0].dh?"DH ":"")+u.fl[0].fn:n+" "+tt("SECTORS","TRATTE");
-  kick+=" · "+lab;title=hpRoute(u);val=hpTm(u.start,u.ap)+" → "+hpTm(u.end,u.fl[n-1].to);cap=tt("DUTY ","SERVIZIO ")+hpDur(u.end-u.start);
-  if(now>=u.start&&now<u.end){kick=tt("ON DUTY","IN SERVIZIO")+" · "+lab;cap=tt("ENDS IN ","FINE TRA ")+hpDur(u.end-now)}
-  else if(now>=u.end&&V.today){cap=tt("DUTY DONE","SERVIZIO FINITO");if(V.nx)kick=dl+" · "+tt("REST ","RIPOSO ")+hLeft(V.nx.start-now)}}
- else if(V.mode=="duty"){const w=hpWin[u.kind]||hpWin.gd;kick+=" · "+(u.ap||"");title=tt(w[0],w[1])+(u.kind=="sim"&&u.c?" "+u.c:"");val=hpTm(u.start,u.ap)+" → "+hpTm(u.end,u.ap);cap=(u.c&&u.kind!="sim"?u.c+" · ":"")+hpDur(u.end-u.start);
-  if(now>=u.start&&now<u.end){kick=(u.kind=="sby"?tt("ON STANDBY","IN STANDBY"):u.kind=="rsv"?tt("ON RESERVE","IN RISERVA"):u.kind=="sim"?tt("IN THE SIM","AL SIMULATORE"):tt("ON DUTY","IN SERVIZIO"))+" · "+(u.ap||"");cap=tt("ENDS IN ","FINE TRA ")+hpDur(u.end-now)}}
- else{const S={off:["Day off","Libero"],rest:["Rest","Riposo"],leave:["Vacation","Ferie"],sick:["Sick leave","Malattia"],rsv:["Reserve","Riserva"],sby:["Standby","Standby"],gd:["Ground duty","Servizio a terra"],trn:["Training","Addestramento"],med:["Medical","Visita medica"],none:["Nothing scheduled","Niente in programma"]}[V.st]||["Rest","Riposo"];
-  title=V.st=="lay"?hpCity(V.lay):tt(S[0],S[1]);if(V.st=="lay")kick+=" · LAYOVER";
-  if(V.st=="none"&&!u)title=tt("No duty data","Nessun dato");
-  else if(V.st=="lay"&&V.today){cap=tt("LOCAL TIME","ORA LOCALE");val=hpTm(now,V.lay)}
-  else if(u){cap=V.today?tt("NEXT DUTY IN","PROSSIMO SERVIZIO TRA"):tt("NEXT DUTY","PROSSIMO SERVIZIO");val=V.today?hLeft(u.start-now):hpD0(u.k).toLocaleDateString(LOC(),{weekday:"short",day:"numeric"}).replace(/\./g,"")+" · "+hpTm(u.start,u.ap)}}
- const aria=[kick,title,cap,val].filter(Boolean).join(", ")+". "+tt("Tap to open in Roster.","Tocca per aprire nel Roster.");
- return{kick,title,cap,val,aria}}
-/* cielo: un colore in alto (zenit) e uno all'orizzonte per ogni altezza del sole, poi sfumati in verticale.
-   Così l'arancio dell'alba e del tramonto resta basso sull'orizzonte e in alto il cielo passa dal blu notte all'azzurro */
-const HPZ=[[-18,[9,20,52]],[-12,[14,29,72]],[-8,[26,45,100]],[-4,[52,76,142]],[0,[86,120,186]],[6,[104,152,222]],[20,[86,144,228]]],
- HPH=[[-18,[20,34,76]],[-12,[33,48,98]],[-8,[74,68,124]],[-4,[190,118,138]],[-1,[246,158,116]],[3,[250,198,148]],[8,[238,226,212]],[20,[212,230,250]]],
- HPZD=[[-18,[5,11,30]],[-12,[9,18,48]],[-8,[18,31,72]],[-4,[36,52,100]],[0,[56,78,128]],[6,[52,90,148]],[20,[42,80,142]]],
- HPHD=[[-18,[13,22,52]],[-12,[21,32,70]],[-8,[48,46,88]],[-4,[122,76,98]],[-1,[166,104,88]],[3,[164,126,100]],[8,[104,116,136]],[20,[80,108,152]]];
-function hpPal(K,el){if(el<=K[0][0])return K[0][1].slice();const z=K[K.length-1];if(el>=z[0])return z[1].slice();
- for(let i=1;i<K.length;i++)if(el<=K[i][0]){const a=K[i-1],b=K[i],f=(el-a[0])/(b[0]-a[0]);return a[1].map((v,j)=>Math.round(v+(b[1][j]-v)*f))}return z[1].slice()}
-const hpLum=c=>(.2126*c[0]+.7152*c[1]+.0722*c[2])/255,hpRgb=c=>"rgb("+c.join(",")+")",hpMix=(a,b,f)=>a.map((v,i)=>Math.round(v+(b[i]-v)*f));
 /* luna: posizione e fase con le formule ridotte (circa un grado), per disegnarla dove davvero è sopra l'orizzonte */
 function hpMoon(lat,lon,ms){const d=ms/864e5+2440587.5-2451545,r=lbRad,L=r((218.316+13.176396*d)%360),M=r((134.963+13.064993*d)%360),F=r((93.272+13.22935*d)%360),
  l=L+r(6.289)*Math.sin(M),b=r(5.128)*Math.sin(F),e=r(23.4397),ra=Math.atan2(Math.sin(l)*Math.cos(e)-Math.tan(b)*Math.sin(e),Math.cos(l)),
  dec=Math.asin(Math.sin(b)*Math.cos(e)+Math.cos(b)*Math.sin(e)*Math.sin(l)),H=r((280.46061837+360.98564736629*d)%360)+r(lon)-ra,ph=r(lat),
  alt=Math.asin(Math.sin(ph)*Math.sin(dec)+Math.cos(ph)*Math.cos(dec)*Math.cos(H)),g=r((357.529+.98560028*d)%360),ls=r((280.459+.98564736*d)%360)+r(1.915)*Math.sin(g)+r(.02)*Math.sin(2*g),el=l-ls;
  return{alt:lbDeg(alt),k:(1-Math.cos(el))/2,wax:Math.sin(el)>0}}
+/* cosa mostrare per il giorno k: il servizio di quel giorno, altrimenti lo stato della giornata (libero, layover...).
+   bp: è lo stesso servizio della carta d'imbarco, quindi niente orari o tratta ripetuti */
+function hpView(k){const D0=hpD0(k).getTime(),D1=hpD0(hpAdd(k,1)).getTime(),DU=hpDuties(),base=loadMetaRO().base||"FCO",tk=hpK(new Date()),N=hpSf(()=>hNext());
+ const st=DU.filter(u=>u.start>=D0&&u.start<D1),ov=DU.filter(u=>u.start<D1&&u.end>D0),u=st.find(x=>x.kind=="fl")||st[0]||ov.find(x=>x.kind=="fl")||ov[0];
+ if(u)return{k,mode:"duty",u,today:k==tk,bp:!!(N&&N.k==u.k&&!!N.fl==(u.kind=="fl")),open:k};
+ const nx=DU.find(y=>y.start>=D0)||null,pv=[...DU].reverse().find(y=>y.end<=D1)||null,D=days[k],E=(D&&D.ev)||[],g=E.find(e=>e.t=="gr");
+ const la=pv&&pv.kind=="fl"?pv.fl[pv.fl.length-1].to:null;let s="none";
+ if(la&&la!=base&&nx&&nx.kind=="fl"&&nx.fl[0].from==la)s="lay";else if(g)s=gKind(g.c);else if(D)s=E.length?"rest":"free";
+ return{k,mode:"rest",u:null,st:s,lay:s=="lay"?la:null,ap:s=="lay"?la:base,today:k==tk,open:k}}
+/* giorno da mostrare se non l'hai scelto tu: quello della carta d'imbarco, se è in questa settimana */
+function hpDefault(wk){const N=hpSf(()=>hNext());return N&&wk.includes(N.k)?N.k:wk[0]}
+const hpWin={sby:["Standby","Standby"],rsv:["Reserve","Riserva"],gd:["Ground duty","Servizio a terra"],trn:["Training","Addestramento"],med:["Medical","Visita medica"],sim:["Simulator","Simulatore"]},
+ hpStL={off:["Day off","Libero"],rest:["Rest","Riposo"],leave:["Vacation","Ferie"],sick:["Sick leave","Malattia"],rsv:["Reserve","Riserva"],sby:["Standby","Standby"],gd:["Ground duty","A terra"],trn:["Training","Addestramento"],med:["Medical","Visita medica"],free:["No duty","Nessun servizio"],none:["No data","Nessun dato"]};
+/* la riga dei dati, nello stile di quella della carta d'imbarco: solo quello che lì non c'è */
+function hpInfo(V){const now=Date.now(),u=V.u,c=[],P=(l,v,o)=>c.push(Object.assign({l,v},o||{}));
+ if(V.mode=="duty"&&u.kind=="fl"){const F=u.fl,la=F[F.length-1].to,ft=F.filter(f=>!f.dh).reduce((a,f)=>a+(f.t1-f.t0)/6e4,0),nt=F.filter(f=>!f.dh&&f.A&&f.B).reduce((a,f)=>a+lbNight(f.A,f.B,f.t0,f.t1),0),nm=Math.round(F.reduce((a,f)=>a+hpDist(f.A,f.B),0));
+  const end=()=>P(tt("Duty ends","Fine servizio"),hpTm(u.end,la),{tz:hpOff(u.end,la)}),blk=()=>P(tt("Flight time","Volo"),hpHM(ft)),third=()=>{if(nt>=5)P(tt("At night","Di notte"),hpHM(nt));else if(nm)P(tt("Distance","Distanza"),String(nm).replace(/\B(?=(\d{3})+(?!\d))/g,LANG=="it"?".":",")+" NM")};
+  if(now>=u.start&&now<u.end){const f=F.find(f=>now>=f.t0&&now<f.t1),n=F.find(f=>f.t0>now);
+   if(f)P(tt("To arrival","All'arrivo"),hpDur(f.t1-now),{ac:1});else if(n)P(tt("Next take-off","Prossimo decollo"),hpTm(n.t0,n.from),{ac:1});else P(tt("Ends in","Fine tra"),hpDur(u.end-now),{ac:1});end();if(nt>=5)third();else blk()}
+  else if(V.bp){end();blk();third()}
+  else{P(tt("Report","Presentazione"),hpTm(u.start,u.ap));end();blk()}}
+ else if(V.mode=="duty"){const dur=hpDur(u.end-u.start),ses=u.kind=="sim"&&u.ss!=null?hpTm(u.ss,u.ap)+"–"+hpTm(u.se,u.ap):"";
+  if(now>=u.start&&now<u.end){P(tt("Ends in","Fine tra"),hpDur(u.end-now),{ac:1});if(ses)P(tt("Session","Sessione"),ses);P(tt("Duration","Durata"),dur)}
+  else if(V.bp){P(tt("Duration","Durata"),dur);if(ses)P(tt("Session","Sessione"),ses)}
+  else{P(tt("Start","Inizio"),hpTm(u.start,u.ap));P(tt("End","Fine"),hpTm(u.end,u.ap));P(ses?tt("Session","Sessione"):tt("Duration","Durata"),ses||dur)}}
+ else{const L=hpStL[V.st]||hpStL.rest,ap=V.ap,t0=hpSf(()=>hUtc(ap,V.k,"00:00"))||hpD0(V.k).getTime(),rs=hpRS(ap,t0,t0+864e5);
+  if(V.st=="lay"){P("Layover",hpCity(V.lay));if(V.today)P(tt("Local time","Ora locale"),hpTm(now,V.lay),{ac:1,tz:hpOff(now,V.lay)})}else P(tt("Day","Giornata"),tt(L[0],L[1]));
+  if(rs.r)P(tt("Sunrise","Alba"),hpTm(rs.r,ap));if(rs.s)P(tt("Sunset","Tramonto"),hpTm(rs.s,ap))}
+ return c.slice(0,3)}
 /* aereo visto di lato, muso a destra, 40x14 */
 const HP_PL='<path d="M9 5.2h25.6c3 0 5 1 5 1.9s-2 1.8-5 1.8H12.2c-2.8 0-5.2-.7-7.3-2.1l-.8-.6c1-.6 2.7-1 4.9-1z"/><path d="M4.6 5.9 1.8.6h2.8L11 5.4z"/><path d="M4 6.9 1 5.9h2.6l4.8 1z"/><path d="M16.2 8.5h9.4l-4.2 3.4h-2z"/><rect x="17.6" y="10.1" width="7" height="2.7" rx="1.35"/><path class="hpws" d="M35.2 6h2.2l1 .9h-3.2z"/>';
 const HP_IC={sby:'<path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/>',sim:'<path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-6v2h3v2H7v-2h3v-2H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2v8h14V7z"/>',gd:'<path d="M9 3h6l1 3h4a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4zm1.4 2-.4 1h4l-.4-1zM5 8v10h14V8z"/>'};
 HP_IC.rsv=HP_IC.sby;HP_IC.trn=HP_IC.sim;HP_IC.med=HP_IC.gd;
-/* la scena: cielo, nuvole, stelle, sole, luna, profili, aeroporti, etichette; G contiene anche quello che serve per animare */
-function hpScene(V,W,Hs){const u=V.u,dk=hpDark(),base=loadMetaRO().base||"FCO",now=Date.now(),fb=AIR[base]||[0,41.8,12.25],isF=!!(u&&u.kind=="fl");
- let S0,S1;if(!u){S0=hpD0(V.k).getTime();S1=hpD0(hpAdd(V.k,1)).getTime()}else if(isF){const p=Math.max(15*6e4,(u.end-u.start)*.05);S0=u.start-p;S1=u.end+p}else{const p=Math.max(36e5,(u.end-u.start)*.2);S0=u.start-p;S1=u.end+p}
- const X=t=>(t-S0)/(S1-S0)*W,T=x=>S0+x/W*(S1-S0),yg=Hs-15,Hm=yg-32;
- const F=isF?u.fl.map(f=>{const d=hpDist(f.A,f.B);return Object.assign({},f,{d,hc:Math.min(1,Math.max(.34,.34+.66*Math.log(Math.max(d,110)/110)/Math.log(5800/110)))})}):[];
- const geo=t=>{if(!F.length)return{p:AIR[u&&u.ap]||fb,a:0};if(t<=F[0].t0)return{p:F[0].A||fb,a:0};
+/* la scena. Notte e alba sono velature sul bianco della carta (sul blu scuro nel tema scuro), non un cielo dipinto */
+function hpScene(V,W,Hs){const u=V.u,dk=hpDark(),base=loadMetaRO().base||"FCO",now=Date.now(),fb=AIR[base]||[0,41.8,12.25],isF=!!(u&&u.kind=="fl"),ap0=u?(u.ap||base):(V.ap||base);
+ let S0,S1;if(!isF){const k=u?u.k:V.k;S0=hpSf(()=>hUtc(ap0,k,"00:00"))||hpD0(k).getTime();S1=hpSf(()=>hUtc(ap0,hpAdd(k,1),"00:00"))||S0+864e5}
+ else{const p=Math.max(15*6e4,(u.end-u.start)*.05);S0=u.start-p;S1=u.end+p}
+ const X=t=>(t-S0)/(S1-S0)*W,T=x=>S0+x/W*(S1-S0),yg=Hs-8,Hm=yg-24;
+ const F=isF?u.fl.map(f=>{const d=hpDist(f.A,f.B)||400;return Object.assign({},f,{d,hc:Math.min(1,Math.max(.34,.34+.66*Math.log(Math.max(d,110)/110)/Math.log(5800/110)))})}):[];
+ {const m=Math.max(...F.map(f=>f.hc),.01),k=Math.min(.94/m,1.3);F.forEach(f=>{f.hc*=k})}
+ const geo=t=>{if(!F.length)return{p:AIR[ap0]||fb,a:0};if(t<=F[0].t0)return{p:F[0].A||fb,a:0};
   for(let i=0;i<F.length;i++){const f=F[i];if(t<f.t0)return{p:f.A||fb,a:0};if(t<=f.t1){const q=(t-f.t0)/(f.t1-f.t0);let p=f.A||f.B||fb;if(f.A&&f.B){const g=lbGc(f.A,f.B,q);p=[0,g[0],g[1]]}return{p,a:hpShape(f,q)*f.hc}}}
   return{p:F[F.length-1].B||fb,a:0}};
  const elAt=t=>{const g=geo(t);return lbSun(g.p[1],g.p[2],t)+3.2*g.a};
- const N=Math.max(64,Math.min(150,Math.round(W/2.6))),SM=[];for(let j=0;j<N;j++){const x=j/(N-1)*W,t=T(x),el=elAt(t),z=hpPal(dk?HPZD:HPZ,el),h=hpPal(dk?HPHD:HPH,el);SM.push({x,t,el,z,h,m:hpMix(z,h,.32)})}
- const near=x=>SM[Math.max(0,Math.min(N-1,Math.round(x/W*(N-1))))];
- const AC=dk?[236,243,255]:[31,91,214],stC=c=>{const w=dk?1:Math.min(1,Math.max(0,(.6-hpLum(c))/.26));return hpMix(AC,[255,255,255],w)};
- const stops=(fn,op)=>SM.map((s,j)=>'<stop offset="'+(j/(N-1)).toFixed(4)+'" stop-color="'+hpRgb(fn(s))+'"'+(op?' stop-opacity="'+op(s).toFixed(3)+'"':"")+'/>').join("");
- const id="hp"+(Math.random()*1e6|0),lg=(n,body)=>'<linearGradient id="'+id+n+'" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="'+W+'" y2="0">'+body+'</linearGradient>';
- let svg='<svg width="'+W+'" height="'+Hs+'" viewBox="0 0 '+W+" "+Hs+'" aria-hidden="true"><defs>'+lg("z",stops(s=>s.z))+lg("h",stops(s=>s.h))+lg("k",stops(s=>stC(s.m)))+lg("f",stops(s=>stC(s.m),s=>dk?.22:(hpLum(s.m)<.42?.2:.26)))
-  +'<linearGradient id="'+id+'v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".42" stop-color="#fff" stop-opacity=".1"/><stop offset=".74" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff"/></linearGradient>'
-  +'<mask id="'+id+'w" maskUnits="userSpaceOnUse" x="0" y="0" width="'+W+'" height="'+Hs+'"><rect width="'+W+'" height="'+yg+'" fill="url(#'+id+'v)"/></mask>'
-  +'<linearGradient id="'+id+'m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/></linearGradient>'
-  +'<mask id="'+id+'q" maskUnits="userSpaceOnUse" x="0" y="0" width="'+W+'" height="'+Hs+'"><rect width="'+W+'" height="'+yg+'" fill="url(#'+id+'m)"/></mask>'
-  +'<radialGradient id="'+id+'g"><stop offset="0" stop-color="#fff4cf"/><stop offset=".22" stop-color="#ffe3a0" stop-opacity=".7"/><stop offset="1" stop-color="#ffc46a" stop-opacity="0"/></radialGradient>'
-  +'<radialGradient id="'+id+'o"><stop offset="0" stop-color="#e9f0ff" stop-opacity=".5"/><stop offset="1" stop-color="#e9f0ff" stop-opacity="0"/></radialGradient>'
-  +'<radialGradient id="'+id+'c"><stop offset="0" stop-color="#fff" stop-opacity=".96"/><stop offset=".6" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>'
-  +'</defs><g class="hpsky"><rect width="'+W+'" height="'+Hs+'" fill="url(#'+id+'z)"/><rect width="'+W+'" height="'+yg+'" fill="url(#'+id+'h)" mask="url(#'+id+'w)"/>';
- /* stelle dove è notte fonda */
- const R=hpRnd(Math.floor(S0/6e4)|0);let sky="";for(let j=1;j<N;j++){const a=SM[j-1],b=SM[j],e=(a.el+b.el)/2;if(e>-8)continue;const dn=Math.min(1,(-e-8)/6),n=(b.x-a.x)*(Hm/1300)*1.7;
-  for(let s=0;s<Math.ceil(n);s++){if(s>=Math.floor(n)&&R()>n-Math.floor(n))break;const x=a.x+R()*(b.x-a.x),y=3+R()*(yg-38),r=.4+R()*.8,o=(.3+R()*.7)*dn;
-   sky+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r.toFixed(2)+'" fill="#fff" opacity="'+o.toFixed(2)+'"'+(R()<.32?' class="tw" style="animation-delay:-'+(R()*3.4).toFixed(2)+'s"':"")+'/>'}}
- /* sole: all'orizzonte quando sorge o tramonta, altrimenti nel punto più alto della giornata */
- const sun=(x,y,r)=>'<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(r*4.2).toFixed(1)+'" fill="url(#'+id+'g)"/><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r+'" fill="#fff6dc"/>';let sn="";
- const SX=[];for(let j=1;j<N;j++){const a=SM[j-1],b=SM[j],z=-.83;if((a.el-z)*(b.el-z)<0){const f=(z-a.el)/(b.el-a.el),x=a.x+(b.x-a.x)*f;sn+=sun(x,yg-2,4.4);SX.push({x,t:a.t+(b.t-a.t)*f,up:b.el>a.el})}}
- if(!sn){let mx=null;SM.forEach(s=>{if(s.el>5&&(!mx||s.el>mx.el))mx=s});if(mx)sn=sun(Math.min(W-18,Math.max(18,mx.x)),yg-14-Math.min(1,mx.el/50)*(Hm-26),5)}
+ const N=Math.max(64,Math.min(150,Math.round(W/2.6))),SM=[];for(let j=0;j<N;j++){const x=j/(N-1)*W,t=T(x);SM.push({x,t,el:elAt(t)})}
+ const near=x=>SM[Math.max(0,Math.min(N-1,Math.round(x/W*(N-1))))],dark=el=>Math.min(1,Math.max(0,(1.5-el)/9)),warm=el=>Math.max(0,1-Math.abs(el+.8)/4.2);
+ const NC=dk?"rgb(2,7,18)":"rgb(26,56,124)",WC=dk?"rgb(236,150,84)":"rgb(242,160,84)",nMax=dk?.5:.12,wMax=dk?.28:.36;
+ const stops=op=>SM.map((s,j)=>'<stop offset="'+(j/(N-1)).toFixed(4)+'" stop-opacity="'+op(s).toFixed(3)+'"/>').join("");
+ const id="hp"+(Math.random()*1e6|0),lg=(n,c,op)=>'<linearGradient id="'+id+n+'" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="'+W+'" y2="0" style="stop-color:'+c+'">'+stops(op)+'</linearGradient>';
+ const vg=(n,a)=>'<linearGradient id="'+id+n+'" x1="0" y1="0" x2="0" y2="1">'+a.map(s=>'<stop offset="'+s[0]+'" stop-color="#fff" stop-opacity="'+s[1]+'"/>').join("")+'</linearGradient><mask id="'+id+n+'m" maskUnits="userSpaceOnUse" x="0" y="0" width="'+W+'" height="'+Hs+'"><rect width="'+W+'" height="'+yg+'" fill="url(#'+id+n+')"/></mask>';
+ let svg='<svg width="'+W+'" height="'+Hs+'" viewBox="0 0 '+W+" "+Hs+'" aria-hidden="true"><defs>'
+  +lg("n",NC,s=>dark(s.el)*nMax).replace(/<stop /g,'<stop stop-color="'+NC+'" ')+lg("w",WC,s=>warm(s.el)*wMax).replace(/<stop /g,'<stop stop-color="'+WC+'" ')
+  +vg("a",[[0,1],[1,.5]])+vg("b",[[0,0],[.58,.03],[.86,.32],[1,1]])
+  +'<linearGradient id="'+id+'f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="hpfs" stop-opacity="'+(dk?.22:.15)+'"/><stop offset="1" class="hpfs" stop-opacity="0"/></linearGradient>'
+  +'<radialGradient id="'+id+'g"><stop offset="0" stop-color="#ffd98c" stop-opacity=".75"/><stop offset=".3" stop-color="#f6b65a" stop-opacity=".3"/><stop offset="1" stop-color="#f3a847" stop-opacity="0"/></radialGradient>'
+  +'<radialGradient id="'+id+'o"><stop offset="0" stop-color="#e9f0ff" stop-opacity=".45"/><stop offset="1" stop-color="#e9f0ff" stop-opacity="0"/></radialGradient>'
+  +'</defs><g class="hpsky"><rect width="'+W+'" height="'+yg+'" fill="url(#'+id+'n)" mask="url(#'+id+'am)"/><rect width="'+W+'" height="'+yg+'" fill="url(#'+id+'w)" mask="url(#'+id+'bm)"/>';
+ /* stelle discrete dove è notte fonda */
+ const R=hpRnd(Math.floor(S0/6e4)|0);let sky="";for(let j=1;j<N;j++){const a=SM[j-1],b=SM[j],dn=dark((a.el+b.el)/2);if(dn<.8)continue;const n=(b.x-a.x)*(Hm/1500)*(dk?1.6:1);
+  for(let s=0;s<Math.ceil(n);s++){if(s>=Math.floor(n)&&R()>n-Math.floor(n))break;const x=a.x+R()*(b.x-a.x),y=4+R()*(yg-40),r=dk?.4+R()*.8:.5+R()*.55,o=(dk?.3+R()*.7:.22+R()*.3)*(dn-.8)/.2;
+   sky+='<circle class="hpsr'+(R()<.3?' tw" style="animation-delay:-'+(R()*3.4).toFixed(2)+'s':'')+'" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r.toFixed(2)+'" opacity="'+o.toFixed(2)+'"/>'}}
+ /* sole all'orizzonte quando sorge o tramonta; nei giorni senza voli, il suo arco nel cielo */
+ const sun=(x,y,r)=>'<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(r*4).toFixed(1)+'" fill="url(#'+id+'g)"/><circle class="hpsn" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r+'"/>';let sn="";
+ for(let j=1;j<N;j++){const a=SM[j-1],b=SM[j],z=-.83;if((a.el-z)*(b.el-z)<0)sn+=sun(a.x+(b.x-a.x)*(z-a.el)/(b.el-a.el),yg-1,4)}
+ if(!isF){const mx=Math.max(...SM.map(s=>s.el));if(mx>0){const yy=el=>yg-Math.max(0,el)/Math.max(8,mx)*Hm*.82,pts=SM.filter(s=>s.el>-.83);
+   const inD=now>S0&&now<S1,s0=inD&&elAt(now)>0?{x:X(now),el:elAt(now)}:inD?null:SM.reduce((a,b)=>b.el>a.el?b:a);
+   sky+='<g class="hpsg">'+(pts.length>1?'<path class="hpsa" d="M'+pts.map(s=>s.x.toFixed(1)+","+yy(s.el).toFixed(1)).join("L")+'"/>':"")+(s0?sun(s0.x,yy(s0.el),5):"")+'</g>'}}
+ else if(!sn){let mx=null;SM.forEach(s=>{if(s.el>5&&(!mx||s.el>mx.el))mx=s});if(mx)sn=sun(Math.min(W-18,Math.max(18,mx.x)),yg-14-Math.min(1,mx.el/50)*(Hm-26),4.4)}
  sky+=sn;
- /* luna: dove è notte e la luna è alta, con la fase giusta */
+ /* luna con la fase giusta, dove è notte e la luna è alta */
  if(SM.some(s=>s.el<-6)){let best=null;for(let j=0;j<12;j++){const x=(j+.5)/12*W,s=near(x);if(s.el>-6)continue;const g=geo(s.t),m=hpMoon(g.p[1],g.p[2],s.t);if(m.alt>3&&(!best||m.alt>best.m.alt))best={x,m}}
-  if(best&&best.m.k>.04){const r=5.4,x=Math.min(W-16,Math.max(16,best.x)),y=yg-16-Math.min(1,best.m.alt/60)*(Hm-30),k=best.m.k,rx=(r*Math.abs(1-2*k)).toFixed(2),w=best.m.wax;
-   sky+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(r*3.6).toFixed(1)+'" fill="url(#'+id+'o)"/><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r+'" fill="#fff" opacity=".1"/>'
-    +'<path d="M'+x.toFixed(1)+','+(y-r).toFixed(1)+'A'+r+','+r+' 0 0 '+(w?1:0)+' '+x.toFixed(1)+','+(y+r).toFixed(1)+'A'+rx+','+r+' 0 0 '+(w?(k<.5?0:1):(k<.5?1:0))+' '+x.toFixed(1)+','+(y-r).toFixed(1)+'Z" fill="#f4f1e6"/>'}}
- /* nuvole basse di giorno, che si spostano piano */
- const RC=hpRnd((Math.floor(S0/36e5)|0)+17),nc=Math.max(3,Math.round(W/80));for(let i=0;i<nc;i++){const x=(i+.15+RC()*.7)/nc*W,s=near(x),day=Math.min(1,Math.max(0,(s.el+1)/9));if(day<.08){RC();RC();continue}
-  const y=yg-(.1+RC()*.26)*Hm,r=7+RC()*7,a=(dk?.32:.62)*day*(.65+RC()*.35),P=[[0,0,1],[-.9,.22,.72],[.95,.18,.78],[-.25,-.42,.7],[.45,-.3,.62]];
-  sky+='<g class="hpcd" opacity="'+a.toFixed(2)+'" style="animation-duration:'+(22+i*5)+'s"><g transform="translate(0 '+(y*.4).toFixed(1)+') scale(1 .6)">'+P.map(p=>'<circle cx="'+(x+p[0]*r).toFixed(1)+'" cy="'+(y+p[1]*r).toFixed(1)+'" r="'+(p[2]*r).toFixed(1)+'" fill="url(#'+id+'c)"/>').join("")+'</g></g>'}
- svg+=sky+'</g>';
- /* terreno: fascia scura sotto l'orizzonte; la riga del servizio da C/I a C/O */
- svg+='<rect y="'+yg+'" width="'+W+'" height="'+(Hs-yg)+'" fill="url(#'+id+'h)"/><rect y="'+yg+'" width="'+W+'" height="'+(Hs-yg)+'" fill="#030b1d" opacity="'+(dk?.5:.36)+'"/>'
-  +'<line x1="0" y1="'+yg+'" x2="'+W+'" y2="'+yg+'" stroke="url(#'+id+'k)" stroke-width="1" opacity=".4"/>';
- if(u)svg+='<line x1="'+X(u.start).toFixed(1)+'" y1="'+yg+'" x2="'+X(u.end).toFixed(1)+'" y2="'+yg+'" stroke="url(#'+id+'k)" stroke-width="2" stroke-linecap="round" opacity=".85"/>';
- const G={V,W,Hs,yg,Hm,S0,S1,X,T,F,id,dk,hu:[],now,isF};
+  if(best&&best.m.k>.04){const r=5,x=Math.min(W-16,Math.max(16,best.x)),y=Math.max(14,yg-18-Math.min(1,best.m.alt/60)*(Hm-30)),k=best.m.k,rx=(r*Math.abs(1-2*k)).toFixed(2),w=best.m.wax;
+   sky+=(dk?'<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(r*3.4).toFixed(1)+'" fill="url(#'+id+'o)"/>':"")+'<circle class="hpmb" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r+'"/>'
+    +'<path class="hpmn" d="M'+x.toFixed(1)+','+(y-r).toFixed(1)+'A'+r+','+r+' 0 0 '+(w?1:0)+' '+x.toFixed(1)+','+(y+r).toFixed(1)+'A'+rx+','+r+' 0 0 '+(w?(k<.5?0:1):(k<.5?1:0))+' '+x.toFixed(1)+','+(y-r).toFixed(1)+'Z"/>'}}
+ svg+=sky+'</g><line class="hpgd" x1="0" y1="'+yg+'" x2="'+W+'" y2="'+yg+'"/>';
+ if(u)svg+='<line class="hpdu" x1="'+Math.max(0,X(u.start)).toFixed(1)+'" y1="'+yg+'" x2="'+Math.min(W,X(u.end)).toFixed(1)+'" y2="'+yg+'"/>';
+ const G={V,W,Hs,yg,Hm,S0,S1,X,T,F,id,dk,hu:[],now,isF,elAt};
  let fills="",base_="",glow="",live="",dots="",chips="",lab="",city="";
- const ST=[];if(F.length){ST.push({ap:F[0].from,x:X(F[0].t0),t:F[0].t0,tt:[hpTm(F[0].t0,F[0].from)]});
-  for(let i=0;i<F.length-1;i++){const a=F[i],b=F[i+1],xa=X(a.t1),xb=X(b.t0);ST.push({ap:a.to==b.from?b.from:a.to+"/"+b.from,x:(xa+xb)/2,xa,xb,t:a.t1,gap:(b.t0-a.t1)/6e4,mid:1,tt:[hpTm(a.t1,a.to)+"–"+hpTm(b.t0,b.from),hpTm(b.t0,b.from)]})}
-  const l=F[F.length-1];ST.push({ap:l.to,x:X(l.t1),t:l.t1,tt:[hpTm(l.t1,l.to)],off:hpOff(l.t1,l.to)})}
- /* profili delle tratte: riempimento, traccia tenue (resto del volo), alone e traccia viva */
+ const ST=[],bp=V.bp;if(F.length){ST.push({ap:F[0].from,x:X(F[0].t0),t:F[0].t0,tt:bp?[]:[hpTm(F[0].t0,F[0].from)]});
+  for(let i=0;i<F.length-1;i++){const a=F[i],b=F[i+1],xa=X(a.t1),xb=X(b.t0),dp=hpTm(b.t0,b.from);ST.push({ap:a.to==b.from?b.from:a.to+"/"+b.from,x:(xa+xb)/2,xa,xb,t:a.t1,gap:(b.t0-a.t1)/6e4,mid:1,tt:bp&&!i?[dp]:[hpTm(a.t1,a.to)+"–"+dp,dp]})}
+  const l=F[F.length-1],one=bp&&F.length==1;ST.push({ap:l.to,x:X(l.t1),t:l.t1,tt:one?[]:[hpTm(l.t1,l.to)],off:one?"":hpOff(l.t1,l.to)})}
+ /* profili: riempimento leggero, tratto da fare (tenue), alone e tratto già percorso */
  F.forEach(f=>{const x0=X(f.t0),x1=X(f.t1),n=Math.max(36,Math.round((x1-x0)/2)),P=[],L=[0];
   for(let j=0;j<=n;j++){const q=j/n;P.push([x0+(x1-x0)*q,yg-hpShape(f,q)*f.hc*Hm])}
   for(let j=1;j<P.length;j++)L.push(L[j-1]+Math.hypot(P[j][0]-P[j-1][0],P[j][1]-P[j-1][1]));
   const d="M"+P.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join("L"),len=L[L.length-1],da=f.dh?"3 4":len.toFixed(1)+" "+(len+12).toFixed(1);G.hu.push({f,x0,x1,P,L,len,n});
-  fills+='<path class="hpfl" d="'+d+"L"+x1.toFixed(1)+","+yg+"L"+x0.toFixed(1)+","+yg+'Z" fill="url(#'+id+'f)" mask="url(#'+id+'q)"/>';
-  base_+='<path d="'+d+'" fill="none" stroke="url(#'+id+'k)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".4" stroke-dasharray="'+(f.dh?"3 4":"none")+'"/>';
-  glow+='<path class="hpgl" d="'+d+'" fill="none" stroke="url(#'+id+'k)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity="'+(f.dh?0:dk?.16:.13)+'" stroke-dasharray="'+da+'"/>';
-  live+='<path class="hplv" d="'+d+'" fill="none" stroke="url(#'+id+'k)" stroke-width="'+(f.dh?1.6:2.4)+'" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="'+da+'"/>';
+  fills+='<path class="hpfl" d="'+d+"L"+x1.toFixed(1)+","+yg+"L"+x0.toFixed(1)+","+yg+'Z" fill="url(#'+id+'f)"/>';
+  base_+='<path class="hpbs" d="'+d+'"'+(f.dh?' stroke-dasharray="3 4"':' stroke-dasharray="1 4"')+'/>';
+  glow+='<path class="hpgl" d="'+d+'" stroke-dasharray="'+da+'"'+(f.dh?' style="display:none"':"")+'/>';
+  live+='<path class="hplv'+(f.dh?' dh':'')+'" d="'+d+'" stroke-dasharray="'+da+'"/>';
   if(f.dh){const m=P[Math.round(n/2)];chips+='<em class="hpta" style="left:'+m[0].toFixed(1)+'px;top:'+(m[1]-5).toFixed(1)+'px">DH</em>'}});
- /* luci delle città negli aeroporti, quando è buio */
- ST.forEach((s,i)=>{if(elAt(s.t)>-4)return;const r=hpRnd((i+1)*7919+Math.floor(S0/6e4));for(let j=0;j<11;j++){const x=s.x+(r()-.5)*34,y=yg+3+r()*(Hs-yg-5);city+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(.5+r()*.65).toFixed(2)+'" fill="#ffd590" opacity="'+(.55+r()*.45).toFixed(2)+'"'+(r()<.3?' class="tw" style="animation-delay:-'+(r()*3).toFixed(2)+'s"':"")+'/>'}});
+ /* nel tema scuro, le luci delle città negli aeroporti quando è buio */
+ if(dk)ST.forEach((s,i)=>{if(elAt(s.t)>-4)return;const r=hpRnd((i+1)*7919+Math.floor(S0/6e4));for(let j=0;j<9;j++){const x=s.x+(r()-.5)*30,y=yg+1.5+r()*(Hs-yg-2.5);city+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(.45+r()*.55).toFixed(2)+'" fill="#ffd590" opacity="'+(.5+r()*.45).toFixed(2)+'"/>'}});
  /* tempi a terra fra una tratta e l'altra */
- ST.forEach(s=>{if(!s.mid)return;if(s.xb-s.xa>=6)live+='<line class="hpgr" data-t="'+s.t+'" x1="'+s.xa.toFixed(1)+'" y1="'+(yg-.5)+'" x2="'+s.xb.toFixed(1)+'" y2="'+(yg-.5)+'" stroke="url(#'+id+'k)" stroke-width="3" stroke-linecap="round" opacity=".6"/>';
+ ST.forEach(s=>{if(!s.mid)return;if(s.xb-s.xa>=6)live+='<line class="hpgr" data-t="'+s.t+'" x1="'+s.xa.toFixed(1)+'" y1="'+(yg-.5)+'" x2="'+s.xb.toFixed(1)+'" y2="'+(yg-.5)+'"/>';
   if(s.xb-s.xa>=24)chips+='<em class="hpta hpgt" data-t="'+s.t+'" style="left:'+((s.xa+s.xb)/2).toFixed(1)+'px;top:'+(yg-7)+'px">'+(s.gap<60?Math.round(s.gap)+"'":Math.floor(s.gap/60)+"h"+(s.gap%60>=1?p2(Math.round(s.gap%60)):""))+'</em>'});
- ST.forEach(s=>{const c=hpRgb(stC(near(s.x).m));dots+='<g class="hpdt" data-t="'+s.t+'"><circle cx="'+s.x.toFixed(1)+'" cy="'+yg+'" r="6" fill="'+c+'" opacity=".2"/><circle cx="'+s.x.toFixed(1)+'" cy="'+yg+'" r="3.1" fill="'+(dk?"#0e1626":"#fff")+'" stroke="'+c+'" stroke-width="1.7"/></g>'});
+ ST.forEach(s=>{dots+='<g class="hpdt" data-t="'+s.t+'"><circle class="o" cx="'+s.x.toFixed(1)+'" cy="'+yg+'" r="6"/><circle class="i" cx="'+s.x.toFixed(1)+'" cy="'+yg+'" r="3.1"/></g>'});
  /* servizio senza volo: una barra sull'orizzonte con l'icona (standby, riserva, simulatore, a terra) */
- if(u&&!isF){const col={sby:"var(--org)",rsv:"var(--yel)",sim:"var(--ind)",gd:"var(--pur)",trn:"var(--ind)",med:"var(--red)"}[u.kind]||"var(--ac)",x0=X(u.start),x1=X(u.end),h=Math.round(Math.min(26,Math.max(18,Hm*.2))),y=yg-h-6,cx0=u.kind=="sim"&&u.ss!=null?X(u.ss):x0,cx1=u.kind=="sim"&&u.se!=null?X(u.se):x1;
-  live+='<g class="hpwn"><rect x="'+x0.toFixed(1)+'" y="'+y+'" width="'+(x1-x0).toFixed(1)+'" height="'+h+'" rx="'+h/2+'" fill="'+col+'" opacity=".38"/><rect x="'+cx0.toFixed(1)+'" y="'+y+'" width="'+(cx1-cx0).toFixed(1)+'" height="'+h+'" rx="'+h/2+'" fill="'+col+'"/>'
+ if(u&&!isF){const col={sby:"var(--org)",rsv:"var(--yel)",sim:"var(--ind)",gd:"var(--pur)",trn:"var(--ind)",med:"var(--red)"}[u.kind]||"var(--ac)",x0=Math.max(2,X(u.start)),x1=Math.min(W-2,X(u.end)),h=Math.round(Math.min(26,Math.max(18,Hm*.2))),y=yg-h-7,cx0=u.kind=="sim"&&u.ss!=null?Math.max(x0,X(u.ss)):x0,cx1=u.kind=="sim"&&u.se!=null?Math.min(x1,X(u.se)):x1;
+  live+='<g class="hpwn"><rect x="'+x0.toFixed(1)+'" y="'+y+'" width="'+(x1-x0).toFixed(1)+'" height="'+h+'" rx="'+h/2+'" style="fill:'+col+'" opacity=".2"/><rect x="'+cx0.toFixed(1)+'" y="'+y+'" width="'+(cx1-cx0).toFixed(1)+'" height="'+h+'" rx="'+h/2+'" style="fill:'+col+'"/>'
    +'<svg x="'+(cx0+h*.3).toFixed(1)+'" y="'+(y+h*.18).toFixed(1)+'" width="'+(h*.64).toFixed(1)+'" height="'+(h*.64).toFixed(1)+'" viewBox="0 0 24 24" fill="#fff">'+(HP_IC[u.kind]||HP_IC.gd)+'</svg>'
    +(cx1-cx0>h*3.2?'<text class="hpwt" x="'+((cx0+cx1)/2+h*.2).toFixed(1)+'" y="'+(y+h/2+3.6).toFixed(1)+'" text-anchor="middle">'+esc(u.kind=="sim"?(u.c||"SIM"):(u.c||""))+'</text>':"")+'</g>';
-  ST.push({ap:"",x:x0,t:u.start,tt:[hpTm(u.start,u.ap)]},{ap:u.ap||"",x:(x0+x1)/2,t:(u.start+u.end)/2,tt:[u.kind=="sim"&&u.ss!=null?hpTm(u.ss,u.ap)+"–"+hpTm(u.se,u.ap):hpDur(u.end-u.start)]},{ap:"",x:x1,t:u.end,tt:[hpTm(u.end,u.ap)]})}
- /* giorno senza servizi: alba e tramonto nella base */
- if(!u)SX.forEach(c=>ST.push({ap:c.up?tt("Sunrise","Alba"):tt("Sunset","Tramonto"),x:c.x,t:c.t,tt:[hpTm(c.t,base)]}));
+  }
+ /* giornata senza servizi: le ore del giorno sotto l'orizzonte */
+ if(!isF)for(let h=0;h<=24;h+=6){const x=X(S0+h*36e5);ST.push({ap:"",x:Math.min(W-12,Math.max(12,x)),t:S0+h*36e5,tt:[p2(h%24)],hr:1})}
  /* adesso: una linea sottile, se cade nella finestra */
- let nowl="";if(now>S0&&now<S1){const x=X(now),c=hpRgb(stC(near(x).m));nowl='<g class="hpnw"><line x1="'+x.toFixed(1)+'" y1="4" x2="'+x.toFixed(1)+'" y2="'+yg+'" stroke="'+c+'" stroke-width="1" stroke-dasharray="2 3" opacity=".55"/><circle cx="'+x.toFixed(1)+'" cy="'+yg+'" r="2.4" fill="'+c+'"/></g>'}
+ let nowl="";if(now>S0&&now<S1){const x=X(now);nowl='<g class="hpnw"><line x1="'+x.toFixed(1)+'" y1="6" x2="'+x.toFixed(1)+'" y2="'+yg+'"/><circle cx="'+x.toFixed(1)+'" cy="'+yg+'" r="2.4"/></g>'}
  svg+=city+'<g class="hpfls">'+fills+'</g><g class="hpbase">'+base_+'</g>'+nowl+'<g class="hpglw">'+glow+'</g><g class="hplive">'+live+'</g>'+dots
   +(isF?'<g class="hpp"><g class="hpb">'+HP_PL+'<circle class="hpbk" cx="21" cy="4.9" r="1.2" fill="#ff4a4a"/><circle class="hpbk hpst" cx="2.3" cy=".9" r="1.05" fill="#fff"/></g></g>':"")+'</svg>';
- /* etichette sotto: codice e ora locale (con il fuso se diverso dal telefono); se non c'è posto, le soste mostrano solo la partenza */
- const ew=(s,i)=>Math.max(s.ap.length*8.4,((s.tt[i]||"").length+(s.off?s.off.length+1:0))*6.1)+6,fit=LB=>LB.every((b,i)=>!i||b.x-b.w/2>=LB[i-1].x+LB[i-1].w/2+3);
+ /* etichette sotto: codice e, se non sono già nella carta d'imbarco, gli orari (con il fuso se diverso dal telefono) */
+ const ew=(s,i)=>Math.max(s.ap.length*7.8,((s.tt[i]||"").length+(s.off?s.off.length+1:0))*5.8)+6,fit=LB=>LB.every((b,i)=>!i||b.x-b.w/2>=LB[i-1].x+LB[i-1].w/2+3);
  let LB=ST.map(s=>({s,x:s.x,i:0,w:ew(s,0)}));if(!fit(LB))LB=ST.map(s=>({s,x:s.x,i:s.tt[1]?1:0,w:ew(s,s.tt[1]?1:0)}));
  for(let it=0;it<40;it++){let mv=0;for(let i=1;i<LB.length;i++){const a=LB[i-1],b=LB[i],o=a.x+a.w/2+3-(b.x-b.w/2);if(o>.1){a.x-=o/2;b.x+=o/2;mv=1}}LB.forEach(l=>{l.x=Math.min(W-l.w/2-8,Math.max(l.w/2+8,l.x))});if(!mv)break}
- LB.forEach(l=>{lab+='<span class="hpdl" data-t="'+l.s.t+'" style="left:'+l.x.toFixed(1)+'px">'+(l.s.ap?'<b>'+esc(l.s.ap)+'</b>':'')+'<small>'+esc(l.s.tt[l.i]||"")+(l.s.off?'<i>'+esc(l.s.off)+'</i>':"")+'</small></span>'});
- /* sul cielo: ore di volo e di notte a sinistra (o "prossimo servizio"), lo stato in volo a destra */
- let hud="";const ic={pl:'<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M21 15.5v-2l-8-5V3.6a1.5 1.5 0 0 0-3 0v4.9l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5z"/></svg>',mn:'<svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path fill="currentColor" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>'};
- if(V.mode=="rest"&&u)hud+='<span class="hpch hpcl">'+esc(tt("Next duty","Prossimo servizio")+" · "+hpD0(u.k).toLocaleDateString(LOC(),{weekday:"short",day:"numeric"}).replace(/\./g,""))+'</span>';
- else if(isF){const ft=F.filter(f=>!f.dh).reduce((a,f)=>a+(f.t1-f.t0)/6e4,0),nt=F.filter(f=>!f.dh&&f.A&&f.B).reduce((a,f)=>a+lbNight(f.A,f.B,f.t0,f.t1),0);
-  hud+='<span class="hpch hpcl" title="'+esc(tt("Block time","Tempo di volo")+(nt>=5?" · "+tt("night","notte"):""))+'">'+ic.pl+hpHM(ft)+(nt>=5?'<u></u>'+ic.mn+hpHM(nt):"")+'</span>'}
- else if(!u)hud+='<span class="hpch hpcl">'+esc(V.st=="none"?tt("Import the duty plan to see your days here","Importa il duty plan per vedere qui le giornate"):tt("No duty in the roster","Nessun servizio nel roster"))+'</span>';
- hud+='<span class="hpch hpcr" hidden></span>';
- G.svg=svg;G.html=hud+chips;G.lab=lab;G.elAt=elAt;
+ LB.forEach(l=>{lab+='<span class="hpdl'+(l.s.hr?" hr":"")+'" data-t="'+l.s.t+'" style="left:'+l.x.toFixed(1)+'px">'+(l.s.ap?'<b>'+esc(l.s.ap)+'</b>':'')+(l.s.tt[l.i]?'<small>'+esc(l.s.tt[l.i])+(l.s.off?'<i>'+esc(l.s.off)+'</i>':"")+'</small>':"")+'</span>'});
+ G.svg=svg;G.html=chips;G.lab=lab;G.labH=ST.some(s=>s.tt.length&&!s.hr)||ST.some(s=>s.hr)?34:22;
  return G}
 /* posa: tratte disegnate fino al tempo L, aereo al tempo P */
 function hpPose(G,L,P){const host=document.getElementById("hProf");if(!host||!G.isF)return;const lv=host.querySelectorAll(".hplv"),gl=host.querySelectorAll(".hpgl"),fl=host.querySelectorAll(".hpfl");
  G.hu.forEach((h,i)=>{let o=h.len;if(L>=h.f.t1)o=0;else if(L>h.f.t0){const q=(L-h.f.t0)/(h.f.t1-h.f.t0)*h.n,j=Math.min(h.n-1,Math.floor(q)),r=q-j;o=h.len-(h.L[j]+(h.L[j+1]-h.L[j])*r)}
   if(!h.f.dh){if(lv[i])lv[i].style.strokeDashoffset=o.toFixed(1);if(gl[i])gl[i].style.strokeDashoffset=o.toFixed(1)}else if(lv[i])lv[i].style.opacity=L>h.f.t0?1:0;
-  if(fl[i])fl[i].style.opacity=L>=h.f.t1?1:L>h.f.t0?.3:0});
+  if(fl[i])fl[i].style.opacity=L>h.f.t0?1:0});
+ const fg=host.querySelector(".hpfls");if(fg)fg.style.clipPath="inset(0 "+Math.max(0,G.W-G.X(L)).toFixed(1)+"px 0 0)";
  host.querySelectorAll(".hpdt,.hpdl,.hpgt,.hpgr").forEach(e=>{const on=L>=+e.dataset.t-6e4;if(e.classList.contains("hpon")!=on)e.classList.toggle("hpon",on)});
  const pl=host.querySelector(".hpp");if(!pl)return;const F=G.F,ix=F.findIndex(f=>P>f.t0&&P<f.t1);let x,y,a=0,lift=0;
  if(ix>=0){const f=F[ix],h=G.hu[ix],q=(P-f.t0)/(f.t1-f.t0),dq=.002,ya=G.yg-hpShape(f,Math.max(0,q-dq))*f.hc*G.Hm,yb=G.yg-hpShape(f,Math.min(1,q+dq))*f.hc*G.Hm;
   x=h.x0+(h.x1-h.x0)*q;y=G.yg-hpShape(f,q)*f.hc*G.Hm;a=Math.max(-24,Math.min(24,Math.atan2(yb-ya,(h.x1-h.x0)*2*dq)*180/Math.PI));lift=Math.min(1,(G.yg-y)/9)}
  else{x=Math.min(G.W-20,Math.max(20,G.X(P)));y=G.yg}
- const s=G.W<340?.78:.86,oy=-12.7+5.5*lift;pl.classList.toggle("nt",G.elAt(P)<-5);
+ const s=G.W<340?.76:.84,oy=-12.7+5.5*lift;pl.classList.toggle("nt",G.elAt(P)<-5);
  pl.setAttribute("transform","translate("+x.toFixed(2)+" "+y.toFixed(2)+") rotate("+a.toFixed(2)+") scale("+s+") translate(-21 "+oy.toFixed(2)+")")}
 /* stato finale: dove sta l'aereo adesso e quanto è già volato */
-function hpRest(G){const now=Date.now(),u=G.V.u;if(G.isF){const F=G.F,b=document.querySelector("#hProf .hpbase");
+function hpRest(G){if(!G.isF)return;const now=Date.now(),u=G.V.u,F=G.F,b=document.querySelector("#hProf .hpbase");
  if(G.V.mode=="duty"&&now>=u.start&&now<u.end){hpPose(G,now,now);if(b)b.style.opacity=1}
  else if(G.V.mode=="duty"&&now>=u.end)hpPose(G,G.S1,F[F.length-1].t1);
  else hpPose(G,G.S1,F[0].t0)}
- hpChip(G)}
-function hpChip(G){const c=document.querySelector("#hProf .hpcr");if(!c)return;const now=Date.now(),F=G.F||[],u=G.V.u;let t="";
- if(G.V.mode=="duty"&&G.isF&&now>=u.start&&now<u.end){const f=F.find(f=>now>=f.t0&&now<f.t1);if(f)t=tt("In flight · ","In volo · ")+hpDur(f.t1-now)+tt(" to "," a ")+f.to;else{const n=F.find(f=>f.t0>now);t=n?tt("Next departure ","Prossimo decollo ")+hpTm(n.t0,n.from):tt("Landed","Atterrato")}}
- c.hidden=!t;c.textContent=t}
 /* animazione d'apertura: l'aereo percorre la giornata e disegna le tratte (i tempi a terra scorrono più veloci) */
 function hpIntro(G){cancelAnimationFrame(hpRaf);hpRaf=0;clearTimeout(hpTm1);clearTimeout(hpTm2);const host=document.getElementById("hProf"),now=Date.now(),u=G.V.u,card=host.querySelector(".hpc"),done=()=>{hpRaf=0;if(card)card.classList.remove("hpin")};
  const sky=host.querySelector(".hpsky");if(sky){sky.style.opacity=0;requestAnimationFrame(()=>{sky.style.transition="opacity .6s";sky.style.opacity=1})}
- if(!G.isF){const w=host.querySelector(".hpwn");if(w){w.style.transformOrigin=G.X(u?u.start:G.S0)+"px 0";w.style.transform="scaleX(0)";requestAnimationFrame(()=>requestAnimationFrame(()=>{w.style.transition="transform .9s cubic-bezier(.2,.8,.2,1)";w.style.transform="scaleX(1)"}))}hpChip(G);return}
+ if(!G.isF){const w=host.querySelector(".hpwn");if(w){w.style.transformOrigin=G.X(u?u.start:G.S0)+"px 0";w.style.transform="scaleX(0)";requestAnimationFrame(()=>requestAnimationFrame(()=>{w.style.transition="transform .9s cubic-bezier(.2,.8,.2,1)";w.style.transform="scaleX(1)"}))}
+  const sg=host.querySelector(".hpsg");if(sg){sg.style.clipPath="inset(0 100% 0 0)";requestAnimationFrame(()=>requestAnimationFrame(()=>{sg.style.transition="clip-path 1.3s cubic-bezier(.3,.7,.3,1)";sg.style.clipPath="inset(0 0 0 0)"}))}return}
  const F=G.F,b=host.querySelector(".hpbase");if(b)b.style.opacity=0;if(card)card.classList.add("hpin");
  const ongoing=G.V.mode=="duty"&&now>=u.start&&now<u.end,end=ongoing?now:F[F.length-1].t1,a0=F[0].t0;
- if(end<=a0){done();hpRest(G);const pl=host.querySelector(".hpp");if(pl){pl.style.transition="opacity .4s";pl.style.opacity=1}const bb=host.querySelector(".hpbase");if(bb)bb.style.opacity="";host.querySelectorAll(".hpfl").forEach(e=>e.style.opacity=1);return}
+ if(end<=a0){done();hpRest(G);const pl=host.querySelector(".hpp");if(pl){pl.style.transition="opacity .4s";pl.style.opacity=1}if(b)b.style.opacity="";host.querySelectorAll(".hpfl").forEach(e=>e.style.opacity=1);return}
  const seg=[];let v=0,t=a0;F.forEach(f=>{if(t>=end)return;if(f.t0>t){const e=Math.min(f.t0,end);seg.push([t,e,v,v+(e-t)*.2]);v+=(e-t)*.2;t=e}if(t<end){const e=Math.min(f.t1,end);seg.push([t,e,v,v+(e-t)]);v+=e-t;t=e}});
  if(t<end){seg.push([t,end,v,v+(end-t)*.2]);v+=(end-t)*.2}
  const D=Math.min(2300,Math.max(1500,1050+330*F.length)),T0=performance.now()+180,ez=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
@@ -2760,35 +2757,40 @@ function hpIntro(G){cancelAnimationFrame(hpRaf);hpRaf=0;clearTimeout(hpTm1);clea
   hpPose(G,tm,tm);if(p<1){hpRaf=requestAnimationFrame(step);return}
   done();if(ongoing||(G.V.mode=="duty"&&now>=u.end)){hpRest(G);return}
   const pl=host.querySelector(".hpp");if(pl){pl.style.transition="opacity .3s";pl.style.opacity=0;hpTm1=setTimeout(()=>{hpRest(G);hpTm2=setTimeout(()=>{pl.style.transition="opacity .5s";pl.style.opacity=1},40)},320)}else hpRest(G)};
- hpPose(G,a0,a0);hpChip(G);const pl0=host.querySelector(".hpp");if(pl0){pl0.style.transition="opacity .35s";requestAnimationFrame(()=>{pl0.style.opacity=1})}hpRaf=requestAnimationFrame(step)}
+ hpPose(G,a0,a0);const pl0=host.querySelector(".hpp");if(pl0){pl0.style.transition="opacity .35s";requestAnimationFrame(()=>{pl0.style.opacity=1})}hpRaf=requestAnimationFrame(step)}
 /* altezza: riempie lo spazio fra la settimana e la barra in basso, senza far scorrere la pagina se c'è posto */
 function hpHeight(){const wk=document.getElementById("hWeek"),r=wk?wk.getBoundingClientRect():{bottom:420},nav=document.querySelector(".hnav"),nb=nav?nav.getBoundingClientRect():null,nt=nb&&nb.height?nb.top:innerHeight-90;
- return Math.round(Math.max(212,Math.min(340,nt-14-(r.bottom+scrollY+14))))}
+ return Math.round(Math.max(212,Math.min(330,nt-14-(r.bottom+scrollY+14))))}
 function hpRender(force){const host=document.getElementById("hProf");if(!host)return;const tk=hpK(new Date()),wk=[...Array(7)].map((_,i)=>hpAdd(tk,i));
- if(!hpSel||!wk.includes(hpSel))hpSel=tk;
+ if(hpUser!=tk||!hpSel||!wk.includes(hpSel)){hpUser="";hpSel=hpDefault(wk)}
  const W=document.getElementById("hWeek");if(W)W.querySelectorAll("[data-wk]").forEach(b=>{const k=b.dataset.wk;b.classList.toggle("hpsel",k==hpSel&&k!=tk);b.setAttribute("aria-pressed",k==hpSel?"true":"false");
-  b.onclick=()=>{if(k==hpSel)hOpenDay(k);else{hpSel=k;hpRender(true)}}});
+  b.onclick=()=>{if(k==hpSel)hOpenDay(k);else{hpSel=k;hpUser=tk;hpRender(true)}}});
  if(!Object.keys(days).length){host.innerHTML="";hpSig="";return}
  if(typeof PG!="undefined"&&PG!="home")return;
  const V=hpView(hpSel),w=Math.round((W&&W.clientWidth)||host.clientWidth),Hc=hpHeight(),dk=hpDark(),u=V.u;if(!w)return;
- const sig=[hpSel,LANG,dk,w,Hc,V.mode,V.st,u?u.kind+u.start+"-"+u.end+(u.fl||[]).map(f=>f.fn+f.t0).join():""].join("|");
+ const sig=[hpSel,LANG,dk,w,Hc,V.mode,V.st,V.bp,u?u.kind+u.start+"-"+u.end+(u.fl||[]).map(f=>f.fn+f.t0).join():""].join("|");
  if(!force&&sig==hpSig&&host.querySelector(".hpc")){hpV=V;hpLive();return}
  const first=!host.querySelector(".hpc");hpSig=sig;hpV=V;
  let x=host.querySelector(".hpx");if(!x){host.innerHTML='<div class="hpx"><i class="hpn"></i><div class="hpc" role="button" tabindex="0"></div></div>';x=host.querySelector(".hpx");
   const c=x.querySelector(".hpc");c.onclick=()=>{if(hpV)hOpenDay(hpV.open)};c.onkeydown=e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();c.click()}}}
- const hd=hpHead(V),Hs=Math.max(126,Hc-100),G=hpScene(V,w,Hs),c=x.querySelector(".hpc"),anim=(force||first)&&!hRM();hpG=G;
- c.setAttribute("aria-label",hd.aria);cancelAnimationFrame(hpRaf);hpRaf=0;clearTimeout(hpTm1);clearTimeout(hpTm2);
- /* con l'animazione si parte da vuoto: niente dissolvenze all'indietro al primo fotogramma */
+ const inf=hpInfo(V),c=x.querySelector(".hpc"),anim=(force||first)&&!hRM();
+ /* altezza del disegno: tutto meno etichette e riga dei dati */
+ let G=hpScene(V,w,100);const Hs=Math.max(110,Hc-G.labH-62);G=hpScene(V,w,Hs);hpG=G;
+ c.setAttribute("aria-label",hpAria(V,inf));cancelAnimationFrame(hpRaf);hpRaf=0;clearTimeout(hpTm1);clearTimeout(hpTm2);
  let svg=G.svg;if(anim&&G.isF)svg=svg.replace('<g class="hpbase">','<g class="hpbase" style="opacity:0">').replace(/<path class="hpfl" /g,'<path class="hpfl" style="opacity:0" ').replace('<g class="hpp">','<g class="hpp" style="opacity:0">');
  c.classList.toggle("hpin",anim&&G.isF);
- c.innerHTML='<div class="hph"><div class="hpt"><small>'+esc(hd.kick)+'</small><b>'+esc(hd.title)+'</b></div><div class="hpr"'+(hd.val?"":" hidden")+'><small>'+esc(hd.cap)+'</small><b>'+esc(hd.val)+'</b></div></div><div class="hpw" style="height:'+Hs+'px">'+svg+G.html+'</div><div class="hpl">'+G.lab+'</div>';
+ c.innerHTML='<div class="hpw" style="height:'+Hs+'px">'+svg+G.html+'</div><div class="hpl" style="height:'+G.labH+'px">'+G.lab+'</div><div class="nxs hpi">'+hpInfoH(inf)+'</div>';
  hpNotch(first);
  if(anim)hpIntro(G);else{host.querySelectorAll(".hpdt,.hpdl,.hpgt,.hpgr").forEach(e=>e.classList.add("hpon"));hpRest(G)}}
+const hpInfoH=inf=>inf.map(i=>'<div class="nxt"><small>'+esc(i.l)+'</small><b'+(i.ac?' class="ac"':'')+'>'+esc(i.v)+(i.tz?'<i>'+esc(i.tz)+'</i>':'')+'</b></div>').join("");
+function hpAria(V,inf){const d=hpD0(V.k).toLocaleDateString(LOC(),{weekday:"long",day:"numeric",month:"long"}),u=V.u;let s=d+". ";
+ if(u&&u.kind=="fl")s+=u.fl.map(f=>f.from+"–"+f.to).join(", ")+". ";else if(u)s+=tt(...(hpWin[u.kind]||hpWin.gd))+". ";
+ return s+inf.map(i=>i.l+" "+i.v+(i.tz?" ("+i.tz+")":"")).join(", ")+". "+tt("Tap to open in Roster.","Tocca per aprire nel Roster.")}
 function hpNotch(first){const n=document.querySelector("#hProf .hpn"),b=document.querySelector('#hWeek [data-wk="'+hpSel+'"]'),x=document.querySelector("#hProf .hpx");if(!n||!b||!x)return;
  const l=b.getBoundingClientRect(),r=x.getBoundingClientRect();if(first)n.style.transition="none";n.style.left=(l.left+l.width/2-r.left).toFixed(1)+"px";if(first){void n.offsetWidth;n.style.transition=""}}
-/* ogni minuto: testi e posizione dell'aereo, senza ridisegnare */
-function hpLive(){const host=document.getElementById("hProf");if(!host||!hpV||!hpG)return;const hd=hpHead(hpV),q=s=>host.querySelector(s);
- if(q(".hpt small"))q(".hpt small").textContent=hd.kick;if(q(".hpr small"))q(".hpr small").textContent=hd.cap;if(q(".hpr b"))q(".hpr b").textContent=hd.val;const c=q(".hpc");if(c)c.setAttribute("aria-label",hd.aria);
+/* ogni minuto: riga dei dati e posizione dell'aereo, senza ridisegnare */
+function hpLive(){const host=document.getElementById("hProf");if(!host||!hpV||!hpG)return;const inf=hpInfo(hpV),q=s=>host.querySelector(s);
+ const r=q(".hpi");if(r){const h=hpInfoH(inf);if(r.innerHTML!=h)r.innerHTML=h}const c=q(".hpc");if(c)c.setAttribute("aria-label",hpAria(hpV,inf));
  const nw=q(".hpnw");if(nw){const x=hpG.X(Date.now());if(x>0&&x<hpG.W)nw.setAttribute("transform","translate("+(x-hpG.X(hpG.now)).toFixed(1)+" 0)");else nw.style.display="none"}
  if(!hpRaf)hpRest(hpG);hpNotch(false)}
 {const _hR=homeRender;homeRender=function(){const r=_hR.apply(this,arguments);try{hpRender()}catch(e){console.error(e)}return r}}
