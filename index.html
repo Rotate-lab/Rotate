@@ -874,6 +874,32 @@ details[open]>summary .brhint{display:none}
 .rcdet[open]>summary::after{transform:rotate(-135deg);margin-top:5px}
 .rcdet>.grp,.rcdet>.lbsv{margin-top:10px}
 @media (max-width:360px){.rchero .utdial{width:118px}.rchero .utrcx>b{font-size:28px}}
+
+/* ===== Home: il prossimo volo sul globo notturno ===== */
+#hTrip:empty{display:none}
+.hgc{position:relative;height:280px;margin:2px 0 0;border-radius:22px;overflow:hidden;background:#03060f;box-shadow:0 10px 28px rgba(3,6,15,.3);color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent;isolation:isolate}
+.hgc canvas{position:absolute;left:0;top:0;width:100%;display:block}
+.hgg{z-index:0}
+.hgo{z-index:1}
+.hgc::before,.hgc::after{content:"";position:absolute;left:0;right:0;z-index:2;pointer-events:none}
+.hgc::before{top:0;height:88px;background:linear-gradient(180deg,rgba(3,6,15,.8) 0%,rgba(3,6,15,.42) 55%,rgba(3,6,15,0) 100%)}
+.hgc::after{bottom:0;height:78px;background:linear-gradient(0deg,rgba(3,6,15,.85) 0%,rgba(3,6,15,.4) 60%,rgba(3,6,15,0) 100%)}
+.hgh{position:absolute;z-index:3;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:13px 16px 0;pointer-events:none}
+.hgt,.hgl{display:flex;flex-direction:column;min-width:0}
+.hgl{align-items:flex-end;flex:none;text-align:right}
+.hgh small{font:700 10.5px var(--fb);letter-spacing:.14em;color:rgba(255,255,255,.7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hgh b{font:700 22px/1.2 var(--ff);letter-spacing:-.01em;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hgl b{font-weight:600;font-variant-numeric:tabular-nums}
+.hgf{position:absolute;z-index:3;left:0;right:0;bottom:0;padding:0 16px 13px;pointer-events:none}
+.hgs{display:flex;gap:24px}
+.hgs span{display:flex;flex-direction:column;min-width:0}
+.hgs small{font:700 9.5px var(--fb);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55);white-space:nowrap}
+.hgs b{font:600 14px var(--ff);margin-top:2px;white-space:nowrap}
+.hgp{display:flex;align-items:center;gap:10px}
+.hgp b{font:700 12px var(--fb);letter-spacing:.06em}
+.hgp span{flex:1;height:4px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}
+.hgp i{display:block;height:100%;border-radius:99px;background:#fff;box-shadow:0 0 8px rgba(160,200,255,.9)}
+@media (max-width:360px){.hgh small{letter-spacing:.1em}.hgh b{font-size:19px}.hgs{gap:16px}}
 </style>
 </head>
 <body>
@@ -882,7 +908,7 @@ details[open]>summary .brhint{display:none}
 <section id="p-home">
 <div class="htop"><div class="hbrand"><img id="lg2" alt="" width="36" height="36"><b>Rotate</b><span class="hver" id="hVer"></span><button class="hok" id="hok" type="button" hidden aria-label="Online · System status OK"><i></i></button></div><div class="hq"><button class="hqb" type="button" data-go="acc" aria-label="Account" title="Account"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.4-4 4.4-6 8-6s6.6 2 8 6"/></svg></button><button class="hqb" type="button" data-go="set" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><button class="hqb" type="button" data-go="dati" aria-label="Backup" title="Backup"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.5-8.97A6 6 0 0 1 18 8.5a4 4 0 0 1-.5 9.5"/><path d="M12 12v8M9 15l3-3 3 3"/></svg><i id="hqDot" hidden></i></button></div></div>
 <div class="hp" id="hpRow" hidden><div class="netc" id="net"><span class="sem" id="sem"></span><span id="nt"></span></div><button class="netc nb" id="sst" type="button"><span class="sem" id="sem2"></span><span id="sstT">System status</span></button></div>
-<div class="hhi"><h2 id="hHi">Rotate</h2></div> <button class="nx" id="hNext" type="button"></button> <div class="wks" id="hWeek"></div> <nav class="hnav" aria-label="Sections"><button type="button" id="hnRo"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Roster</span></button><button type="button" data-go="cl"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span>CrewLink</span></button><button type="button" data-go="log"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v16H6.5A1.5 1.5 0 0 0 5 20.5z"/><path d="M5 20.5A1.5 1.5 0 0 0 6.5 22H19v-3M9 8h6M9 12h6"/></svg><span>Logbook</span></button><button type="button" data-go="ut"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg><span>Utilities</span></button></nav> <button class="netc" id="gdh" hidden style="border:0;background:none;color:var(--org);font:inherit;margin:6px auto 0"></button>
+<div class="hhi"><h2 id="hHi">Rotate</h2></div> <button class="nx" id="hNext" type="button"></button> <div class="wks" id="hWeek"></div> <div id="hTrip"></div> <nav class="hnav" aria-label="Sections"><button type="button" id="hnRo"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Roster</span></button><button type="button" data-go="cl"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span>CrewLink</span></button><button type="button" data-go="log"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v16H6.5A1.5 1.5 0 0 0 5 20.5z"/><path d="M5 20.5A1.5 1.5 0 0 0 6.5 22H19v-3M9 8h6M9 12h6"/></svg><span>Logbook</span></button><button type="button" data-go="ut"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg><span>Utilities</span></button></nav> <button class="netc" id="gdh" hidden style="border:0;background:none;color:var(--org);font:inherit;margin:6px auto 0"></button>
 </section>
 <section id="p-cl" hidden>
 <div class="clhero"><a class="clht" href="https://crewlink.ita-airways.com/crewlink/clApp?crewlinkService=crewlinkForCrew&amp;crewlinkOperation=loadMainFrameSet" target="_blank" rel="noopener noreferrer"><b>CrewLink<svg class="clx-e" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></b><span>ITA Airways crew portal</span></a><div class="clhq"><a href="https://crewlink.ita-airways.com/crewlink/clApp?crewlinkService=checkIn&amp;crewlinkOperation=default" target="_blank" rel="noopener noreferrer"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg></i><span><b>Check-in</b><small>Sign in for duty</small></span></a><a href="https://crewlink.ita-airways.com/crewlink/clApp?crewlinkService=notification&amp;crewlinkOperation=default" target="_blank" rel="noopener noreferrer"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></i><span><b>Notifications</b><small>Company messages</small></span></a></div></div>
@@ -1012,8 +1038,8 @@ details[open]>summary .brhint{display:none}
 
 <div id="brief" role="dialog" aria-modal="true" aria-label="Flight briefing" hidden></div>
 <script>
-const VER="v1.2.34";
-const BUILD="202611290005";
+const VER="v1.2.36";
+const BUILD="202611290850";
 let THEME="auto";try{THEME=localStorage.getItem("rot_theme")||"auto"}catch(e){}
 function themeApply(){const r=document.documentElement;if(THEME=="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",THEME);try{bgColors();bgDraw(performance.now())}catch(e){}}
 themeApply();
@@ -2476,6 +2502,151 @@ function homeRender(){{const v=$("#hVer");if(v)v.textContent=/^Beta/i.test(VER)?
  const W=$("#hWeek");W.innerHTML=w;W.querySelectorAll("[data-wk]").forEach(b=>b.onclick=()=>hOpenDay(b.dataset.wk));
 
 }
+/* ===== Home: il prossimo volo sul globo notturno di Stats, con l'aereo che percorre la rotta =====
+   stesso motore del globo di Stats (glEarth + earthImg); senza WebGL resta il globo disegnato a punti.
+   Prima del volo l'aereo ripete il viaggio in loop; in volo sta nel punto stimato dagli orari. Tocca la carta per rivedere l'arrivo. */
+const hgCity=ia=>String((CITY[ia]?cityN(ia):(AIR[ia]||[])[0])||ia).replace(/\s+(Fiumicino|Ciampino|Malpensa|Linate|Orio al Serio|Charles de Gaulle|Orly|Heathrow|Gatwick|Stansted|JFK|Newark|Narita|Haneda|Barajas|Dulles|O'Hare|Pearson|Kastrup|Schiphol)$/i,"");
+const hgTm=(ms,tz)=>{try{return new Intl.DateTimeFormat(LOC(),{timeZone:tz,hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date(ms))}catch(e){return""}};
+function hgOff(ms,tz){try{const P=new Intl.DateTimeFormat("en-US",{timeZone:tz,hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}).formatToParts(new Date(ms)),g=t=>+P.find(x=>x.type==t).value;return Math.round((Date.UTC(g("year"),g("month")-1,g("day"),g("hour")%24,g("minute"))-Math.floor(ms/6e4)*6e4)/6e4)}catch(e){return null}}
+/* voli dei roster in UTC, come lbFlights ma con i posizionamenti, dagli ultimi 10 giorni in poi */
+function hgFl(){const out=[],t=new Date(),d0=new Date(t.getFullYear(),t.getMonth(),t.getDate()-10),k0=key(d0.getFullYear(),d0.getMonth(),d0.getDate());
+ for(const k of Object.keys(days).filter(k=>k>=k0).sort()){const D=days[k];if(!D||!D.ev)continue;const[y,m,d]=k.split("-").map(Number);let pt1=0;
+  D.ev.forEach(e=>{if(e.t!="fl"||!e.dep||!e.arr)return;const A=AIR[e.from],B=AIR[e.to];if(!A||!B)return;const[dh,dm]=e.dep.split(":").map(Number),[ah,am]=e.arr.split(":").map(Number);
+   let t0=lbUtc(A[3],y,m,d,dh,dm),t1=lbUtc(B[3],y,m,d+(e.plus?1:0),ah,am);if(t1<=t0)t1+=864e5;if(pt1&&t0<pt1){t0+=864e5;t1+=864e5}pt1=t1;
+   out.push({k:k+"|"+e.fn+"|"+e.from,fn:e.fn,from:e.from,to:e.to,t0,t1,blk:Math.round((t1-t0)/6e4),ds:k,dh:!!e.dh})})}
+ return out.sort((a,b)=>a.t0-b.t0)}
+/* il viaggio da mostrare: le tratte del giorno del prossimo volo (o di quello in corso) */
+function hgTrip(){const now=Date.now(),base=loadMetaRO().base||"FCO",fl=hgFl(),i=fl.findIndex(f=>f.t1>now);if(i<0)return null;
+ const f=fl[i],day=fl.filter(x=>x.ds==f.ds),ix=day.indexOf(f),prev=fl[i-1],air=now>=f.t0;
+ const legs=day.map(x=>{const A=AIR[x.from],B=AIR[x.to],p1=lbRad(A[1]),q1=lbRad(B[1]),d=2*Math.asin(Math.min(1,Math.sqrt(Math.sin((q1-p1)/2)**2+Math.cos(p1)*Math.cos(q1)*Math.sin(lbRad(B[2]-A[2])/2)**2))),
+  n=Math.max(24,Math.round(d*90)),P=[];
+  for(let j=0;j<=n;j++){const q=lbGc(A,B,j/n),la=lbRad(q[0]),lo=lbRad(q[1]);P.push([Math.cos(la),Math.sin(la),Math.cos(lo),Math.sin(lo),1])}
+  return{f:x,A,B,d,P}});
+ const ap=[];legs.forEach(L=>[[L.f.from,L.A],[L.f.to,L.B]].forEach(([k,A])=>{if(ap.some(a=>a.k==k))return;const la=lbRad(A[1]),lo=lbRad(A[2]);ap.push({k,n:hgCity(k),p:[Math.cos(la),Math.sin(la),Math.cos(lo),Math.sin(lo),1],nb:[]})}));
+ /* per mettere i nomi dalla parte opposta alle rotte */
+ ap.forEach(a=>legs.forEach((L,j)=>{const n=L.P.length-1,k=Math.max(1,Math.round(n*.15));if(L.f.from==a.k)a.nb.push([j,k]);if(L.f.to==a.k)a.nb.push([j,n-k])}));
+ legs.forEach((L,k)=>{L.rev=legs.slice(0,k).some(M=>M.f.from==L.f.to&&M.f.to==L.f.from)});
+ return{legs,ap,ix,air,base,lay:!air&&ix==0&&!!prev&&prev.to==f.from&&f.from!=base,sig:day.map(x=>x.k).join(",")+"|"+ix+"|"+(air?1:0)}}
+/* rotta ad arco sullo schermo, verso nord (o verso est se la rotta va da nord a sud); il ritorno si curva dall'altra parte. sg: -1 schermo (y in giù), 1 unità (y in su) */
+function hgBow(Q,rev,sg){const n=Q.length-1,A=Q[0],B=Q[n],dx=B[0]-A[0],dy=B[1]-A[1],L=Math.hypot(dx,dy);if(L<1e-6)return Q;let nx=-dy/L,ny=dx/L;
+ if(Math.abs(ny)<.2?nx<0:ny*sg<0){nx=-nx;ny=-ny}if(rev){nx=-nx;ny=-ny}const b=L*.15;return Q.map((q,i)=>{const s=Math.sin(Math.PI*i/n)*b;return[q[0]+nx*s,q[1]+ny*s,q[2]]})}
+/* vista: centro sul viaggio, zoom che lo contiene sotto i testi (al massimo circa 18° di Terra) */
+function hgFit(T,W,H){let x=0,y=0,z=0;for(const L of T.legs)for(const p of L.P){x+=p[0]*p[2];y+=p[0]*p[3];z+=p[1]}
+ const la=Math.atan2(z,Math.hypot(x,y)),lo=Math.atan2(y,x),C0=Math.cos(lo),S0=Math.sin(lo),cL=Math.cos(la),sL=Math.sin(la);let x0=9,x1=-9,y0=9,y1=-9;
+ for(const L of T.legs)for(const p of hgBow(L.P.map(p=>{const cd=p[2]*C0+p[3]*S0;return[p[0]*(p[3]*C0-p[2]*S0),cL*p[1]-sL*p[0]*cd,1]}),L.rev,1)){const px=p[0],py=p[1];if(px<x0)x0=px;if(px>x1)x1=px;if(py<y0)y0=py;if(py>y1)y1=py}
+ const t=86,b=64,s=44,aw=W-2*s,ah=H-t-b,R=Math.min(aw/Math.max(.02,x1-x0),ah/Math.max(.02,y1-y0),W*3.2),ax=W/2,ay=t+ah/2;
+ return{lo:lbDeg(lo),la:lbDeg(la),R,cx:ax-R*(x0+x1)/2,cy:ay+R*(y0+y1)/2,ax,ay}}
+const HG_IN=2300,HG_PL=[[0,-12],[.9,-11.3],[1.4,-9.8],[1.5,-3.2],[10.8,2.6],[10.8,4.4],[1.5,1.6],[1.15,7.6],[4.6,10.4],[4.6,11.8],[.6,10.9],[0,11.6],[-.6,10.9],[-4.6,11.8],[-4.6,10.4],[-1.15,7.6],[-1.5,1.6],[-10.8,4.4],[-10.8,2.6],[-1.5,-3.2],[-1.4,-9.8],[-.9,-11.3]];
+let hgS=null;
+/* arrivo dallo spazio: il globo intero ruota e si avvicina fino alla rotta */
+function hgView(S,ms){const V=S.V;if(!S.intro)return V;const u=(ms-S.t0)/HG_IN;if(u>=1)return V;
+ const e=u<=0?0:u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2,W=S.W,H=S.H,R0=Math.min(W,H)*.4,R=Math.exp(Math.log(R0)+(Math.log(V.R)-Math.log(R0))*e),ax=W/2+(V.ax-W/2)*e,ay=H/2+(V.ay-H/2)*e;
+ return{lo:V.lo+50*(1-e),la:V.la*(.55+.45*e),R,cx:ax+(V.cx-V.ax)/V.R*R*e,cy:ay+(V.cy-V.ay)/V.R*R*e,u}}
+/* tratto di rotta da a a b (0-1), saltando i punti dietro il globo */
+function hgSeg(c,Q,a,b){if(b<=a)return;const n=Q.length-1,at=g=>{g=Math.max(0,Math.min(n,g));const i=Math.min(n-1,Math.floor(g)),r=g-i,A=Q[i],B=Q[i+1];return[A[0]+(B[0]-A[0])*r,A[1]+(B[1]-A[1])*r,A[2]&&B[2]]};
+ const P=[at(a*n)];for(let i=Math.floor(a*n)+1;i<b*n;i++)P.push(Q[i]);P.push(at(b*n));let on=false;for(const q of P){if(q[2]){on?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]);on=true}else on=false}}
+function hgPlane(c,x,y,ang,sc,a,dpr){c.save();c.translate(x,y);c.rotate(ang);c.scale(sc,sc);c.globalAlpha=a;c.shadowColor="rgba(150,200,255,.95)";c.shadowBlur=7*dpr;c.fillStyle="#fff";
+ c.beginPath();HG_PL.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.fill();c.shadowBlur=0;c.beginPath();c.ellipse(4.9,.9,.85,1.7,0,0,6.3);c.ellipse(-4.9,.9,.85,1.7,0,0,6.3);c.fill();c.restore()}
+/* senza WebGL o senza immagine della Terra: il globo disegnato di Stats (sfondo, atmosfera, terre a punti) */
+function hgBack(c,W,H,V){const R=V.R,cx=V.cx,cy=V.cy,lo0=lbRad(V.lo),la0=lbRad(V.la),C0=Math.cos(lo0),S0=Math.sin(lo0),cL=Math.cos(la0),sL=Math.sin(la0);
+ let g=c.createRadialGradient(W/2,H*.35,0,W/2,H/2,Math.max(W,H)*.9);g.addColorStop(0,"#0d1b38");g.addColorStop(1,"#03060f");c.fillStyle=g;c.fillRect(0,0,W,H);
+ c.fillStyle="#fff";GSTAR.forEach(s=>{c.globalAlpha=s[3];c.fillRect(s[0]*W,s[1]*H,s[2],s[2])});c.globalAlpha=1;
+ g=c.createRadialGradient(cx,cy,R*.96,cx,cy,R*1.18);g.addColorStop(0,"rgba(80,160,255,.4)");g.addColorStop(1,"rgba(40,100,255,0)");c.fillStyle=g;c.beginPath();c.arc(cx,cy,R*1.18,0,6.3);c.fill();
+ g=c.createRadialGradient(cx-R*.35,cy-R*.4,R*.05,cx,cy,R*1.05);g.addColorStop(0,"#1b3a72");g.addColorStop(.6,"#0b1a3a");g.addColorStop(1,"#050c1e");c.fillStyle=g;c.beginPath();c.arc(cx,cy,R,0,6.3);c.fill();
+ const D=glDots(),ds=Math.max(1,Math.min(4,R*.0062));c.fillStyle="#8fb8ff";
+ for(let i=0;i<D.length;i+=4){const cl=D[i],sl=D[i+1],co=D[i+2],so=D[i+3],cd=co*C0+so*S0,z=sL*sl+cL*cl*cd;if(z<=.02)continue;const px=cx+R*cl*(so*C0-co*S0),py=cy-R*(cL*sl-sL*cl*cd);if(px<-4||px>W+4||py<-4||py>H+4)continue;c.globalAlpha=.18+.62*z;c.fillRect(px-ds/2,py-ds/2,ds,ds)}
+ c.globalAlpha=1}
+function hgDraw(S,ms,rm){const T=S.T,W=S.W,H=S.H,dpr=S.dpr,c=S.cv.getContext("2d"),V=hgView(S,ms);c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);
+ if(S.E&&S.E.has){const vk=[V.R.toFixed(2),V.lo.toFixed(4),V.la.toFixed(4),V.cx.toFixed(1),V.cy.toFixed(1),W,H,dpr].join("|");if(vk!=S.gv){S.E.draw(W,H,dpr,V.R,V.lo,V.la,V.cx,V.cy);S.gv=vk}}else hgBack(c,W,H,V);
+ const lo0=lbRad(V.lo),la0=lbRad(V.la),C0=Math.cos(lo0),S0=Math.sin(lo0),cL=Math.cos(la0),sL=Math.sin(la0),R=V.R,cx=V.cx,cy=V.cy;
+ const pj=p=>{const cd=p[2]*C0+p[3]*S0,s=p[4],x=s*p[0]*(p[3]*C0-p[2]*S0),y=s*(cL*p[1]-sL*p[0]*cd),z=s*(sL*p[1]+cL*p[0]*cd);return[cx+R*x,cy-R*y,z>0||x*x+y*y>1]};
+ const Q=T.legs.map(L=>hgBow(L.P.map(pj),L.rev,-1)),u=V.u==null?1:V.u,fa=Math.max(0,Math.min(1,(u-.5)/.4)),n=T.legs.length,ix=T.ix,sc=Math.max(.8,Math.min(1.05,W/380));
+ /* stato delle tratte: parte percorsa (scia), aereo, anelli */
+ const sk=T.legs.map((L,k)=>k<ix?1:0),ak=T.legs.map((L,k)=>k<ix?.4:1);let pl=null,hot=null;const rings=[];
+ const t1=S.t0+(S.intro?HG_IN:0),k=ms-t1;
+ if(u>=1){
+  if(T.air){const f=T.legs[ix].f,p=Math.max(0,Math.min(1,(Date.now()-f.t0)/(f.t1-f.t0))),e=rm?p:p*(1-Math.pow(1-Math.min(1,k/1800),3));sk[ix]=e;pl=[ix,e,1];hot=[ix,e];
+   if(!rm&&k>1800){const r=((k-1800)%2600)/1500;if(r<1)rings.push(["p",r])}}
+  else if(rm)pl=[ix,.5,1];
+  else{const L=T.legs.slice(ix),D=L.map(x=>Math.max(1800,Math.min(5200,1500+2700*x.d))),GAP=480,HOLD=1700,tot=D.reduce((a,b)=>a+b,0)+GAP*(L.length-1)+HOLD;let t=k%tot,j=0,e=0,h=-1,arr=-1;
+   const t00=t;for(j=0;j<L.length;j++){if(t<D[j]){const q=t/D[j];e=.5-.5*Math.cos(Math.PI*q);break}t-=D[j];if(j<L.length-1){if(t<GAP){e=1;arr=t;break}t-=GAP}else{e=1;h=t/HOLD;arr=t}}
+   j=Math.min(j,L.length-1);const fade=h<0?1:h<.55?1:Math.max(0,1-(h-.55)/.45);
+   for(let q=0;q<L.length;q++){sk[ix+q]=q<j?1:q==j?e:0;ak[ix+q]=fade}
+   pl=[ix+j,e,h<0?Math.min(1,t00/280):Math.max(0,1-h/.28)];if(h<0&&e<1)hot=[ix+j,e];if(arr>=0&&arr<900)rings.push(["a",arr/900,T.legs[ix+j].f.to])}}
+ c.lineCap="round";c.lineJoin="round";
+ /* rotta intera tratteggiata, poi la scia luminosa sopra */
+ c.setLineDash([2.5,5]);c.lineWidth=1.3;c.strokeStyle="rgba(255,255,255,"+(.5*fa)+")";c.beginPath();Q.forEach(q=>hgSeg(c,q,0,1));c.stroke();c.setLineDash([]);
+ c.globalCompositeOperation="lighter";
+ for(let q=0;q<n;q++){if(sk[q]<=0||ak[q]<=0)continue;c.strokeStyle="rgba(120,170,255,"+(.22*ak[q]*fa)+")";c.lineWidth=6;c.beginPath();hgSeg(c,Q[q],0,sk[q]);c.stroke();
+  c.strokeStyle="rgba(255,255,255,"+(.92*ak[q]*fa)+")";c.lineWidth=1.9;c.beginPath();hgSeg(c,Q[q],0,sk[q]);c.stroke()}
+ if(hot){c.strokeStyle="rgba(200,225,255,.38)";c.lineWidth=5;c.beginPath();hgSeg(c,Q[hot[0]],Math.max(0,hot[1]-.12),hot[1]);c.stroke()}
+ /* aeroporti */
+ const AP=T.ap.map(a=>[a,pj(a.p)]);
+ for(const[,q]of AP){if(!q[2])continue;const g=c.createRadialGradient(q[0],q[1],0,q[0],q[1],12);g.addColorStop(0,"rgba(255,255,255,"+(.5*fa)+")");g.addColorStop(1,"rgba(255,255,255,0)");c.fillStyle=g;c.beginPath();c.arc(q[0],q[1],12,0,6.3);c.fill()}
+ c.globalCompositeOperation="source-over";
+ for(const[,q]of AP){if(!q[2])continue;c.fillStyle="rgba(255,255,255,"+fa+")";c.beginPath();c.arc(q[0],q[1],3.3,0,6.3);c.fill()}
+ for(const r of rings){let x,y;if(r[0]=="a"){const a=AP.find(z=>z[0].k==r[2]);if(!a)continue;x=a[1][0];y=a[1][1]}else{if(!pl)continue;const q=Q[pl[0]],m=q.length-1,g=pl[1]*m,i=Math.min(m-1,Math.floor(g)),f=g-i;x=q[i][0]+(q[i+1][0]-q[i][0])*f;y=q[i][1]+(q[i+1][1]-q[i][1])*f}
+  c.strokeStyle="rgba(255,255,255,"+(.65*(1-r[1]))+")";c.lineWidth=1.4;c.beginPath();c.arc(x,y,5+20*r[1],0,6.3);c.stroke()}
+ /* nomi: codice e città, dalla parte opposta alle rotte e dentro la carta */
+ c.save();c.shadowColor="rgba(0,0,0,.9)";c.shadowBlur=5*dpr;c.textAlign="center";c.textBaseline="middle";const F1="700 12px Inter,-apple-system,sans-serif",F2="500 10.5px Inter,-apple-system,sans-serif";
+ const box=[],CD=[[0,1],[0,-1],[-1,0],[1,0],[-.71,.71],[.71,.71],[-.71,-.71],[.71,-.71]],ov=(A,B)=>A[0]<B[2]&&B[0]<A[2]&&A[1]<B[3]&&B[1]<A[3];
+ for(const[a,q]of AP){if(!q[2]||fa<=0)continue;const V=a.nb.map(([j,i])=>{const r=Q[j][i],dx=r[0]-q[0],dy=r[1]-q[1],m=Math.hypot(dx,dy)||1;return[dx/m,dy/m]});
+  c.font=F1;const w1=c.measureText(a.k).width;c.font=F2;const tw=Math.max(w1,c.measureText(a.n).width),lh=26;let best=null;
+  CD.forEach((d,ci)=>{const lx=q[0]+d[0]*(tw/2+10),ly=q[1]+d[1]*(lh/2+8),B=[lx-tw/2,ly-lh/2,lx+tw/2,ly+lh/2];
+   let sc_=Math.max(-1,...V.map(v=>v[0]*d[0]+v[1]*d[1]))+ci*.02;if(B[0]<6||B[2]>W-6||B[1]<4||B[3]>H-4)sc_+=3;if(B[1]<54||B[3]>H-46)sc_+=1.2;
+   if(box.some(X=>ov(B,X)))sc_+=3;if(AP.some(z=>z[1]!==q&&z[1][2]&&z[1][0]>B[0]-4&&z[1][0]<B[2]+4&&z[1][1]>B[1]-4&&z[1][1]<B[3]+4))sc_+=1;
+   if(!best||sc_<best[0])best=[sc_,B]});
+  const B=best[1],lx=Math.max(tw/2+6,Math.min(W-tw/2-6,(B[0]+B[2])/2)),ly=Math.max(lh/2+4,Math.min(H-lh/2-4,(B[1]+B[3])/2));box.push(B);
+  c.font=F1;c.fillStyle="rgba(255,255,255,"+fa+")";c.fillText(a.k,lx,ly-6);c.font=F2;c.fillStyle="rgba(255,255,255,"+(.72*fa)+")";c.fillText(a.n,lx,ly+7)}
+ c.restore();
+ /* aereo, orientato lungo la rotta */
+ if(pl&&pl[2]>0){const q=Q[pl[0]],m=q.length-1,at=g=>{g=Math.max(0,Math.min(m,g));const i=Math.min(m-1,Math.floor(g)),f=g-i;return[q[i][0]+(q[i+1][0]-q[i][0])*f,q[i][1]+(q[i+1][1]-q[i][1])*f]},g=pl[1]*m,P=at(g),A=at(g-.6),B=at(g+.6);
+  hgPlane(c,P[0],P[1],Math.atan2(B[1]-A[1],B[0]-A[0])+Math.PI/2,sc,pl[2],dpr)}}
+function hgSize(force){const S=hgS;if(!S)return;const W=S.box.clientWidth||Math.min(420,innerWidth-32),H=Math.round(Math.max(220,Math.min(330,W*.8))),dpr=Math.min(3,window.devicePixelRatio||1);
+ if(!force&&W==S.W&&H==S.H&&dpr==S.dpr)return;S.W=W;S.H=H;S.dpr=dpr;S.box.style.height=H+"px";
+ for(const c of [S.cv,S.gc]){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);c.style.height=H+"px"}S.gv="";if(S.T)S.V=hgFit(S.T,W,H)}
+function hgFrame(ms){const S=hgS;if(!S)return;S.raf=0;
+ if(!S.box.isConnected||S.box.offsetParent===null||!S.vis||document.hidden){S.run=false;return}
+ if(Math.abs(S.box.clientWidth-S.W)>1)hgSize();
+ const rm=hRM();
+ /* aspetta l'immagine della Terra (al massimo 2,5 s) prima di partire con l'arrivo dallo spazio */
+ if(S.E&&!S.E.has&&ms-S.born<2500){S.raf=requestAnimationFrame(hgFrame);return}
+ if(S.t0==null){S.t0=ms;S.intro=!rm}
+ try{hgDraw(S,ms,rm)}catch(e){S.run=false;return}
+ if(rm){S.run=false;return}S.raf=requestAnimationFrame(hgFrame)}
+function hgGo(){const S=hgS;if(!S||S.run)return;S.run=true;S.raf=requestAnimationFrame(hgFrame)}
+function hgKill(){const S=hgS;if(!S)return;hgS=null;if(S.raf)cancelAnimationFrame(S.raf);try{S.io&&S.io.disconnect()}catch(e){}try{const x=S.E&&S.E.gl.getExtension("WEBGL_lose_context");if(x)x.loseContext()}catch(e){}}
+function hgInit(el){hgKill();
+ el.innerHTML="<div class='hgc'><canvas class='hgg' aria-hidden='true'></canvas><canvas class='hgo' role='img'></canvas><div class='hgh'><div class='hgt'><small></small><b></b></div><div class='hgl'><small></small><b></b></div></div><div class='hgf'></div></div>";
+ const box=el.firstElementChild,gc=box.querySelector(".hgg"),cv=box.querySelector(".hgo"),S=hgS={box,gc,cv,E:null,W:0,H:0,dpr:1,sig:"",run:false,raf:0,vis:true,t0:null,intro:false,gv:"",born:performance.now(),T:null,V:null};
+ gc.style.visibility="hidden";
+ const gli=()=>{try{S.E=glEarth(gc)}catch(e){S.E=null}if(S.E)earthImg(i=>Promise.resolve().then(()=>{if(!S.E||hgS!==S)return;try{S.E.setImg(i);gc.style.visibility=""}catch(e){S.E=null}S.gv="";hgGo()}))};gli();
+ gc.addEventListener("webglcontextlost",e=>{e.preventDefault();S.E=null;gc.style.visibility="hidden";S.gv="";hgGo()});
+ gc.addEventListener("webglcontextrestored",()=>{if(hgS!==S)return;gli();hgGo()});
+ try{S.io=new IntersectionObserver(es=>{S.vis=es[es.length-1].isIntersecting;if(S.vis)hgGo()});S.io.observe(box)}catch(e){}
+ box.onclick=()=>{if(hRM())return;S.t0=null;hgGo()}}
+function hgText(S,T){const now=Date.now(),f=T.legs[T.ix].f,last=T.legs[T.legs.length-1].f,rest=T.legs.slice(T.ix),b=S.box;
+ const ds=[...new Set(rest.map(x=>x.f.to).filter(a=>a!=T.base))],title=T.air?hgCity(f.to):(ds.length?ds:[last.to]).map(hgCity).join(" · ");let k1,r1,r2;
+ if(T.air){k1=(f.dh?tt("DEADHEAD","POSIZIONAMENTO"):tt("IN FLIGHT","IN VOLO"))+" · "+f.fn;r1=tt("TO LANDING","ALL'ARRIVO");r2=hLeft(f.t1-now)}
+ else{const d=new Date(f.t0),t=new Date(now),dd=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/864e5),
+   w=dd<=0?tt("today","oggi"):dd==1?tt("tomorrow","domani"):d.toLocaleDateString(LOC(),{weekday:"short",day:"numeric"}).replace(/\./g,"");
+  k1=(f.dh?tt("DEADHEAD","POSIZIONAMENTO"):T.lay&&last.to==T.base?tt("HEADING HOME","RIENTRO"):tt("NEXT FLIGHT","PROSSIMO VOLO"))+" · "+w.toUpperCase();
+  const tz=(AIR[f.to]||[])[3],me=-new Date(now).getTimezoneOffset(),of=tz?hgOff(now,tz):null;
+  if(of!=null&&of!=me){r1=tt("LOCAL TIME","ORA LOCALE");r2=hgTm(now,tz)}else{r1=tt("DEPARTURE","PARTENZA");r2=hgTm(f.t0,(AIR[f.from]||[])[3]||"UTC")}}
+ b.querySelector(".hgt small").textContent=k1;b.querySelector(".hgt b").textContent=title;b.querySelector(".hgl small").textContent=r1;b.querySelector(".hgl b").textContent=r2;
+ const op=rest.filter(x=>!x.f.dh),nm=rest.reduce((a,x)=>a+x.d,0)*3440.065,blk=op.reduce((a,x)=>a+x.f.blk,0);let nt=0;try{nt=op.reduce((a,x)=>a+lbNight(x.A,x.B,x.f.t0,x.f.t1),0)}catch(e){}
+ const it=(l,v)=>"<span><small>"+l+"</small><b>"+v+"</b></span>",p=Math.max(0,Math.min(1,(now-f.t0)/(f.t1-f.t0)));
+ b.querySelector(".hgf").innerHTML=T.air?"<div class='hgp'><b>"+esc(f.from)+"</b><span><i style='width:"+(p*100).toFixed(1)+"%'></i></span><b>"+esc(f.to)+"</b></div>"
+  :"<div class='hgs'>"+it(tt("Distance","Distanza"),Math.round(nm).toLocaleString(LOC())+" NM")+(blk?it(tt("Flight time","Volo"),hLeft(blk*6e4)):"")+(nt>0?it(tt("At night","Di notte"),hLeft(nt*6e4)):"")+"</div>";
+ S.cv.setAttribute("aria-label",tt("Route ","Rotta ")+[rest[0].f.from,...rest.map(x=>x.f.to)].join(" → "))}
+function hgRender(){const el=$("#hTrip");if(!el)return;let T=null;try{T=hgTrip()}catch(e){T=null}
+ if(!T){hgKill();el.innerHTML="";return}
+ if(!hgS||!el.contains(hgS.box))hgInit(el);
+ const S=hgS;S.T=T;if(S.sig!=T.sig){S.sig=T.sig;S.t0=null;hgSize(true)}
+ hgText(S,T);hgGo()}
+{const _hR=homeRender;homeRender=function(){const r=_hR.apply(this,arguments);try{hgRender()}catch(e){}return r}}
+addEventListener("resize",()=>{if(hgS){hgSize();hgGo()}});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)hgGo()});
 /* ===== Utilities: riposi in volo, recency, busta paga, contatti, stats ===== */
 const UTP=["rest","rc","bp","ct","stats"];var utFrom=false;
 function utRender(){const X=$("#utx");if(!X)return;const t=new Date(),now=Date.now(),mt=loadMetaRO(),U=x=>{const d=new Date(x);return p2(d.getUTCHours())+":"+p2(d.getUTCMinutes())};
@@ -3659,6 +3830,7 @@ function drUi(){const m=loadMeta(),n=(m.name||"").trim(),ini=n?n.split(/\s+/).ma
 
 /* ===== Changelog ===== */
 const CHLOG=[
+ ["v1.2.36","29/11/2026",["Home: your next flight on the night globe. The globe turns and zooms in on the route, then the plane flies the trip, all the legs of the day; in flight it sits where it should be according to the times, with the time to landing. Above: destination and local time (or departure time); below: distance in NM, flight time and night time. Tap the card to see it again."],["Home: il prossimo volo sul globo notturno. Il globo gira e si avvicina alla rotta, poi l'aereo fa il viaggio, tutte le tratte del giorno; in volo sta dove dovrebbe essere secondo gli orari, con il tempo che manca all'arrivo. In alto destinazione e ora locale (o orario di partenza); in basso distanza in NM, tempo di volo e ore di notte. Tocca la carta per rivederlo."]],
  ["v1.2.34","28/11/2026",["New Utilities: the next long flight over the photo of its destination, with the route drawn as an arc and the rest shifts of the pilots along it (tap it to open In-flight rest already filled with that flight); Recency as a cockpit dial with the days left and three green lights for takeoffs and landings; the payslip as a card; flight hours with the curve of the last 6 months; quick call to Crew Control, Dispatch and OCC.", "Recency page simpler: the same dial at the top; PF or PM is asked only for the flights that count, 3 at a time; the list of the last 90 days and Add event are folded at the bottom."],["Nuova Utilities: il prossimo volo lungo sulla foto della destinazione, con la rotta disegnata ad arco e i turni di riposo dei piloti lungo l'arco (toccalo per aprire Riposi in volo già compilato con quel volo); la Recency come uno strumento di bordo, con i giorni che restano e tre luci verdi per decolli e atterraggi; la busta paga come una carta; le ore di volo con la curva degli ultimi 6 mesi; chiamata rapida a Crew Control, Dispatch e OCC.", "Pagina Recency più semplice: in alto lo stesso quadrante; PF o PM viene chiesto solo per i voli che contano, 3 alla volta; l'elenco degli ultimi 90 giorni e Aggiungi evento sono chiusi in fondo."]],
  ["v1.2.33","28/11/2026",["New look for Logbook: a card like the boarding pass with total hours, flights, hours of the period and night; cards for the flights to complete, the logbook PDF and the simulator session; the latest flights at a glance. In the list, complete flights stay closed on one line (tap to open them) and the missing fields are marked with a dot.", "New look for Stats: the same card with total hours, flights, km, airports and routes; EASA flight time limits as bars with the hours left; hours per month as columns, tap a month to see its hours; career totals, destinations, fleet and PF/PM in the same style.", "Backup › Backup on file: Export backup (save it in Files or iCloud Drive) and Restore backup, with a confirmation. The file has no crew lists and no OFP.", "Rotate starts in the language of the phone.", "Destination photos, route map and globe stay available offline after an update.", "Easier to read: clearer colours in In-flight rest (PF/PM), Recency and Backup; the orange and red texts of the briefing are readable in dark mode with the Automatic theme too. A new user's Recency no longer shows red; the status dot tells VoiceOver its real state.", "NOTAM: an anemometer of another runway is no longer among the NOTAM to read.", "Privacy page updated (OFP, backups, services contacted), also in Italian."],["Nuovo aspetto del Logbook: una tessera come la carta d'imbarco con ore totali, voli, ore del periodo e notte; schede per i voli da completare, il logbook in PDF e la sessione al simulatore; gli ultimi voli a colpo d'occhio. Nell'elenco i voli completi restano chiusi su una riga (toccali per aprirli) e i campi mancanti hanno un pallino.", "Nuovo aspetto di Stats: la stessa tessera con ore totali, voli, km, aeroporti e rotte; i limiti EASA di tempo di volo come barre con le ore che restano; le ore per mese a colonne, tocca un mese per vederne le ore; totali di carriera, destinazioni, flotta e PF/PM nello stesso stile.", "Backup › Backup su file: Esporta backup (salvalo in File o iCloud Drive) e Ripristina backup, con conferma. Il file non contiene equipaggi né OFP.", "Rotate si apre nella lingua del telefono.", "Foto delle destinazioni, mappa della rotta e globo restano disponibili offline anche dopo un aggiornamento.", "Più leggibile: colori più chiari in Riposi in volo (PF/PM), Recency e Backup; i testi arancioni e rossi del briefing si leggono anche in modalità scura con il tema Automatico. La Recency di un nuovo utente non è più rossa; il pallino di stato dice a VoiceOver lo stato reale.", "NOTAM: l'anemometro di un'altra pista non è più tra i NOTAM da leggere.", "Pagina privacy aggiornata (OFP, backup, servizi contattati), anche in italiano."]],
  ["v1.2.32","28/11/2026",["Route map in a Google style: flat map with land cover, light relief, borders and the names of countries and seas (no roads); route in blue, pinch and drag in full screen, where the SkyVector button now lives. NOTAM by runway: in each airport choose the runway in use (the OFP one is preselected) and the list to read in the window changes; they come by topic (runway, procedures, taxiway, radio aids and lights, aerodrome) with a title in plain words, everything else in the big list."],["Mappa della rotta in stile Google: mappa piatta con vegetazione, rilievo leggero, confini e nomi di paesi e mari (senza strade); rotta in blu, a tutto schermo si pizzica e si trascina, e lì c'è ora il pulsante SkyVector. NOTAM per pista: in ogni aeroporto scegli la pista in uso (quella dell'OFP è già scelta) e cambia l'elenco da leggere nella finestra; arrivano per argomento (pista, procedure, taxiway, radioaiuti e luci, aeroporto) con un titolo in chiaro, tutto il resto nell'elenco grande."]],
