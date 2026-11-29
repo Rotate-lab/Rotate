@@ -875,37 +875,52 @@ details[open]>summary .brhint{display:none}
 .rcdet>.grp,.rcdet>.lbsv{margin-top:10px}
 @media (max-width:360px){.rchero .utdial{width:118px}.rchero .utrcx>b{font-size:28px}}
 
-/* ===== Home: il tuo mese e da fare ===== */
-#hMo:empty,#hTodo:empty{display:none}
-.hmo{background:var(--card);border-radius:22px;box-shadow:var(--sh);overflow:hidden;margin:2px 0 0}
-.hmoh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px 0;font-size:11px;letter-spacing:.14em;font-weight:700;color:var(--tx2)}
-.hmoh b{font:600 12px var(--ff);letter-spacing:.06em;color:var(--tx)}
-.hmoc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:8px 6px 12px}
-.hmoc button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:0;border-left:1px solid var(--sep);background:none;padding:4px 10px;font:inherit;color:var(--tx);text-align:left;cursor:pointer;min-width:0;-webkit-tap-highlight-color:transparent}
-.hmoc button:first-child{border-left:0}
-.hmoc button:active{opacity:.6}
-.hmoc small{font-size:11.5px;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.hmoc b{font:700 21px var(--ff);white-space:nowrap}
-.hmoc em{font-style:normal;font-size:11.5px;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.hmb{display:block;width:100%;height:5px;border-radius:99px;background:color-mix(in srgb,var(--ac) 15%,var(--card));overflow:hidden;margin:4px 0 3px}
-.hmb i{display:block;height:100%;border-radius:99px;background:var(--ac)}
-.hmoc .w .hmb i{background:var(--org)}
-.hmoc .w b{color:var(--orgt)}
-.hmoc .r .hmb i{background:var(--red)}
-.hmoc .r b{color:var(--redt)}
-.hmd{display:flex;gap:3px;height:5px;margin:4px 0 3px;width:100%;overflow:hidden}
-.hmd i{flex:0 1 9px;min-width:3px;height:5px;border-radius:2px;background:color-mix(in srgb,var(--ac) 28%,var(--card))}
-.hmd i.f{flex:0 0 14px;background:var(--grn)}
-@media (max-width:360px){.hmoc button{padding:4px 7px}.hmoc small,.hmoc em{font-size:10.5px}.hmoc b{font-size:18px}}
-.htdh{margin:18px 6px 8px}
-.htdo{display:flex;flex-wrap:wrap;gap:8px}
-.htd{display:inline-flex;align-items:center;gap:8px;max-width:100%;border:0;background:var(--card);box-shadow:var(--sh);border-radius:99px;padding:9px 13px 9px 11px;font:600 13px var(--fb);color:var(--tx);cursor:pointer;-webkit-tap-highlight-color:transparent}
-.htd:active{opacity:.7}
-.htd i{width:8px;height:8px;border-radius:50%;background:var(--ac);flex:none}
-.htd.w i{background:var(--org)}
-.htd.r i{background:var(--red)}
-.htd span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.htd b{color:var(--tx2);font-weight:600}
+/* ===== Home: cielo della destinazione e tabellone delle partenze ===== */
+#hSky:empty,#hBoard:empty{display:none}
+.hsky{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 164px;column-gap:10px;border-radius:22px;padding:12px 14px 11px 16px;color:#fff;overflow:hidden;box-shadow:0 10px 26px rgba(11,37,69,.18);margin:2px 0 0}
+.sk-day{background:linear-gradient(180deg,#3b8be4 0%,#77b6f1 100%)}
+.sk-gold{background:linear-gradient(180deg,#4677cc 0%,#efb06a 100%)}
+.sk-dusk{background:linear-gradient(180deg,#33447e 0%,#c36d6b 72%,#efa45d 100%)}
+.sk-blue{background:linear-gradient(180deg,#1b2a5c 0%,#3d3f7d 100%)}
+.sk-night{background:linear-gradient(180deg,#0a1230 0%,#1a2452 100%)}
+.hskl{display:flex;flex-direction:column;gap:1px;min-width:0;justify-content:center}
+.hskl small{font-size:10.5px;letter-spacing:.14em;font-weight:700;opacity:.88;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hskl b{font:700 34px/1.05 var(--ff);letter-spacing:-.01em;margin-top:2px}
+.hskl span{font-size:12px;opacity:.9}
+.hskr{display:flex;flex-direction:column}
+.hska{width:100%;height:auto;display:block;overflow:visible}
+.hska .up{fill:none;stroke:rgba(255,255,255,.92);stroke-width:1.6}
+.hska .dn{fill:none;stroke:rgba(255,255,255,.38);stroke-width:1.3;stroke-dasharray:2 3}
+.hska .hz{stroke:rgba(255,255,255,.55);stroke-width:1}
+.hska .sun{fill:#ffd45a}
+.hska .glow{fill:rgba(255,212,90,.3)}
+.hska .sunb{fill:rgba(255,212,90,.6)}
+.hska .moon{fill:#f3e7b3}
+.hska .st{fill:#fff;opacity:.85}
+.hskt{display:flex;justify-content:space-between;gap:6px;font-size:10.5px;opacity:.92;margin-top:3px;white-space:nowrap}
+.hskn{grid-column:1/-1;margin:7px 0 0;font-size:12.5px;opacity:.94}
+.hbd{--tw:clamp(10px,3.4vw,15px);background:linear-gradient(180deg,#161b22 0%,#0d1116 100%);border-radius:20px;padding:12px 12px 8px;margin:10px 0 0;box-shadow:0 10px 26px rgba(0,0,0,.28);color:#ebe8df}
+.hbdh{display:flex;justify-content:space-between;align-items:baseline;padding:0 2px 8px;border-bottom:1px solid rgba(255,255,255,.08)}
+.hbdh b{font:800 13px var(--fb);letter-spacing:.2em;color:#ffcf3f}
+.hbdh em{font:600 10px var(--fb);font-style:normal;letter-spacing:.18em;color:rgba(255,255,255,.45);margin-left:8px}
+.hbdk{font:700 13px ui-monospace,"SF Mono",Menlo,monospace;color:#ffcf3f}
+.hbdc,.hbdr{display:grid;grid-template-columns:calc(var(--tw)*5 + 7px) minmax(0,1fr) auto;column-gap:9px;align-items:center}
+.hbdc{padding:7px 2px 2px;font:700 9px var(--fb);letter-spacing:.14em;color:rgba(255,255,255,.42)}
+.hbdr{padding:7px 2px;border-top:1px solid rgba(255,255,255,.06)}
+.hbdc+.hbdr{border-top:0}
+.sf{display:inline-flex;gap:1.5px}
+.sf i{position:relative;display:grid;place-items:center;width:var(--tw);height:calc(var(--tw)*1.42);border-radius:2.5px;background:linear-gradient(180deg,#2c3139 0 49.5%,#23272e 50.5% 100%);font:700 calc(var(--tw)*.86)/1 ui-monospace,"SF Mono",Menlo,monospace;font-style:normal;color:#f4f1e6;box-shadow:inset 0 -1px 0 rgba(0,0,0,.6)}
+.sf i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.7)}
+.sf i.fl{color:#fff6c9}
+.hbdd{display:flex;flex-direction:column;gap:3px;min-width:0}
+.hbdd small{font:600 10.5px var(--fb);color:rgba(255,255,255,.5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hbds{font:800 10.5px var(--fb);letter-spacing:.08em;color:#ebe8df;white-space:nowrap;text-align:right}
+.hbds.ok{color:#3ddc84}
+.hbds.bd{color:#ffcf3f;animation:hbblink 1.2s steps(2,start) infinite}
+.hbds.dt{color:rgba(255,255,255,.62)}
+@keyframes hbblink{to{visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.hbds.bd{animation:none}}
+@media (max-width:360px){.hsky{grid-template-columns:minmax(0,1fr) 132px}.hskl b{font-size:28px}.hbds{font-size:9.5px;letter-spacing:.04em}.hbdc,.hbdr{column-gap:7px}}
 </style>
 </head>
 <body>
@@ -914,7 +929,7 @@ details[open]>summary .brhint{display:none}
 <section id="p-home">
 <div class="htop"><div class="hbrand"><img id="lg2" alt="" width="36" height="36"><b>Rotate</b><span class="hver" id="hVer"></span><button class="hok" id="hok" type="button" hidden aria-label="Online · System status OK"><i></i></button></div><div class="hq"><button class="hqb" type="button" data-go="acc" aria-label="Account" title="Account"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.4-4 4.4-6 8-6s6.6 2 8 6"/></svg></button><button class="hqb" type="button" data-go="set" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><button class="hqb" type="button" data-go="dati" aria-label="Backup" title="Backup"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.5-8.97A6 6 0 0 1 18 8.5a4 4 0 0 1-.5 9.5"/><path d="M12 12v8M9 15l3-3 3 3"/></svg><i id="hqDot" hidden></i></button></div></div>
 <div class="hp" id="hpRow" hidden><div class="netc" id="net"><span class="sem" id="sem"></span><span id="nt"></span></div><button class="netc nb" id="sst" type="button"><span class="sem" id="sem2"></span><span id="sstT">System status</span></button></div>
-<div class="hhi"><h2 id="hHi">Rotate</h2></div> <button class="nx" id="hNext" type="button"></button> <div class="wks" id="hWeek"></div> <div id="hMo"></div> <div id="hTodo"></div> <nav class="hnav" aria-label="Sections"><button type="button" id="hnRo"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Roster</span></button><button type="button" data-go="cl"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span>CrewLink</span></button><button type="button" data-go="log"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v16H6.5A1.5 1.5 0 0 0 5 20.5z"/><path d="M5 20.5A1.5 1.5 0 0 0 6.5 22H19v-3M9 8h6M9 12h6"/></svg><span>Logbook</span></button><button type="button" data-go="ut"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg><span>Utilities</span></button></nav> <button class="netc" id="gdh" hidden style="border:0;background:none;color:var(--org);font:inherit;margin:6px auto 0"></button>
+<div class="hhi"><h2 id="hHi">Rotate</h2></div> <button class="nx" id="hNext" type="button"></button> <div class="wks" id="hWeek"></div> <div id="hSky"></div> <div id="hBoard"></div> <nav class="hnav" aria-label="Sections"><button type="button" id="hnRo"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Roster</span></button><button type="button" data-go="cl"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span>CrewLink</span></button><button type="button" data-go="log"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v16H6.5A1.5 1.5 0 0 0 5 20.5z"/><path d="M5 20.5A1.5 1.5 0 0 0 6.5 22H19v-3M9 8h6M9 12h6"/></svg><span>Logbook</span></button><button type="button" data-go="ut"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg><span>Utilities</span></button></nav> <button class="netc" id="gdh" hidden style="border:0;background:none;color:var(--org);font:inherit;margin:6px auto 0"></button>
 </section>
 <section id="p-cl" hidden>
 <div class="clhero"><a class="clht" href="https://crewlink.ita-airways.com/crewlink/clApp?crewlinkService=crewlinkForCrew&amp;crewlinkOperation=loadMainFrameSet" target="_blank" rel="noopener noreferrer"><b>CrewLink<svg class="clx-e" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></b><span>ITA Airways crew portal</span></a><div class="clhq"><a href="https://crewlink.ita-airways.com/crewlink/clApp?crewlinkService=checkIn&amp;crewlinkOperation=default" target="_blank" rel="noopener noreferrer"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg></i><span><b>Check-in</b><small>Sign in for duty</small></span></a><a href="https://crewlink.ita-airways.com/crewlink/clApp?crewlinkService=notification&amp;crewlinkOperation=default" target="_blank" rel="noopener noreferrer"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></i><span><b>Notifications</b><small>Company messages</small></span></a></div></div>
@@ -2508,34 +2523,49 @@ function homeRender(){{const v=$("#hVer");if(v)v.textContent=/^Beta/i.test(VER)?
  const W=$("#hWeek");W.innerHTML=w;W.querySelectorAll("[data-wk]").forEach(b=>b.onclick=()=>hOpenDay(b.dataset.wk));
 
 }
-/* ===== Home: "Il tuo mese" (ore del mese, limite 28 giorni, prossimo giorno libero) e "Da fare" (solo quando serve) ===== */
-function hmRender(){const el=$("#hMo"),td=$("#hTodo");if(!el||!td)return;const t=new Date(),now=Date.now(),mt=loadMetaRO(),ym=t.getFullYear()+"-"+p2(t.getMonth()+1);
- let fl=[];try{fl=lbFlights().filter(f=>!f.sim)}catch(e){}
- if(!Object.keys(days).length){el.innerHTML="";td.innerHTML="";return}
- const a=new Date(t.getFullYear(),t.getMonth(),1).getTime(),b=new Date(t.getFullYear(),t.getMonth()+1,1).getTime(),inM=fl.filter(f=>f.t0>=a&&f.t0<b);
- const done=inM.filter(f=>f.t0<=now).reduce((x,f)=>x+f.blk,0),su=mt.sums&&mt.sums[ym],plan=Math.max(inM.reduce((x,f)=>x+f.blk,0),su&&su.ft?pm(su.ft)||0:0);
- const h28=fl.filter(f=>f.t0>=now-28*864e5&&f.t0<=now).reduce((x,f)=>x+f.blk,0),p28=h28/6000,k28=p28>=1?"r":p28>=.8?"w":"";
- /* prossimo giorno libero (libero, riposo o ferie), dentro il roster importato */
- let off=null,work=0;for(let i=0;i<60;i++){const d=new Date(t.getFullYear(),t.getMonth(),t.getDate()+i),k=key(d.getFullYear(),d.getMonth(),d.getDate()),D=days[k];if(!D)break;const E=D.ev||[];
-  if(!D.lay&&!E.some(e=>e.t=="fl"||e.t=="sm"||e.t=="ci"||e.t=="co")){const g=E.find(e=>e.t=="gr"),kd=g?gKind(g.c):null;if(kd=="off"||kd=="rest"||kd=="leave"){off={k,d,i,kd};break}}work++}
- const mN=t.toLocaleDateString(LOC(),{month:"long"});
- const c1="<button type='button' data-hm='stats'><small>"+tt("Flight hours","Ore di volo")+"</small><b>"+fm(done)+"</b><span class='hmb'><i style='width:"+(plan?Math.min(100,done/plan*100):0).toFixed(1)+"%'></i></span><em>"+(plan?tt("of ","di ")+fm(plan)+tt(" planned"," previste"):tt("no flights","nessun volo"))+"</em></button>";
- const c2="<button type='button' data-hm='stats' class='"+k28+"'><small>"+tt("Last 28 days","Ultimi 28 giorni")+"</small><b>"+Math.round(p28*100)+"%</b><span class='hmb'><i style='width:"+Math.min(100,p28*100).toFixed(1)+"%'></i></span><em>"+Math.round(h28/60)+" / 100 h</em></button>";
- const c3=off?"<button type='button' data-hm='day' data-k='"+off.k+"'><small>"+(off.kd=="leave"?tt("Next leave","Prossime ferie"):tt("Next day off","Prossimo libero"))+"</small><b>"+esc(off.d.toLocaleDateString(LOC(),{weekday:"short",day:"numeric"}).replace(".",""))+"</b><span class='hmd'>"+Array.from({length:Math.min(off.i,6)},()=>"<i></i>").join("")+"<i class='f'></i></span><em>"+(off.i==0?tt("today","oggi"):off.i==1?tt("tomorrow","domani"):tt("in "+off.i+" days","tra "+off.i+" giorni"))+"</em></button>"
-  :"<button type='button' data-hm='roster'><small>"+tt("Next day off","Prossimo libero")+"</small><b>—</b><span class='hmd'></span><em>"+tt("not in the roster","non nel roster")+"</em></button>";
- el.innerHTML="<div class='hmo'><div class='hmoh'><span>"+tt("YOUR MONTH","IL TUO MESE")+"</span><b>"+esc(mN.toUpperCase())+"</b></div><div class='hmoc'>"+c1+c2+c3+"</div></div>";
- /* da fare: compaiono solo quando c'è qualcosa da fare */
- const T=[];
- try{const c=lbCtx(),n=c.todo.filter(r=>!r.sim).length;if(n)T.push(["log",n+" "+tt(n==1?"flight to complete in the logbook":"flights to complete in the logbook",n==1?"volo da completare nel logbook":"voli da completare nel logbook"),"w"])}catch(e){}
- try{const r=rcCalc();if(r.ev.length){if(r.st=="off")T.push(["rc",tt("Recency to restore","Recency da ripristinare"),"r"]);else if(r.st=="mid")T.push(["rc",tt("Recency: expires in "+r.left+" days","Recency: scade tra "+r.left+" giorni"),"w"])}}catch(e){}
- const nx=new Date(t.getFullYear(),t.getMonth()+1,5),nxN=nx.toLocaleDateString(LOC(),{month:"long"});if(t.getDate()>=20&&!days[key(nx.getFullYear(),nx.getMonth(),nx.getDate())])T.push(["dp",tt("Download the "+nxN+" duty plan","Scarica il duty plan di "+nxN),""]);
- let lb=0;try{lb=Math.max(+localStorage.getItem("rot_bkx")||0,+(JSON.parse(localStorage.getItem("rot_gdl")||"{}").t)||0)}catch(e){}
- if(now-lb>30*864e5)T.push(["dati",lb?tt("Last backup over a month ago","Ultimo backup più di un mese fa"):tt("No backup yet: save a copy","Nessun backup: salva una copia"),""]);
- td.innerHTML=T.length?"<div class='hd htdh'>"+tt("To do","Da fare")+"</div><div class='htdo'>"+T.map(x=>"<button type='button' class='htd "+x[2]+"' data-hg='"+x[0]+"'><i></i><span>"+esc(x[1])+"</span><b>›</b></button>").join("")+"</div>":"";
- el.querySelectorAll("[data-hm]").forEach(x=>x.onclick=()=>{const g=x.dataset.hm;if(g=="day")hOpenDay(x.dataset.k);else if(g=="roster")$("#hnRo").click();else go(g)});
- td.querySelectorAll("[data-hg]").forEach(x=>x.onclick=()=>{const g=x.dataset.hg;if(g=="log"){go("log");lbGo("c")}else go(g)});
-}
-{const _hR=homeRender;homeRender=function(){const r=_hR.apply(this,arguments);try{hmRender()}catch(e){}return r}}
+/* ===== Home: il cielo della destinazione (ora locale, alba e tramonto calcolati, sole sull'arco del giorno) ===== */
+const SKR=Math.PI/180;
+function sunAlt(ms,la,lo){const d=(ms-946728000000)/864e5,g=(357.529+.98560028*d)*SKR,q=280.459+.98564736*d,L=(q+1.915*Math.sin(g)+.02*Math.sin(2*g))*SKR,e=(23.439-.00000036*d)*SKR;
+ const ra=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L)),dec=Math.asin(Math.sin(e)*Math.sin(L)),gm=((18.697374558+24.06570982441908*d)%24+24)%24,H=(gm*15+lo)*SKR-ra,p=la*SKR;
+ return Math.asin(Math.sin(p)*Math.sin(dec)+Math.cos(p)*Math.cos(dec)*Math.cos(H))/SKR}
+const skTm=(ms,tz)=>{try{return new Intl.DateTimeFormat(LOC(),{timeZone:tz,hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date(ms))}catch(e){return""}};
+const skDay=(ms,tz)=>{try{return new Intl.DateTimeFormat("en-CA",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(ms))}catch(e){return new Date(ms).toISOString().slice(0,10)}};
+function skOff(ms,tz){try{const P=new Intl.DateTimeFormat("en-US",{timeZone:tz,hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}).formatToParts(new Date(ms)),g=t=>+P.find(x=>x.type==t).value;return Math.round((Date.UTC(g("year"),g("month")-1,g("day"),g("hour")%24,g("minute"))-Math.floor(ms/6e4)*6e4)/6e4)}catch(e){return 0}}
+/* destinazione del prossimo volo (dove atterri) */
+function skTarget(){const now=Date.now(),t=new Date(),yd=new Date(t.getFullYear(),t.getMonth(),t.getDate()-1),yk=key(yd.getFullYear(),yd.getMonth(),yd.getDate());
+ for(const k of Object.keys(days).filter(k=>k>=yk).sort().slice(0,60)){const fl=((days[k]||{}).ev||[]).filter(e=>e.t=="fl");if(!fl.length)continue;const l=fl[fl.length-1];let end=null;try{end=hUtc(l.to,k,l.arr,l.plus);if(end<=hUtc(l.from,k,l.dep))end+=864e5}catch(e){}if(end==null||end<now)continue;
+  const A=AIR[l.to];if(!A||A[1]==null)return null;return{ap:l.to,la:A[1],lo:A[2],tz:A[3]||"UTC",arr:end,name:brdCity(l.to)}}return null}
+function skRender(){const el=$("#hSky");if(!el)return;const T=skTarget();if(!T){el.innerHTML="";return}const now=Date.now();
+ let m0=null;try{m0=hUtc(T.ap,skDay(now,T.tz),"00:00")}catch(e){}if(m0==null){el.innerHTML="";return}
+ const alt=sunAlt(now,T.la,T.lo),W=160,HY=44,Y=a=>Math.max(4,Math.min(66,HY-a*.55));let rise=null,set=null,pa=sunAlt(m0,T.la,T.lo),pts=[];
+ for(let i=0;i<=96;i++){const u=m0+i*9e5,a=sunAlt(u,T.la,T.lo);pts.push([i/96*W,Y(a)]);if(i){if(pa<-.833&&a>=-.833&&rise==null)rise=u-9e5*(a+.833)/(a-pa);if(pa>=-.833&&a<-.833&&set==null)set=u-9e5*(a+.833)/(a-pa)}pa=a}
+ const ph=alt>10?"day":alt>0?"gold":alt>-6?"dusk":alt>-12?"blue":"night",xn=Math.max(0,Math.min(W,(now-m0)/864e5*W)),line=pts.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)).join("");
+ const off=(skOff(now,T.tz)+new Date(now).getTimezoneOffset())/60,offT=off?(off>0?"+":"−")+Math.abs(off).toString().replace(".5",",5")+" h":tt("same time","stessa ora");
+ const aa=sunAlt(T.arr,T.la,T.lo),arrT=aa>6?tt("in daylight","di giorno"):aa>0?tt("with the sun low","col sole basso"):aa>-6?tt("at twilight","al crepuscolo"):tt("in the dark","col buio");
+ const stars=ph=="night"||ph=="blue"?[[18,12],[44,8],[70,18],[104,10],[132,16],[150,6]].map(s=>"<circle cx='"+s[0]+"' cy='"+s[1]+"' r='.9' class='st'/>").join(""):"";
+ const sv="<svg class='hska' viewBox='0 0 "+W+" 70' aria-hidden='true'><defs><clipPath id='skUp'><rect x='0' y='0' width='"+W+"' height='"+HY+"'/></clipPath><clipPath id='skDn'><rect x='0' y='"+HY+"' width='"+W+"' height='30'/></clipPath></defs>"+stars
+  +"<path d='"+line+"' class='dn' clip-path='url(#skDn)'/><path d='"+line+"' class='up' clip-path='url(#skUp)'/><line x1='0' y1='"+HY+"' x2='"+W+"' y2='"+HY+"' class='hz'/>"
+  +(alt>-0.833?"<circle cx='"+xn.toFixed(1)+"' cy='"+Y(alt).toFixed(1)+"' r='9' class='glow'/><circle cx='"+xn.toFixed(1)+"' cy='"+Y(alt).toFixed(1)+"' r='5.5' class='sun'/>":"<circle cx='"+xn.toFixed(1)+"' cy='"+Y(alt).toFixed(1)+"' r='3.5' class='sunb'/><path d='M135 15a8 8 0 1 0 8 10 6.5 6.5 0 0 1-8-10z' class='moon'/>")+"</svg>";
+ el.innerHTML="<div class='hsky sk-"+ph+"'><div class='hskl'><small>"+tt("SKY IN ","CIELO A ")+esc(String(T.name).toUpperCase())+"</small><b>"+skTm(now,T.tz)+"</b><span>"+tt("local time · ","ora locale · ")+offT+"</span></div>"
+  +"<div class='hskr'>"+sv+"<div class='hskt'><span>"+(rise?tt("sunrise ","alba ")+skTm(rise,T.tz):"—")+"</span><span>"+(set?tt("sunset ","tramonto ")+skTm(set,T.tz):"—")+"</span></div></div>"
+  +"<p class='hskn'>"+tt("You land at ","Atterri alle ")+skTm(T.arr,T.tz)+" · "+arrT+"</p></div>"}
+/* ===== Home: il tabellone delle partenze, con le lettere che girano ===== */
+var hbAnim=true,hbSig="";
+const brdCity=ia=>{const n=String((CITY[ia]?cityN(ia):(AIR[ia]||[])[0])||ia).replace(/\s+(Fiumicino|Ciampino|Malpensa|Linate|Orio al Serio|Charles de Gaulle|Orly|Heathrow|Gatwick|Stansted|JFK|Newark|Narita|Haneda|Barajas|Dulles|O'Hare|Pearson|Kastrup|Schiphol)$/i,"");return n.length>10?ia:n};
+const sfTiles=(s,n)=>{s=String(s).toUpperCase().normalize("NFD").replace(/[̀-ͯ]/g,"");s=(s+" ".repeat(n)).slice(0,n);return"<span class='sf'>"+[...s].map(c=>"<i>"+(c==" "?"&nbsp;":esc(c))+"</i>").join("")+"</span>"};
+function hbRender(){const el=$("#hBoard");if(!el)return;const now=Date.now(),t=new Date();let fl=[];try{fl=lbFlights().filter(f=>!f.sim&&f.t1>now&&f.t0<now+7*864e5).sort((a,b)=>a.t0-b.t0).slice(0,5)}catch(e){}
+ if(!fl.length){el.innerHTML="";hbSig="";return}
+ const td=key(t.getFullYear(),t.getMonth(),t.getDate());
+ const rows=fl.map(f=>{const tz=(AIR[f.from]||[])[3]||"UTC",dep=skTm(f.t0,tz),city=brdCity(f.to),ld=new Date(f.t0),lk=key(ld.getFullYear(),ld.getMonth(),ld.getDate());
+  let st,cl;if(now>=f.t0&&now<=f.t1){st=tt("AIRBORNE","IN VOLO");cl="ok"}else if(f.t0-now<=90*6e4){st=tt("BOARDING","IMBARCO");cl="bd"}else if(lk==td){st=tt("ON TIME","IN ORARIO");cl=""}else{st=ld.toLocaleDateString(LOC(),{weekday:"short",day:"numeric"}).replace(".","").toUpperCase();cl="dt"}
+  return"<div class='hbdr'>"+sfTiles(dep,5)+"<span class='hbdd'>"+sfTiles(city,10)+"<small>"+esc(f.fn)+" · "+esc(f.from)+" → "+esc(f.to)+"</small></span><span class='hbds "+cl+"'>"+esc(st)+"</span></div>"}).join("");
+ const html="<div class='hbd'><div class='hbdh'><span><b>"+tt("DEPARTURES","PARTENZE")+"</b><em>"+tt("PARTENZE","DEPARTURES")+"</em></span><span class='hbdk'>"+p2(t.getHours())+":"+p2(t.getMinutes())+"</span></div><div class='hbdc'><span>"+tt("TIME","ORA")+"</span><span>"+tt("DESTINATION","DESTINAZIONE")+"</span><span>"+tt("STATUS","STATO")+"</span></div>"+rows+"</div>";
+ const sg=html.replace(/<span class='hbdk'>[^<]*<\/span>/,"");if(sg==hbSig&&!hbAnim){const k=el.querySelector(".hbdk");if(k)k.textContent=p2(t.getHours())+":"+p2(t.getMinutes());return}
+ const changed=sg!=hbSig;hbSig=sg;el.innerHTML=html;if(hbAnim||changed){hbAnim=false;sfFlip(el)}}
+function sfFlip(root){try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return}catch(e){}const C="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+ root.querySelectorAll(".sf i").forEach((el,i)=>{const fin=el.innerHTML;if(fin=="&nbsp;")return;let n=3+(i*7%6);el.classList.add("fl");const tick=()=>{if(n--<=0){el.innerHTML=fin;el.classList.remove("fl");return}el.textContent=C[Math.random()*C.length|0];setTimeout(tick,60)};setTimeout(tick,(i%14)*22)})}
+{const _hR=homeRender;homeRender=function(){const r=_hR.apply(this,arguments);try{skRender()}catch(e){}try{hbRender()}catch(e){}return r}}
+{const _go=go;go=function(p){if(p=="home"&&PG!="home")hbAnim=true;return _go.apply(this,arguments)}}
 /* ===== Utilities: riposi in volo, recency, busta paga, contatti, stats ===== */
 const UTP=["rest","rc","bp","ct","stats"];var utFrom=false;
 function utRender(){const X=$("#utx");if(!X)return;const t=new Date(),now=Date.now(),mt=loadMetaRO(),U=x=>{const d=new Date(x);return p2(d.getUTCHours())+":"+p2(d.getUTCMinutes())};
