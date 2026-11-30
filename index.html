@@ -885,7 +885,7 @@ details[open]>summary .brhint{display:none}
 .ut3ap.r{align-items:flex-end;text-align:right}
 .ut3rt{display:flex;align-items:center;gap:6px;font:700 10.5px var(--fb);letter-spacing:.16em;color:#8ab8ff;white-space:nowrap}
 .ut3rt i{display:block;width:16px;height:1px;background:currentColor;opacity:.7}
-.ut3tl{position:relative;margin-top:8px;padding-top:27px}
+.ut3tl{position:relative;margin-top:8px;padding-top:44px}
 .ut3sg{position:relative;display:block;height:30px}
 .ut3sg i{position:absolute;top:0;bottom:0;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border-radius:9px;font:700 13px var(--fb);font-style:normal;white-space:nowrap;overflow:hidden}
 .ut3sg .ut3cl,.ut3sg .ut3ds{color:#dfe6f0;font:600 10.5px/1.1 var(--fb);text-align:center;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);white-space:normal}
@@ -894,7 +894,9 @@ details[open]>summary .brhint{display:none}
 .ut3lb{position:relative;display:block;height:16px;margin-top:5px}
 .ut3lb span{position:absolute;top:0;text-align:center;font:700 11px var(--fb);white-space:nowrap;font-variant-numeric:tabular-nums}
 .ut3now{position:absolute;z-index:2;top:0;transform:translateX(-50%);padding:3px 10px;border-radius:99px;background:#0b1322;box-shadow:inset 0 0 0 1px rgba(138,184,255,.45);font:600 11px var(--fb);font-style:normal;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums}
-.ut3pl{position:absolute;z-index:2;top:29px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:#fff;color:#0b2545;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.35);text-decoration:none}
+.ut3ac{position:absolute;z-index:1;top:21px;height:22px;overflow:visible;pointer-events:none}
+.ut3ac path{fill:none;stroke-width:3;stroke-linecap:round}
+.ut3ac .ut3apl{fill:#fff;stroke:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
 .ut3err{display:block;font:500 12.5px/1.35 var(--fb);color:#ffcf8a}
 .ut3e{display:flex;flex-direction:column;gap:3px;margin-top:8px}
 .ut3e b{font:700 19px var(--ff)}
@@ -2783,15 +2785,30 @@ function hpRender(){const host=document.getElementById("hProf");if(!host)return;
 /* ===== Utilities: riposi in volo, recency, busta paga, contatti, stats ===== */
 const UTP=["rest","rc","bp","ct","stats"];var utFrom=false;
 /* il video del jet gira solo mentre la scheda è sullo schermo; se il telefono blocca l'autoplay (risparmio energetico) resta l'immagine ferma */
+/* arco dei turni sopra la timeline: dal primo all'ultimo turno, colorato come i turni; l'aereo piccolo bianco sta a "u" (0 inizio, 1 fine).
+   La larghezza vera della riga serve per un arco non deformato e per l'inclinazione giusta dell'aereo. */
+function ut3Arc(crew,xs,WC,G,ax0,ax1,u,anim){const X=$("#utx"),RW=Math.max(240,((X&&X.clientWidth)||358)-32),AW=Math.max(60,(ax1-ax0)/100*RW),yb=17,ya=5,
+  B=t=>[AW*t,yb-(yb-ya)*4*t*(1-t)],pl=(t0,t1)=>{let d="";for(let i=0;i<=16;i++){const q=B(t0+(t1-t0)*i/16);d+=(i?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1)}return d},
+  T=x=>(x-ax0)/(ax1-ax0),cut=crew.map((k,i)=>i?T(xs[i]-G/2):0).concat([1]),
+  lt=h=>{const v=parseInt(h.slice(1),16),f=c=>Math.round(c+(255-c)*.3);return"rgb("+f(v>>16)+","+f(v>>8&255)+","+f(v&255)+")"};
+ let o="<svg class='ut3ac' style='left:"+ax0.toFixed(2)+"%;width:"+(ax1-ax0).toFixed(2)+"%' viewBox='0 0 "+AW.toFixed(1)+" 22' preserveAspectRatio='none' aria-hidden='true'>";
+ crew.forEach((k,i)=>{o+="<path d='"+pl(cut[i]+(i?.012:0),cut[i+1]-(i<crew.length-1?.012:0))+"' style='stroke:"+lt(RSC[k.g%RSC.length])+"'/>"});
+ /* l'aereo: fermo a "u", oppure (in volo, all'apertura) parte dall'inizio dell'arco e ci scivola con ut3Fly */
+ const fly=anim&&u>.01;o+="<g data-u='"+u.toFixed(4)+"' data-aw='"+AW.toFixed(1)+"'"+(fly?" data-fly='1'":"")+" transform='"+ut3At(fly?0:u,AW)+"'><path class='ut3apl' transform='translate(-6.5 -6.5) scale(.54) rotate(90 12 12)' d='M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z'/></g>";
+ return o+"</svg>"}
+/* posizione e inclinazione dell'aereo sull'arco (stessa curva di ut3Arc: base 17, cima 5) */
+function ut3At(t,AW){const x=AW*t,y=17-12*4*t*(1-t),a=Math.atan2(-12*(4-8*t),AW)*180/Math.PI;return"translate("+x.toFixed(1)+" "+y.toFixed(1)+") rotate("+a.toFixed(1)+")"}
+/* all'apertura della pagina l'aereo scivola dall'inizio dell'arco fino al punto in cui sei (1,6 s, rallenta alla fine) */
+function ut3Fly(X){const g=X&&X.querySelector(".ut3ac g[data-fly]");if(!g)return;const u=+g.dataset.u,AW=+g.dataset.aw,t0=performance.now(),D=1600;
+ const step=n=>{if(!g.isConnected)return;const k=Math.min(1,(n-t0)/D),e=1-Math.pow(1-k,3);g.setAttribute("transform",ut3At(u*e,AW));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
 let utIO=null;
 function utVidOn(X){if(utIO){utIO.disconnect();utIO=null}const v=X.querySelector(".utvid");if(!v)return;v.muted=true;v.defaultMuted=true;
  const pl=()=>{const p=v.play();if(p&&p.catch)p.catch(e=>{if(e&&e.name=="NotAllowedError")v.remove()})};
  if("IntersectionObserver" in window){utIO=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?pl():v.pause()));utIO.observe(v)}else pl()}
 function utRender(){const X=$("#utx");if(!X)return;const t=new Date(),now=Date.now(),mt=loadMetaRO(),U=x=>{const d=new Date(x);return p2(d.getUTCHours())+":"+p2(d.getUTCMinutes())};
  let h="";
- /* 1 · riposi in volo: la rest timeline del prossimo volo lungo (salita, turni dei piloti, discesa); in volo l'ora UTC e l'aereo nel punto in cui sei */
+ /* 1 · riposi in volo: la rest timeline del prossimo volo lungo (salita, turni dei piloti, discesa), con l'arco dei turni e l'aereo che segna dove sei */
  const ARC="<svg class='ut3arc' viewBox='0 0 320 64' preserveAspectRatio='none' aria-hidden='true'><path d='M-12 60 Q160 -16 332 60'/></svg>",
-  PLN="<svg viewBox='0 0 24 24' width='15' height='15' aria-hidden='true'><path fill='currentColor' transform='rotate(90 12 12)' d='M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z'/></svg>",
   lite=c=>"color-mix(in srgb,"+c+" 62%,#fff)",RT="<span class='ut3rt'><i></i>REST TIMELINE<i></i>→</span>";
  let lf=null;try{lf=rsFlights().find(f=>f.t1>now&&f.t1-f.t0>=6*36e5)||null}catch(e){}
  if(lf){const R=Object.assign(rsGet(),{dep:U(lf.t0),arr:U(lf.t1),ord:null}),c=rsCalc(R),d=new Date(lf.t0);let tl="",lb="",pin="";
@@ -2803,10 +2820,14 @@ function utRender(){const X=$("#utx");if(!X)return;const t=new Date(),now=Date.n
     +c.crew.map((k,i)=>seg("ut3cr",xs[i],WC,";background:"+RSC[k.g%RSC.length]+";color:"+RSCT[k.g%RSCT.length],esc(k.sh))).join("")
     +seg("ut3ds",100-W2,W2,"",tt("Descent/<br>Landing","Discesa/<br>Atterraggio"));
    lb=c.crew.map((k,i)=>"<span style='left:"+xs[i].toFixed(2)+"%;width:"+WC.toFixed(2)+"%;color:"+lite(RSC[k.g%RSC.length])+"'>"+(n<4?"<b>"+esc(k.sh)+" </b>":"")+rsT(k.s)+"</span>").join("");
-   if(now>=lf.t0&&now<lf.t1){const m=c.D+(now-lf.t0)/6e4,P=[[c.D,c.st,0,W0]].concat(c.crew.map((k,i)=>[k.s,k.e,xs[i],WC]),[[c.en,c.A,100-W2,W2]]);let x=0;
+   /* in volo l'ora UTC sopra; l'aereo piccolo bianco sull'arco dei turni segna il punto in cui sei e ci scivola quando apri la pagina */
+   const ax0=xs[0],ax1=xs[n-1]+WC,air=now>=lf.t0&&now<lf.t1;let u=0;
+   if(air){const m=c.D+(now-lf.t0)/6e4,P=[[c.D,c.st,0,W0]].concat(c.crew.map((k,i)=>[k.s,k.e,xs[i],WC]),[[c.en,c.A,100-W2,W2]]);let x=0;
     for(const[a,b,x0,w]of P)if(m>=a)x=x0+Math.min(1,(m-a)/Math.max(1,b-a))*w;
-    const tn=new Date(now);pin="<em class='ut3now' style='left:"+Math.min(82,Math.max(18,x)).toFixed(1)+"%'>"+tt("Now","Ora")+": "+p2(tn.getUTCHours())+":"+p2(tn.getUTCMinutes())+" UTC</em><u class='ut3pl' style='left:"+x.toFixed(1)+"%'>"+PLN+"</u>"}
-   else pin="<em class='ut3now' style='left:18%'>"+tt("Departs in ","Partenza tra ")+hLeft(lf.t0-now)+"</em>"}
+    u=Math.max(0,Math.min(1,(x-ax0)/(ax1-ax0)));
+    const tn=new Date(now);pin="<em class='ut3now' style='left:"+Math.min(82,Math.max(18,x)).toFixed(1)+"%'>"+tt("Now","Ora")+": "+p2(tn.getUTCHours())+":"+p2(tn.getUTCMinutes())+" UTC</em>"}
+   else pin="<em class='ut3now' style='left:18%'>"+tt("Departs in ","Partenza tra ")+hLeft(lf.t0-now)+"</em>";
+   pin+=ut3Arc(c.crew,xs,WC,G,ax0,ax1,u,air&&!hRM())}
   h+="<button class='ut3rest' type='button' data-hc='rest' data-rsk='"+esc(lf.k)+"'>"+ARC
    +"<span class='ut3h'><span>"+tt("IN-FLIGHT REST","RIPOSI IN VOLO")+"</span><b>"+esc(lf.fn)+" · "+esc(fmtD(d,{day:"numeric",month:"short",timeZone:"UTC"}).replace(".","").toUpperCase())+"</b></span>"
    +"<span class='ut3r'><span class='ut3ap'><b>"+esc(lf.from)+"</b><small>"+U(lf.t0)+" UTC</small></span>"+RT+"<span class='ut3ap r'><b>"+esc(lf.to)+"</b><small>"+U(lf.t1)+" UTC</small></span></span>"
@@ -2852,7 +2873,7 @@ function utRender(){const X=$("#utx");if(!X)return;const t=new Date(),now=Date.n
  const PH='<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>';
  const QC=[["Crew Control","Crew Control","CC","utca"],["Coord. Flight Dispatch","Dispatch","FD","utcb"],["OCC Duty Manager","OCC","OCC","utcc"]].map(([n,l,i,k])=>{const c=CTS.find(x=>x[0]==n);return c?{l,i,k,n:c[1][0]}:null}).filter(Boolean);
  h+="<div class='utct2'><button class='utcth' type='button' data-hc='ct'><span>"+tt("Quick call","Chiamata rapida")+"</span><span class='utctn'>"+tt("All contacts ","Tutti i contatti ")+CTS.length+" ›</span></button><div class='utav'>"+QC.map(q=>"<a href='tel:"+esc(q.n.replace(/\s/g,""))+"' aria-label='"+tt("Call ","Chiama ")+esc(q.l)+"'><span class='av "+q.k+(q.i.length>2?" utav3":"")+"'>"+q.i+"<i>"+PH+"</i></span><b>"+esc(q.l)+"</b></a>").join("")+"</div></div>";
- X.innerHTML=h;utVidOn(X);
+ X.innerHTML=h;utVidOn(X);ut3Fly(X);
  X.querySelectorAll("[data-hc]").forEach(b=>b.onclick=()=>{const g=b.dataset.hc;if(g=="bp")bpView=new Date(t.getFullYear(),t.getMonth(),1);
   if(g=="rest"&&b.dataset.rsk){const f=rsFlights().find(x=>x.k==b.dataset.rsk);if(f){const d=new Date(f.t0);rsSet({rf:{fn:f.fn,from:f.from,to:f.to,d:f.ds},dep:U(f.t0),arr:U(f.t1),lab:f.k,ft:f.fn+" "+f.from+"–"+f.to+" · "+d.getUTCDate()+" "+d.toLocaleDateString("en-GB",{month:"short",year:"numeric",timeZone:"UTC"})})}}
   utFrom=true;go(g)});
