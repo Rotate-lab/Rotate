@@ -4079,6 +4079,30 @@ function clbBridge(mode){const H="crewlink.ita-airways.com",IT=/^it/i.test(navig
  /* Safari: la scrittura negli appunti deve partire dentro il tocco; ClipboardItem accetta una Promise che si risolve dopo i download */
  try{navigator.clipboard.write([new ClipboardItem({"text/plain":job.then(s=>new Blob([s],{type:"text/plain"}))})]).then(()=>done(1,okMsg),()=>job.then(button,fail))}catch(e){job.then(button,fail)}}
 const clbCode=mode=>"javascript:("+encodeURIComponent(clbBridge.toString())+")("+encodeURIComponent(JSON.stringify(mode=="crew"?"crew":"dp"))+")";
+/* segnalibro "Rotate PDF": in Safari, su CrewLink o su qualsiasi pagina, fa scegliere il mese e apre il PDF del duty plan
+   sul portale (makeReport, come il pulsante Apri duty plan). Non legge e non invia niente: cambia solo l'indirizzo della scheda.
+   Come lo script Rotate: la pagina principale di CrewLink è un frameset (lo metto da parte e torna com'era con Annulla)
+   ed è una pagina da computer rimpicciolita sull'iPhone, quindi le misure sono in vw. */
+function clbPdf(){const H="crewlink.ita-airways.com",IT=/^it/i.test(navigator.language||""),T=(e,i)=>IT?i:e,M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],p2=n=>String(n).padStart(2,"0"),cl=d=>p2(d.getDate())+M[d.getMonth()]+String(d.getFullYear()).slice(2),
+  url=(y,m)=>"https://"+H+"/crewlink/clApp?"+new URLSearchParams({crewlinkService:"individualDutyPlan",crewlinkOperation:"makeReport",buddyName:"",beginDate:cl(new Date(y,m,1)),endDate:cl(new Date(y,m+1,0))});
+ const D=document;if(D.getElementById("rotpdf"))return;
+ let fs=null,nb=null,mv=null;
+ if(D.body&&D.body.tagName==="FRAMESET"){fs=D.body;nb=D.createElement("body");D.documentElement.replaceChild(nb,fs)}
+ if(!D.body){nb=D.createElement("body");D.documentElement.appendChild(nb)}
+ if(!D.querySelector("meta[name=viewport]")){mv=D.createElement("meta");mv.name="viewport";mv.content="width=device-width,initial-scale=1";(D.head||D.documentElement).appendChild(mv)}
+ const F="-apple-system,system-ui,sans-serif",o=D.createElement("div"),n=new Date();o.id="rotpdf";
+ o.style.cssText="position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147483647;background:#0b0d10;color:#fff;display:flex;flex-direction:column;justify-content:center;padding:0 7vw;box-sizing:border-box;font-family:"+F+";-webkit-text-size-adjust:100%";
+ const el=(tag,txt,css)=>{const e=D.createElement(tag);e.textContent=txt;e.style.cssText=css;o.appendChild(e);return e};
+ el("div","Rotate","font-size:3.8vw;font-weight:700;opacity:.55;letter-spacing:.12em;text-transform:uppercase");
+ el("div",T("Duty plan PDF","Duty plan in PDF"),"font-size:7.5vw;font-weight:700;margin:1.5vw 0 1.2vw");
+ el("div",T("Choose the month: CrewLink opens it as a PDF.","Scegli il mese: CrewLink lo apre in PDF."),"font-size:4.2vw;opacity:.75;margin-bottom:4vw");
+ const close=()=>{o.remove();if(fs)D.documentElement.replaceChild(fs,nb);else if(nb&&!nb.childNodes.length)nb.remove();if(mv)mv.remove()};
+ [-1,0,1].forEach(k=>{const d=new Date(n.getFullYear(),n.getMonth()+k,1),t=d.toLocaleDateString(IT?"it-IT":"en-GB",{month:"long",year:"numeric"}),
+  b=el("button",t.charAt(0).toUpperCase()+t.slice(1),"display:block;width:100%;min-height:14vw;margin:2.6vw 0 0;border:0;border-radius:3.5vw;font:600 5vw "+F+";color:#fff;background:"+(k?"#1d2733":"#1f5bd6"));
+  b.type="button";b.onclick=()=>{b.textContent=T("Opening…","Apro…");location.href=url(d.getFullYear(),d.getMonth())}});
+ const x=el("button",T("Cancel","Annulla"),"display:block;width:100%;min-height:12vw;margin-top:3vw;border:0;background:none;color:#9aa3ae;font:600 4.4vw "+F);x.type="button";x.onclick=close;
+ D.body.appendChild(o)}
+const clbPdfCode=()=>"javascript:("+encodeURIComponent(clbPdf.toString())+")()";
 const CLB="ROTATE1 ",CLB_MAX=8e6;
 /* confronto prima/dopo: quanti giorni sono cambiati rispetto all'ultimo import */
 const clbSig=D=>D?JSON.stringify((D.ev||[]).map(e=>[e.t,e.fn,e.from,e.to,e.dep,e.arr,e.c,e.s,e.e,e.h])):"";
@@ -4364,6 +4388,14 @@ function setclRender(){const X=$("#setclx");if(!X)return;const c=boxCfg(),lost=c
  }
  h+='<details class="bxdet"><summary>'+tt("Advanced","Avanzate")+'</summary>'+(c?'<p class="ft">'+tt("Server: ","Server: ")+esc(c.b)+'</p><button class="clbsl" type="button" id="bxUn" style="color:var(--red)">'+tt("Unlink","Scollega")+'</button>':"")
   +'<p class="ft">'+tt("Without server (with Paste): bookmarks that copy the data, to paste in Rotate.","Senza server (con Incolla): segnalibri che copiano i dati da incollare in Rotate.")+'</p><button class="dpb alt" type="button" id="clbCp">'+tt("Copy Rotate Roster","Copia Rotate Roster")+'</button><button class="dpb alt" type="button" id="clbCp2">'+tt("Copy Rotate Crew","Copia Rotate Crew")+'</button><button class="dpb alt" type="button" id="clbPs">'+tt("Paste from CrewLink","Incolla da CrewLink")+'</button><textarea id="clbCode" rows="3" readonly hidden aria-label="Bookmark code"></textarea></details></div>';
+ /* segnalibro Rotate PDF: il PDF del duty plan sul portale, scegliendo il mese */
+ h+='<div class="hd">'+tt("Duty plan PDF bookmark","Segnalibro duty plan in PDF")+'</div><div class="grp bxcard">'
+  +'<div class="bxhd"><b>Rotate PDF</b></div>'
+  +'<p class="bxlead">'+tt("In Safari, on CrewLink or on any page: tap the bookmark, choose the month and the PDF of your duty plan opens on the portal. It does not read or send anything.","In Safari, su CrewLink o su qualsiasi pagina: tocchi il segnalibro, scegli il mese e si apre il PDF del tuo duty plan sul portale. Non legge e non invia niente.")+'</p>'
+  +step(1,tt("Copy the bookmark","Copia il segnalibro"),"",'<button class="dpb alt" type="button" id="pdfCp">'+tt("Copy Rotate PDF","Copia Rotate PDF")+'</button>')
+  +step(2,tt("Put it in Safari","Mettilo in Safari"),tt("1. On any page in Safari tap ⋯ › Add Bookmark › Save.","1. In Safari, su una pagina qualsiasi, tocca ⋯ › Aggiungi segnalibro › Salva.")+'<br>'+tt("2. Open Bookmarks › Edit and tap the new bookmark.","2. Apri Segnalibri › Modifica e tocca il nuovo segnalibro.")+'<br>'+tt("3. Name: <b>Rotate PDF</b>. Address: delete everything and paste.","3. Nome: <b>Rotate PDF</b>. Indirizzo: cancella tutto e incolla."))
+  +step(3,tt("Use it","Usalo"),tt("In Safari open Bookmarks and tap <b>Rotate PDF</b>, then choose the month. If CrewLink asks you to log in, log in and tap the bookmark again.","In Safari apri Segnalibri e tocca <b>Rotate PDF</b>, poi scegli il mese. Se CrewLink chiede il login, accedi e tocca di nuovo il segnalibro."))
+  +'</div>';
  /* 3. Userscripts */
  h+='<div class="hd">'+tt("Userscripts (optional)","Userscripts (facoltativo)")+'</div><div class="grp bxcard">'
   +'<div class="bxhd"><b>'+tt("Without touching the bookmark","Senza toccare il segnalibro")+'</b></div>'
@@ -4389,6 +4421,7 @@ function setclRender(){const X=$("#setclx");if(!X)return;const c=boxCfg(),lost=c
  if(gok){const g=GATE;if(!BOXPRE.has(g.key))boxPrep(g.key,g.rqf).catch(()=>{});
   on("bxCont",()=>{GATE=null;setFrom=null;go(g.from||"home");boxGo(g.key,g.rqf,g.what)})}
  let un=0;on("bxUn",async()=>{if(!un){un=1;toast(tt("Tap Unlink again to confirm","Tocca di nuovo Scollega per confermare"));setTimeout(()=>un=0,4000);return}try{await boxApi(c,"",{method:"DELETE"})}catch(e){}boxSave(null);toast(tt("Unlinked","Scollegato"));setclRender();boxUi()});
+ on("pdfCp",()=>copyTxt(clbPdfCode(),tt("Copied: Rotate PDF","Copiato: Rotate PDF"),tt("Now step 2: put it in Safari","Ora il passo 2: mettilo in Safari")));
  on("clbCp",()=>clbCopy("dp","Rotate Roster"));on("clbCp2",()=>clbCopy("crew","Rotate Crew"));on("clbPs",()=>clbPaste())}
 function boxUi(){if(PG=="setcl")try{setclRender()}catch(e){}}
 boxBar();setTimeout(boxPoll,1200);
