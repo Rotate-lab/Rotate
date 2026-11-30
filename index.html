@@ -869,6 +869,96 @@ details[open]>summary .brhint{display:none}
 .utpv{font:600 11px var(--fb);font-style:normal;letter-spacing:.02em;color:var(--tx2)}
 .utspark .pt{fill:var(--card);stroke:var(--ac);stroke-width:1.6}
 .utml span{flex:1;text-align:center}.utml span:first-child{text-align:left}.utml span:last-child{text-align:right}
+/* ===== Utilities v1.2.40: rest timeline, recency e limiti FTL affiancati, busta paga compatta ===== */
+.ut3rest,.ut3w,.ut3bp,.ut3st{-webkit-tap-highlight-color:transparent;cursor:pointer;font:inherit;text-align:left;border:0;transition:transform .15s}
+.ut3rest:active,.ut3w:active,.ut3bp:active,.ut3st:active{transform:scale(.985)}
+.ut3rest{position:relative;overflow:hidden;display:flex;flex-direction:column;width:100%;padding:15px 16px 12px;border-radius:24px;color:#fff;background:radial-gradient(120% 130% at 0% 0%,#28406a 0%,#172743 46%,#101a2e 100%);box-shadow:0 12px 30px rgba(11,37,69,.28)}
+.ut3arc{position:absolute;left:0;right:0;top:92px;width:100%;height:64px;pointer-events:none}
+.ut3arc path{fill:none;stroke:rgba(255,255,255,.16);stroke-width:1.4;stroke-dasharray:3 6;vector-effect:non-scaling-stroke}
+.ut3h{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ut3h span{font:700 11px/1.2 var(--fb);letter-spacing:.14em;color:#a7b6cc}
+.ut3h b{font:700 12px/1.2 var(--fb);letter-spacing:.1em;color:#8ab8ff;white-space:nowrap}
+.ut3r{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}
+.ut3ap{display:flex;flex-direction:column;line-height:1.05}
+.ut3ap b{font:700 30px var(--ff);letter-spacing:.01em}
+.ut3ap small{font:500 12.5px var(--fb);color:#c2cddd;margin-top:4px;font-variant-numeric:tabular-nums}
+.ut3ap.r{align-items:flex-end;text-align:right}
+.ut3rt{display:flex;align-items:center;gap:6px;font:700 10.5px var(--fb);letter-spacing:.16em;color:#8ab8ff;white-space:nowrap}
+.ut3rt i{display:block;width:16px;height:1px;background:currentColor;opacity:.7}
+.ut3tl{position:relative;margin-top:8px;padding-top:27px}
+.ut3sg{position:relative;display:block;height:30px}
+.ut3sg i{position:absolute;top:0;bottom:0;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border-radius:9px;font:700 13px var(--fb);font-style:normal;white-space:nowrap;overflow:hidden}
+.ut3sg .ut3cl,.ut3sg .ut3ds{color:#dfe6f0;font:600 10.5px/1.1 var(--fb);text-align:center;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);white-space:normal}
+.ut3sg .ut3cl b{color:#8ab8ff;margin-right:3px}
+.ut3sg .ut3rs{box-shadow:inset 0 0 0 1px rgba(138,184,255,.35);background:rgba(138,184,255,.08);color:#8ab8ff}
+.ut3lb{position:relative;display:block;height:16px;margin-top:5px}
+.ut3lb span{position:absolute;top:0;text-align:center;font:700 11px var(--fb);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ut3now{position:absolute;z-index:2;top:0;transform:translateX(-50%);padding:3px 10px;border-radius:99px;background:#0b1322;box-shadow:inset 0 0 0 1px rgba(138,184,255,.45);font:600 11px var(--fb);font-style:normal;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ut3pl{position:absolute;z-index:2;top:29px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:#fff;color:#0b2545;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.35);text-decoration:none}
+.ut3err{display:block;font:500 12.5px/1.35 var(--fb);color:#ffcf8a}
+.ut3e{display:flex;flex-direction:column;gap:3px;margin-top:8px}
+.ut3e b{font:700 19px var(--ff)}
+.ut3e span{font-size:13px;color:#c2cddd}
+.ut3tl.e{padding-top:12px}
+.ut3f{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.1);font-size:13px;color:#c2cddd}
+.ut3f span b{color:#fff;font-weight:700;font-variant-numeric:tabular-nums}
+.ut3f>b{color:#8ab8ff;font-weight:700;white-space:nowrap}
+.ut3g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ut3w{position:relative;overflow:hidden;display:flex;flex-direction:column;min-width:0;padding:13px 12px 12px;border-radius:22px;color:#fff;background:linear-gradient(160deg,#212c40 0%,#151d2c 100%);box-shadow:0 10px 26px rgba(11,37,69,.24)}
+.ut3rc{background:repeating-linear-gradient(135deg,rgba(255,255,255,.028) 0 2px,transparent 2px 9px),linear-gradient(160deg,#212c40 0%,#151d2c 100%)}
+.ut3wh{display:flex;justify-content:space-between;align-items:center;gap:6px;font:700 11px/1.2 var(--fb);letter-spacing:.12em;color:#b9c5d6}
+.ut3wh svg{color:#8ab8ff;flex:none}
+.ut3dot{width:9px;height:9px;border-radius:50%;background:#5b6577;flex:none}
+.ut3rc.on .ut3dot{background:#4fd18b;box-shadow:0 0 8px rgba(79,209,139,.8)}.ut3rc.mid .ut3dot{background:#f0b35a;box-shadow:0 0 8px rgba(240,179,90,.8)}.ut3rc.off .ut3dot{background:#ff6b6b;box-shadow:0 0 8px rgba(255,107,107,.8)}
+.ut3dl{display:block;margin-top:4px}
+.ut3dl .utdial{display:block;width:100%;max-width:128px;margin:0 auto}
+.ut3dl .utdial .trk{stroke:#2a3850}
+.ut3dl .utdial text{stroke:#182133}
+.ut3dl .utdial .hub{stroke:#182133}
+.ut3dv{display:block;margin-top:-6px;text-align:center;font:500 12.5px var(--fb);color:#c2cddd}
+.ut3dv b{font:700 25px var(--ff);color:#fff;margin-right:5px}
+.ut3ws{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:auto;padding-top:7px;border-top:1px solid rgba(255,255,255,.1);font:600 11.5px var(--fb);color:#c2cddd}
+.ut3rc .ut3ws{margin-top:6px;color:#9aa6b8}
+.ut3rc.on .ut3ws{color:#6fdc9b}.ut3rc.mid .ut3ws{color:#ffc46b}.ut3rc.off .ut3ws{color:#ff9a9a}
+.ut3ws b{color:#fff;font-weight:700}
+.ut3lm{display:flex;justify-content:space-between;margin-top:6px}
+.ut3lm span{display:flex;align-items:center;gap:3px;font:700 10.5px var(--fb);letter-spacing:.06em}
+.ut3lm span::after{content:none}
+.ut3lm u{width:8px;height:8px;border-radius:50%;background:#2a3850;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.ut3lm span u:first-of-type{margin-left:2px}
+.ut3lm u.on{background:#4fd18b;box-shadow:0 0 6px rgba(79,209,139,.85)}
+.ut3fr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 4px;margin-top:9px;font:500 11px var(--fb);color:#dfe6f0}
+.ut3fr>span{white-space:nowrap}
+.ut3fr em{flex:none;margin-left:auto;font-style:normal;color:#8f9bb0;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ut3fr em b{font:700 12px var(--ff)}
+.ut3fb{display:block;height:5px;margin-top:5px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.ut3fb i{display:block;height:100%;border-radius:99px}
+.ut3ftl .ut3ws{margin-top:10px}
+.ut3bp{display:flex;flex-direction:column;width:100%;padding:13px 16px 12px;border-radius:22px;color:#fff;background:linear-gradient(150deg,#272e3b 0%,#171b24 100%);box-shadow:0 10px 26px rgba(0,0,0,.2)}
+.ut3bh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ut3bh>span{font:700 11px var(--fb);letter-spacing:.12em;color:#b9c5d6;white-space:nowrap}
+.ut3bh>span b{font:700 13px var(--fb);letter-spacing:.03em;color:#fff;margin-left:2px}
+.ut3bh em{flex:none;font:600 11px var(--fb);font-style:normal;color:#e3e8f0;padding:4px 10px;border-radius:99px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);white-space:nowrap}
+.ut3bv{display:flex;align-items:baseline;gap:10px;margin:7px 0 2px}
+.ut3bv b{font:700 30px/1.05 var(--ff);letter-spacing:-.01em;white-space:nowrap}
+.ut3bv small{font:500 13px var(--fb);color:#9aa6b8;white-space:nowrap}
+.ut3bp .utbar{margin:8px 0 0;background:rgba(255,255,255,.12)}
+.ut3bf{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:9px}
+.ut3bf>b{flex:none;margin-left:auto;font:700 13px var(--fb);white-space:nowrap}
+.ut3bl{display:flex;flex-wrap:wrap;gap:3px 10px;font:600 10.5px var(--fb);color:#c2cddd}
+.ut3bl em{font-style:normal;display:flex;align-items:center;gap:4px}
+.ut3bl i{width:7px;height:7px;border-radius:50%}
+.ut3bn{font:500 12px/1.35 var(--fb);color:#c2cddd}
+@media (max-width:359px){.ut3bh em span,.ut3rt,.ut3lb b{display:none}.ut3ap b{font-size:26px}.ut3bv b{font-size:26px}}
+.ut3lb b{font-weight:inherit}
+.ut3st{display:flex;align-items:center;gap:14px;width:100%;padding:11px 16px 11px 11px;border-radius:20px;background:var(--card);box-shadow:var(--sh);color:var(--tx)}
+.ut3si{flex:none;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:color-mix(in srgb,var(--ac) 12%,transparent);color:var(--ac)}
+.ut3sx{flex:1;min-width:0}
+.ut3sx b{display:block;font:700 16px/1.2 var(--fb)}
+.ut3sx small{display:block;margin-top:2px;font:500 12.5px/1.3 var(--fb);color:var(--tx2)}
+.ut3sc{flex:none;color:var(--tx2)}
+:root[data-theme="dark"] .ut3rest,:root[data-theme="dark"] .ut3w,:root[data-theme="dark"] .ut3bp{box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ut3rest,:root:not([data-theme="light"]) .ut3w,:root:not([data-theme="light"]) .ut3bp{box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}}
 
 .utct2{background:var(--card);border-radius:20px;box-shadow:var(--sh);padding:2px 14px 14px}
 .utcth{display:flex;align-items:center;justify-content:space-between;width:100%;border:0;background:none;padding:12px 0 8px;font:inherit;color:var(--tx);cursor:pointer}
@@ -2699,62 +2789,66 @@ function utVidOn(X){if(utIO){utIO.disconnect();utIO=null}const v=X.querySelector
  if("IntersectionObserver" in window){utIO=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?pl():v.pause()));utIO.observe(v)}else pl()}
 function utRender(){const X=$("#utx");if(!X)return;const t=new Date(),now=Date.now(),mt=loadMetaRO(),U=x=>{const d=new Date(x);return p2(d.getUTCHours())+":"+p2(d.getUTCMinutes())};
  let h="";
- /* 1 · riposi in volo: il video in loop del jet sopra le nuvole, la rotta ad arco con i turni dei piloti
-    (con "riduci movimento" o il risparmio dati resta l'immagine ferma) */
- const sd=(()=>{try{return!!(navigator.connection&&navigator.connection.saveData)}catch(e){return false}})(),
-  UTV="<span class='utvw' aria-hidden='true'>"+(hRM()||sd?"":"<video class='utvid' autoplay muted loop playsinline disablepictureinpicture disableremoteplayback preload='auto' tabindex='-1' poster='img/ut/rest.webp?v=1'><source src='img/ut/rest.mp4?v=1' type='video/mp4'><source src='img/ut/rest.webm?v=1' type='video/webm'></video>")+"</span>";
- const arc=segs=>{const P0=[14,40],P1=[96,12],P2=[224,12],P3=[306,40],B=q=>{const u=1-q;return[u*u*u*P0[0]+3*u*u*q*P1[0]+3*u*q*q*P2[0]+q*q*q*P3[0],u*u*u*P0[1]+3*u*u*q*P1[1]+3*u*q*q*P2[1]+q*q*q*P3[1]]};
-  const pl=(x,y)=>{let d="";const n=Math.max(2,Math.round((y-x)*70));for(let i=0;i<=n;i++){const p=B(x+(y-x)*i/n);d+=(i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)}return d};
-  let o="<svg class='utarc' viewBox='0 0 320 48' aria-hidden='true'><path d='"+pl(0,1)+"' class='base'/>";
-  segs.forEach(g=>{o+="<path d='"+pl(g.a+.006,g.b-.006)+"' class='seg' style='stroke:"+g.c+"'/>"});
-  segs.forEach(g=>{const p=B((g.a+g.b)/2);o+="<text x='"+p[0].toFixed(1)+"' y='"+(p[1]-10).toFixed(1)+"'>"+g.l+"</text>"});
-  const s0=B(0),s1=B(1),q0=B(.035),q1=B(.06),an=Math.atan2(q1[1]-q0[1],q1[0]-q0[0])*180/Math.PI;
-  o+="<circle cx='"+s0[0]+"' cy='"+s0[1]+"' r='4.5' class='dot'/><circle cx='"+s1[0]+"' cy='"+s1[1]+"' r='4.5' class='dot'/>"
-   +"<g transform='translate("+q0[0].toFixed(1)+" "+q0[1].toFixed(1)+") rotate("+(an+90).toFixed(0)+") scale(.7) translate(-12 -12)'><path class='pl' d='M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z'/></g>";
-  return o+"</svg>"};
+ /* 1 · riposi in volo: la rest timeline del prossimo volo lungo (salita, turni dei piloti, discesa); in volo l'ora UTC e l'aereo nel punto in cui sei */
+ const ARC="<svg class='ut3arc' viewBox='0 0 320 64' preserveAspectRatio='none' aria-hidden='true'><path d='M-12 60 Q160 -16 332 60'/></svg>",
+  PLN="<svg viewBox='0 0 24 24' width='15' height='15' aria-hidden='true'><path fill='currentColor' transform='rotate(90 12 12)' d='M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z'/></svg>",
+  lite=c=>"color-mix(in srgb,"+c+" 62%,#fff)",RT="<span class='ut3rt'><i></i>REST TIMELINE<i></i>→</span>";
  let lf=null;try{lf=rsFlights().find(f=>f.t1>now&&f.t1-f.t0>=6*36e5)||null}catch(e){}
- if(lf){const R=Object.assign(rsGet(),{dep:U(lf.t0),arr:U(lf.t1),ord:null}),c=rsCalc(R),d=new Date(lf.t0),L=c.err?1:c.A-c.D;
-  const segs=c.err?[]:c.crew.map(k=>({a:(k.s-c.D)/L,b:(k.e-c.D)/L,c:RSC[k.g%RSC.length],l:k.sh}));
-  h+="<button class='uthero vd' type='button' data-hc='rest' data-rsk='"+esc(lf.k)+"'>"+UTV
-   +"<span class='uthh'><span>"+tt("IN-FLIGHT REST","RIPOSI IN VOLO")+"</span><b>"+esc(lf.fn)+" · "+esc(fmtD(d,{day:"numeric",month:"short",timeZone:"UTC"}).replace(".","").toUpperCase())+"</b></span>"
-   +"<span class='uthr'><span class='lap'><b>"+esc(lf.from)+"</b><small>"+U(lf.t0)+" UTC</small></span><span class='uthd'>"+fm(Math.round((lf.t1-lf.t0)/6e4))+"</span><span class='lap r'><b>"+esc(lf.to)+"</b><small>"+U(lf.t1)+" UTC</small></span></span>"
-   +arc(segs)
-   +"<span class='uthl'>"+(c.err?"<em>"+esc(c.err)+"</em>":c.crew.map(k=>"<em><i style='background:"+RSC[k.g%RSC.length]+"'></i>"+k.sh+" <b>"+rsT(k.s)+"</b></em>").join(""))+"</span>"
-   +"<span class='uthf'><span>"+(c.err?"":tt("Rest window ","Finestra riposi ")+"<b>"+rsT(c.st)+" – "+rsT(c.en)+"</b>")+"</span><span>"+R.n+" "+tt("pilots","piloti")+" ›</span></span></button>"}
- else h+="<button class='uthero vd' type='button' data-hc='rest'>"+UTV+"<span class='uthh'><span>"+tt("IN-FLIGHT REST","RIPOSI IN VOLO")+"</span><b>"+tt("CALCULATOR","CALCOLO")+"</b></span>"
-   +"<span class='uthe'><b>"+tt("Rest shifts on board","Turni di riposo a bordo")+"</b><span>"+tt("Takeoff, landing and pilots: Rotate splits the rest window.","Decollo, atterraggio e piloti: Rotate divide la finestra dei riposi.")+"</span></span></button>";
- /* 2 · recency: quadrante da cockpit con lancetta sui giorni che restano, "tre verdi" per decolli e atterraggi */
+ if(lf){const R=Object.assign(rsGet(),{dep:U(lf.t0),arr:U(lf.t1),ord:null}),c=rsCalc(R),d=new Date(lf.t0);let tl="",lb="",pin="";
+  if(c.err)tl="<span class='ut3err'>"+esc(c.err)+"</span>";
+  else{/* larghezze schematiche: salita e discesa fisse, i turni si dividono il centro */
+   const n=c.crew.length,G=2,W0=23,W2=23,WC=(100-W0-W2-G*(n+1))/n,xs=c.crew.map((k,i)=>W0+G+i*(WC+G)),
+    seg=(cls,x,w,css,txt)=>"<i class='"+cls+"' style='left:"+x.toFixed(2)+"%;width:"+w.toFixed(2)+"%"+css+"'>"+txt+"</i>";
+   tl=seg("ut3cl",0,W0,"","<b>↑</b> "+tt("Climb (TOC)","Salita (TOC)"))
+    +c.crew.map((k,i)=>seg("ut3cr",xs[i],WC,";background:"+RSC[k.g%RSC.length]+";color:"+RSCT[k.g%RSCT.length],esc(k.sh))).join("")
+    +seg("ut3ds",100-W2,W2,"",tt("Descent/<br>Landing","Discesa/<br>Atterraggio"));
+   lb=c.crew.map((k,i)=>"<span style='left:"+xs[i].toFixed(2)+"%;width:"+WC.toFixed(2)+"%;color:"+lite(RSC[k.g%RSC.length])+"'>"+(n<4?"<b>"+esc(k.sh)+" </b>":"")+rsT(k.s)+"</span>").join("");
+   if(now>=lf.t0&&now<lf.t1){const m=c.D+(now-lf.t0)/6e4,P=[[c.D,c.st,0,W0]].concat(c.crew.map((k,i)=>[k.s,k.e,xs[i],WC]),[[c.en,c.A,100-W2,W2]]);let x=0;
+    for(const[a,b,x0,w]of P)if(m>=a)x=x0+Math.min(1,(m-a)/Math.max(1,b-a))*w;
+    const tn=new Date(now);pin="<em class='ut3now' style='left:"+Math.min(82,Math.max(18,x)).toFixed(1)+"%'>"+tt("Now","Ora")+": "+p2(tn.getUTCHours())+":"+p2(tn.getUTCMinutes())+" UTC</em><u class='ut3pl' style='left:"+x.toFixed(1)+"%'>"+PLN+"</u>"}
+   else pin="<em class='ut3now' style='left:18%'>"+tt("Departs in ","Partenza tra ")+hLeft(lf.t0-now)+"</em>"}
+  h+="<button class='ut3rest' type='button' data-hc='rest' data-rsk='"+esc(lf.k)+"'>"+ARC
+   +"<span class='ut3h'><span>"+tt("IN-FLIGHT REST","RIPOSI IN VOLO")+"</span><b>"+esc(lf.fn)+" · "+esc(fmtD(d,{day:"numeric",month:"short",timeZone:"UTC"}).replace(".","").toUpperCase())+"</b></span>"
+   +"<span class='ut3r'><span class='ut3ap'><b>"+esc(lf.from)+"</b><small>"+U(lf.t0)+" UTC</small></span>"+RT+"<span class='ut3ap r'><b>"+esc(lf.to)+"</b><small>"+U(lf.t1)+" UTC</small></span></span>"
+   +"<span class='ut3tl'>"+pin+"<span class='ut3sg'>"+tl+"</span>"+(lb?"<span class='ut3lb'>"+lb+"</span>":"")+"</span>"
+   +"<span class='ut3f'><span>"+(c.err?"":tt("Rest window ","Finestra riposi ")+"<b>"+rsT(c.st)+" - "+rsT(c.en)+"</b>")+"</span><b>"+R.n+" "+tt("pilots","piloti")+" ›</b></span></button>"}
+ else h+="<button class='ut3rest' type='button' data-hc='rest'>"+ARC+"<span class='ut3h'><span>"+tt("IN-FLIGHT REST","RIPOSI IN VOLO")+"</span><b>"+tt("CALCULATOR","CALCOLO")+"</b></span>"
+   +"<span class='ut3e'><b>"+tt("Rest shifts on board","Turni di riposo a bordo")+"</b><span>"+tt("Takeoff, landing and pilots: Rotate splits the rest window.","Decollo, atterraggio e piloti: Rotate divide la finestra dei riposi.")+"</span></span>"
+   +"<span class='ut3tl e'><span class='ut3sg'><i class='ut3cl' style='left:0;width:23%'><b>↑</b> "+tt("Climb (TOC)","Salita (TOC)")+"</i><i class='ut3cl ut3rs' style='left:25%;width:50%'>"+tt("Rest shifts","Turni di riposo")+"</i><i class='ut3ds' style='left:77%;width:23%'>"+tt("Descent/<br>Landing","Discesa/<br>Atterraggio")+"</i></span></span>"
+   +"<span class='ut3f'><span>"+tt("No long flight in the roster","Nessun volo lungo nel roster")+"</span><b>"+tt("Open","Apri")+" ›</b></span></button>";
+ /* 2 · recency e limiti FTL affiancati */
  let rc=null;try{rc=rcCalc()}catch(e){}
  const has=!!(rc&&rc.ev.length),st=has?rc.st:"none",lv=has&&st!="off"&&rc.nx?Math.max(0,Math.min(90,rc.left)):0;
- const dl=rcDial(lv);
- const lamps=(l,n)=>"<span class='utlamp'><em>"+l+"</em>"+[0,1,2].map(i=>"<u class='"+(i<n?"on":"")+"'></u>").join("")+"</span>";
- h+="<button class='utrc2 rw "+st+"' type='button' data-hc='rc'>"+dl+"<span class='utrcx'><small>RECENCY</small>"
-  +"<b>"+(has&&st!="off"?rc.left+"<small>"+tt("days","giorni")+"</small>":"—")+"</b>"
-  +"<span class='utrcs'>"+(!has?tt("No flights yet","Nessun volo ancora"):st=="off"?"✕ "+tt("Not current","Non current"):(st=="mid"?"⚠︎ ":"✓ ")+tt("Current until ","Current fino al ")+esc(rcFmt(rc.nx,{day:"numeric",month:"short"})))+"</span>"
-  +"<span class='utlamps'>"+lamps("TO",has?rc.vt:0)+lamps("LDG",has?rc.vl:0)+"</span></span></button>";
- /* 3 · busta paga (carta) e ore di volo (curva degli ultimi 6 mesi) */
- const P=bpProf(),pm=new Date(t.getFullYear(),t.getMonth(),1),pa=new Date(t.getFullYear(),t.getMonth()-1,1),pmn=pm.toLocaleDateString(LOC(),{month:"long"});
- /* busta paga: carta grafite a tutta larghezza (proporzioni da carta di credito) con chip, netto stimato e composizione del lordo */
- const CHIP='<svg class="utchip" viewBox="0 0 40 30" aria-hidden="true"><defs><linearGradient id="utcg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e2a6"/><stop offset=".48" stop-color="#c7a04c"/><stop offset="1" stop-color="#ead08a"/></linearGradient></defs><rect x=".5" y=".5" width="39" height="29" rx="5.5" fill="url(#utcg)" stroke="rgba(0,0,0,.28)" stroke-width=".6"/><path d="M0 10.5h12M0 19.5h12M28 10.5h12M28 19.5h12M12 4v22M28 4v22M12 15h16" stroke="rgba(70,48,0,.42)" stroke-width=".9" fill="none"/></svg>',
-  NFC='<svg class="utnfc" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 7.5a6 6 0 0 1 0 9M12 5a9.5 9.5 0 0 1 0 14M15.5 2.5a13 13 0 0 1 0 19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
- let bp="";const NL=tt("Estimated net","Netto stimato");
- if(P.anz===""||P.anz==null)bp="<span class='utbpm'><small>"+NL+"</small><b>"+tt("Set up","Imposta")+"</b></span><span class='utbpn'>"+tt("Add your seniority in Account to estimate the payslip.","Inserisci l'anzianità in Account per stimare la busta paga.")+"</span>";
+ const lamp=(l,n)=>"<span>"+l+[0,1,2].map(i=>"<u class='"+(i<n?"on":"")+"'></u>").join("")+"</span>";
+ const rcW="<button class='ut3w ut3rc "+st+"' type='button' data-hc='rc'><span class='ut3wh'><span>RECENCY</span><i class='ut3dot'></i></span>"
+  +"<span class='ut3dl'>"+rcDial(lv)+"</span><span class='ut3dv'>"+(has&&st!="off"?"<b>"+rc.left+"</b>"+tt("days","giorni"):"<b>—</b>")+"</span>"
+  +"<span class='ut3ws'>"+(!has?tt("No flights yet","Nessun volo ancora"):st=="off"?"✕ "+tt("Not current","Non current"):(st=="mid"?"⚠︎ ":"✓ ")+tt("Current until ","Current fino al ")+esc(rcFmt(rc.nx,{day:"numeric",month:"short"})))+"</span>"
+  +"<span class='ut3lm'>"+lamp("TO",has?rc.vt:0)+lamp("LDG",has?rc.vl:0)+"</span></button>";
+ /* limiti EASA (ORO.FTL.210): 100 h in 28 giorni, 900 h nell'anno solare, 1000 h in 12 mesi; stessi voli delle Statistiche */
+ let rf=[],xf=[];try{rf=lbFlights().filter(f=>!f.sim&&f.t0<=now);xf=stFile(rf)}catch(e){}
+ const FF=rf.concat(xf),sumH=(a,b)=>FF.filter(f=>f.t0>=a&&f.t0<b).reduce((x,f)=>x+f.blk,0),y0=Date.UTC(t.getUTCFullYear(),0,1);
+ const LIM=[[tt("Last 28 days","Ultimi 28 gg"),sumH(now-28*864e5,now+1),100],[tt("Calendar year","Anno solare"),sumH(y0,now+1),900],[tt("Last 12 months","Ultimi 12 mesi"),sumH(now-365*864e5,now+1),1000]];
+ const lvl=p=>p>=1?"r":p>=.8?"w":"g",LC={g:"#6fdc9b",w:"#f5c451",r:"#ff8a7a"},LG={g:"linear-gradient(90deg,#4fd18b,#4fb4e8)",w:"linear-gradient(90deg,#4fd18b,#f2c94c)",r:"linear-gradient(90deg,#f2c94c,#ff6b5e)"};
+ const marg=Math.min(...LIM.map(([,m,l])=>l*60-m)),worst=LIM.reduce((a,[,m,l])=>Math.max(a,m/(l*60)),0),wl=lvl(worst);
+ const ftW="<button class='ut3w ut3ftl' type='button' data-hc='stats'><span class='ut3wh'><span>"+tt("FTL LIMITS","LIMITI FTL")+"</span><svg viewBox='0 0 24 24' width='17' height='17' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' aria-hidden='true'><circle cx='12' cy='12' r='8.5'/><path d='M12 7.5V12l3 2'/></svg></span>"
+  +LIM.map(([l,m,L])=>{const p=m/(L*60),k=lvl(p);return"<span class='ut3fr'><span>"+l+"</span><em><b style='color:"+LC[k]+"'>"+Math.floor(m/60)+"h</b> / "+L+"</em></span><span class='ut3fb' role='meter' aria-label='"+esc(l)+"' aria-valuemin='0' aria-valuemax='"+L+"' aria-valuenow='"+Math.round(m/60)+"'><i style='width:"+Math.min(100,p*100).toFixed(1)+"%;background:"+LG[k]+"'></i></span>"}).join("")
+  +"<span class='ut3ws'><span>"+tt("Min margin: ","Margine min: ")+"<b>"+Math.max(0,Math.floor(marg/60))+"h</b></span><b style='color:"+LC[wl]+"'>"+(wl=="g"?"OK":wl=="w"?tt("Close","Vicino"):tt("Over","Oltre"))+"</b></span></button>";
+ h+="<div class='ut3g'>"+rcW+ftW+"</div>";
+ /* 3 · busta paga: scheda scura compatta con netto stimato e composizione del lordo */
+ const P=bpProf(),pm=new Date(t.getFullYear(),t.getMonth(),1),pa=new Date(t.getFullYear(),t.getMonth()-1,1),pmn=pm.toLocaleDateString(LOC(),{month:"long"}),NL=tt("Estimated net","Netto stimato");
+ let bv="",bb="",bl="";
+ if(P.anz===""||P.anz==null){bv="<b>"+tt("Set up","Imposta")+"</b><small>"+NL+"</small>";bl="<span class='ut3bn'>"+tt("Add your seniority in Account to estimate the payslip.","Inserisci l'anzianità in Account per stimare la busta paga.")+"</span>"}
  else{let c=null;try{c=bpCalc(P,bpIn(pa.getFullYear(),pa.getMonth()),pm.getFullYear())}catch(e){}
-  if(!c)bp="<span class='utbpm'><small>"+NL+"</small><b>—</b></span>";
+  if(!c)bv="<b>—</b>";
   else{const L=c.lordo||1,ir=c.irpef/L*100,inp=c.inps/L*100,ot=Math.max(0,(c.rit-c.inps-c.irpef)/L*100),nt=Math.max(0,100-ir-inp-ot),sg=[[nt,"#57C997",tt("Net","Netto")],[ir,"#F07575","IRPEF"],[inp,"#F0B35A","INPS"],[ot,"#B394F0",tt("Other","Altro")]];
-   bp="<span class='utbpm'><small>"+NL+"</small><b>≈ "+Math.round(c.netto).toLocaleString(LOC())+" €</b></span>"
-    +"<span class='utbar' aria-hidden='true'>"+sg.map(x=>"<i style='width:"+x[0].toFixed(1)+"%;background:"+x[1]+"'></i>").join("")+"</span>"
-    +"<span class='utbpg'>"+sg.filter(x=>x[0]>=.5).map(x=>"<em><i style='background:"+x[1]+"'></i>"+x[2]+" "+Math.round(x[0])+"%</em>").join("")+"</span>"}}
- let fl=[];try{fl=lbFlights().filter(f=>!f.sim&&f.t0<=now)}catch(e){}
- const mo=[],ml=[];for(let i=5;i>=0;i--){const a=Date.UTC(t.getFullYear(),t.getMonth()-i,1),b=Date.UTC(t.getFullYear(),t.getMonth()-i+1,1);mo.push(fl.filter(f=>f.t0>=a&&f.t0<b).reduce((x,f)=>x+f.blk,0));ml.push(new Date(a).toLocaleDateString(LOC(),{month:"short",timeZone:"UTC"}).replace(".","").toUpperCase())}
- /* ore di volo: a tutta larghezza, curva degli ultimi 6 mesi con tutti i mesi sotto */
- const mx=Math.max(1,...mo),W=320,Hh=64,xs=i=>10+i*(W-20)/5,ys=v=>Hh-6-(v/mx)*(Hh-18),pts=mo.map((v,i)=>[xs(i),ys(v)]);
- let ln="M"+pts[0][0].toFixed(1)+" "+pts[0][1].toFixed(1);for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2,cy=y=>Math.min(Hh-6,y);ln+=" C"+(p1[0]+(p2[0]-p0[0])/6).toFixed(1)+" "+cy(p1[1]+(p2[1]-p0[1])/6).toFixed(1)+" "+(p2[0]-(p3[0]-p1[0])/6).toFixed(1)+" "+cy(p2[1]-(p3[1]-p1[1])/6).toFixed(1)+" "+p2[0].toFixed(1)+" "+p2[1].toFixed(1)}
- const ym=t.getFullYear()+"-"+p2(t.getMonth()+1),su=mt.sums&&mt.sums[ym];
- const spk="<svg viewBox='0 0 "+W+" "+Hh+"' class='utspark' aria-hidden='true'><defs><linearGradient id='utgr' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-opacity='.32'/><stop offset='1' stop-opacity='0'/></linearGradient></defs><path d='"+ln+" L"+xs(5).toFixed(1)+" "+Hh+" L"+xs(0).toFixed(1)+" "+Hh+" Z' class='ar'/><path d='"+ln+"' class='ln'/>"+pts.slice(0,5).map(p=>"<circle cx='"+p[0].toFixed(1)+"' cy='"+p[1].toFixed(1)+"' r='2.6' class='pt'/>").join("")+"<circle cx='"+pts[5][0].toFixed(1)+"' cy='"+pts[5][1].toFixed(1)+"' r='4.5' class='end'/></svg>";
- h+="<div class='utg2'><button class='utbp' type='button' data-hc='bp'><span class='utbph'><span>"+tt("PAYSLIP","BUSTA PAGA")+"<b>"+esc(pmn.charAt(0).toUpperCase()+pmn.slice(1))+"</b></span>"+NFC+"</span>"+CHIP+bp+"<span class='utbpf'><span>"+tt("Simulation","Simulazione")+"</span><b>"+tt("Open","Apri")+" ›</b></span></button>"
-  +"<button class='uthrs' type='button' data-hc='stats'><span class='utbph'><span>"+tt("FLIGHT HOURS","ORE DI VOLO")+"</span>"+(su&&su.ft?"<em class='utpv'>"+tt("planned ","previste ")+esc(su.ft)+"</em>":HIC.st)+"</span><b>"+fm(mo[5])+"<small> h · "+esc(pmn)+"</small></b>"+spk+"<span class='utml'>"+ml.map(x=>"<span>"+x+"</span>").join("")+"</span></button></div>";
- /* 4 · contatti: chiamata rapida */
+   bv="<b>≈ "+String(Math.round(c.netto)).replace(/\B(?=(\d{3})+(?!\d))/g,LANG=="it"?".":",")+" €</b><small>"+NL+"</small>";
+   bb="<span class='utbar' aria-hidden='true'>"+sg.map(x=>"<i style='width:"+x[0].toFixed(1)+"%;background:"+x[1]+"'></i>").join("")+"</span>";
+   bl="<span class='ut3bl'>"+sg.filter(x=>x[0]>=.5).map(x=>"<em><i style='background:"+x[1]+"'></i>"+x[2]+" "+Math.round(x[0])+"%</em>").join("")+"</span>"}}
+ h+="<button class='ut3bp' type='button' data-hc='bp'><span class='ut3bh'><span>"+tt("PAYSLIP","BUSTA PAGA")+" · <b>"+esc(pmn.charAt(0).toUpperCase()+pmn.slice(1))+"</b></span><em><span>"+tt("Simulation","Simulazione")+" · </span>CCNL</em></span>"
+  +"<span class='ut3bv'>"+bv+"</span>"+bb+"<span class='ut3bf'>"+bl+"<b>"+tt("Open","Apri")+" ›</b></span></button>";
+ /* 4 · statistiche */
+ h+="<button class='ut3st' type='button' data-hc='stats'><span class='ut3si'><svg viewBox='0 0 24 24' width='22' height='22' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' aria-hidden='true'><path d='M6 19v-6M12 19V5M18 19v-9'/></svg></span><span class='ut3sx'><b>Stats Flight Time</b><small>"+tt("Flight hours, block times and statistics","Ore di volo, blocchi e statistiche")+"</small></span><svg viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' class='ut3sc' aria-hidden='true'><path d='M9 5l7 7-7 7'/></svg></button>";
+ /* 5 · contatti: chiamata rapida */
  const PH='<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>';
  const QC=[["Crew Control","Crew Control","CC","utca"],["Coord. Flight Dispatch","Dispatch","FD","utcb"],["OCC Duty Manager","OCC","OCC","utcc"]].map(([n,l,i,k])=>{const c=CTS.find(x=>x[0]==n);return c?{l,i,k,n:c[1][0]}:null}).filter(Boolean);
  h+="<div class='utct2'><button class='utcth' type='button' data-hc='ct'><span>"+tt("Quick call","Chiamata rapida")+"</span><span class='utctn'>"+tt("All contacts ","Tutti i contatti ")+CTS.length+" ›</span></button><div class='utav'>"+QC.map(q=>"<a href='tel:"+esc(q.n.replace(/\s/g,""))+"' aria-label='"+tt("Call ","Chiama ")+esc(q.l)+"'><span class='av "+q.k+(q.i.length>2?" utav3":"")+"'>"+q.i+"<i>"+PH+"</i></span><b>"+esc(q.l)+"</b></a>").join("")+"</div></div>";
