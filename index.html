@@ -1036,6 +1036,8 @@ details[open]>summary .brhint{display:none}
 .hpy{flex:none;text-align:right}
 .hpy small{display:block;font:600 9.5px/1.2 var(--fb);color:var(--tx2);letter-spacing:.06em;text-transform:uppercase}
 .hpy b{display:block;font:700 14px/1.15 var(--ff);font-variant-numeric:tabular-nums}
+/* +1 dell'arrivo il giorno dopo, piccolo in alto come un esponente (Home, carta d'imbarco, Roster, briefing): non cambia l'altezza della riga */
+.ndx{font-size:.7em;font-weight:700;line-height:0;vertical-align:baseline;position:relative;top:-.5em;margin-left:.1em;letter-spacing:0}
 .hpe{margin:8px 2px 12px;font:500 13px/1.4 var(--fb);color:var(--tx2)}
 .hpb2{display:block;width:100%;margin:-7px 0 11px;padding:0 4px;border:0;border-radius:0;background:none;box-shadow:none;color:var(--tx);font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .15s}
 .hpb2:active{opacity:.6}
@@ -1188,8 +1190,8 @@ details[open]>summary .brhint{display:none}
 
 <div id="brief" role="dialog" aria-modal="true" aria-label="Flight briefing" hidden></div>
 <script>
-const VER="v1.2.40";
-const BUILD="202611300202";
+const VER="v1.2.41";
+const BUILD="202612020007";
 let THEME="auto";try{THEME=localStorage.getItem("rot_theme")||"auto"}catch(e){}
 function themeApply(){const r=document.documentElement;if(THEME=="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",THEME);try{bgColors();bgDraw(performance.now())}catch(e){}}
 themeApply();
@@ -1376,7 +1378,8 @@ function detail(){
  const [y,m,d]=sel.split("-").map(Number);
  $("#dh").textContent=new Date(y,m-1,d).toLocaleDateString(LOC(),{weekday:"long",day:"numeric",month:"long"});
  if(!D){g.innerHTML='<div class="em">No duty recorded for this day.</div>';return}
- const R=(c,i,t,s,v)=>'<div class="row"><span class="ic" style="background:'+c+'">'+i+'</span><span class="bd"><span class="t">'+esc(t)+'</span>'+(s?'<span class="s">'+esc(s)+'</span>':"")+'</span>'+(v?'<span class="v">'+esc(v)+'</span>':"")+'</div>';
+ /* "\uE001" nel testo di un volo = arrivo il giorno dopo: diventa il +1 in alto */
+ const R=(c,i,t,s,v)=>'<div class="row"><span class="ic" style="background:'+c+'">'+i+'</span><span class="bd"><span class="t">'+esc(t)+'</span>'+(s?'<span class="s">'+esc(s).replace(/\uE001/g,hND(1))+'</span>':"")+'</span>'+(v?'<span class="v">'+esc(v)+'</span>':"")+'</div>';
  g.innerHTML=(D.lay?R("var(--tx2)","LAY","Layover","Layover rest · "+D.lay,""):"")+(D.lay?D.ev.filter(e=>!(e.t=="gr"&&e.c=="X")):D.ev).map(e=>
   e.t=="pr"?'<div class="row"><span class="ic" style="background:var(--pur)">PU</span><span class="bd"><span class="t">Hotel pickup</span><span class="s"><input class="pk" type="number" inputmode="numeric" min="0" max="300" data-pk="'+esc(e.ap)+'" value="'+pkOff(e.ap)+'" aria-label="Minutes between pickup and report"> min before</span></span><span class="v">'+sub(e.h,pkOff(e.ap))+'</span></div>'+R("var(--org)","IN","Report at airport",e.ap,e.h):
   e.t=="ci"?R("var(--org)","IN","Report",e.ap,e.h):
@@ -1386,8 +1389,8 @@ function detail(){
   e.t=="db"?R("var(--blue)","DB","Debriefing",e.ap,e.h):
   e.t=="sm"?R("var(--blue)","SIM",GL[e.c]||"Simulator",e.ap+" "+e.s+" – "+e.e+" · "+e.ac,""):
   e.t=="gr"?(k=>R(k=="med"?"var(--red)":k=="leave"?"var(--lgrn)":k=="sby"?"var(--org)":k=="rsv"?"var(--yel)":k=="sick"?"var(--pink)":k=="gd"?"var(--pur)":k=="trn"?"var(--ind)":"var(--grn)",k=="leave"?'<span style="color:#1e6b2e;display:flex">'+PALM+'</span>':k=="sick"?'<span style="display:flex">'+IC.cross+'</span>':k=="trn"?'<span style="display:flex">'+IC.pc+'</span>':esc(e.c),GL[e.c]||e.c,e.ap,e.s?e.s+"–"+e.e:""))(gKind(e.c)):
-  e.dh?R("var(--lb)","DH","Deadhead "+e.fn,e.from+" "+e.dep+" – "+e.to+" "+e.arr+(e.plus?" ("+e.plus+")":"")+" · Must go",""):
-  R("var(--blue)","✈︎",e.fn,e.from+" "+e.dep+" – "+e.to+" "+e.arr+(e.plus?" ("+e.plus+")":"")+" · "+e.ac+(e.meal?" · meal":""),"")+crewHtml(e,sel)
+  e.dh?R("var(--lb)","DH","Deadhead "+e.fn,e.from+" "+e.dep+" – "+e.to+" "+e.arr+(e.plus?"\uE001":"")+" · Must go",""):
+  R("var(--blue)","✈︎",e.fn,e.from+" "+e.dep+" – "+e.to+" "+e.arr+(e.plus?"\uE001":"")+" · "+e.ac+(e.meal?" · meal":""),"")+crewHtml(e,sel)
  ).join("")||'<div class="em">Day off.</div>';
  g.querySelectorAll(".pk").forEach(x=>x.onchange=()=>{const v=parseInt(x.value,10);if(isNaN(v)||v<0||v>300)return;const mt=loadMeta();mt.pk=mt.pk||{};mt.pk[x.dataset.pk]=v;saveMeta(mt);detail()});
  const L={FT:tt("Flight","Volo"),DT:tt("Duty","Servizio"),RT:tt("Rest","Riposo")};
@@ -2636,7 +2639,7 @@ function homeRender(){{const v=$("#hVer");if(v)v.textContent=/^Beta/i.test(VER)?
  if(!N)el.innerHTML='<div class="nxh"><span>'+tt("NEXT DUTY","PROSSIMO SERVIZIO")+'</span><b></b></div><div class="nxe"><b>'+tt("Nothing scheduled","Nessun turno in programma")+'</b><span>'+tt("Import the duty plan to see your next flight here.","Importa il duty plan per vedere qui il prossimo volo.")+'</span><i>'+tt("Import duty plan","Importa duty plan")+'</i></div>';
  else if(N.fl){const f=N.f,ac=ACT[f.ac]||f.ac||"";
   el.innerHTML=(PH?'<div class="nxph" style="--ph:url(img/dest/'+PH+'.webp)'+(DPHY[PH]!=null?';--phy:'+DPHY[PH]+'%':"")+'">':'<div>')+'<div class="nxh"><span>'+(f.dh?tt("NEXT · DEADHEAD","PROSSIMO · POSIZIONAMENTO"):tt("NEXT FLIGHT","PROSSIMO VOLO"))+'</span><b>'+esc(f.fn+(N.nf>1?" +"+(N.nf-1):"")+" · "+DW(N.k))+'</b></div>'
-   +'<div class="nxb"><div><small>'+esc(cityN(f.from))+'</small><span class="nxa">'+esc(f.from)+'</span><em>'+esc(f.dep)+'</em></div><div class="nxm">'+IC.plane.replace('class="ico pl"','width="22" height="22" style="transform:rotate(45deg)"')+'<i></i><small>'+esc(ac)+'</small><u class="nxbr">'+tt("Briefing","Briefing")+' ›</u></div><div><small>'+esc(cityN(f.to))+'</small><span class="nxa">'+esc(f.to)+'</span><em>'+esc(f.arr+(f.plus?" +1":""))+'</em></div></div>'
+   +'<div class="nxb"><div><small>'+esc(cityN(f.from))+'</small><span class="nxa">'+esc(f.from)+'</span><em>'+esc(f.dep)+'</em></div><div class="nxm">'+IC.plane.replace('class="ico pl"','width="22" height="22" style="transform:rotate(45deg)"')+'<i></i><small>'+esc(ac)+'</small><u class="nxbr">'+tt("Briefing","Briefing")+' ›</u></div><div><small>'+esc(cityN(f.to))+'</small><span class="nxa">'+esc(f.to)+'</span><em>'+esc(f.arr)+(f.plus?hND(1):"")+'</em></div></div>'
    +'</div><div class="nxp"><i></i></div><div class="nxs"><div class="nxt"><small>'+tt("Report","Presentazione")+'</small><b>'+esc(N.rep||"—")+'</b></div><div class="nxt"><small>'+(N.ru&&N.ru<=Date.now()?tt("Status","Stato"):tt("In","Mancano"))+'</small><b class="ac">'+(N.ru&&N.ru<=Date.now()?tt("On duty","In servizio"):hLeft(N.ru?N.ru-Date.now():null))+'</b></div><div class="nxt"><small>'+(N.lay?"Layover · "+N.lay+" "+(N.lay==1?tt("night","notte"):tt("nights","notti")):tt("Sectors","Settori"))+'</small><b>'+(N.lay?(N.stay?(m=>Math.floor(m/60)+"h "+p2(m%60)+"m")(Math.round(N.stay/6e4)):N.lay+" "+(N.lay==1?tt("night","notte"):tt("nights","notti"))):N.nf)+'</b></div></div>'}
  else{const k=N.sm?null:gKind(N.g.c),col=N.sm?"var(--blue)":k=="sby"?"var(--org)":k=="rsv"?"var(--yel)":k=="gd"?"var(--pur)":k=="trn"?"var(--ind)":"var(--red)",ic=N.sm?IC.pc:k=="sby"||k=="rsv"?IC.phone:k=="gd"?IC.brief:k=="trn"?IC.pc:IC.cross;
   const ti=N.sm?(GL[N.sm.c]||tt("Simulator","Simulatore")):(GL[N.g.c]||hDayLabel(days[N.k]));
@@ -2678,7 +2681,7 @@ function hpDuties(){const t=new Date(),k0=hpK(new Date(t.getFullYear(),t.getMont
   const fe=E.filter(e=>e.t=="fl"&&e.dep&&e.arr),ci=E.find(e=>e.t=="ci")||E.find(e=>e.t=="pr"),co=E.find(e=>e.t=="co");
   if(fe.length){let pt=0;const L=[];
    for(const e of fe){let t0=sf(()=>hUtc(e.from,k,e.dep)),t1=sf(()=>hUtc(e.to,k,e.arr,e.plus));if(t0==null||t1==null)continue;if(t1<=t0)t1+=864e5;if(pt&&t0<pt){t0+=864e5;t1+=864e5}pt=t1;
-    L.push({fn:e.fn,from:e.from,to:e.to,t0,t1,dh:!!e.dh,ac:e.ac||"",A:AIR[e.from],B:AIR[e.to]})}
+    L.push({fn:e.fn,from:e.from,to:e.to,t0,t1,dh:!!e.dh,ac:e.ac||"",A:AIR[e.from],B:AIR[e.to],k})}
    if(!L.length)continue;
    if(cur&&(ci||L[0].t0-lastT(cur)>8*36e5))close(lastT(cur)+18e5);
    if(!cur){let st=ci?sf(()=>hUtc(ci.ap||L[0].from,k,ci.h)):null;if(st==null||st>L[0].t0||L[0].t0-st>5*36e5)st=L[0].t0-(L[0].t1-L[0].t0>5*36e5?90:60)*6e4;
@@ -2697,7 +2700,7 @@ function hpDuties(){const t=new Date(),k0=hpK(new Date(t.getFullYear(),t.getMont
  return out.sort((a,b)=>a.start-b.start)}
 /* i servizi dopo quello della carta d'imbarco: voli, simulatore, standby, a terra, e i giorni liberi raggruppati */
 const hpWin={sby:["Standby","Standby"],rsv:["Reserve","Riserva"],gd:["Ground duty","Servizio a terra"],trn:["Training","Addestramento"],med:["Medical","Visita medica"],sim:["Simulator","Simulatore"]},
- hpCol={fl:"var(--blue)",dh:"var(--lb)",sim:"var(--ind)",sby:"var(--org)",rsv:"var(--yel)",gd:"var(--pur)",trn:"var(--ind)",med:"var(--red)",off:"var(--grn)",leave:"var(--pink)",sick:"var(--pink)"},
+ hpCol={ret:"linear-gradient(135deg,var(--blue) 30%,var(--grn))",fl:"var(--blue)",dh:"var(--lb)",sim:"var(--ind)",sby:"var(--org)",rsv:"var(--yel)",gd:"var(--pur)",trn:"var(--ind)",med:"var(--red)",off:"var(--grn)",leave:"var(--pink)",sick:"var(--pink)"},
  hpIco={fl:'<path fill="currentColor" transform="rotate(45 12 12)" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/>',
   sim:'<path fill="currentColor" d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-6v2h3v2H7v-2h3v-2H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2v8h14V7z"/>',
   sby:'<path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/>',
@@ -2705,10 +2708,25 @@ const hpWin={sby:["Standby","Standby"],rsv:["Reserve","Riserva"],gd:["Ground dut
   med:'<path fill="currentColor" d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/>',
   off:'<circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g>',
   leave:'<path fill="currentColor" d="M12.6 7.2c2.6-2.7 6.2-2.4 8.4-.6-2.7-.4-4.9.4-6.4 1.8 2.7-.6 5.3.4 6.5 2.6-2.5-1-5-.9-6.8.1l1.7 10.9h-2.1L12.3 11c-1.9-.9-4.4-.8-6.8.3 1.1-2.3 3.6-3.4 6.3-2.9-1.6-1.4-3.8-2.1-6.4-1.6 2.1-1.9 5.6-2.3 8.2.4z"/>'};
+/* rientro: l'aereo che atterra sulla pista */
+hpIco.ret='<path fill="currentColor" d="M2.5 19h19v2h-19zm7.18-5.73 4.35 1.16 5.31 1.42c.8.21 1.62-.26 1.84-1.06.21-.8-.26-1.62-1.06-1.84l-5.31-1.42-2.76-9.02L10.12 2v8.28L5.15 8.95l-.93-2.32-1.45-.39v5.17l1.6.43 5.31 1.43z"/>';
 hpIco.dh=hpIco.fl;hpIco.rsv=hpIco.sby;hpIco.trn=hpIco.sim;hpIco.sick=hpIco.med;
+/* giorni fra la data locale di partenza e quella di arrivo: 1 quando si atterra il giorno dopo (il "+1" del duty plan) */
+function hpPlus(t0,a,t1,z){const d=(ms,ap)=>{const P=new Intl.DateTimeFormat("en-US",{timeZone:hpTz(ap),year:"numeric",month:"numeric",day:"numeric"}).formatToParts(new Date(ms)),g=t=>+P.find(x=>x.type==t).value;return Date.UTC(g("year"),g("month")-1,g("day"))/864e5};
+ try{return Math.round(d(t1,z)-d(t0,a))}catch(e){return 0}}
+/* il +1 scritto piccolo in alto dopo l'orario, come un esponente */
+function hND(n){return n?'<sup class="ndx">'+(n>0?"+":"−")+Math.abs(n)+'</sup>':""}
+/* il rientro: l'ultimo volo atterra in base il giorno dopo e il C/O è scritto quel giorno, come la casella "Rientro" del calendario del roster */
+function hpRet(u,base){if(!u||u.kind!="fl"||!u.fl||!u.fl.length)return null;const l=u.fl[u.fl.length-1],k2=hpAdd(l.k||u.k,1),D=days[k2];
+ if(!D||D.lay||!D.ev)return null;const E=D.ev,co=E.find(e=>e.t=="co");if(!co||E.some(e=>e.t=="fl"))return null;
+ const ap=co.ap||l.to;if(ap!=base&&hpCity(ap)!=hpCity(base))return null;
+ const t=hpSf(()=>hUtc(ap,k2,co.h));if(t==null||t<l.t1-6e4||t-l.t1>6*36e5)return null;
+ return{k:k2,t,ret:l,ap}}
 function hpItems(){const now=Date.now(),DU=hpDuties(),N=hpSf(()=>hNext()),base=loadMetaRO().base||"FCO",out=[];
  const isBP=u=>!!(N&&u.k==N.k&&!!N.fl==(u.kind=="fl")),bp=DU.find(isBP);let after=Math.max(now,bp?bp.end:now);
  DU.forEach((u,i)=>{if(isBP(u)||u.end<=now||u.start<after-6e4)return;const nx=DU[i+1];out.push({k:u.k,t:u.start,u,nx})});
+ /* il giorno del rientro sotto il suo volo, anche sotto quello della carta d'imbarco, finché il servizio non è finito */
+ DU.forEach(u=>{if(u.kind!="fl"||!(isBP(u)||out.some(o=>o.u==u)))return;const r=hpRet(u,base);if(r&&r.t>now)out.push(r)});
  /* giorni liberi (anche ferie e malattia) dopo il servizio della carta d'imbarco, raggruppati se consecutivi */
  const d0=new Date(after),start=new Date(d0.getFullYear(),d0.getMonth(),d0.getDate()+1);let g=null;
  for(let i=0;i<35;i++){const d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i),k=hpK(d),D=days[k];if(!D)break;
@@ -2717,12 +2735,16 @@ function hpItems(){const now=Date.now(),DU=hpDuties(),N=hpSf(()=>hNext()),base=l
   if(kind&&g&&g.kind==kind&&g.last==hpAdd(k,-1)){g.n++;g.last=k;continue}
   if(kind){g={k,last:k,t:d.getTime(),kind,n:1};out.push(g)}else g=null}
  return out.sort((a,b)=>a.t-b.t)}
-function hpRow(it){const now=Date.now(),d=hpD0(it.k),wd=d.toLocaleDateString(LOC(),{weekday:"short"}).replace(".","").toUpperCase(),u=it.u,base=loadMetaRO().base||"FCO";let kind,ti,su,rl="",rv="";
+function hpRow(it){const now=Date.now(),d=hpD0(it.k),wd=d.toLocaleDateString(LOC(),{weekday:"short"}).replace(".","").toUpperCase(),u=it.u,base=loadMetaRO().base||"FCO";let kind,ti,su,sh="",rl="",rv="";
  const rel=k=>{const n=Math.round((hpD0(k)-hpD0(hpK(new Date())))/864e5);return n<=0?tt("today","oggi"):n==1?tt("tomorrow","domani"):tt("in "+n+" days","tra "+n+" giorni")};
- if(u&&u.kind=="fl"){const F=u.fl,a=F[0].from,z=F[F.length-1].to,dh=F.every(f=>f.dh);kind=dh?"dh":"fl";
+ if(it.ret){const l=it.ret;kind="ret";ti=tt("Back in ","Rientro a ")+hpCity(it.ap);su=(l.dh?"DH ":"")+l.fn+" · "+tt("lands ","atterraggio ")+hpTm(l.t1,l.to);rl=tt("End","Fine");rv=hpTm(it.t,it.ap)}
+ else if(u&&u.kind=="fl"){const F=u.fl,a=F[0].from,z=F[F.length-1].to,dh=F.every(f=>f.dh);kind=dh?"dh":"fl";
   if(F.length==1||a!=z){ti=hpCity(a)+" → "+hpCity(z)}else{const o=[];F.forEach(f=>{if(f.to!=a&&f.to!=base&&!o.includes(f.to))o.push(f.to)});ti=o.length?o.slice(0,2).map(hpCity).join(" · ")+(o.length>2?" +"+(o.length-2):""):hpCity(a)}
+  const pn=hpPlus(F[0].t0,a,F[F.length-1].t1,z);let lay="";
+  if(z!=base&&it.nx&&it.nx.kind=="fl"&&it.nx.fl[0].from==z){const n=Math.max(1,Math.round((it.nx.start-u.end)/864e5));lay=" · "+n+" "+(n==1?tt("night","notte"):tt("nights","notti"))}
   su=(F.length==1?(dh?"DH ":"")+F[0].fn:F.length+" "+tt("sectors","tratte"))+" · "+hpTm(F[0].t0,a)+" → "+hpTm(F[F.length-1].t1,z);
-  if(z!=base&&it.nx&&it.nx.kind=="fl"&&it.nx.fl[0].from==z){const n=Math.max(1,Math.round((it.nx.start-u.end)/864e5));su+=" · layover "+n+" "+(n==1?tt("night","notte"):tt("nights","notti"))}
+  /* a schermo il +1 in alto; per VoiceOver "del giorno dopo" */
+  sh=esc(su)+hND(pn)+esc(lay);su+=(pn==1?tt(" next day"," del giorno dopo"):pn?" "+(pn>0?"+":"−")+Math.abs(pn):"")+lay;
   rl=tt("Report","Pres.");rv=hpTm(u.start,u.ap)}
  else if(u){kind=u.kind;const w=hpWin[u.kind]||hpWin.gd;ti=tt(w[0],w[1])+(u.kind=="sim"&&u.c?" "+u.c:"");su=hpTm(u.start,u.ap)+" → "+hpTm(u.end,u.ap)+(u.ap?" · "+u.ap:"");rl=tt("Start","Inizio");rv=hpTm(u.start,u.ap)}
  else{kind=it.kind;const L=it.kind=="leave"?tt("Vacation","Ferie"):it.kind=="sick"?tt("Sick leave","Malattia"):it.n>1?it.n+" "+tt("days off","giorni liberi"):tt("Day off","Giorno libero");
@@ -2730,7 +2752,7 @@ function hpRow(it){const now=Date.now(),d=hpD0(it.k),wd=d.toLocaleDateString(LOC
  if(u&&now<u.start&&!rl)rl="";
  return'<button type="button" class="hpr" data-k="'+it.k+'" aria-label="'+esc(d.toLocaleDateString(LOC(),{weekday:"long",day:"numeric",month:"long"})+": "+ti+", "+su+(rv?", "+rl+" "+rv:""))+'">'
   +'<span class="hpd"><small>'+esc(wd)+'</small><b>'+d.getDate()+'</b></span><span class="hpi2" style="background:'+(hpCol[kind]||"var(--ac)")+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+(hpIco[kind]||hpIco.gd)+'</svg></span>'
-  +'<span class="hpx2"><b>'+esc(ti)+'</b><small>'+esc(su)+'</small></span>'+(rv?'<span class="hpy"><small>'+esc(rl)+'</small><b>'+esc(rv)+'</b></span>':'')+'</button>'}
+  +'<span class="hpx2"><b>'+esc(ti)+'</b><small>'+(sh||esc(su))+'</small></span>'+(rv?'<span class="hpy"><small>'+esc(rl)+'</small><b>'+esc(rv)+'</b></span>':'')+'</button>'}
 /* ore di volo del mese, striscia sottile sotto la settimana: volate (blu pieno) su programmate nel roster (blu chiaro); il volo in corso conta per la parte già volata */
 function hpHours(){const t=new Date(),now=Date.now(),a=Date.UTC(t.getFullYear(),t.getMonth(),1),b=Date.UTC(t.getFullYear(),t.getMonth()+1,1);
  let F=[];try{F=lbFlights().filter(f=>!f.sim&&f.t0>=a&&f.t0<b)}catch(e){}
@@ -2914,7 +2936,7 @@ function briefRender(){const b=$("#brief"),D=days[brDay]||{ev:[]},fl=(D.ev||[]).
  const miss=O?[]:[f.from,f.to].filter(a=>!brIcao(a)),tl=OT?tt("OFP","OFP")+" · ":"";
  b.innerHTML='<div class="brp"><div class="brh"><button type="button" id="brX" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div><small>'+tt("FLIGHT BRIEFING","BRIEFING DEL VOLO")+'</small><b>'+esc(f.fn)+' · '+esc(f.from)+' → '+esc(f.to)+'</b></div></div>'
  +(fl.length>1?'<div class="brs">'+fl.map((x,i)=>'<button type="button" data-i="'+i+'"'+(i==brSel?' class="on"':'')+'>'+esc(x.from+"–"+x.to)+'</button>').join("")+'</div>':'')
- +(O?'':'<div class="brw"><div><small>'+tt("Takeoff","Decollo")+'</small><b>'+brZ(d0)+'</b><em>'+(OT?tl+(pv?esc(O.fi||""):"T/O"):esc(f.dep)+' '+tt("local","locali"))+'</em></div><div><small>'+tt("Landing","Atterraggio")+'</small><b>'+brZ(a0)+'</b><em>'+(OT?tl+(pv?esc(O.ti||""):"LDG"):esc(f.arr+(f.plus?" +1":""))+' '+tt("local","locali"))+'</em></div></div>')
+ +(O?'':'<div class="brw"><div><small>'+tt("Takeoff","Decollo")+'</small><b>'+brZ(d0)+'</b><em>'+(OT?tl+(pv?esc(O.fi||""):"T/O"):esc(f.dep)+' '+tt("local","locali"))+'</em></div><div><small>'+tt("Landing","Atterraggio")+'</small><b>'+brZ(a0)+'</b><em>'+(OT?tl+(pv?esc(O.ti||""):"LDG"):esc(f.arr)+(f.plus?hND(1):"")+' '+tt("local","locali"))+'</em></div></div>')
  +(O?'':'<p class="brn">'+(O?tt("Windows from the OFP: takeoff and landing ±1 h, alternates ETA ±1 h, ERA and ETOPS as planned in the OFP. TAF and METAR lines inside the window are highlighted.","Finestre dall'OFP: decollo e atterraggio ±1 h, alternati ETA ±1 h, ERA ed ETOPS come pianificate nell'OFP. Le righe di TAF e METAR nella finestra sono evidenziate."):tt("Windows: ±1 h around takeoff at departure and ±1 h around landing at arrival. TAF and METAR lines that fall inside the window are highlighted.","Finestre: ±1 h attorno al decollo in partenza e ±1 h attorno all'atterraggio a destinazione. Le righe di TAF e METAR che cadono nella finestra sono evidenziate."))+'</p>')
  +(miss.length?'<div class="brm">'+miss.map(a=>'<label>'+esc(a)+' ICAO <input data-ap="'+esc(a)+'" maxlength="4" autocapitalize="characters" placeholder="----"></label>').join("")+'</div>':'')
  +ofpSec(O,pv,sch)+'<div class="brg"><h4>'+(O?tt("Weather and NOTAM · from the OFP","Meteo e NOTAM · dall'OFP"):tt("Weather","Meteo"))+'</h4>'
@@ -3988,6 +4010,7 @@ function drUi(){const m=loadMeta(),n=(m.name||"").trim(),ini=n?n.split(/\s+/).ma
 
 /* ===== Changelog ===== */
 const CHLOG=[
+ ["v1.2.41","02/12/2026",["Next duties on the Home now include the day you get back to base: when your last flight lands the day after it departs, a new row below it shows the landing time and the end of duty, like the Return day in the Roster calendar.", "Flights that land the day after departure show a small raised +1 after the arrival time, like an exponent: in Next duties, on the boarding pass, in the Roster day detail and in the briefing. Layover nights are written more briefly (2 nights), so they fit on the line."],["Nei prossimi servizi della Home ora c'è anche il giorno del rientro: quando l'ultimo volo atterra in base il giorno dopo la partenza, sotto compare la riga Rientro con l'orario di atterraggio e la fine servizio, come nel calendario del Roster.", "I voli che atterrano il giorno dopo la partenza hanno il +1 piccolo in alto dopo l'orario di arrivo, come un esponente: nei prossimi servizi, nella carta d'imbarco, nel dettaglio del giorno del Roster e nel briefing. Le notti di layover sono scritte in breve (2 notti), così stanno nella riga."]],
  ["v1.2.40","30/11/2026",["New Utilities page, more compact. In-flight rest shows the rest timeline of your next long flight: climb (TOC), the pilots' rest shifts in their colours with the start times, descent and landing. Above the shifts a small arc with a white plane shows where you are during the flight; before departure, how long until departure.", "Recency and FTL limits side by side: the EASA limits for the last 28 days, the calendar year and the last 12 months, with the smallest margin left.", "Payslip in a compact card with the estimated net and how the gross is split; Stats Flight Time opens the statistics."],["Nuova pagina Utilities, più compatta. Riposi in volo mostra la rest timeline del tuo prossimo volo lungo: salita (TOC), i turni di riposo dei piloti nei loro colori con l'orario d'inizio, discesa e atterraggio. Sopra i turni un piccolo arco con l'aereo bianco mostra a che punto sei durante il volo; prima della partenza, quanto manca.", "Recency e Limiti FTL affiancati: i limiti EASA degli ultimi 28 giorni, dell'anno solare e degli ultimi 12 mesi, con il margine più piccolo che resta.", "Busta paga in una scheda compatta con il netto stimato e come si divide il lordo; Stats Flight Time apre le statistiche."]],
  ["v1.2.39","30/11/2026",["CrewLink › Duty plan: the button is now Open duty plan (PDF). It opens the PDF of your duty plan for the chosen month or period directly on the CrewLink portal, in Safari. The automatic import stays on the Roster wheel, unchanged."],["CrewLink › Duty plan: il pulsante ora è Apri duty plan (PDF). Apre direttamente sul portale CrewLink, in Safari, il PDF del tuo duty plan per il mese o il periodo scelto. L'import automatico resta sulla rotella del Roster, come prima."]],
  ["v1.2.38","30/11/2026",["Home: Next duties never end up under the bottom bar any more. Only the duties that fit whole are shown, measured once the app fonts have loaded (before, the last one could slip under the bar).", "The bottom bar sits lower, just above the iPhone home line, and the duty rows are more compact: up to 4 next duties on a 6.1-inch iPhone, more on the larger ones.", "Under the week, the flight hours of the month as a thin bar: flown out of those scheduled in the roster (a flight in progress counts for the part already flown). Tap it to open Stats."],["Home: i Prossimi servizi non finiscono più sotto la barra in basso. Restano solo quelli che ci stanno interi, misurati quando i caratteri dell'app sono caricati (prima l'ultimo poteva scivolare sotto la barra).", "La barra in basso è più giù, appena sopra la linea dell'iPhone, e le righe dei servizi sono più compatte: fino a 4 prossimi servizi su un iPhone da 6,1 pollici, di più su quelli grandi.", "Sotto la settimana, le ore di volo del mese in una barra sottile: volate su quelle programmate nel roster (il volo in corso conta per la parte già volata). Toccala per aprire le Statistiche."]],
