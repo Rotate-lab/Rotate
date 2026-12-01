@@ -699,65 +699,104 @@ details[open]>summary .brhint{display:none}
 #lbx .lbgo2{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--pri);color:var(--prit);border-radius:14px;font:700 17px var(--fb);padding:16px;margin-top:18px}
 .lbpg{text-align:center;font-size:12.5px;color:var(--tx2);margin:8px 0 0}
 
-/* ===== Stats v1.2.33 ===== */
-.sth .lbhs{grid-template-columns:repeat(4,minmax(0,1fr))}
-.sth .lbhs span{padding:0 8px}
-.sth .lbhs span:first-child{padding-left:0}
+/* ===== Stats v1.2.42 ===== */
+/* colori della flotta e di PF/PM (validati per daltonismo, chiaro e scuro) e colore del testo dentro ciascuno */
+#stx{--hv:color-mix(in srgb,var(--ac) 45%,var(--card));--hp:color-mix(in srgb,var(--ac) 22%,var(--card));--c1:#1F5BD6;--c2:#E39B2D;--c3:#2BA59A;--c4:#8E5BD8;--c5:#D9577A;--c0:#A3AFC2;--k1:#fff;--k2:#0B1424;--k3:#0B1424;--k4:#fff;--k5:#0B1424;--k0:#0B1424}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #stx{--hv:color-mix(in srgb,var(--ac) 55%,var(--card));--hp:color-mix(in srgb,var(--ac) 30%,var(--card));--c1:#4F86FF;--c2:#DD8526;--c3:#12A291;--c4:#9C78EC;--c5:#DB5C86;--c0:#5A6B85;--k1:#0B1424;--k4:#0B1424;--k0:#EAF0F8}}
+:root[data-theme="dark"] #stx{--hv:color-mix(in srgb,var(--ac) 55%,var(--card));--hp:color-mix(in srgb,var(--ac) 30%,var(--card));--c1:#4F86FF;--c2:#DD8526;--c3:#12A291;--c4:#9C78EC;--c5:#DB5C86;--c0:#5A6B85;--k1:#0B1424;--k4:#0B1424;--k0:#EAF0F8}
+#stx .c0{background:var(--c0);color:var(--k0)}#stx .c1{background:var(--c1);color:var(--k1)}#stx .c2{background:var(--c2);color:var(--k2)}#stx .c3{background:var(--c3);color:var(--k3)}#stx .c4{background:var(--c4);color:var(--k4)}#stx .c5{background:var(--c5);color:var(--k5)}
 .sth .lbhb{padding-bottom:14px}
-.stms{background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:2px 16px}
-.stm{padding:12px 0}
-.stm+.stm{border-top:1px solid var(--sep)}
-.stmh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.stmh span{font-weight:600;font-size:14.5px}
-.stmh b{font:700 17px var(--ff);white-space:nowrap}
-.stmh b small{font:600 12px var(--fb);color:var(--tx2)}
-.stmb{height:8px;border-radius:99px;background:color-mix(in srgb,var(--ac) 16%,var(--card));margin:8px 0 6px;overflow:hidden}
-.stmb i{display:block;height:100%;border-radius:99px;background:var(--ac)}
-.stm.w .stmb{background:color-mix(in srgb,var(--org) 20%,var(--card))}
-.stm.w .stmb i{background:var(--org)}
-.stm.r .stmb{background:color-mix(in srgb,var(--red) 18%,var(--card))}
-.stm.r .stmb i{background:var(--red)}
-.stmf{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--tx2)}
-.stm.w .stmf span:first-child{color:var(--orgt);font-weight:700}
-.stm.r .stmf span:first-child{color:var(--redt);font-weight:700}
-.stmo{background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:12px 14px}
-.stch{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:12px}
-.stch::-webkit-scrollbar{display:none}
-.stch button{flex:none;border:0;border-radius:99px;padding:6px 12px;font:600 13px var(--fb);background:var(--sel);color:var(--tx);cursor:pointer}
-.stch button.on{background:var(--pri);color:var(--prit)}
-.stcap{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 2px 10px}
-.stcap b{font:700 15px var(--ff)}
-.stcap span{font:700 15px var(--ff)}
-.stbars{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));padding-right:26px;margin-top:18px}
-.stgrid{position:absolute;left:0;right:0;top:0;height:112px;pointer-events:none}
-.stgrid i{position:absolute;left:0;right:0;height:1px;background:var(--sep)}
-.stgrid span{position:absolute;right:0;top:-7px;font:600 10px var(--fb);color:var(--tx2);background:var(--card);padding-left:3px}
-.stb{display:flex;flex-direction:column;align-items:center;border:0;background:none;padding:0;margin:0;font:inherit;color:var(--tx2);cursor:pointer;-webkit-tap-highlight-color:transparent;min-width:0}
-.stp{position:relative;height:112px;width:100%;display:flex;align-items:flex-end;justify-content:center}
-.stp i{position:relative;display:block;width:min(64%,24px);border-radius:4px 4px 0 0;background:color-mix(in srgb,var(--ac) 70%,var(--card))}
-.stb.on .stp i{background:var(--ac)}
-.stp em{position:absolute;left:50%;transform:translateX(-50%);margin-bottom:3px;font:700 11px var(--ff);font-style:normal;color:var(--tx);white-space:nowrap}
-.stbm{font-size:11px;margin-top:6px;line-height:14px}
-.stb.on .stbm{color:var(--tx);font-weight:700}
-.stb:focus-visible{outline:2px solid var(--ac);outline-offset:2px;border-radius:6px}
-.stfoot{display:flex;justify-content:space-between;align-items:baseline;margin:12px 2px 0;padding-top:10px;border-top:1px solid var(--sep);font-size:13px;color:var(--tx2)}
-.stfoot b{font:700 15px var(--ff);color:var(--tx)}
+.stkm{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin-top:12px;padding-top:11px;border-top:1px solid var(--sep)}
+.stkm b{font:700 17px var(--ff);white-space:nowrap}
+.stkm span{font-size:12.5px;color:var(--tx2)}
+/* ore di volo: mesi o anni */
+.sthk{background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:12px 14px}
+.sthk .seg{margin:0}
+.sthcap{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:12px 2px 0}
+.sthcap b{font:700 16px var(--ff);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sthcap strong{font:700 22px var(--ff);white-space:nowrap}
+.sthsub{margin:1px 2px 0;min-height:16px;font-size:12.5px;line-height:16px;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sthc{position:relative;margin-top:8px}
+.sthy{position:absolute;left:0;top:0;width:28px;pointer-events:none}
+.sthy span{position:absolute;right:6px;transform:translateY(-50%);font:600 10px var(--fb);color:var(--tx2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sths{margin-left:28px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.sths::-webkit-scrollbar{display:none}
+.stht{position:relative;display:flex;min-width:100%;padding-bottom:20px}
+.sthc.y .stht{padding-bottom:0}
+.stht>i{position:absolute;left:0;right:0;height:1px;background:var(--sep)}
+.sthb{position:relative;flex:none;width:26px;display:flex;flex-direction:column;align-items:center;border:0;background:none;padding:0;margin:0;font:inherit;color:var(--tx2);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sthc.y .sthb{flex:1 0 46px;width:auto}
+.sthp{height:132px;width:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.sthp i{display:block;flex:none;width:14px}
+.sthc.y .sthp i{width:24px}
+.sthp i:first-of-type{border-radius:4px 4px 0 0}
+.sthp i.pr+i.vo{margin-top:2px}
+.sthp i.vo{background:var(--hv)}
+.sthp i.pr{background:var(--hp)}
+.sthb.on{background:color-mix(in srgb,var(--ac) 9%,transparent);border-radius:9px}
+.sthb.on i.vo{background:var(--ac)}
+.sthp em{font:700 11px var(--ff);font-style:normal;color:var(--tx);white-space:nowrap;margin-bottom:3px}
+.sthc:not(.y) .sthb:not(.on) em{display:none}
+.sthm{position:relative;font-size:11px;line-height:14px;margin-top:5px;white-space:nowrap}
+.sthb.on .sthm{color:var(--tx);font-weight:700}
+.sthb.fut .sthm{opacity:.6}
+.sthb.now .sthm::after{content:"";position:absolute;left:50%;bottom:-5px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--ac)}
+.sthyr{position:absolute;inset:0;pointer-events:none}
+.sthyr span{position:absolute;bottom:0;height:14px;display:flex}
+.sthyr b{position:sticky;left:0;padding:0 5px;font:700 11px/14px var(--ff);color:var(--tx2)}
+.sthyr u{position:absolute;top:16px;height:116px;width:1px;background:var(--sep)}
+.sthb:focus-visible{outline:2px solid var(--ac);outline-offset:-2px;border-radius:6px}
+.sthl{display:flex;gap:16px;margin:10px 2px 0;font-size:12px;color:var(--tx2)}
+.sthl span{display:flex;align-items:center;gap:6px}
+.sthl i{width:10px;height:10px;border-radius:3px;background:var(--hv)}
+.sthl i.pr{background:var(--hp)}
+/* destinazioni a mosaico */
+.stds{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.stdt{position:relative;isolation:isolate;overflow:hidden;border-radius:16px;min-height:88px;padding:10px 12px;display:flex;flex-direction:column;justify-content:flex-end;gap:1px;color:#fff;background:linear-gradient(135deg,#24407A,#0B2545);box-shadow:var(--sh)}
+.stdt.ph{background:linear-gradient(180deg,rgba(5,12,28,0) 30%,rgba(5,12,28,.75)),var(--ph) center var(--phy,50%)/cover,#0B2545}
+.stdt.s6{min-height:140px}
+.stdt.s3{min-height:104px}
+.stdt .rk{position:absolute;top:8px;left:8px;min-width:22px;height:22px;padding:0 6px;border-radius:99px;display:grid;place-items:center;font:700 12px var(--ff);background:rgba(5,12,28,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.stdt.s2{padding:10px}
+.stdt b{font:700 17px/1.15 var(--ff);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 6px rgba(0,0,0,.55)}
+.stdt.s6 b{font-size:22px}
+.stdt.s2 b{font-size:15px}
+.stdt small{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.stdt .cd{position:absolute;top:8px;right:8px;height:22px;padding:0 7px;border-radius:99px;font:700 11px/22px var(--ff);letter-spacing:.06em;background:rgba(5,12,28,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.stdl{background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:2px 14px;margin-top:8px}
+.stdl div{display:flex;align-items:baseline;gap:10px;padding:10px 0}
+.stdl div+div{border-top:1px solid var(--sep)}
+.stdl .rk{flex:none;width:18px;font:700 13px var(--ff);color:var(--tx2)}
+.stdl b{flex:none;font:700 15px var(--ff)}
+.stdl span{flex:1;min-width:0;font-size:13px;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stdl em{flex:none;font:600 13px var(--fb);font-style:normal}
+/* flotta: barra alta divisa */
+.stfl{background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:14px}
+.stfb{display:flex;gap:2px;height:28px}
+.stfb i{min-width:3px;border-radius:4px;padding-left:8px;font:700 12px/28px var(--ff);font-style:normal;white-space:nowrap}
+.stfg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px 12px;margin-top:14px}
+.stfg span{display:flex;align-items:center;gap:7px;min-width:0}
+.stfg i{flex:none;width:10px;height:10px;border-radius:3px}
+.stfg b{flex:none;font:700 14px var(--ff)}
+.stfg small{min-width:0;font-size:12.5px;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* PF / PM: cento quadretti */
+.stpf2{background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:14px}
+.stpfh{display:flex;justify-content:space-between;gap:12px;margin-bottom:12px}
+.stpfh>div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.stpfh>div+div{align-items:flex-end}
+.stpfh b{font:700 28px/1.05 var(--ff)}
+.stpfh span{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--tx2);white-space:nowrap}
+.stpfh i{flex:none;width:10px;height:10px;border-radius:3px}
+.stpfh i,.stwf i{background:var(--c3)}
+.stpfh i.a,.stwf i.a{background:var(--c1)}
+.stwf{display:grid;grid-template-rows:repeat(5,auto);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px}
+.stwf i{display:block;aspect-ratio:1;border-radius:3px}
 .stk8{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border-radius:18px;box-shadow:var(--sh);overflow:hidden}
 .stk8 div{padding:12px 14px;display:flex;flex-direction:column;gap:2px;min-width:0;border-bottom:1px solid var(--sep)}
 .stk8 div:nth-child(odd){border-right:1px solid var(--sep)}
 .stk8 div:nth-last-child(-n+2){border-bottom:0}
 .stk8 b{font:700 20px var(--ff);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stk8 span{font-size:12px;color:var(--tx2)}
-.strk{background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:4px 16px}
-.strr{padding:10px 0}
-.strr+.strr{border-top:1px solid var(--sep)}
-.strl{display:flex;align-items:baseline;gap:8px;min-width:0}
-.strl b{font:700 15px var(--ff);letter-spacing:.02em;flex:none}
-.strl span{font-size:12.5px;color:var(--tx2);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.strl em{font:700 14px var(--ff);font-style:normal;color:var(--tx);white-space:nowrap;flex:none}
-.strb{height:6px;border-radius:99px;background:color-mix(in srgb,var(--ac) 15%,var(--card));margin-top:7px;overflow:hidden}
-.strb i{display:block;height:100%;border-radius:99px;background:var(--ac)}
-.stpf .strl em{font:600 13px var(--fb);color:var(--tx2)}
 #stx .mapc{border-radius:18px}
 
 /* ===== Utilities v1.2.34: cruscotto ===== */
@@ -1190,8 +1229,8 @@ details[open]>summary .brhint{display:none}
 
 <div id="brief" role="dialog" aria-modal="true" aria-label="Flight briefing" hidden></div>
 <script>
-const VER="v1.2.41";
-const BUILD="202612020007";
+const VER="v1.2.42";
+const BUILD="202612020045";
 let THEME="auto";try{THEME=localStorage.getItem("rot_theme")||"auto"}catch(e){}
 function themeApply(){const r=document.documentElement;if(THEME=="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",THEME);try{bgColors();bgDraw(performance.now())}catch(e){}}
 themeApply();
@@ -3738,66 +3777,99 @@ function stMap(cv,fl){
    c.scale(k,k);draw(c,W,H,true);
    const st=window.__gst||{},m=Math.max(14,Math.min(W,H)*.05);c.textAlign="left";c.fillStyle="rgba(255,255,255,.6)";c.font="700 "+Math.round(m*.55)+"px 'Space Grotesk',Inter,sans-serif";c.fillText("ROTATE",m,m*1.4);
    c.fillStyle="#fff";c.font="700 "+Math.round(m*1.05)+"px 'Space Grotesk',Inter,sans-serif";c.fillText(tt("My flight network","Il mio network di volo"),m,m*2.6);
-   const ln=[st.n+" "+tt("flights","voli"),st.r+" "+tt("routes","rotte"),st.a+" "+tt("airports","aeroporti"),th(st.km||0)+" km"].join("  ·  ");
+   const ln=[stN(st.n||0)+" "+tt("flights","voli"),stN(st.r||0)+" "+tt("routes","rotte"),stN(st.a||0)+" "+tt("airports","aeroporti"),stN(st.km||0)+" km"].join("  ·  ");
    g=c.createLinearGradient(0,H-m*3,0,H);g.addColorStop(0,"rgba(3,6,15,0)");g.addColorStop(1,"rgba(3,6,15,.75)");c.fillStyle=g;c.fillRect(0,H-m*3,W,m*3);
    c.fillStyle="rgba(255,255,255,.9)";c.font="600 "+Math.round(m*.6)+"px Inter,sans-serif";c.fillText(ln,m,H-m*.9);
    const b=await new Promise(r=>oc.toBlob(r,"image/png"));await(await getDl()).save({filename:"rotate-network.png",data:b})}catch(e){if(!(e&&e.code=="declined"))toast(tt("Could not share the image","Impossibile condividere l'immagine"))}finally{shb.disabled=false}};
  let g;window.onresize=()=>{if(cv.isConnected){size();go_()}};
  const io=new IntersectionObserver(es=>{onS=es[es.length-1].isIntersecting;if(onS)go_()});io.observe(cv);
  size();go_()}
-function stRing(t,min,max){const pc=Math.min(1,min/(max*60)),col=pc>=1?"#ff3b30":pc>=.8?"#ff9500":"#0a84ff",C=2*Math.PI*30;
- return"<div class='rg'><svg viewBox='0 0 80 80' width='86' height='86'><circle cx='40' cy='40' r='30' fill='none' stroke='var(--sel)' stroke-width='8'/><circle cx='40' cy='40' r='30' fill='none' stroke='"+col+"' stroke-width='8' stroke-linecap='round' stroke-dasharray='"+(C*pc).toFixed(1)+" "+C.toFixed(1)+"' transform='rotate(-90 40 40)'/><text x='40' y='45' text-anchor='middle' font-size='15' font-weight='700' fill='var(--tx)'>"+Math.round(pc*100)+"%</text></svg><b>"+t+"</b><span>"+Math.floor(min/60)+" / "+max+" h</span></div>"}
-document.addEventListener("click",e=>{const t=e.target.closest&&e.target,b=t&&t.closest("[data-sty]"),m=t&&t.closest("[data-stm]"),box=document.getElementById("stmo");
- if(b){window.__stY=+b.dataset.sty;if(box)box.innerHTML=stMonthsHtml(ST_FL,window.__stY);else stRender();return}
- if(m&&box){window.__stM={y:+m.dataset.sy,m:+m.dataset.stm};window.__stY=+m.dataset.sy;box.innerHTML=stMonthsHtml(ST_FL,window.__stY)}});
+/* numeri della pagina Statistiche con il separatore delle migliaia della lingua (1.968 · 1,968), anche nelle ore (3.819:54) */
+const stN=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,LANG=="it"?".":","),stHM=n=>{n=Math.round(n);return stN(Math.floor(n/60))+":"+p2(n%60)},
+ stVo=n=>stN(n)+" "+tt(n==1?"flight":"flights",n==1?"volo":"voli"),stMo=(k,o)=>new Date(Date.UTC(Math.floor(k/12),k%12,1)).toLocaleDateString(LOC(),{month:o,timeZone:"UTC"}),stCap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 function stFile(rf){const LF=loadMetaRO().lbMode=="file"?lbFile():null;window.__stOld=!!(LF&&!LF.F.some(o=>o.dp||o.ac));if(!LF)return[];const X=lbMatch(LF.F,rf);
  return LF.F.filter((o,i)=>!X.used.has(i)&&+o.tt>0&&o.dp&&o.ar&&o.dp!=o.ar).map(o=>{const[y,m,d]=o.d.split("-").map(Number);return{from:o.dp,to:o.ar,t0:o.t!==""&&o.t!=null?+o.t:Date.UTC(y,m-1,d,12),blk:+o.tt,ac:o.ac||"",pf:+o.pf?1:0,fx:1}})}
 const stFam=a=>{a=String(a||"?").toUpperCase();return/^BD-500/.test(a)?"A220":a.split("-")[0]};
-let ST_FL=[];
-/* ore per mese: colonne di un solo colore, il mese scelto in evidenza con il valore; tocca una colonna per vederne le ore */
-function stMonthsHtml(fl,sy){const dn=new Date(),yrs=[...new Set(fl.map(f=>new Date(f.t0).getUTCFullYear()))].sort();if(!yrs.length)yrs.push(dn.getUTCFullYear());if(!yrs.includes(sy))sy=yrs[yrs.length-1];
- const mo=[];for(let i=0;i<12;i++){const a=Date.UTC(sy,i,1),e=Date.UTC(sy,i+1,1);mo.push(fl.filter(f=>f.t0>=a&&f.t0<e).reduce((x,f)=>x+f.blk,0))}
- const mx=Math.max(...mo),yt=mo.reduce((a,b)=>a+b,0),top=mx>0?mo.indexOf(mx):-1,cur=sy==dn.getUTCFullYear()?dn.getUTCMonth():Math.max(0,top);
- const sel=window.__stM&&window.__stM.y==sy?window.__stM.m:cur,Hm=mx/60,step=Hm<=40?10:Hm<=100?20:50,ax=Math.max(step,Math.ceil(Hm/step)*step);
- const mN=(i,o)=>new Date(Date.UTC(sy,i,1)).toLocaleDateString(LOC(),{month:o,timeZone:"UTC"}),cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
- return"<div class='stch' role='group' aria-label='"+tt("Year","Anno")+"'>"+yrs.map(y=>"<button type='button' data-sty='"+y+"' class='"+(y==sy?"on":"")+"' aria-pressed='"+(y==sy)+"'>"+y+"</button>").join("")+"</div>"
-  +"<div class='stcap'><b>"+esc(cap(mN(sel,"long")))+" "+sy+"</b><span>"+(mo[sel]?fm(mo[sel])+" h":tt("no flights","nessun volo"))+"</span></div>"
-  +"<div class='stbars'><div class='stgrid' aria-hidden='true'><i style='top:0'><span>"+ax+"</span></i><i style='top:50%'><span>"+ax/2+"</span></i><i style='top:100%'><span>0</span></i></div>"
-  +mo.map((v,i)=>"<button type='button' class='stb"+(i==sel?" on":"")+"' data-stm='"+i+"' data-sy='"+sy+"' aria-pressed='"+(i==sel)+"' aria-label='"+esc(cap(mN(i,"long")))+": "+(v?fm(v)+" h":"0 h")+"'><span class='stp'>"+(v?(k=>"<i style='height:"+k+"%'></i>"+(i==sel||i==top?"<em style='bottom:"+k+"%'>"+Math.round(v/60)+"</em>":""))(Math.max(3,v/60/ax*100).toFixed(1)):"")+"</span><span class='stbm'>"+esc(mN(i,"narrow"))+"</span></button>").join("")+"</div>"
-  +"<div class='stfoot'><span>"+tt("Total ","Totale ")+sy+"</span><b>"+fm(yt)+" h</b></div>"}
+/* ore di volo per mese o per anno su una striscia che scorre: all'apertura il mese (o l'anno) in corso sta al centro.
+   La parte chiara della colonna sono i voli del roster ancora da fare */
+const STH={v:"m",k:null,D:null},STH_H=116,STH_T=16,STH_W=26;
+function stHrsData(fl,pl){const M={},Y={},n=new Date(),cur=n.getUTCFullYear()*12+n.getUTCMonth(),cy=Math.floor(cur/12),z=()=>({f:0,p:0,n:0,np:0});
+ const add=(f,p)=>{const d=new Date(f.t0),y=d.getUTCFullYear();[M[y*12+d.getUTCMonth()]||(M[y*12+d.getUTCMonth()]=z()),Y[y]||(Y[y]=z())].forEach(e=>{if(p){e.p+=f.blk;e.np++}else{e.f+=f.blk;e.n++}})};
+ fl.forEach(f=>add(f,0));pl.forEach(f=>add(f,1));const ks=Object.keys(M).map(Number),ys=Object.keys(Y).map(Number),f0=ks.filter(k=>M[k].n).sort((a,b)=>a-b)[0];
+ return{M,Y,cur,cy,f0:f0==null?cur:f0,k0:Math.min(cur-11,...ks),k1:Math.max(cur+6,...ks),y0:Math.min(cy,...ys),y1:Math.max(cy,...ys)}}
+/* riga sopra il grafico: il mese o l'anno scelto, le ore e il dettaglio */
+function stHrsCap(){const D=STH.D,m=STH.v=="m",k=STH.k,e=(m?D.M:D.Y)[k]||{f:0,p:0,n:0,np:0},pr=tt("scheduled","in programma");let s;
+ if(e.f&&e.p)s=stHM(e.f)+" h "+tt("flown","volate")+" · "+stHM(e.p)+" h "+pr;
+ else if(e.p)s=pr+" · "+stVo(e.np);
+ else if(!e.f)s=tt("no flights","nessun volo");
+ else{s=stVo(e.n);if(!m){let f=e.f,mo=(k==D.cy?D.cur%12:12)-(k==Math.floor(D.f0/12)?D.f0%12:0);if(k==D.cy)f-=(D.M[D.cur]||{f:0}).f;if(mo>0&&f>0)s+=" · "+tt("avg ","media ")+stN(f/60/mo)+tt(" h a month"," h al mese")}}
+ return"<div class='sthcap'><b>"+esc(m?stCap(stMo(k,"long"))+" "+Math.floor(k/12):String(k))+"</b><strong>"+stHM(e.f+e.p)+" h</strong></div><div class='sthsub'>"+esc(s)+"</div>"}
+function stHrsHtml(){const D=STH.D,m=STH.v=="m",H=STH_H,T=STH_T,W=STH_W,it=[];if(m)for(let k=D.k0;k<=D.k1;k++)it.push(k);else for(let y=D.y0;y<=D.y1;y++)it.push(y);
+ const S=m?D.M:D.Y,cur=m?D.cur:D.cy,mx=Math.max(1,...it.map(k=>S[k]?(S[k].f+S[k].p)/60:0)),
+  ax=[10,20,30,40,50,60,80,100,120,150,200,250,300,400,500,600,800,1000,1200,1500,2000,3000].find(v=>v>=mx)||Math.ceil(mx/1000)*1000;
+ let c="",yl="";
+ it.forEach((k,i)=>{const e=S[k]||{f:0,p:0},on=k==STH.k,nm=m?stCap(stMo(k,"long"))+" "+Math.floor(k/12):String(k);
+  if(m&&(k%12==0||i==0))yl+="<span style='left:"+i*W+"px;width:"+(Math.min(12-k%12,it.length-i))*W+"px'><b>"+Math.floor(k/12)+"</b></span>"+(i?"<u style='left:"+i*W+"px'></u>":"");
+  c+="<button type='button' class='sthb"+(on?" on":"")+(k>cur?" fut":"")+(k==cur?" now":"")+"' data-shk='"+k+"' aria-pressed='"+on+"' aria-label='"+esc(nm+": "+stHM(e.f)+" h"+(e.p?", + "+stHM(e.p)+" h "+tt("scheduled","in programma"):""))+"'><span class='sthp'>"
+   +(e.f+e.p?"<em>"+stN((e.f+e.p)/60)+"</em>":"")+(e.p?"<i class='pr' style='height:"+Math.max(3,e.p/60/ax*H).toFixed(1)+"px'></i>":"")+(e.f?"<i class='vo' style='height:"+Math.max(3,e.f/60/ax*H).toFixed(1)+"px'></i>":"")
+   +"</span><span class='sthm'>"+esc(m?stMo(k,"narrow"):String(k))+"</span></button>"});
+ const gl=[[T,ax],[T+H/2,ax/2],[T+H,0]];
+ return"<div class='seg' role='group' aria-label='"+tt("Show","Mostra")+"'><button type='button' data-sth='m' aria-pressed='"+m+"'"+(m?" class='on'":"")+">"+tt("Months","Mesi")+"</button><button type='button' data-sth='y' aria-pressed='"+!m+"'"+(m?"":" class='on'")+">"+tt("Years","Anni")+"</button></div>"
+  +"<div class='sthx' aria-live='polite'>"+stHrsCap()+"</div>"
+  +"<div class='sthc"+(m?"":" y")+"'><div class='sthy' aria-hidden='true'>"+gl.map(g=>"<span style='top:"+g[0]+"px'>"+stN(g[1])+"</span>").join("")+"</div>"
+  +"<div class='sths' id='sths'><div class='stht'"+(m?" style='width:"+it.length*W+"px'":"")+">"+gl.map(g=>"<i style='top:"+g[0]+"px'></i>").join("")+c+(m?"<div class='sthyr' aria-hidden='true'>"+yl+"</div>":"")+"</div></div></div>"
+  +(it.some(k=>S[k]&&S[k].p)?"<div class='sthl'><span><i></i>"+tt("Flown","Volate")+"</span><span><i class='pr'></i>"+tt("Scheduled","In programma")+"</span></div>":"")}
+function stHrsDraw(){const b=$("#sthk");if(!b||!STH.D)return;if(STH.k==null)STH.k=STH.v=="m"?STH.D.cur:STH.D.cy;b.innerHTML=stHrsHtml();
+ const c=()=>{const s=$("#sths"),o=s&&s.querySelector(".sthb.on");if(o)s.scrollLeft=Math.max(0,o.offsetLeft+o.offsetWidth/2-s.clientWidth/2)};c();requestAnimationFrame(c)}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("#sthk [data-sth],#sthk [data-shk]");if(!t||!STH.D)return;
+ if(t.dataset.sth){if(STH.v!=t.dataset.sth){STH.v=t.dataset.sth;STH.k=null;stHrsDraw()}return}
+ STH.k=+t.dataset.shk;$("#sthk").querySelectorAll(".sthb").forEach(b=>{const on=b==t;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});$("#sthk .sthx").innerHTML=stHrsCap()});
+/* destinazioni (la base esclusa): le prime sei a mosaico con la foto della città, poi un elenco */
+function stDestHtml(fl){const base=loadMetaRO().base||"FCO",ap={};fl.forEach(f=>{if(f.to&&f.to!=base)ap[f.to]=(ap[f.to]||0)+1});
+ const top=Object.entries(ap).sort((a,b)=>b[1]-a[1]||(a[0]<b[0]?-1:1)).slice(0,10);if(!top.length)return"";
+ const ph=dphOn(),T=top.slice(0,6),g2=T.slice(1,3).length,g3=T.slice(3).length,nm=a=>CITY[a]?hpCity(a):a;
+ const tile=(x,i)=>{const P=ph&&DPH[x[0]],sp=i==0?6:i<3?6/g2:6/g3;
+  return"<div class='stdt s"+sp+(P?" ph":"")+"' style='grid-column:span "+sp+(P?";--ph:url(img/dest/"+P+".webp)"+(DPHY[P]!=null?";--phy:"+DPHY[P]+"%":""):"")+"'><span class='rk'>"+(i+1)+"</span>"
+   +(CITY[x[0]]?"<span class='cd'>"+esc(x[0])+"</span>":"")+"<b>"+esc(nm(x[0]))+"</b><small>"+stVo(x[1])+"</small></div>"};
+ return"<div class='hd'>"+tt("Most frequent destinations","Destinazioni più frequenti")+"</div><div class='stds'>"+T.map(tile).join("")+"</div>"
+  +(top.length>6?"<div class='stdl'>"+top.slice(6).map((x,i)=>"<div><span class='rk'>"+(i+7)+"</span><b>"+esc(x[0])+"</b><span>"+(CITY[x[0]]?esc(hpCity(x[0])):"")+"</span><em>"+stVo(x[1])+"</em></div>").join("")+"</div>":"")}
+/* flotta: una barra alta divisa per famiglia, la quota scritta dentro dove ci sta, sotto la legenda con le ore */
+function stFleetHtml(fl){const ac={};fl.forEach(f=>{const k=stFam(f.ac);ac[k]=(ac[k]||0)+f.blk});const un=ac["?"]||0;delete ac["?"];
+ let A=Object.entries(ac).sort((a,b)=>b[1]-a[1]);if(A.length>5)A=A.slice(0,4).concat([["",A.slice(4).reduce((s,x)=>s+x[1],0)]]);if(un)A.push(["?",un]);
+ const at=A.reduce((s,x)=>s+x[1],0);if(!at)return"";
+ const nm=x=>x[0]==""?tt("Other","Altri"):x[0]=="?"?tt("Not set","Non indicato"):x[0],cl=(x,i)=>"c"+(x[0]==""||x[0]=="?"?0:i+1),pc=x=>Math.round(x[1]/at*100),in_=x=>x[1]/at>=.12;
+ return"<div class='hd'>"+tt("Fleet","Flotta")+"</div><div class='stfl'><div class='stfb' role='img' aria-label='"+esc(A.map(x=>nm(x)+" "+pc(x)+"%").join(", "))+"'>"
+  +A.map((x,i)=>"<i class='"+cl(x,i)+"' style='flex:"+x[1]+" 1 0px'>"+(in_(x)?pc(x)+"%":"")+"</i>").join("")+"</div>"
+  +"<div class='stfg'>"+A.map((x,i)=>"<span><i class='"+cl(x,i)+"'></i><b>"+esc(nm(x))+"</b><small>"+stHM(x[1])+" h"+(in_(x)?"":" · "+(pc(x)||"<1")+"%")+"</small></span>").join("")+"</div></div>"}
+/* PF e PM: cento quadretti, uno per ogni punto percentuale */
+function stPfHtml(pf,pm){const n=pf+pm;if(!n)return"";const q=Math.round(pf/n*100);let w="";for(let i=0;i<100;i++)w+=i<q?"<i class='a'></i>":"<i></i>";
+ return"<div class='hd'>Pilot flying · Pilot monitoring</div><div class='stpf2'><div class='stpfh'><div><b>"+q+"%</b><span><i class='a'></i>PF · "+stVo(pf)+"</span></div><div><b>"+(100-q)+"%</b><span><i></i>PM · "+stVo(pm)+"</span></div></div>"
+  +"<div class='stwf' role='img' aria-label='PF "+q+"%, PM "+(100-q)+"%'>"+w+"</div></div>"}
 function stRender(){
- const el=$("#stx"),rf=lbFlights().filter(f=>!f.sim&&f.t0<=Date.now()),xf=stFile(rf),fl=rf.concat(xf),flk=fl.filter(f=>stA(f.from)&&stA(f.to)),now=Date.now(),{rows,S}=lbRows(),lr=rows.filter(r=>!r.sim);ST_FL=fl;
- const sumH=(a,b)=>fl.filter(f=>f.t0>=a&&f.t0<b).reduce((x,f)=>x+f.blk,0),dn=new Date(),y0=Date.UTC(dn.getUTCFullYear(),0,1);
+ const el=$("#stx"),now=Date.now(),all=lbFlights().filter(f=>!f.sim),rf=all.filter(f=>f.t0<=now),pl=all.filter(f=>f.t0>now),xf=stFile(rf),fl=rf.concat(xf),flk=fl.filter(f=>stA(f.from)&&stA(f.to)),{rows,S}=lbRows(),lr=rows.filter(r=>!r.sim);
  const g=k=>pm(S[k])||0,c=k=>parseInt(String(S[k]).replace(/[.\s]/g,""),10)||0,sm=k=>lr.reduce((a,r)=>a+(r[k]||0),0),ct=(k,v)=>lr.filter(r=>r[k]==v).length;
  const km=flk.reduce((a,f)=>{const A=stA(f.from),B=stA(f.to),d=lbRad(B[1]-A[1]),e=lbRad(B[2]-A[2]),h=Math.sin(d/2)**2+Math.cos(lbRad(A[1]))*Math.cos(lbRad(B[1]))*Math.sin(e/2)**2;return a+12742*Math.asin(Math.sqrt(h))},0);
  const aps=new Set();fl.forEach(f=>{aps.add(f.from);aps.add(f.to)});const nr=Object.keys(fl.reduce((o,f)=>(o[[f.from,f.to].sort().join("-")]=1,o),{})).length;
  const tot=g("tot")+sm("tt"),LB=loadMetaRO().lb||{},LBX2=k=>lr.reduce((a,r)=>a+(parseInt(String((LB[r.f.k]||{})[k]||(r.fx&&r.fx[k])||"").replace(/[.,\s]/g,""),10)||0),0);
- const yrs=[...new Set(fl.map(f=>new Date(f.t0).getUTCFullYear()))].sort(),span=yrs.length?(yrs[0]==yrs[yrs.length-1]?String(yrs[0]):yrs[0]+" – "+yrs[yrs.length-1]):"";
- const n0=x=>Math.round(x).toLocaleString(LOC());
- let h=(window.__stOld?"<button class='stold' data-go='setlb'>"+tt("Re-import the old logbook file to see it in routes, destinations, months and fleet ›","Ricarica il file del vecchio logbook per vederlo in rotte, destinazioni, mesi e flotta ›")+"</button>":"")
-  +"<div class='lbh sth'><div class='lbhh'><span>"+tt("STATS","STATISTICHE")+"</span><b>"+esc(span)+"</b></div><div class='lbhb'><small>"+tt("Total flight time","Ore di volo totali")+"</small><b class='lbhv'>"+lbHM(tot)+"</b>"
-  +"<div class='lbhs'><span><b>"+n0(fl.length)+"</b><i>"+tt(fl.length==1?"flight":"flights",fl.length==1?"volo":"voli")+"</i></span><span><b>"+n0(km)+"</b><i>km</i></span><span><b>"+aps.size+"</b><i>"+tt("airports","aeroporti")+"</i></span><span><b>"+nr+"</b><i>"+tt(nr==1?"route":"routes",nr==1?"rotta":"rotte")+"</i></span></div></div></div>";
- const met=(lab,min,lim)=>{const p=min/(lim*60),k=p>=1?"r":p>=.8?"w":"";
-  return"<div class='stm "+k+"'><div class='stmh'><span>"+lab+"</span><b>"+fm(min)+" <small>/ "+lim+" h</small></b></div><div class='stmb' role='meter' aria-label='"+esc(lab)+"' aria-valuemin='0' aria-valuemax='"+lim+"' aria-valuenow='"+Math.round(min/60)+"'><i style='width:"+Math.min(100,p*100).toFixed(1)+"%'></i></div>"
-  +"<div class='stmf'><span>"+(k=="r"?"⛔︎ "+tt("Over the limit","Oltre il limite"):k=="w"?"⚠︎ "+tt("Close to the limit","Vicino al limite"):Math.round(p*100)+"%")+"</span><span>"+(p<1?tt("left ","restano ")+fm(lim*60-min)+" h":"")+"</span></div></div>"};
- h+="<div class='hd'>"+tt("Flight time limits","Limiti di tempo di volo")+"</div><div class='stms'>"+met(tt("Last 28 days","Ultimi 28 giorni"),sumH(now-28*864e5,now+1),100)+met(tt("Calendar year","Anno solare"),sumH(y0,now+1),900)+met(tt("Last 12 months","Ultimi 12 mesi"),sumH(now-365*864e5,now+1),1000)+"</div>"
-  +"<p class='ft'>"+(xf.length?tt("From roster flights and the imported old logbook. EASA limits.","Dai voli dei roster e dal vecchio logbook importato. Limiti EASA."):tt("From the flights of the imported rosters. EASA limits.","Dai voli dei roster importati. Limiti EASA."))+"</p>";
- h+="<div class='hd'>"+tt("Routes flown","Rotte percorse")+"</div><div class='mapc glb'><canvas id='stmap'></canvas><div class='gbt'><button id='gSh' aria-label='Share'><svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6'/></svg></button><button id='gFs' aria-label='Full screen'>⤢</button></div><div class='mcap'>"+(fl.length?nr+" "+tt(nr==1?"route":"routes",nr==1?"rotta":"rotte")+" · "+aps.size+" "+tt("airports","aeroporti"):tt("Import a roster to see your routes","Importa un roster per vedere le tue rotte"))+"</div></div>";
- h+="<div class='hd'>"+tt("Hours per month","Ore per mese")+"</div><div class='stmo' id='stmo'>"+stMonthsHtml(fl,window.__stY)+"</div>";
- const T=[[tt("Night","Notte"),fm(g("night")+sm("night"))],["IFR",fm(g("ifr")+sm("ifr"))],["PIC",fm(g("pic")+sm("pf"))],[tt("Co-pilot","Copilota"),fm(g("cop")+sm("cop"))],
-  [tt("Takeoffs day / night","Decolli giorno / notte"),th(c("tod")+ct("to","D"))+" / "+th(c("ton")+ct("to","N"))],[tt("Landings day / night","Atterraggi giorno / notte"),th(c("ldd")+ct("ld","D"))+" / "+th(c("ldn")+ct("ld","N"))],
-  [tt("Passengers carried","Passeggeri trasportati"),n0(c("pax")+LBX2("pax"))],[tt("Fuel burned (kg)","Carburante bruciato (kg)"),n0(c("fuel")+LBX2("fuel"))]];
+ const yrs=[...new Set(fl.map(f=>new Date(f.t0).getUTCFullYear()))].sort(),span=yrs.length?(yrs[0]==yrs[yrs.length-1]?String(yrs[0]):yrs[0]+" – "+yrs[yrs.length-1]):"",laps=km>=40075?Math.round(km/40075):0;
+ let h=(window.__stOld?"<button class='stold' data-go='setlb'>"+tt("Re-import the old logbook file to see it in routes, destinations, months and fleet ›","Ricarica il file del vecchio logbook per vederlo in rotte, destinazioni, mesi e flotta ›")+"</button>":"");
+ /* in cima il globo con le rotte */
+ h+="<div class='hd'>"+tt("Routes flown","Rotte percorse")+"</div><div class='mapc glb'><canvas id='stmap'></canvas><div class='gbt'><button id='gSh' aria-label='Share'><svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6'/></svg></button><button id='gFs' aria-label='Full screen'>⤢</button></div>"
+  +(fl.length?"":"<div class='mcap'>"+tt("Import a roster to see your routes","Importa un roster per vedere le tue rotte")+"</div>")+"</div>";
+ /* ore totali: voli, aeroporti e rotte su tre colonne, i km su una riga a sé così i numeri lunghi non si accavallano */
+ h+="<div class='lbh sth'><div class='lbhh'><span>"+tt("STATS","STATISTICHE")+"</span><b>"+esc(span)+"</b></div><div class='lbhb'><small>"+tt("Total flight time","Ore di volo totali")+"</small><b class='lbhv'>"+stHM(tot)+"</b>"
+  +"<div class='lbhs'><span><b>"+stN(fl.length)+"</b><i>"+tt(fl.length==1?"flight":"flights",fl.length==1?"volo":"voli")+"</i></span><span><b>"+stN(aps.size)+"</b><i>"+tt(aps.size==1?"airport":"airports",aps.size==1?"aeroporto":"aeroporti")+"</i></span><span><b>"+stN(nr)+"</b><i>"+tt(nr==1?"route":"routes",nr==1?"rotta":"rotte")+"</i></span></div>"
+  +(km>=1?"<div class='stkm'><b>"+stN(km)+" km</b>"+(laps>=1?"<span>≈ "+stN(laps)+" "+tt(laps==1?"time around the Earth":"times around the Earth",laps==1?"giro della Terra":"giri della Terra")+"</span>":"")+"</div>":"")+"</div></div>";
+ h+="<div class='hd'>"+tt("Flight hours","Ore di volo")+"</div><div class='sthk' id='sthk'></div>";
+ h+=stDestHtml(fl)+stFleetHtml(fl);
+ /* nel vecchio logbook i voli senza PF contano come PM solo se il file ha la colonna PF */
+ const xp=xf.some(f=>f.pf);h+=stPfHtml(lr.filter(r=>r.role=="PF").length+(xp?xf.filter(f=>f.pf).length:0),lr.filter(r=>r.role=="PM").length+(xp?xf.filter(f=>!f.pf).length:0));
+ const T=[[tt("Night","Notte"),stHM(g("night")+sm("night"))],["IFR",stHM(g("ifr")+sm("ifr"))],["PIC",stHM(g("pic")+sm("pf"))],[tt("Co-pilot","Copilota"),stHM(g("cop")+sm("cop"))],
+  [tt("Takeoffs day / night","Decolli giorno / notte"),stN(c("tod")+ct("to","D"))+" / "+stN(c("ton")+ct("to","N"))],[tt("Landings day / night","Atterraggi giorno / notte"),stN(c("ldd")+ct("ld","D"))+" / "+stN(c("ldn")+ct("ld","N"))],
+  [tt("Passengers carried","Passeggeri trasportati"),stN(c("pax")+LBX2("pax"))],[tt("Fuel burned (kg)","Carburante bruciato (kg)"),stN(c("fuel")+LBX2("fuel"))]];
  h+="<div class='hd'>"+tt("Career totals","Totali carriera")+"</div><div class='stk8'>"+T.map(t=>"<div><b>"+t[1]+"</b><span>"+t[0]+"</span></div>").join("")+"</div>";
  window.__gst={n:fl.length,r:nr,a:aps.size,km:Math.round(km)};
- const ap={},ac={};fl.forEach(f=>{ap[f.to]=(ap[f.to]||0)+1;ac[stFam(f.ac)]=(ac[stFam(f.ac)]||0)+f.blk});
- const bars=L=>"<div class='strk'>"+L.map(x=>"<div class='strr'><div class='strl'><b>"+esc(x[0])+"</b><span>"+esc(x[1])+"</span><em>"+x[2]+"</em></div><div class='strb'><i style='width:"+Math.max(2,x[3]*100).toFixed(1)+"%'></i></div></div>").join("")+"</div>";
- const top=Object.entries(ap).sort((a,b)=>b[1]-a[1]).slice(0,8),tm=top.length?top[0][1]:1;
- if(top.length)h+="<div class='hd'>"+tt("Most frequent destinations","Destinazioni più frequenti")+"</div>"+bars(top.map(t=>[t[0],CITY[t[0]]?cityN(t[0]):"",t[1]+" "+tt(t[1]==1?"flight":"flights",t[1]==1?"volo":"voli"),t[1]/tm]));
- const A=Object.entries(ac).sort((a,b)=>b[1]-a[1]),at=A.reduce((a,x)=>a+x[1],0)||1,am=A.length?A[0][1]:1;
- if(A.length)h+="<div class='hd'>"+tt("Fleet","Flotta")+"</div>"+bars(A.map(x=>[x[0],Math.round(x[1]/at*100)+"%",fm(x[1])+" h",x[1]/am]));
- const pf=lr.filter(r=>r.role=="PF").length+xf.filter(f=>f.pf).length,pmn=lr.filter(r=>r.role=="PM").length+xf.filter(f=>!f.pf).length;
- if(pf+pmn){const q=pf/(pf+pmn);h+="<div class='hd'>"+tt("Pilot flying","Pilot flying")+"</div><div class='strk stpf'><div class='strr'><div class='strl'><b>PF</b><span>"+pf+" · "+Math.round(q*100)+"%</span><em>PM "+pmn+" · "+(100-Math.round(q*100))+"%</em></div><div class='strb' role='meter' aria-label='PF' aria-valuemin='0' aria-valuemax='100' aria-valuenow='"+Math.round(q*100)+"'><i style='width:"+(q*100).toFixed(1)+"%'></i></div></div></div>"}
- el.innerHTML=h;const cv=$("#stmap");if(cv)stMap(cv,flk)}
+ el.innerHTML=h;STH.D=stHrsData(fl,pl);STH.v="m";STH.k=null;stHrsDraw();const cv=$("#stmap");if(cv)stMap(cv,flk)}
 function accLoad(){pfLoad()}
 function bkxUi(){const e=$("#bkxs");if(!e)return;let t=0;try{t=+localStorage.getItem("rot_bkx")||0}catch(x){}
  e.textContent=t?tt("Last export: ","Ultima esportazione: ")+new Date(t).toLocaleDateString(LOC(),{day:"numeric",month:"long",year:"numeric"}):tt("Duties, logbook and settings in one file, to keep in Files or iCloud Drive","Turni, logbook e impostazioni in un file, da tenere in File o iCloud Drive")}
@@ -4010,6 +4082,7 @@ function drUi(){const m=loadMeta(),n=(m.name||"").trim(),ini=n?n.split(/\s+/).ma
 
 /* ===== Changelog ===== */
 const CHLOG=[
+ ["v1.2.42","02/12/2026",["The Stats page has a new layout: the globe with your routes is at the top, followed by your total flight time. Flights, airports and routes sit on one line and the kilometres on a line of their own, so long numbers no longer overlap, and every number uses your language's thousands separator. The flight time limits are no longer on this page (they are in Utilities).", "Flight hours: switch between months and years. The months scroll on a single strip across all your years and the page always opens with the current month in the middle; the lighter part of a column is still scheduled in your roster. Tap a column to see its hours.", "New charts for destinations, fleet and PF/PM: your most frequent destinations (your base excluded) as a mosaic of city photos, the fleet as one bar split by aircraft type, and PF and PM as a grid of 100 squares."],["Nuova pagina Statistiche: in cima il globo con le tue rotte, poi le ore di volo totali. Voli, aeroporti e rotte stanno su una riga e i chilometri su una riga a parte, così i numeri lunghi non si sovrappongono più, e tutti i numeri hanno il separatore delle migliaia della lingua. I limiti FTL non sono più in questa pagina (sono in Utilities).", "Ore di volo: scegli tra mesi e anni. I mesi scorrono su un'unica striscia per tutti gli anni e la pagina si apre sempre con il mese in corso al centro; la parte chiara della colonna è quella ancora in programma nel roster. Tocca una colonna per vederne le ore.", "Grafici nuovi per destinazioni, flotta e PF/PM: le destinazioni più frequenti (esclusa la tua base) in un mosaico con le foto delle città, la flotta in un'unica barra divisa per tipo di aereo, PF e PM in una griglia di 100 quadretti."]],
  ["v1.2.41","02/12/2026",["Next duties on the Home now include the day you get back to base: when your last flight lands the day after it departs, a new row below it shows the landing time and the end of duty, like the Return day in the Roster calendar.", "Flights that land the day after departure show a small raised +1 after the arrival time, like an exponent: in Next duties, on the boarding pass, in the Roster day detail and in the briefing. Layover nights are written more briefly (2 nights), so they fit on the line."],["Nei prossimi servizi della Home ora c'è anche il giorno del rientro: quando l'ultimo volo atterra in base il giorno dopo la partenza, sotto compare la riga Rientro con l'orario di atterraggio e la fine servizio, come nel calendario del Roster.", "I voli che atterrano il giorno dopo la partenza hanno il +1 piccolo in alto dopo l'orario di arrivo, come un esponente: nei prossimi servizi, nella carta d'imbarco, nel dettaglio del giorno del Roster e nel briefing. Le notti di layover sono scritte in breve (2 notti), così stanno nella riga."]],
  ["v1.2.40","30/11/2026",["New Utilities page, more compact. In-flight rest shows the rest timeline of your next long flight: climb (TOC), the pilots' rest shifts in their colours with the start times, descent and landing. Above the shifts a small arc with a white plane shows where you are during the flight; before departure, how long until departure.", "Recency and FTL limits side by side: the EASA limits for the last 28 days, the calendar year and the last 12 months, with the smallest margin left.", "Payslip in a compact card with the estimated net and how the gross is split; Stats Flight Time opens the statistics."],["Nuova pagina Utilities, più compatta. Riposi in volo mostra la rest timeline del tuo prossimo volo lungo: salita (TOC), i turni di riposo dei piloti nei loro colori con l'orario d'inizio, discesa e atterraggio. Sopra i turni un piccolo arco con l'aereo bianco mostra a che punto sei durante il volo; prima della partenza, quanto manca.", "Recency e Limiti FTL affiancati: i limiti EASA degli ultimi 28 giorni, dell'anno solare e degli ultimi 12 mesi, con il margine più piccolo che resta.", "Busta paga in una scheda compatta con il netto stimato e come si divide il lordo; Stats Flight Time apre le statistiche."]],
  ["v1.2.39","30/11/2026",["CrewLink › Duty plan: the button is now Open duty plan (PDF). It opens the PDF of your duty plan for the chosen month or period directly on the CrewLink portal, in Safari. The automatic import stays on the Roster wheel, unchanged."],["CrewLink › Duty plan: il pulsante ora è Apri duty plan (PDF). Apre direttamente sul portale CrewLink, in Safari, il PDF del tuo duty plan per il mese o il periodo scelto. L'import automatico resta sulla rotella del Roster, come prima."]],
