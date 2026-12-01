@@ -1188,8 +1188,8 @@ details[open]>summary .brhint{display:none}
 
 <div id="brief" role="dialog" aria-modal="true" aria-label="Flight briefing" hidden></div>
 <script>
-const VER="v1.2.40";
-const BUILD="202611300202";
+const VER="v1.2.41";
+const BUILD="202612012358";
 let THEME="auto";try{THEME=localStorage.getItem("rot_theme")||"auto"}catch(e){}
 function themeApply(){const r=document.documentElement;if(THEME=="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",THEME);try{bgColors();bgDraw(performance.now())}catch(e){}}
 themeApply();
@@ -2678,7 +2678,7 @@ function hpDuties(){const t=new Date(),k0=hpK(new Date(t.getFullYear(),t.getMont
   const fe=E.filter(e=>e.t=="fl"&&e.dep&&e.arr),ci=E.find(e=>e.t=="ci")||E.find(e=>e.t=="pr"),co=E.find(e=>e.t=="co");
   if(fe.length){let pt=0;const L=[];
    for(const e of fe){let t0=sf(()=>hUtc(e.from,k,e.dep)),t1=sf(()=>hUtc(e.to,k,e.arr,e.plus));if(t0==null||t1==null)continue;if(t1<=t0)t1+=864e5;if(pt&&t0<pt){t0+=864e5;t1+=864e5}pt=t1;
-    L.push({fn:e.fn,from:e.from,to:e.to,t0,t1,dh:!!e.dh,ac:e.ac||"",A:AIR[e.from],B:AIR[e.to]})}
+    L.push({fn:e.fn,from:e.from,to:e.to,t0,t1,dh:!!e.dh,ac:e.ac||"",A:AIR[e.from],B:AIR[e.to],k})}
    if(!L.length)continue;
    if(cur&&(ci||L[0].t0-lastT(cur)>8*36e5))close(lastT(cur)+18e5);
    if(!cur){let st=ci?sf(()=>hUtc(ci.ap||L[0].from,k,ci.h)):null;if(st==null||st>L[0].t0||L[0].t0-st>5*36e5)st=L[0].t0-(L[0].t1-L[0].t0>5*36e5?90:60)*6e4;
@@ -2697,7 +2697,7 @@ function hpDuties(){const t=new Date(),k0=hpK(new Date(t.getFullYear(),t.getMont
  return out.sort((a,b)=>a.start-b.start)}
 /* i servizi dopo quello della carta d'imbarco: voli, simulatore, standby, a terra, e i giorni liberi raggruppati */
 const hpWin={sby:["Standby","Standby"],rsv:["Reserve","Riserva"],gd:["Ground duty","Servizio a terra"],trn:["Training","Addestramento"],med:["Medical","Visita medica"],sim:["Simulator","Simulatore"]},
- hpCol={fl:"var(--blue)",dh:"var(--lb)",sim:"var(--ind)",sby:"var(--org)",rsv:"var(--yel)",gd:"var(--pur)",trn:"var(--ind)",med:"var(--red)",off:"var(--grn)",leave:"var(--pink)",sick:"var(--pink)"},
+ hpCol={ret:"linear-gradient(135deg,var(--blue) 30%,var(--grn))",fl:"var(--blue)",dh:"var(--lb)",sim:"var(--ind)",sby:"var(--org)",rsv:"var(--yel)",gd:"var(--pur)",trn:"var(--ind)",med:"var(--red)",off:"var(--grn)",leave:"var(--pink)",sick:"var(--pink)"},
  hpIco={fl:'<path fill="currentColor" transform="rotate(45 12 12)" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/>',
   sim:'<path fill="currentColor" d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-6v2h3v2H7v-2h3v-2H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2v8h14V7z"/>',
   sby:'<path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/>',
@@ -2705,10 +2705,20 @@ const hpWin={sby:["Standby","Standby"],rsv:["Reserve","Riserva"],gd:["Ground dut
   med:'<path fill="currentColor" d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/>',
   off:'<circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g>',
   leave:'<path fill="currentColor" d="M12.6 7.2c2.6-2.7 6.2-2.4 8.4-.6-2.7-.4-4.9.4-6.4 1.8 2.7-.6 5.3.4 6.5 2.6-2.5-1-5-.9-6.8.1l1.7 10.9h-2.1L12.3 11c-1.9-.9-4.4-.8-6.8.3 1.1-2.3 3.6-3.4 6.3-2.9-1.6-1.4-3.8-2.1-6.4-1.6 2.1-1.9 5.6-2.3 8.2.4z"/>'};
+/* rientro: l'aereo che atterra sulla pista */
+hpIco.ret='<path fill="currentColor" d="M2.5 19h19v2h-19zm7.18-5.73 4.35 1.16 5.31 1.42c.8.21 1.62-.26 1.84-1.06.21-.8-.26-1.62-1.06-1.84l-5.31-1.42-2.76-9.02L10.12 2v8.28L5.15 8.95l-.93-2.32-1.45-.39v5.17l1.6.43 5.31 1.43z"/>';
 hpIco.dh=hpIco.fl;hpIco.rsv=hpIco.sby;hpIco.trn=hpIco.sim;hpIco.sick=hpIco.med;
+/* il rientro: l'ultimo volo atterra in base il giorno dopo e il C/O è scritto quel giorno, come la casella "Rientro" del calendario del roster */
+function hpRet(u,base){if(!u||u.kind!="fl"||!u.fl||!u.fl.length)return null;const l=u.fl[u.fl.length-1],k2=hpAdd(l.k||u.k,1),D=days[k2];
+ if(!D||D.lay||!D.ev)return null;const E=D.ev,co=E.find(e=>e.t=="co");if(!co||E.some(e=>e.t=="fl"))return null;
+ const ap=co.ap||l.to;if(ap!=base&&hpCity(ap)!=hpCity(base))return null;
+ const t=hpSf(()=>hUtc(ap,k2,co.h));if(t==null||t<l.t1-6e4||t-l.t1>6*36e5)return null;
+ return{k:k2,t,ret:l,ap}}
 function hpItems(){const now=Date.now(),DU=hpDuties(),N=hpSf(()=>hNext()),base=loadMetaRO().base||"FCO",out=[];
  const isBP=u=>!!(N&&u.k==N.k&&!!N.fl==(u.kind=="fl")),bp=DU.find(isBP);let after=Math.max(now,bp?bp.end:now);
  DU.forEach((u,i)=>{if(isBP(u)||u.end<=now||u.start<after-6e4)return;const nx=DU[i+1];out.push({k:u.k,t:u.start,u,nx})});
+ /* il giorno del rientro sotto il suo volo, anche sotto quello della carta d'imbarco, finché il servizio non è finito */
+ DU.forEach(u=>{if(u.kind!="fl"||!(isBP(u)||out.some(o=>o.u==u)))return;const r=hpRet(u,base);if(r&&r.t>now)out.push(r)});
  /* giorni liberi (anche ferie e malattia) dopo il servizio della carta d'imbarco, raggruppati se consecutivi */
  const d0=new Date(after),start=new Date(d0.getFullYear(),d0.getMonth(),d0.getDate()+1);let g=null;
  for(let i=0;i<35;i++){const d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i),k=hpK(d),D=days[k];if(!D)break;
@@ -2719,7 +2729,8 @@ function hpItems(){const now=Date.now(),DU=hpDuties(),N=hpSf(()=>hNext()),base=l
  return out.sort((a,b)=>a.t-b.t)}
 function hpRow(it){const now=Date.now(),d=hpD0(it.k),wd=d.toLocaleDateString(LOC(),{weekday:"short"}).replace(".","").toUpperCase(),u=it.u,base=loadMetaRO().base||"FCO";let kind,ti,su,rl="",rv="";
  const rel=k=>{const n=Math.round((hpD0(k)-hpD0(hpK(new Date())))/864e5);return n<=0?tt("today","oggi"):n==1?tt("tomorrow","domani"):tt("in "+n+" days","tra "+n+" giorni")};
- if(u&&u.kind=="fl"){const F=u.fl,a=F[0].from,z=F[F.length-1].to,dh=F.every(f=>f.dh);kind=dh?"dh":"fl";
+ if(it.ret){const l=it.ret;kind="ret";ti=tt("Back in ","Rientro a ")+hpCity(it.ap);su=(l.dh?"DH ":"")+l.fn+" · "+tt("lands ","atterraggio ")+hpTm(l.t1,l.to);rl=tt("End","Fine");rv=hpTm(it.t,it.ap)}
+ else if(u&&u.kind=="fl"){const F=u.fl,a=F[0].from,z=F[F.length-1].to,dh=F.every(f=>f.dh);kind=dh?"dh":"fl";
   if(F.length==1||a!=z){ti=hpCity(a)+" → "+hpCity(z)}else{const o=[];F.forEach(f=>{if(f.to!=a&&f.to!=base&&!o.includes(f.to))o.push(f.to)});ti=o.length?o.slice(0,2).map(hpCity).join(" · ")+(o.length>2?" +"+(o.length-2):""):hpCity(a)}
   su=(F.length==1?(dh?"DH ":"")+F[0].fn:F.length+" "+tt("sectors","tratte"))+" · "+hpTm(F[0].t0,a)+" → "+hpTm(F[F.length-1].t1,z);
   if(z!=base&&it.nx&&it.nx.kind=="fl"&&it.nx.fl[0].from==z){const n=Math.max(1,Math.round((it.nx.start-u.end)/864e5));su+=" · layover "+n+" "+(n==1?tt("night","notte"):tt("nights","notti"))}
@@ -3988,6 +3999,7 @@ function drUi(){const m=loadMeta(),n=(m.name||"").trim(),ini=n?n.split(/\s+/).ma
 
 /* ===== Changelog ===== */
 const CHLOG=[
+ ["v1.2.41","01/12/2026",["Next duties on the Home now include the day you get back to base: when your last flight lands the day after it departs, a new row below it shows the landing time and the end of duty, like the Return day in the Roster calendar."],["Nei prossimi servizi della Home ora c'è anche il giorno del rientro: quando l'ultimo volo atterra in base il giorno dopo la partenza, sotto compare la riga Rientro con l'orario di atterraggio e la fine servizio, come nel calendario del Roster."]],
  ["v1.2.40","30/11/2026",["New Utilities page, more compact. In-flight rest shows the rest timeline of your next long flight: climb (TOC), the pilots' rest shifts in their colours with the start times, descent and landing. Above the shifts a small arc with a white plane shows where you are during the flight; before departure, how long until departure.", "Recency and FTL limits side by side: the EASA limits for the last 28 days, the calendar year and the last 12 months, with the smallest margin left.", "Payslip in a compact card with the estimated net and how the gross is split; Stats Flight Time opens the statistics."],["Nuova pagina Utilities, più compatta. Riposi in volo mostra la rest timeline del tuo prossimo volo lungo: salita (TOC), i turni di riposo dei piloti nei loro colori con l'orario d'inizio, discesa e atterraggio. Sopra i turni un piccolo arco con l'aereo bianco mostra a che punto sei durante il volo; prima della partenza, quanto manca.", "Recency e Limiti FTL affiancati: i limiti EASA degli ultimi 28 giorni, dell'anno solare e degli ultimi 12 mesi, con il margine più piccolo che resta.", "Busta paga in una scheda compatta con il netto stimato e come si divide il lordo; Stats Flight Time apre le statistiche."]],
  ["v1.2.39","30/11/2026",["CrewLink › Duty plan: the button is now Open duty plan (PDF). It opens the PDF of your duty plan for the chosen month or period directly on the CrewLink portal, in Safari. The automatic import stays on the Roster wheel, unchanged."],["CrewLink › Duty plan: il pulsante ora è Apri duty plan (PDF). Apre direttamente sul portale CrewLink, in Safari, il PDF del tuo duty plan per il mese o il periodo scelto. L'import automatico resta sulla rotella del Roster, come prima."]],
  ["v1.2.38","30/11/2026",["Home: Next duties never end up under the bottom bar any more. Only the duties that fit whole are shown, measured once the app fonts have loaded (before, the last one could slip under the bar).", "The bottom bar sits lower, just above the iPhone home line, and the duty rows are more compact: up to 4 next duties on a 6.1-inch iPhone, more on the larger ones.", "Under the week, the flight hours of the month as a thin bar: flown out of those scheduled in the roster (a flight in progress counts for the part already flown). Tap it to open Stats."],["Home: i Prossimi servizi non finiscono più sotto la barra in basso. Restano solo quelli che ci stanno interi, misurati quando i caratteri dell'app sono caricati (prima l'ultimo poteva scivolare sotto la barra).", "La barra in basso è più giù, appena sopra la linea dell'iPhone, e le righe dei servizi sono più compatte: fino a 4 prossimi servizi su un iPhone da 6,1 pollici, di più su quelli grandi.", "Sotto la settimana, le ore di volo del mese in una barra sottile: volate su quelle programmate nel roster (il volo in corso conta per la parte già volata). Toccala per aprire le Statistiche."]],
