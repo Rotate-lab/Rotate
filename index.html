@@ -1259,7 +1259,7 @@ button.avh{cursor:pointer}button.avh:active{transform:scale(.99)}
 .avkg>.in{background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--tx)}
 .avkg>button.st{background:var(--ac);color:var(--prit);font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .avkg>button.st.sel{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--tx)}
-.avkp{margin:10px 4px 0;font-size:12px;line-height:1.45;color:var(--tx2)}
+.avkp{margin:10px 4px 0;font-size:12px;line-height:1.45;color:var(--tx2)}.avkp span{white-space:nowrap}
 .avdy{margin-top:12px;background:var(--card);border-radius:18px;box-shadow:var(--sh);overflow:hidden}
 .avdyh{display:flex;align-items:baseline;gap:8px;padding:10px 12px 8px;border-bottom:1px solid var(--sep)}
 .avdyh b{font:700 14.5px var(--ff);white-space:nowrap}.avdyh span{font-size:12.5px;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -2944,7 +2944,7 @@ function avEmptyHtml(){return"<div class='avh ave'><div class='avhh'><span>"+tt(
 const avPriv=()=>tt("The sheet stays on this phone: it is not sent anywhere and is not in the backup. You can load more than one, for example Rome and Extendable.","Il foglio resta su questo telefono: non viene inviato a nessuno e non è nel backup. Puoi caricarne più di uno, per esempio Roma ed Estendibili.");
 function avHeroHtml(){const n=AVS.length,S=AVS[0],same=AVS.every(x=>avFl(x)==avFl(S)&&avRo(x)==avRo(S)),np=AVS.reduce((a,S)=>a+S.P.length,0),oc=AVS.reduce((a,S)=>a+S.P.reduce((b,p)=>b+p.S.length,0),0),mo=new Set(AVS.map(x=>String(x.from).slice(0,7))).size;
  return"<button type='button' class='avh' data-usub='fogli'><span class='avhh'><span>"+tt("PAIRINGS","AVVICENDAMENTI")+"</span><b>"+esc(mo==1?avMo(S.from):mo+" "+tt("months","mesi"))+"</b></span><span class='avhb'><span class='avhbt'><b>"
-  +esc(n==1?avName(S):same?[avFl(S),avRo(S)].filter(Boolean).join(" · "):n+" "+tt("sheets","fogli"))+"</b><small>"+esc((n>1?AVS.map(avShort).join(" + ")+" · ":"")+np+" "+tt(np==1?"pairing":"pairings",np==1?"turno":"turni")+" · "+oc+" "+tt(oc==1?"departure":"departures",oc==1?"partenza":"partenze"))
+  +esc(n==1?avName(S):same?[avFl(S),avRo(S)].filter(Boolean).join(" · "):n+" "+tt("sheets","fogli"))+"</b><small>"+esc((n>1&&n<4?AVS.map(avShort).join(" + ")+" · ":"")+np+" "+tt(np==1?"pairing":"pairings",np==1?"turno":"turni")+" · "+oc+" "+tt(oc==1?"departure":"departures",oc==1?"partenza":"partenze"))
   +"</small></span><span class='utcv' aria-hidden='true'>›</span></span></button>"}
 function avFiltHtml(){const mn=AVS.reduce((a,S)=>!a||S.from<a?S.from:a,""),mx=AVS.reduce((a,S)=>S.to>a?S.to:a,"");
  const ch=(a,v,l,on)=>"<button type='button' class='avc"+(on?" on":"")+"' data-"+a+"='"+v+"' aria-pressed='"+(on?"true":"false")+"'>"+l+"</button>";
@@ -2977,8 +2977,8 @@ function avPairHtml(S,p,i){const sv=avSv().has(avKey(S,p)),sel=p.S.includes(AVSE
  let g=[tt("M","L"),tt("T","M"),tt("W","M"),tt("T","G"),tt("F","V"),tt("S","S"),tt("S","D")].map(x=>"<i>"+x+"</i>").join("")+"<span></span>".repeat(off);
  for(let d=1;d<=nd;d++){const k=y+"-"+p2(mo+1)+"-"+p2(d);g+=p.S.includes(k)?"<button type='button' class='st"+(k==sel?" sel":"")+"' data-avday='"+k+"' aria-pressed='"+(k==sel?"true":"false")+"' aria-label='"+esc(avDs(k))+"'>"+d+"</button>":"<span"+(inn.has(k)?" class='in'":"")+">"+d+"</span>"}
  const wd=[0,1,2,3,4,5,6].map(j=>new Date(Date.UTC(2024,0,1+j)).toLocaleDateString(LOC(),{weekday:"short",timeZone:"UTC"}));
- const per=p.F.map(([f,a,b])=>{const B=avvDate(b);let A=avvDate(a,+B.slice(0,4));if(A>B)A=avvDate(a,+B.slice(0,4)-1);return A==B?avDs(A):avRg(A,B)+": "+[...f].map((c,j)=>c!="."?wd[j]:"").filter(Boolean).join(" ")}).join(" · ");
- h+="<div class='avk'><div class='avkh'><b>"+esc(avMo(S.from))+"</b><span>"+p.S.length+" "+tt(p.S.length==1?"departure":"departures",p.S.length==1?"partenza":"partenze")+"</span></div><div class='avkg'>"+g+"</div><p class='avkp'>"+esc(per)+"</p></div>";
+ const per=p.F.map(([f,a,b])=>{const B=avvDate(b);let A=avvDate(a,+B.slice(0,4));if(A>B)A=avvDate(a,+B.slice(0,4)-1);return A==B?"<span>"+esc(avDs(A))+"</span>":"<span>"+esc(avRg(A,B)+":")+"</span> "+esc([...f].map((c,j)=>c!="."?wd[j]:"").filter(Boolean).join(" "))}).join(" · ");
+ h+="<div class='avk'><div class='avkh'><b>"+esc(avMo(S.from))+"</b><span>"+p.S.length+" "+tt(p.S.length==1?"departure":"departures",p.S.length==1?"partenza":"partenze")+"</span></div><div class='avkg'>"+g+"</div><p class='avkp'>"+per+"</p></div>";
  /* i giorni di servizio con le tratte, i totali del giorno e il riposo dopo */
  let j=0;h+=p.D.map((d,di)=>{const L=p.L.slice(j,d.e+1);j=d.e+1;
   return"<div class='avdy'><div class='avdyh'><b>"+tt("Day ","Giorno ")+L[0].dd+"</b><span>"+esc(avDs(D0(L[0].dd)))+"</span>"+(di==0?"<em>"+tt("Report ","Pres. ")+esc(p.ci)+"</em>":"")+"</div>"
