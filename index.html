@@ -1115,6 +1115,96 @@ main.uts .rsr .tm{font-size:15px}main.uts .rsr .s{font-size:12.5px;white-space:n
 main.uts .utcth .utctn{color:var(--tx2);font-weight:600}
 .cts input{min-width:0}main.uts .bp3{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}main.uts .bp3 b{font-size:13.5px}
 @media (max-width:350px){main.uts .ut3sg .ut3cl,main.uts .ut3sg .ut3ds{font-size:9px}main.uts .utav{gap:4px}main.uts .utav b{font-size:11px;letter-spacing:-.01em}main.uts .bp3 b{font-size:12px}main.uts .stk8 b{font-size:17px}main.uts{grid-template-columns:50px minmax(0,1fr);column-gap:6px;padding-left:6px;padding-right:8px}.utr .utrl{display:none}.utr button{min-height:46px}.utri{width:36px}}
+/* ===== v1.2.44: menù più stretto, finestre che stanno nello schermo, pagine di dettaglio ===== */
+main.uts{grid-template-columns:52px minmax(0,1fr);column-gap:8px;padding-left:8px;padding-right:10px}
+.utr{padding:5px 3px;border-radius:20px}
+.utr button{min-height:54px;padding:6px 0 5px;gap:3px;font-size:9.5px;border-radius:14px}
+.utri{width:36px;height:30px;border-radius:10px}
+.utri svg{width:19px;height:19px}
+.utsh{margin:0 2px 12px}
+.utbk{display:inline-flex;align-items:center;gap:1px;margin-left:-6px;padding:6px 8px 4px 0;border:0;background:none;color:var(--ac);font:600 15px var(--fb);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.utsh h2{margin:2px 0 0;font:700 23px/1.15 var(--ff);color:var(--tx)}
+.utsh p{margin:4px 0 0;font-size:13px;line-height:1.35;color:var(--tx2)}
+.grp.utls{margin-top:12px}
+.row.utlr{gap:11px;min-height:50px;padding:7px 10px 7px 12px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.row.utlr:active{background:var(--sel)}
+.utlr .ic{width:30px;height:30px;border-radius:8px}
+.utlr .t{display:block;font-size:15.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.utlr .s{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.utlr .v{flex:none;font-size:14.5px;color:var(--tx);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.utcv{flex:none;color:var(--tx2);opacity:.55;font:400 22px/1 var(--fb);margin-left:-3px}
+.grp.utls .row+.row::before{left:53px}
+.utbad{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:var(--org);color:#1d1100;font:700 12.5px var(--fb)}
+/* Riposi in una schermata */
+.ut3sel{position:relative;display:inline-flex;align-items:center;gap:3px;min-width:0;max-width:64%;color:#8ab8ff;cursor:pointer}
+.ut3sel b{overflow:hidden;text-overflow:ellipsis}
+.ut3sel svg{flex:none}
+.ut3sel select{position:absolute;inset:-10px -8px;width:calc(100% + 16px);height:calc(100% + 20px);opacity:0;font-size:16px;cursor:pointer;-webkit-appearance:none;appearance:none}
+.ut3rest.man .ut3ap b{font-variant-numeric:tabular-nums}
+.rsh.rsc{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:7px;align-items:stretch;padding:9px;margin-top:10px;border-radius:18px}
+.rsci{display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0;padding:6px 9px;border-radius:12px;background:rgba(255,255,255,.1);cursor:pointer}
+.rsci>span{font-size:11px;color:rgba(255,255,255,.72);white-space:nowrap}
+.rsci input{-webkit-appearance:none;appearance:none;width:100%;min-width:0;border:0;background:none;color:#fff;font:700 20px/1.15 var(--ff);padding:0;outline:none;font-variant-numeric:tabular-nums}
+.rsci input.bad{color:#FFB4B4}
+.rsci.rscn{background:none;padding:2px 0 2px 3px;cursor:default}
+.rscn .rsst{gap:6px}
+.rscn .rsst button{position:relative;width:30px;height:30px;font-size:19px}.rscn .rsst button::after{content:"";position:absolute;inset:-7px}
+.rscn .rsst b{font-size:21px;min-width:14px}
+.grp.rsl2{margin-top:10px}
+.row.rsr2{gap:10px;min-height:50px;padding:6px 10px 6px 12px}
+.rsr2 .rsn{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:700 12px var(--fb)}
+.rsr2 .t{display:block;font:700 16.5px var(--ff);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rsr2 .s{font-size:12px;white-space:nowrap}
+.rsr2 .rso{flex:none;margin:0}
+.grp.rsl2 .row+.row::before{left:54px}
+.rsmode2{margin:8px 4px 0;font-size:12.5px;line-height:1.35;color:var(--tx2)}
+.rsft{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.rsft .rsbt{flex:1 1 150px}.rsft .rsbt2{flex:1 1 auto}
+.rsbt{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;min-height:46px;border:0;border-radius:14px;background:var(--pri);color:var(--prit);font:700 15px var(--fb);cursor:pointer;white-space:nowrap}
+.rsbt2{flex:none;min-height:46px;padding:0 13px;border:0;border-radius:14px;background:var(--card);color:var(--ac);font:600 14px var(--fb);box-shadow:var(--sh);cursor:pointer;white-space:nowrap}
+.rsft .rsbt2:only-child{flex:1}
+.grp.rsrul .row{align-items:flex-start;padding-top:11px;padding-bottom:11px}
+.grp.rsrul .t{display:block;font-weight:600;font-size:15.5px}
+.grp.rsrul .s{font-size:13.5px;line-height:1.4;margin-top:3px}
+/* Busta paga: il riquadro del netto più basso, le voci aprono le pagine */
+#bpx .bph{padding:13px 14px 12px}
+#bpx .bph .bpn{font-size:38px;margin:2px 0 10px}
+#bpx .bp3{margin-top:10px}
+#bpx .bp3 div{padding:7px 4px}
+.grp.bpls{margin-top:10px}
+.bpls .utlr .t .bpmod{vertical-align:1px}
+.grp.bpgb2{margin-top:4px}
+.bpgb2+.bpin{padding:10px 6px 0}
+#bpx .rsrst{margin:12px auto 0;font-size:14px}
+#bpx>.lbgo2{margin-top:14px}
+#bpx .bpmh{padding:2px 0 0}
+#bpx .bpmh button{width:42px;height:42px;flex:none}
+#bpx .bpmt{min-width:0}
+#bpx .bpmt b{font-size:17.5px;line-height:1.2}
+#bpx .bpmt span{font-size:12px}
+/* Stats: riquadro delle ore totali più compatto e le voci sotto */
+.stsum .lbhh{padding:8px 14px}
+.stsum .lbhb{padding:10px 14px 12px}
+.stsum .lbhv{font-size:38px;margin:2px 0 8px}
+.stsum .stkm{margin-top:9px;padding-top:8px}
+#stx .glb.gsm{margin-top:2px}
+#stx .lbh.stsum{margin-top:10px}
+.grp.stls{margin-top:10px}
+/* Recency, aggiungi un evento: tipo e data per intero */
+.rcf select.sv{width:auto;max-width:74%}
+.rcf input[type=date].sv{width:auto;max-width:none}
+/* Contatti: una riga per contatto, la ricerca resta in alto */
+.grp.ctl2{margin-top:10px}
+.row.ctr2{gap:10px;min-height:52px;padding:7px 10px 7px 14px;text-decoration:none;color:var(--tx);-webkit-tap-highlight-color:transparent}
+.row.ctr2:active{background:var(--sel)}
+.ctr2 .t{font-size:15.5px;font-weight:600;line-height:1.25}
+.ctr2 .s{font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctc{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--ac);background:color-mix(in srgb,var(--ac) 13%,transparent)}
+.ctc svg{display:block}
+.grp.ctl2 .row+.row::before{left:14px}
+.ctl2 .row.utlr{padding-left:14px}.ctl2 .utlr .t{white-space:normal;line-height:1.25}
+main.uts .cts{position:sticky;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:3;box-shadow:var(--sh),0 -10px 0 0 var(--bg)}
+main.uts #ctTop{margin-bottom:10px}
+@media (max-width:350px){main.uts{grid-template-columns:44px minmax(0,1fr);column-gap:6px;padding-left:6px;padding-right:8px}.utr button{min-height:44px}.utri{width:34px}.rsbt2{padding:0 10px;font-size:13px}.rsci input{font-size:18px}.rscn .rsst button{width:27px;height:27px}}
 </style>
 </head>
 <body>
@@ -1254,8 +1344,8 @@ main.uts .utcth .utctn{color:var(--tx2);font-weight:600}
 
 <div id="brief" role="dialog" aria-modal="true" aria-label="Flight briefing" hidden></div>
 <script>
-const VER="v1.2.43";
-const BUILD="202612021800";
+const VER="v1.2.44";
+const BUILD="202612021857";
 let THEME="auto";try{THEME=localStorage.getItem("rot_theme")||"auto"}catch(e){}
 function themeApply(){const r=document.documentElement;if(THEME=="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",THEME);try{bgColors();bgDraw(performance.now())}catch(e){}}
 themeApply();
@@ -2289,54 +2379,59 @@ function rcDial(lv){const pt=(v,r)=>{const g=Math.PI*(1+v/90);return[60+r*Math.c
  for(let v=0;v<=90;v+=10){const p=pt(v,41),q=pt(v,v%30?37:34);dl+="<line x1='"+p[0].toFixed(1)+"' y1='"+p[1].toFixed(1)+"' x2='"+q[0].toFixed(1)+"' y2='"+q[1].toFixed(1)+"' class='tk"+(v%30?"":" mj")+"'/>"}
  [0,30,60,90].forEach(v=>{const p=pt(v,27);dl+="<text x='"+p[0].toFixed(1)+"' y='"+(p[1]+3).toFixed(1)+"'>"+v+"</text>"});
  const np=pt(lv,42);return dl+"<line x1='60' y1='62' x2='"+np[0].toFixed(1)+"' y2='"+np[1].toFixed(1)+"' class='nd'/><circle cx='60' cy='62' r='5' class='hub'/></svg>"}
-var rcAll=false,rcOp={list:false,add:false};
-function rcRender(){const c=rcCalc(),has=c.ev.length>0,st=has?c.st:"none",lv=has&&st!="off"&&c.nx?Math.max(0,Math.min(90,c.left)):0;
- const lamps=(l,n)=>"<span class='utlamp'><em>"+l+"</em>"+[0,1,2].map(i=>"<u class='"+(i<n?"on":"")+"'></u>").join("")+"</span>";
- let h="<div class='utrc2 rchero "+st+"' role='group' aria-label='Recency'>"+rcDial(lv)+"<span class='utrcx'><small>RECENCY</small><b>"+(has&&st!="off"?c.left+"<small>"+tt("days","giorni")+"</small>":"—")+"</b>"
-  +"<span class='utrcs'>"+(!has?tt("No flights yet","Nessun volo ancora"):st=="off"?"✕ "+tt("Not current","Non current"):(st=="mid"?"⚠︎ ":"✓ ")+tt("Current until ","Current fino al ")+esc(rcFmt(c.nx,{day:"numeric",month:"short"})))+"</span>"
-  +"<span class='utlamps' aria-label='"+tt("Valid takeoffs ","Decolli validi ")+c.vt+"/3, "+tt("valid landings ","atterraggi validi ")+c.vl+"/3'>"+lamps("TO",c.vt)+lamps("LDG",c.vl)+"</span></span></div>"
-  +"<p class='rcmsg'>"+esc(!has?tt("Import the duty plan: Rotate counts the takeoffs and landings of the last 90 days by itself.","Importa il duty plan: Rotate conta da sola decolli e atterraggi degli ultimi 90 giorni."):c.need+".")+"</p>";
- const evW=c.ev.filter(e=>e.d<=c.T&&e.d>=c.lim&&(e.to||e.ld)),pos=d=>Math.max(1.5,Math.min(98.5,rcDiff(d,c.lim)/90*100)),cnt=evW.filter(e=>e.cnt),z0=cnt.length?pos(cnt.map(e=>e.d).sort()[0]):null;
- h+='<div class="rtw"><div class="rtwh"><span>'+tt("Last 90 days","Ultimi 90 giorni")+'</span><span>'+esc(rcFmt(c.lim,{day:"numeric",month:"short"}))+' → '+tt("today","oggi")+'</span></div><div class="rtwb"><i></i>'+(z0!=null?'<b style="left:'+(z0-1.5).toFixed(1)+'%"></b>':'')+evW.map(e=>'<u class="'+(e.cnt?"in":"")+'" style="left:'+pos(e.d).toFixed(1)+'%" title="'+esc(e.d)+'"></u>').join("")+'</div><div class="rtwl"><em class="in">'+tt("Count","Contano")+'</em><em>'+tt("No longer needed","Non servono più")+'</em></div></div>';
+/* Recency (v1.2.44): in una schermata quadrante, ultimi 90 giorni e le voci che aprono le pagine (PF o PM?, simulatore, voli ed eventi, aggiungi) */
+function rcRender(){const c=rcCalc(),has=c.ev.length>0,st=has?c.st:"none",lv=has&&st!="off"&&c.nx?Math.max(0,Math.min(90,c.left)):0,X=$("#rcx");
  const dc=d=>{const[y,m,dd]=d.split("-").map(Number);return lbDc2(Date.UTC(y,m-1,dd,12))};
- /* solo i voli a cui manca PF/PM e che servono alla recency: 3 alla volta */
+ /* solo i voli a cui manca PF/PM e che servono alla recency */
  const need=c.ev.filter(e=>e.need).sort((x,y)=>x.d<y.d?1:x.d>y.d?-1:0);
- if(need.length){const sh=rcAll?need:need.slice(0,3);
-  h+="<div class='hd'>"+tt("PF or PM?","PF o PM?")+" · "+need.length+"</div><div class='grp rcneed'><p class='rcnh'>"+tt("These flights count only if you were PF: choose for each one.","Questi voli contano solo se eri PF: scegli per ognuno.")+"</p>"
-   +sh.map(e=>"<div class='row nl rce'>"+dc(e.d)+"<span class='bd'><span class='t'>"+esc(e.lab)+"</span><span class='s'>"+esc(e.fn)+"</span></span><span class='rcpf2' role='group' aria-label='PF / PM'><button type='button' data-rr='"+esc(e.k)+"' data-v='PF'>PF</button><button type='button' data-rr='"+esc(e.k)+"' data-v='PM'>PM</button></span></div>").join("")
-   +(need.length>3?"<button class='rcmore' type='button' data-rcall='1'>"+(rcAll?tt("Show fewer","Mostra meno"):tt("Show "+(need.length-3)+" more","Mostra altri "+(need.length-3)))+"</button>":"")+"</div>"}
  const row=(e,x)=>{const lbl=e.ty=="sim"?tt("Simulator","Simulatore"):e.ty=="man"?(e.lab||tt(RCT[e.t]?RCT[e.t][0]:"Manual",RCT[e.t]?RCT[e.t][1]:"Manuale")):e.lab;
-  const sub=e.ty=="fl"?e.fn+" · "+(e.role||(e.need?tt("PF or PM? (above)","PF o PM? (sopra)"):tt("not needed for recency","non serve per la recency"))):e.ty=="sim"?(e.on?tt("Counts 3 TO + 3 LDG","Vale 3 TO + 3 LDG"):tt("Turn on to count 3 TO + 3 LDG","Attiva per contare 3 TO + 3 LDG")):tt("Added by you","Inserito da te")+(e.lab&&RCT[e.t]?" · "+tt(RCT[e.t][0],RCT[e.t][1]):"");
+  const sub=e.ty=="fl"?e.fn+" · "+(e.role||(e.need?tt("PF or PM? to choose","PF o PM? da scegliere"):tt("not needed for recency","non serve per la recency"))):e.ty=="sim"?(e.on?tt("Counts 3 TO + 3 LDG","Vale 3 TO + 3 LDG"):tt("Not counted","Non contata")):tt("Added by you","Inserito da te")+(e.lab&&RCT[e.t]?" · "+tt(RCT[e.t][0],RCT[e.t][1]):"");
   return'<div class="row nl rce'+(x?" x":"")+(e.ty=="fl"&&!e.role&&!e.need?" xr":"")+'">'+dc(e.d)+'<span class="bd"><span class="t">'+esc(lbl)+'</span><span class="s">'+esc(sub)+'</span></span>'
    +(e.ty=="sim"?'<button class="tg-b" data-rs="'+esc(e.k)+'" aria-pressed="'+e.on+'" aria-label="'+tt("Count for recency","Conta per la recency")+'"><span class="tg'+(e.on?" tgon":"")+'"></span></button>'
    :e.need?'<span class="rcn">—</span>'
    :'<span class="rcn'+(e.cnt?" in":"")+'">'+(e.cnt?'<u>'+tt("counts","conta")+'</u>':'')+e.to+' TO · '+e.ld+' LDG<i>'+tt("exp. ","scad. ")+rcFmt(rcAdd(e.d,90),{day:"numeric",month:"short"})+'</i></span>')
    +(e.ty=="man"?'<button class="rcd" data-rd="'+e.i+'" aria-label="'+tt("Delete","Elimina")+'">✕</button>':'')+'</div>'};
- const win=c.ev.filter(e=>e.d<=c.T&&e.d>=c.lim),sims=win.filter(e=>e.ty=="sim"),old=c.ev.filter(e=>e.d<c.lim&&(e.to||e.ld)).slice(0,3);
- if(sims.length)h+="<div class='hd'>"+tt("Simulator","Simulatore")+"</div><div class='grp'>"+sims.map(e=>row(e)).join("")+"</div>";
- const rest=win.filter(e=>e.ty!="sim");
- h+="<details class='rcdet' data-rco='list'"+(rcOp.list?" open":"")+"><summary><span>"+tt("Flights and events of the last 90 days","Voli ed eventi degli ultimi 90 giorni")+"</span><em>"+rest.length+"</em></summary><div class='grp'>"+(rest.map(e=>row(e)).join("")||'<div class="row nl"><span class="bd"><span class="s">'+tt("No flights or events in the last 90 days.","Nessun volo o evento negli ultimi 90 giorni.")+'</span></span></div>')+"</div>"
-  +(old.length?'<div class="hd">'+tt("Expired","Scaduti")+'</div><div class="grp">'+old.map(e=>row(e,1)).join("")+'</div>':"")+"</details>";
- const ty=RCT[rcTy];
- h+="<details class='rcdet' data-rco='add'"+(rcOp.add?" open":"")+"><summary><span>"+tt("Add an event by hand","Aggiungi un evento a mano")+"</span><em>+</em></summary>"
-  +'<div class="grp pf rcf">'
-  +'<label class="row nl"><span class="bd">'+tt("Date","Data evento")+'</span><input class="sv" type="date" id="rcD" value="'+c.T+'" max="'+c.T+'"></label>'
-  +'<label class="row nl"><span class="bd">'+tt("Type","Tipo")+'</span><select class="sv" id="rcY">'+Object.entries(RCT).map(([k,v])=>'<option value="'+k+'"'+(k==rcTy?" selected":"")+'>'+tt(v[0],v[1])+'</option>').join("")+'</select></label>'
-  +'<label class="row nl"><span class="bd">TO</span><input class="sv" type="number" inputmode="numeric" min="0" max="9" id="rcT" value="'+ty[2]+'"></label>'
-  +'<label class="row nl"><span class="bd">LDG</span><input class="sv" type="number" inputmode="numeric" min="0" max="9" id="rcL" value="'+ty[3]+'"></label>'
-  +'<label class="row nl"><span class="bd">'+tt("Route / notes","Tratta / note")+'</span><input class="sv" id="rcN" placeholder="FCO-JFK" autocomplete="off"></label></div>'
-  +'<button class="lbsv pfsv" id="rcA" type="button">'+tt("Add","Aggiungi")+'</button></details>'
-  +'<p class="ft">'+tt("Rule: 3 takeoffs and 3 landings in the last 90 days. Each flight as PF counts 1 TO + 1 LDG, as PM it does not count. Turn on a simulator session to count it as 3 TO + 3 LDG.","Regola: 3 decolli e 3 atterraggi negli ultimi 90 giorni. Ogni volo da PF vale 1 TO + 1 LDG, da PM non conta. Attiva una sessione al simulatore per contarla come 3 TO + 3 LDG.")+'</p>';
- const X=$("#rcx");X.innerHTML=h;
- X.querySelectorAll("details[data-rco]").forEach(d=>d.addEventListener("toggle",()=>{rcOp[d.dataset.rco]=d.open}));
- X.querySelectorAll("[data-rcall]").forEach(b=>b.onclick=()=>{rcAll=!rcAll;rcRender()});
+ const win=c.ev.filter(e=>e.d<=c.T&&e.d>=c.lim),sims=win.filter(e=>e.ty=="sim"),old=c.ev.filter(e=>e.d<c.lim&&(e.to||e.ld)).slice(0,3),rest=win.filter(e=>e.ty!="sim");
+ let sp=UTSUB.rc,h="";
+ if(sp=="pf"&&!need.length||sp=="sim"&&!sims.length){sp=UTSUB.rc=null;hbSync()}
+ if(sp=="pf")h=utSubHd("Recency",tt("PF or PM?","PF o PM?"),tt("These flights count only if you were PF: choose for each one.","Questi voli contano solo se eri PF: scegli per ognuno."))
+  +"<div class='grp rcneed'>"+need.map(e=>"<div class='row nl rce'>"+dc(e.d)+"<span class='bd'><span class='t'>"+esc(e.lab)+"</span><span class='s'>"+esc(e.fn)+"</span></span><span class='rcpf2' role='group' aria-label='PF / PM'><button type='button' data-rr='"+esc(e.k)+"' data-v='PF'>PF</button><button type='button' data-rr='"+esc(e.k)+"' data-v='PM'>PM</button></span></div>").join("")+"</div>";
+ else if(sp=="sim")h=utSubHd("Recency",tt("Simulator","Simulatore"),tt("Turn on a session to count it as 3 TO + 3 LDG.","Attiva una sessione per contarla come 3 TO + 3 LDG."))+"<div class='grp'>"+sims.map(e=>row(e)).join("")+"</div>";
+ else if(sp=="list")h=utSubHd("Recency",tt("Flights and events","Voli ed eventi"),tt("Last 90 days","Ultimi 90 giorni"))
+  +"<div class='grp'>"+(rest.map(e=>row(e)).join("")||'<div class="row nl"><span class="bd"><span class="s">'+tt("No flights or events in the last 90 days.","Nessun volo o evento negli ultimi 90 giorni.")+'</span></span></div>')+"</div>"
+  +(old.length?'<div class="hd">'+tt("Expired","Scaduti")+'</div><div class="grp">'+old.map(e=>row(e,1)).join("")+'</div>':"");
+ else if(sp=="add"){const ty=RCT[rcTy];
+  h=utSubHd("Recency",tt("Add an event","Aggiungi un evento"),tt("Takeoffs and landings not in the roster: simulator, takeoff or landing only, other aircraft.","Decolli e atterraggi che non sono nel roster: simulatore, solo decollo o atterraggio, altri aerei."))
+   +'<div class="grp pf rcf">'
+   +'<label class="row nl"><span class="bd">'+tt("Date","Data evento")+'</span><input class="sv" type="date" id="rcD" value="'+c.T+'" max="'+c.T+'"></label>'
+   +'<label class="row nl"><span class="bd">'+tt("Type","Tipo")+'</span><select class="sv" id="rcY">'+Object.entries(RCT).map(([k,v])=>'<option value="'+k+'"'+(k==rcTy?" selected":"")+'>'+tt(v[0],v[1])+'</option>').join("")+'</select></label>'
+   +'<label class="row nl"><span class="bd">TO</span><input class="sv" type="number" inputmode="numeric" min="0" max="9" id="rcT" value="'+ty[2]+'"></label>'
+   +'<label class="row nl"><span class="bd">LDG</span><input class="sv" type="number" inputmode="numeric" min="0" max="9" id="rcL" value="'+ty[3]+'"></label>'
+   +'<label class="row nl"><span class="bd">'+tt("Route / notes","Tratta / note")+'</span><input class="sv" id="rcN" placeholder="FCO-JFK" autocomplete="off"></label></div>'
+   +'<button class="lbsv pfsv" id="rcA" type="button">'+tt("Add","Aggiungi")+'</button>'}
+ else{UTSUB.rc=null;
+  const lamps=(l,n)=>"<span class='utlamp'><em>"+l+"</em>"+[0,1,2].map(i=>"<u class='"+(i<n?"on":"")+"'></u>").join("")+"</span>";
+  h="<div class='utrc2 rchero "+st+"' role='group' aria-label='Recency'>"+rcDial(lv)+"<span class='utrcx'><small>RECENCY</small><b>"+(has&&st!="off"?c.left+"<small>"+tt("days","giorni")+"</small>":"—")+"</b>"
+   +"<span class='utrcs'>"+(!has?tt("No flights yet","Nessun volo ancora"):st=="off"?"✕ "+tt("Not current","Non current"):(st=="mid"?"⚠︎ ":"✓ ")+tt("Current until ","Current fino al ")+esc(rcFmt(c.nx,{day:"numeric",month:"short"})))+"</span>"
+   +"<span class='utlamps' aria-label='"+tt("Valid takeoffs ","Decolli validi ")+c.vt+"/3, "+tt("valid landings ","atterraggi validi ")+c.vl+"/3'>"+lamps("TO",c.vt)+lamps("LDG",c.vl)+"</span></span></div>"
+   +"<p class='rcmsg'>"+esc(!has?tt("Import the duty plan: Rotate counts the takeoffs and landings of the last 90 days by itself.","Importa il duty plan: Rotate conta da sola decolli e atterraggi degli ultimi 90 giorni."):c.need+".")+"</p>";
+  const evW=c.ev.filter(e=>e.d<=c.T&&e.d>=c.lim&&(e.to||e.ld)),pos=d=>Math.max(1.5,Math.min(98.5,rcDiff(d,c.lim)/90*100)),cnt=evW.filter(e=>e.cnt),z0=cnt.length?pos(cnt.map(e=>e.d).sort()[0]):null;
+  h+='<div class="rtw"><div class="rtwh"><span>'+tt("Last 90 days","Ultimi 90 giorni")+'</span><span>'+esc(rcFmt(c.lim,{day:"numeric",month:"short"}))+' → '+tt("today","oggi")+'</span></div><div class="rtwb"><i></i>'+(z0!=null?'<b style="left:'+(z0-1.5).toFixed(1)+'%"></b>':'')+evW.map(e=>'<u class="'+(e.cnt?"in":"")+'" style="left:'+pos(e.d).toFixed(1)+'%" title="'+esc(e.d)+'"></u>').join("")+'</div><div class="rtwl"><em class="in">'+tt("Count","Contano")+'</em><em>'+tt("No longer needed","Non servono più")+'</em></div></div>';
+  const on=sims.filter(e=>e.on).length;
+  h+="<div class='grp utls'>"
+   +(need.length?utRow("pf",UIC('<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.6"/><path d="M12 17.2h.01"/>'),"var(--org)",tt("PF or PM?","PF o PM?"),tt("Flights to mark","Voli da segnare"),"<b class='utbad'>"+need.length+"</b>"):"")
+   +(sims.length?utRow("sim",UIC('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'),"var(--ind)",tt("Simulator","Simulatore"),tt(on+" of "+sims.length+" counted",on+" di "+sims.length+" contate"),""):"")
+   +utRow("list",UIC('<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>'),"var(--blue)",tt("Flights and events","Voli ed eventi"),tt("Last 90 days","Ultimi 90 giorni"),String(rest.length))
+   +utRow("add",UIC('<path d="M12 5v14M5 12h14"/>'),"var(--grn)",tt("Add an event","Aggiungi un evento"),tt("Simulator, takeoff or landing only","Simulatore, solo decollo o atterraggio"),"")
+   +"</div><p class='ft'>"+tt("Rule: 3 takeoffs and 3 landings in the last 90 days. A flight as PF counts 1 TO + 1 LDG, as PM it does not count.","Regola: 3 decolli e 3 atterraggi negli ultimi 90 giorni. Un volo da PF vale 1 TO + 1 LDG, da PM non conta.")+"</p>"}
+ X.innerHTML=h;
  X.querySelectorAll("[data-rs]").forEach(b=>b.onclick=()=>{const m=loadMeta();m.rc=m.rc||{};m.rc.sim=m.rc.sim||{};if(m.rc.sim[b.dataset.rs])delete m.rc.sim[b.dataset.rs];else m.rc.sim[b.dataset.rs]=1;saveMeta(m);rcRender();toast(tt("Recency updated","Recency aggiornata"))});
  X.querySelectorAll("[data-rr]").forEach(b=>b.onclick=()=>{const m=loadMeta();m.lb=m.lb||{};m.lb[b.dataset.rr]=Object.assign(m.lb[b.dataset.rr]||{},{role:b.dataset.v});saveMeta(m);rcRender();toast(b.dataset.v+" "+tt("saved","salvato"))});
  X.querySelectorAll("[data-rd]").forEach(b=>b.onclick=()=>{const m=loadMeta();(m.rc.man||[]).splice(+b.dataset.rd,1);saveMeta(m);rcRender();toast(tt("Event deleted","Evento eliminato"))});
- $("#rcY").onchange=e=>{rcTy=e.target.value;$("#rcT").value=RCT[rcTy][2];$("#rcL").value=RCT[rcTy][3]};
- $("#rcA").onclick=()=>{const d=$("#rcD").value,to=Math.max(0,Math.min(9,parseInt($("#rcT").value,10)||0)),ld=Math.max(0,Math.min(9,parseInt($("#rcL").value,10)||0));
+ const ry=$("#rcY");if(ry)ry.onchange=e=>{rcTy=e.target.value;$("#rcT").value=RCT[rcTy][2];$("#rcL").value=RCT[rcTy][3]};
+ const ra=$("#rcA");if(ra)ra.onclick=()=>{const d=$("#rcD").value,to=Math.max(0,Math.min(9,parseInt($("#rcT").value,10)||0)),ld=Math.max(0,Math.min(9,parseInt($("#rcL").value,10)||0));
   if(!/^\d{4}-\d\d-\d\d$/.test(d)||(!to&&!ld)){toast(tt("Enter a date and at least 1 TO or LDG","Inserisci una data e almeno 1 TO o LDG"));return}
-  const m=loadMeta();m.rc=m.rc||{};(m.rc.man=m.rc.man||[]).push({d,t:rcTy,to,ld,n:$("#rcN").value.trim()});saveMeta(m);rcRender();toast(tt("Event added","Evento aggiunto"))};
+  const m=loadMeta();m.rc=m.rc||{};(m.rc.man=m.rc.man||[]).push({d,t:rcTy,to,ld,n:$("#rcN").value.trim()});saveMeta(m);UTSUB.rc=null;rcRender();hbSync();window.scrollTo(0,0);toast(tt("Event added","Evento aggiunto"))};
 }
 
 /* ===== CREW REST: same rules as "Turni di riposo" (start TO+30 min, end LDG-1 h, split equally) ===== */
@@ -2359,26 +2454,28 @@ function rsCalc(R){const D=rsM(R.dep);let A=rsM(R.arr);if(D==null||A==null)retur
  const def=all.map(x=>x.sh),O=R.ord,cus=!!(O&&O.length==def.length&&def.every(x=>O.includes(x))&&O.join()!=def.join()),ord=(cus?O:def).map(sh=>all.find(x=>x.sh==sh));
  let cum=0;const crew=ord.map((o,i)=>{const s=Math.round(st+cum);cum+=o.d0;const e=i==ord.length-1?en:Math.round(st+cum);return Object.assign(o,{i,g:i,s,e,d:e-s})});
  return{D,A,st,en,tot,per:eq,mode,dL,dO,cus,crew,slots:crew.map(x=>({g:x.g,s:x.s,e:x.e,m:[x.i]})),g:n}}
-function rsRender(){const R=rsGet(),c=rsCalc(R),X=$("#rsx"),U=t=>{const d=new Date(t);return p2(d.getUTCHours())+":"+p2(d.getUTCMinutes())};
- const fl=rsFlights();
- let h='<div class="hd">'+tt("Flight","Volo")+'</div><div class="rsh"><div class="rsk"><span class="l">'+tt("Pilots","Piloti")+'</span><div class="rsst"><button id="rsMi" aria-label="'+tt("Fewer pilots","Meno piloti")+'"'+(R.n<=3?" disabled":"")+'>−</button><b id="rsN">'+R.n+'</b><button id="rsPl" aria-label="'+tt("More pilots","Più piloti")+'"'+(R.n>=6?" disabled":"")+'>+</button></div></div>'
-  +'<div class="rst"><label><span>'+IC.plane.replace('class="ico pl"','width="13" height="13" style="transform:rotate(-45deg)"')+tt("Takeoff","Decollo")+'</span><input id="rsDp" inputmode="numeric" maxlength="5" placeholder="08:00" autocomplete="off" value="'+R.dep+'"></label>'
-  +'<label><span>'+IC.plane.replace('class="ico pl"','width="13" height="13" style="transform:rotate(45deg)"')+tt("Landing","Atterraggio")+'</span><input id="rsAr" inputmode="numeric" maxlength="5" placeholder="20:00" autocomplete="off" value="'+R.arr+'"></label></div>'
-  +(fl.length?'<select class="rsp" id="rsF"><option value="">'+tt("Fill from a roster flight (UTC)…","Prendi da un volo del roster (UTC)…")+'</option>'+fl.map((f,i)=>{const d=new Date(f.t0);return'<option value="'+i+'"'+(R.lab==f.k?" selected":"")+'>'+d.getUTCDate()+" "+d.toLocaleDateString(LOC(),{month:"short",timeZone:"UTC"})+" · "+f.fn+" "+f.from+"–"+f.to+" · "+U(f.t0)+'Z</option>'}).join("")+'</select>':'')
-  +'</div><div class="hd">'+tt("Rest shifts","Turni di riposo")+'</div>';
+/* Riposi in volo (v1.2.44): sotto la scheda in alto il calcolo in una riga (piloti, decollo, atterraggio) e i turni in righe basse.
+   Il volo si sceglie dalla testata della scheda; le regole sono in una pagina a parte ("Come si calcola"). */
+function rsAll(still){rsRender();if(!UTSUB.rest)try{utRestTop(still)}catch(e){console.log(e)}}
+function rsRender(){const R=rsGet(),c=rsCalc(R),X=$("#rsx"),sp=UTSUB.rest,top=$("#rsTop");if(top)top.hidden=!!sp;
+ if(sp=="rules"){const RL=[[tt("Rest window","Finestra riposi"),tt("From takeoff +40 min to landing −60 min.","Dal decollo +40 min all'atterraggio −60 min.")],
+   [tt("One shift per pilot","Un turno per pilota"),tt("One after the other, splitting the window in equal parts.","Uno dopo l'altro, dividendo la finestra in parti uguali.")],
+   [tt("Minimum rest","Riposo minimo"),tt("PF and PM at least 2 h in a row, every other pilot at least 1:30 h. If equal parts would be under 2 h, PF and PM get 2 h and the others share what is left.","PF e PM almeno 2 h consecutive, ogni altro pilota almeno 1:30 h. Se le parti uguali sono sotto le 2 h, PF e PM hanno 2 h e gli altri si dividono il resto.")],
+   [tt("Order","Ordine"),tt("The other pilots first, then PM, then PF. Change it from the menu on each shift.","Prima gli altri piloti, poi il PM e infine il PF. Lo cambi dal menu di ogni turno.")],
+   [tt("Times","Orari"),tt("(+1) means the next day. Use takeoff and landing in the same time zone (e.g. UTC).","(+1) indica il giorno dopo. Usa decollo e atterraggio nello stesso fuso (es. UTC).")]];
+  X.innerHTML=utSubHd(tt("In-flight rest","Riposi in volo"),tt("How it is calculated","Come si calcola"))+'<div class="grp rsrul">'+RL.map(r=>'<div class="row nl"><span class="bd"><span class="t">'+r[0]+'</span><span class="s">'+r[1]+'</span></span></div>').join("")+'</div>';return}
+ const TI=(id,v,l,ph)=>'<label class="rsci"><span>'+l+'</span><input id="'+id+'" inputmode="numeric" maxlength="5" placeholder="'+ph+'" autocomplete="off" value="'+v+'"></label>';
+ let h='<div class="rsh rsc"><div class="rsci rscn"><span>'+tt("Pilots","Piloti")+'</span><div class="rsst"><button id="rsMi" aria-label="'+tt("Fewer pilots","Meno piloti")+'"'+(R.n<=3?" disabled":"")+'>−</button><b id="rsN">'+R.n+'</b><button id="rsPl" aria-label="'+tt("More pilots","Più piloti")+'"'+(R.n>=6?" disabled":"")+'>+</button></div></div>'
+  +TI("rsDp",R.dep,tt("Takeoff","Decollo"),"08:00")+TI("rsAr",R.arr,tt("Landing","Atterraggio"),"20:00")+'</div>';
  if(c.err)h+='<div class="rserr">'+esc(c.err)+'</div>';
- else{
-  const L=c.A-c.D,P=x=>((x-c.D)/L*100).toFixed(3)+"%";
-  h+='<div class="rsh"><div class="rsw"><span>'+tt("Rest window","Finestra riposi")+'</span><b>'+rsT(c.st)+' – '+rsT(c.en)+'</b><small>TO +'+rsO(R.so)+' · LDG −'+rsO(R.eo)+' · '+rsD(c.tot)+' h</small></div>'
-   +'<div class="rtl"><div class="rtb"><i style="width:'+P(c.st)+';background:none"></i>'+c.crew.map(k=>{const w=k.d/L*100;return'<i style="width:'+w.toFixed(3)+'%;background:'+RSC[k.g%RSC.length]+';color:'+RSCT[k.g%RSC.length]+'">'+(w>7?k.sh:"")+'</i>'}).join("")+'</div>'
-   +'<div class="rtx"><span style="left:0"><b>'+rsT(c.D)+'</b>'+tt("Takeoff","Decollo")+'</span><span style="left:100%"><b>'+rsT(c.A)+'</b>'+tt("Landing","Atterraggio")+'</span></div></div>'
-   +'<div class="grp rsl">'+c.crew.map(k=>'<div class="row nl rsr"><span class="rsn" style="background:'+RSC[k.g%RSC.length]+';color:'+RSCT[k.g%RSC.length]+'">'+k.sh+'</span><span class="bd"><span class="t">'+esc(k.lab)+'</span><span class="s">'+rsD(k.d)+' h'+(k.land?" · min 2:00":" · min 1:30")+'</span></span><span class="tm">'+rsT(k.s)+' – '+rsT(k.e)+'<select class="rso" data-sh="'+k.sh+'" aria-label="'+tt("Shift","Turno")+'">'+c.crew.map((x,j)=>'<option value="'+j+'"'+(j==k.i?" selected":"")+'>'+(j+1)+(LANG=="it"?"° turno":(["st","nd","rd"][j]||"th")+" shift")+'</option>').join("")+'</select></span></div>').join("")+'</div>'+(c.cus?'<button class="rsrst" id="rsOr">'+tt("Back to the default order","Torna all'ordine predefinito")+'</button>':'')
-   +'<p class="rsmode">'+(c.mode=="eq"?tt("Split in equal parts: "+rsD(c.per)+" h for each pilot.","Diviso in parti uguali: "+rsD(c.per)+" h per ogni pilota."):tt("Equal parts would be under 2 h: PF and PM get 2:00 h each, the other pilots share the rest ("+rsD(c.dO)+" h each).","Le parti uguali sarebbero sotto le 2 h: PF e PM hanno 2:00 h a testa, gli altri piloti si dividono il resto ("+rsD(c.dO)+" h a testa)."))+'</p></div>'
-   +'<button class="lbgo2 rssh" id="rsPdf"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7 9l5-5 5 5M5 14v6h14v-6"/></svg>'+tt("Share PDF","Condividi PDF")+'</button><p class="ft" id="rsMsg"></p>';
- }
- h+='<p class="ft">'+tt("Rest window: from takeoff +40 min to landing −60 min. One rest shift per pilot, one after the other, splitting the window in equal parts. PF and PM need at least 2 h of consecutive rest, every other pilot at least 1:30 h: if equal parts would be under 2 h, PF and PM get 2 h and the others share what is left. Default order: the other pilots first, then PM, then PF; choose each pilot's shift from the menu next to the times. (+1) means the next day; use takeoff and landing in the same time zone (e.g. UTC).","Finestra riposi: dal decollo +40 min all'atterraggio −60 min. Un turno per pilota, uno dopo l'altro, dividendo la finestra in parti uguali. PF e PM devono avere almeno 2 h di riposo consecutivo, ogni altro pilota almeno 1:30 h: se le parti uguali sono sotto le 2 h, PF e PM hanno 2 h e gli altri si dividono il resto. Ordine predefinito: prima gli altri piloti, poi il PM e infine il PF; scegli il turno di ogni pilota dal menu accanto agli orari. (+1) indica il giorno dopo; usa decollo e atterraggio nello stesso fuso (es. UTC).")+'</p>';
+ else h+='<div class="grp rsl2">'+c.crew.map(k=>'<div class="row nl rsr2"><span class="rsn" style="background:'+RSC[k.g%RSC.length]+';color:'+RSCT[k.g%RSC.length]+'">'+k.sh+'</span><span class="bd"><span class="t">'+rsT(k.s)+' – '+rsT(k.e)+'</span><span class="s">'+rsD(k.d)+' h · min '+(k.land?"2:00":"1:30")+'</span></span>'
+   +'<select class="rso" data-sh="'+k.sh+'" aria-label="'+tt("Shift of ","Turno di ")+k.sh+'">'+c.crew.map((x,j)=>'<option value="'+j+'"'+(j==k.i?" selected":"")+'>'+(j+1)+(LANG=="it"?"° turno":(["st","nd","rd"][j]||"th")+" shift")+'</option>').join("")+'</select></div>').join("")+'</div>'
+  +(c.cus?'<button class="rsrst" id="rsOr">'+tt("Back to the default order","Torna all'ordine predefinito")+'</button>':'')
+  +(c.mode=="min"?'<p class="rsmode2">'+tt("Equal parts would be under 2 h: PF and PM get 2:00 h, the other pilots "+rsD(c.dO)+" h each.","Parti uguali sotto le 2 h: PF e PM hanno 2:00 h, gli altri piloti "+rsD(c.dO)+" h a testa.")+'</p>':'');
+ h+='<div class="rsft">'+(c.err?'':'<button class="rsbt" id="rsPdf" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 14v6h14v-6"/></svg>'+tt("Share PDF","Condividi PDF")+'</button>')
+  +'<button class="rsbt2" type="button" data-usub="rules">'+tt("How it works","Come si calcola")+'</button></div><p class="ft" id="rsMsg"></p>';
  X.innerHTML=h;
- const up=o=>{rsSet(o);rsRender();if(PG=="ut"&&UTS=="rest")try{utRestTop(1)}catch(e){}};
+ const up=o=>{rsSet(o);rsAll(1)};
  $("#rsMi").onclick=()=>up({n:R.n-1});$("#rsPl").onclick=()=>up({n:R.n+1});
  const tm=(id,k)=>{const el=$(id);if(!el)return;el.oninput=()=>{const d=el.value.replace(/\D/g,"").slice(0,4);el.value=d.length>2?d.slice(0,d.length-2)+":"+d.slice(-2):d};
   el.onchange=()=>{const d=el.value.replace(/\D/g,"");let hh,m;if(d.length<=2){hh=+d;m=0}else{hh=+d.slice(0,d.length-2);m=+d.slice(-2)}
@@ -2389,7 +2486,6 @@ function rsRender(){const R=rsGet(),c=rsCalc(R),X=$("#rsx"),U=t=>{const d=new Da
  X.querySelectorAll(".rso").forEach(el=>el.onchange=()=>{const o=c.crew.map(x=>x.sh),a=o.indexOf(el.dataset.sh),b=+el.value;[o[a],o[b]]=[o[b],o[a]];up({ord:o});toast(tt("Shift order updated","Ordine dei turni aggiornato"))});
  const ro=$("#rsOr");if(ro)ro.onclick=()=>up({ord:null});
  const pb=$("#rsPdf");if(pb)pb.onclick=()=>rsShare(R,c);
- const sf=$("#rsF");if(sf)sf.onchange=e=>{const f=fl[+e.target.value];if(f){const d=new Date(f.t0);up({rf:{fn:f.fn,from:f.from,to:f.to,d:f.ds},dep:U(f.t0),arr:U(f.t1),lab:f.k,ft:f.fn+" "+f.from+"–"+f.to+" · "+d.getUTCDate()+" "+d.toLocaleDateString("en-GB",{month:"short",year:"numeric",timeZone:"UTC"})})}};
 }
 async function rsShare(R,c){const msg=$("#rsMsg");msg.textContent="";
  try{const dl=await getDl();if(!dl){msg.textContent=tt("Sharing is not available in this view.","La condivisione non è disponibile in questa visualizzazione.");return}
@@ -2560,75 +2656,83 @@ let bpView=null;
 const eur=v=>(Math.round(v*100)/100).toLocaleString(LOC(),{style:"currency",currency:"EUR",minimumFractionDigits:2,maximumFractionDigits:2});
 function bpIn(y,m){const ym=y+"-"+p2(m+1),ov=(loadMeta().bpm||{})[ym]||{};return Object.assign({m13:0,scatto:0,sd:0,sh:0,perm:0,pdr:"NO",eb:1,aulah:0,addh:0,simh:0,add:0},bpAuto(y,m),ov)}
 function bpSet(ym,o){const m=loadMeta();m.bpm=m.bpm||{};m.bpm[ym]=Object.assign(m.bpm[ym]||{},o);saveMeta(m)}
-let bpOpen={};
+/* Busta paga (v1.2.44): in una schermata il mese, il netto e le voci; ogni voce apre la sua pagina (volato, diarie, attività a terra, ferie,
+   altre voci, competenze e ritenute, profilo) con "‹ Busta paga" per tornare */
 function bpRender(){if(!bpView){const n=new Date();bpView=new Date(n.getFullYear(),n.getMonth(),1)}
  const y=bpView.getFullYear(),m=bpView.getMonth(),A=new Date(y,m-1,1),ay=A.getFullYear(),am=A.getMonth(),ym=ay+"-"+p2(am+1),P=bpProf(),I=bpIn(ay,am),X=$("#bpx");
  const MN=(d,o)=>{const s=d.toLocaleDateString(LOC(),o||{month:"long",year:"numeric"});return s[0].toUpperCase()+s.slice(1)},pm=MN(bpView),am2=MN(A,{month:"long"}),am3=MN(A);
- let h='<div class="mh bpmh"><button id="bpPv" aria-label="'+tt("Previous month","Mese precedente")+'">‹</button><div class="bpmt"><b>'+tt("Payslip ","Busta di ")+esc(LANG=="it"?MN(bpView,{month:"long"}).toLowerCase():MN(bpView,{month:"long"}))+' '+y+'</b><span>'+tt("Flying and allowances of ","Volato e diarie di ")+esc(LANG=="it"?am3.toLowerCase():am3)+'</span></div><button id="bpNx" aria-label="'+tt("Next month","Mese successivo")+'">›</button></div>';
- if(P.anz===""||P.anz==null){X.innerHTML=h+'<div class="bpset"><b>'+tt("Set your seniority first","Imposta prima la tua anzianità")+'</b><p>'+tt("Role, seniority steps and contract are in Account › Payslip.","Ruolo, scatti di anzianità e contratto sono in Account › Busta paga.")+'</p><button class="lbgo2" id="bpAcc">'+tt("Open Account","Apri Account")+'</button></div>';bpNav(y,m);$("#bpAcc").onclick=()=>go("acc");return}
+ let h='<div class="mh bpmh"><button id="bpPv" aria-label="'+tt("Previous month","Mese precedente")+'">‹</button><div class="bpmt"><b>'+esc(tt(pm+" payslip","Busta di "+MN(bpView,{month:"long"}).toLowerCase()+" "+y))+'</b><span>'+tt("Flying and allowances of ","Volato e diarie di ")+esc((LANG=="it"?am2.toLowerCase():am2)+(ay!=y?" "+ay:""))+'</span></div><button id="bpNx" aria-label="'+tt("Next month","Mese successivo")+'">›</button></div>';
+ if(P.anz===""||P.anz==null){UTSUB.bp=null;X.innerHTML=h+'<div class="bpset"><b>'+tt("Set your seniority first","Imposta prima la tua anzianità")+'</b><p>'+tt("Role, seniority steps and contract are in Account › Payslip.","Ruolo, scatti di anzianità e contratto sono in Account › Busta paga.")+'</p><button class="lbgo2" id="bpAcc">'+tt("Open Account","Apri Account")+'</button></div>';bpNav(y,m);$("#bpAcc").onclick=()=>go("acc");return}
  const c=bpCalc(P,I,y),L=c.lordo||1,inpsP=c.inps/L*100,irP=c.irpef/L*100,oth=Math.max(0,(c.rit-c.inps-c.irpef)/L*100),netP=Math.max(0,100-inpsP-irP-oth);
- h+='<div class="bph"><span class="l">'+tt("Estimated net pay","Netto stimato")+'</span><div class="bpn">'+eur(c.netto)+'</div>'
-  +'<div class="bpbar"><i style="width:'+netP.toFixed(2)+'%;background:var(--grn)"></i><i style="width:'+irP.toFixed(2)+'%;background:var(--red)"></i><i style="width:'+inpsP.toFixed(2)+'%;background:var(--org)"></i><i style="width:'+oth.toFixed(2)+'%;background:var(--pur)"></i></div>'
-  +'<div class="bplg"><em style="--c:var(--grn)">'+tt("Net","Netto")+'</em><em style="--c:var(--red)">IRPEF</em><em style="--c:var(--org)">INPS</em><em style="--c:var(--pur)">'+tt("Other","Altro")+'</em></div>'
-  +'<div class="bp3"><div><b>'+eur(c.lordo)+'</b><span>'+tt("Gross","Lordo")+'</span></div><div><b>'+eur(c.rit)+'</b><span>'+tt("Deductions","Ritenute")+'</span></div><div><b>'+eur(c.imp)+'</b><span>'+tt("Taxable","Imponibile")+'</span></div></div>'
-  +'<p class="bpnote">'+tt("What you fly in "+am2+" is paid in the "+MN(bpView,{month:"long"})+" payslip.","Quello che voli a "+am2.toLowerCase()+" viene pagato nella busta di "+MN(bpView,{month:"long"}).toLowerCase()+".")+'</p></div>';
- /* editable groups */
  const auto=bpAuto(ay,am),ov=(loadMeta().bpm||{})[ym]||{},ed=k=>k in ov&&k in auto&&ov[k]!=auto[k];
  const st=(k,l,sub,max)=>'<div class="row nl bpst'+(ed(k)?" ed":"")+'"><span class="bd"><span class="t">'+l+'</span>'+(sub?'<span class="s">'+sub+'</span>':'')+'</span><div class="rsst"><button data-bpk="'+k+'" data-d="-1"'+(+I[k]<=0?" disabled":"")+'>−</button><b>'+(+I[k]||0)+'</b><button data-bpk="'+k+'" data-d="1"'+(+I[k]>=(max||31)?" disabled":"")+'>+</button></div></div>';
  const hm=(kh,km,l,sub)=>'<label class="row nl bpst'+(ed(kh)||ed(km)?" ed":"")+'"><span class="bd"><span class="t">'+l+'</span>'+(sub?'<span class="s">'+sub+'</span>':'')+'</span><input class="bphm" data-h="'+kh+'" data-m="'+km+'" inputmode="numeric" maxlength="6" value="'+(+I[kh]||0)+':'+p2(+I[km]||0)+'"></label>';
  const tg=(k,l,sub)=>'<button class="row nl'+(I[k]?" on":"")+'" data-bpt="'+k+'" type="button"><span class="bd"><span class="t">'+l+'</span>'+(sub?'<span class="s">'+sub+'</span>':'')+'</span><span class="tg" aria-hidden="true"></span></button>';
- const grp=(id,ic,col,t,sub,amt,body,mod)=>'<div class="bpg'+(bpOpen[id]?" op":"")+'"><button class="bpgh" data-bpo="'+id+'" type="button" aria-expanded="'+!!bpOpen[id]+'"><span class="bpgi" style="background:'+col+'">'+ic+'</span><span class="bd"><span class="t">'+t+(mod?' <i class="bpmod">'+tt("edited","modificato")+'</i>':'')+'</span><span class="s">'+sub+'</span></span><span class="bpga">'+amt+'</span><span class="bpchv">›</span></button><div class="bpgb">'+body+'</div></div>';
  const any=ks=>ks.some(ed),fmt=(hh,mm)=>hh+":"+p2(mm);
  const dsum=["dn","dnh","de","deh","dx"].reduce((a,k)=>a+(+I[k]||0),0),gsum=["sim","aula","fad","vis","uff","ris"].reduce((a,k)=>a+(+I[k]||0),0);
- const dAmt=c.comp.filter(x=>/Diarie/.test(x[1])).reduce((a,x)=>a+x[2],0),gAmt=c.comp.filter(x=>/IVG|in sede/.test(x[1])).reduce((a,x)=>a+x[2],0);
- const SV='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">';
- h+='<div class="hd">'+tt("Variable pay · from ","Parte variabile · da ")+esc(am3.toLowerCase())+'</div>';
- h+=grp("fl",IC.plane.replace('class="ico pl"','width="18" height="18" style="color:#fff"'),"var(--blue)",tt("Flying","Volato"),fmt(I.hh,I.mm)+" h"+(I.mgh||I.mgm?" · must go "+fmt(I.mgh,I.mgm):""),eur(c.E33),
-   hm("hh","mm",tt("Flight hours","Ore di volo"),tt("Block time of ","Ore blocco di ")+am2.toLowerCase())+hm("mgh","mgm",tt("Must go hours","Ore must go"),tt("Deadhead legs over 60 min, paid at 35%","Tratte DH oltre 60 min, valorizzate al 35%"))
-   +'<p class="bpin">IVO: '+(Math.round(c.C47*100)/100).toLocaleString(LOC())+' '+tt("paid hours","ore valorizzate")+(c.E33?' · '+c.H.map((x,i)=>x?(Math.round(x*100)/100).toLocaleString(LOC())+" h × "+c.R[i].toLocaleString(LOC(),{minimumFractionDigits:2})+" €":"").filter(Boolean).join(" + "):"")+'</p>',any(["hh","mm","mgh","mgm"]));
- h+=grp("di",SV+'<path d="M4 7h16v10H4z"/><path d="M8 12h8"/></svg>',"var(--org)",tt("Daily allowances","Diarie"),dsum+" "+tt("days","giorni"),eur(dAmt),
-   st("dn",tt("Italy","Nazionale"),tt("First day of the trip · 47 €","Primo giorno del turno · 47 €"))+st("dnh",tt("Italy + hotel","Nazionale + hotel"),tt("From the second day · 47 €","Dal secondo giorno · 47 €"))
-   +st("de",tt("Abroad","Estera"),tt("First day of the trip · 56 €","Primo giorno del turno · 56 €"))+st("deh",tt("Abroad + hotel","Estera + hotel"),tt("From the second day · 56 €","Dal secondo giorno · 56 €"))+st("dx",tt("Abroad maxi","Estera maxi"),"🇺🇸 🇨🇦 🇬🇧 🇫🇷 · 77 €"),any(["dn","dnh","de","deh","dx"]));
- h+=grp("gr",SV+'<path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg>',"var(--ind)",tt("Ground activities","Attività a terra"),gsum+" "+tt("days","giorni"),eur(gAmt),
-   st("sim",tt("Simulator","Simulatore"),"IVG")+st("aula",tt("Classroom","Aula"),"IVG")+st("fad","FAD / e-learning","IVG + 8 h")+st("vis",tt("Medical visit","Visita medica"),"IVG + 8 h")+st("uff",tt("Office (staff)","Ufficio (staff)"),tt("Allowance 8.5 h","Diaria 8,5 h"))+st("ris",tt("Reserve not called","Riserva non impiegata"),"50 € / "+tt("day","giorno")),any(["sim","aula","fad","vis","uff","ris"]));
- const fAmt=(c.comp.find(x=>x[1]=="IVO ferie")||[0,0,0])[2];
- h+=grp("fe",SV+'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>',"var(--lgrn)",tt("Vacation","Ferie"),(+I.fer||0)+" "+tt("days","giorni"),eur(fAmt),st("fer",tt("Vacation days","Giorni di ferie"),tt("IVO for each vacation day","IVO per ogni giorno di ferie")),any(["fer"]));
- if(any(Object.keys(auto)))h+='<button class="rsrst" id="bpRe">'+tt("Reload everything from the roster","Ricarica tutto dal roster")+'</button>';
- else h+='<p class="rshint">'+tt("Counted from the "+am2+" roster: tap a group to check or change it.","Contati dal roster di "+am2.toLowerCase()+": tocca un gruppo per controllarli o cambiarli.")+'</p>';
+ const dAmt=c.comp.filter(x=>/Diarie/.test(x[1])).reduce((a,x)=>a+x[2],0),gAmt=c.comp.filter(x=>/IVG|in sede/.test(x[1])).reduce((a,x)=>a+x[2],0),fAmt=(c.comp.find(x=>x[1]=="IVO ferie")||[0,0,0])[2];
  const xs=[I.m13?tt("13th/14th","13^/14^"):"",I.scatto?tt("seniority step","scatto"):"",+I.sd?I.sd+" "+tt("strike","sciopero"):"",+I.perm?I.perm+" "+tt("union leave","perm. sind."):"",I.pdr!="NO"?tt("profit bonus","premio"):""].filter(Boolean);
- h+='<div class="hd">'+tt("Payslip items · ","Voci della busta · ")+esc(MN(bpView,{month:"long"}).toLowerCase())+'</div>';
- h+=grp("vo",SV+'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>',"#8e8e93",tt("Other items","Altre voci"),xs.length?xs.join(" · "):tt("None this month","Nessuna questo mese"),"",
-   tg("m13",tt("13th / 14th month","13^ / 14^ mensilità"),tt("Paid in this payslip","Pagata in questa busta"))+tg("scatto",tt("Seniority step this month","Mese con scatto di anzianità"),tt("IVO uses the previous step","L'IVO usa lo scatto precedente"))
-   +st("sd",tt("Strike days","Giorni di sciopero"))+st("perm",tt("Union leave days","Giorni di permesso sindacale"))
-   +'<label class="row nl"><span class="bd">'+tt("Profit bonus","Premio di risultato")+'</span><select class="sv" id="bpPdr"><option value="NO"'+(I.pdr=="NO"?" selected":"")+'>No</option><option value="6"'+(I.pdr=="6"?" selected":"")+'>'+tt("6 months","6 mesi")+'</option><option value="12"'+(I.pdr=="12"?" selected":"")+'>'+tt("1 year","1 anno")+'</option></select></label>'
-   +(I.pdr!="NO"?'<label class="row nl"><span class="bd">'+tt("EBITDAR target reached","Obiettivo EBITDAR raggiunto")+'</span><input class="sv" id="bpEb" inputmode="decimal" value="'+Math.round((+I.eb||1)*100)+'"><span style="color:var(--tx2);margin-left:4px">%</span></label>':''),false);
- h+=grp("pr",SV+'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',"#30b0c7",tt("Your profile","Il tuo profilo"),esc((P.role=="COMANDANTE"?tt("Commander","Comandante"):tt("First officer","Primo ufficiale"))+" "+P.rg+" · "+P.anz+" "+tt("steps","scatti")+" · "+tt("table","tabella")+" "+(P.tab=="B"&&P.role!="COMANDANTE"?"B":"A")),"",'<p class="bpin">'+tt("Role, seniority, union, INPS and Fondaereo are set in Account.","Ruolo, anzianità, sindacato, INPS e Fondaereo si impostano in Account.")+'</p><button class="rsrst" id="bpAcc2">'+tt("Open Account","Apri Account")+'</button>',false);
- /* breakdown */
+ const prof=(P.role=="COMANDANTE"?tt("Commander","Comandante"):tt("First officer","Primo ufficiale"))+" "+P.rg+" · "+P.anz+" "+tt("steps","scatti")+" · "+tt("table","tabella")+" "+(P.tab=="B"&&P.role!="COMANDANTE"?"B":"A");
+ /* le voci: id, icona, colore, titolo, sottotitolo, importo, contenuto della pagina, modificata */
+ const G=[
+  {id:"fl",ic:IC.plane.replace('class="ico pl"','width="18" height="18" style="color:#fff"'),col:"var(--blue)",t:tt("Flying","Volato"),s:fmt(I.hh,I.mm)+" h"+(I.mgh||I.mgm?" · must go "+fmt(I.mgh,I.mgm):""),a:eur(c.E33),
+   b:hm("hh","mm",tt("Flight hours","Ore di volo"),tt("Block time of ","Ore blocco di ")+am2.toLowerCase())+hm("mgh","mgm",tt("Must go hours","Ore must go"),tt("Deadhead legs over 60 min, paid at 35%","Tratte DH oltre 60 min, valorizzate al 35%")),
+   x:'<p class="bpin">IVO: '+(Math.round(c.C47*100)/100).toLocaleString(LOC())+' '+tt("paid hours","ore valorizzate")+(c.E33?' · '+c.H.map((x,i)=>x?(Math.round(x*100)/100).toLocaleString(LOC())+" h × "+c.R[i].toLocaleString(LOC(),{minimumFractionDigits:2})+" €":"").filter(Boolean).join(" + "):"")+'</p>',m:any(["hh","mm","mgh","mgm"])},
+  {id:"di",ic:UIC('<path d="M4 7h16v10H4z"/><path d="M8 12h8"/>'),col:"var(--org)",t:tt("Daily allowances","Diarie"),s:dsum+" "+tt("days","giorni"),a:eur(dAmt),
+   b:st("dn",tt("Italy","Nazionale"),tt("First day of the trip · 47 €","Primo giorno del turno · 47 €"))+st("dnh",tt("Italy + hotel","Nazionale + hotel"),tt("From the second day · 47 €","Dal secondo giorno · 47 €"))
+    +st("de",tt("Abroad","Estera"),tt("First day of the trip · 56 €","Primo giorno del turno · 56 €"))+st("deh",tt("Abroad + hotel","Estera + hotel"),tt("From the second day · 56 €","Dal secondo giorno · 56 €"))+st("dx",tt("Abroad maxi","Estera maxi"),"🇺🇸 🇨🇦 🇬🇧 🇫🇷 · 77 €"),m:any(["dn","dnh","de","deh","dx"])},
+  {id:"gr",ic:UIC('<path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/>'),col:"var(--ind)",t:tt("Ground activities","Attività a terra"),s:gsum+" "+tt("days","giorni"),a:eur(gAmt),
+   b:st("sim",tt("Simulator","Simulatore"),"IVG")+st("aula",tt("Classroom","Aula"),"IVG")+st("fad","FAD / e-learning","IVG + 8 h")+st("vis",tt("Medical visit","Visita medica"),"IVG + 8 h")+st("uff",tt("Office (staff)","Ufficio (staff)"),tt("Allowance 8.5 h","Diaria 8,5 h"))+st("ris",tt("Reserve not called","Riserva non impiegata"),"50 € / "+tt("day","giorno")),m:any(["sim","aula","fad","vis","uff","ris"])},
+  {id:"fe",ic:UIC('<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>'),col:"var(--lgrn)",t:tt("Vacation","Ferie"),s:(+I.fer||0)+" "+tt("days","giorni"),a:eur(fAmt),
+   b:st("fer",tt("Vacation days","Giorni di ferie"),tt("IVO for each vacation day","IVO per ogni giorno di ferie")),m:any(["fer"])},
+  {id:"vo",ic:UIC('<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>'),col:"#8e8e93",t:tt("Other items","Altre voci"),s:xs.length?xs.join(" · "):tt("None this month","Nessuna questo mese"),a:"",mo:1,
+   b:tg("m13",tt("13th / 14th month","13^ / 14^ mensilità"),tt("Paid in this payslip","Pagata in questa busta"))+tg("scatto",tt("Seniority step this month","Mese con scatto di anzianità"),tt("IVO uses the previous step","L'IVO usa lo scatto precedente"))
+    +st("sd",tt("Strike days","Giorni di sciopero"))+st("perm",tt("Union leave days","Giorni di permesso sindacale"))
+    +'<label class="row nl"><span class="bd">'+tt("Profit bonus","Premio di risultato")+'</span><select class="sv" id="bpPdr"><option value="NO"'+(I.pdr=="NO"?" selected":"")+'>No</option><option value="6"'+(I.pdr=="6"?" selected":"")+'>'+tt("6 months","6 mesi")+'</option><option value="12"'+(I.pdr=="12"?" selected":"")+'>'+tt("1 year","1 anno")+'</option></select></label>'
+    +(I.pdr!="NO"?'<label class="row nl"><span class="bd">'+tt("EBITDAR target reached","Obiettivo EBITDAR raggiunto")+'</span><input class="sv" id="bpEb" inputmode="decimal" value="'+Math.round((+I.eb||1)*100)+'"><span style="color:var(--tx2);margin-left:4px">%</span></label>':''),m:false}];
  const row=(a,v,cl)=>'<div class="row nl"><span class="bd"><span class="t">'+esc(tt(a[0],a[1]))+'</span></span><span class="bpv'+(cl?" "+cl:"")+'">'+v+'</span></div>';
- h+='<div class="hd">'+tt("Earnings","Competenze")+'</div><div class="grp">'+c.comp.map(x=>row(x,eur(x[2]))).join("")+'<div class="row nl bptot"><span class="bd"><span class="t">'+tt("Total gross","Totale lordo")+'</span></span><span class="bpv">'+eur(c.lordo)+'</span></div></div>';
- h+='<div class="hd">'+tt("Deductions","Ritenute")+'</div><div class="grp">'+c.ritL.map(x=>row(x,(x[2]<0?"+":"−")+eur(Math.abs(x[2])),x[2]<0?"ok":"no")).join("")+'<div class="row nl bptot"><span class="bd"><span class="t">'+tt("Total deductions","Totale ritenute")+'</span></span><span class="bpv no">−'+eur(c.rit)+'</span></div></div>';
- h+='<p class="ft">TFR '+tt("this month","del mese")+' '+eur(c.tfr)+'. '+tt("Approximate estimate with the rules of the “Busta Export V. 8.5” spreadsheet (2026–28 renewal, IRPEF 2026). Tax credits and surcharges are counted only if you enter them in Account. Always check your real payslip.","Stima approssimativa con le regole del foglio “Busta Export V. 8.5” (rinnovo 2026–28, IRPEF 2026). Detrazioni e addizionali contano solo se le inserisci in Account. Controlla sempre la busta paga reale.")+'</p>';
- X.innerHTML=h;bpNav(y,m);
- X.querySelectorAll("[data-bpo]").forEach(b=>b.onclick=()=>{const id=b.dataset.bpo;bpOpen[id]=!bpOpen[id];b.parentNode.classList.toggle("op",bpOpen[id]);b.setAttribute("aria-expanded",bpOpen[id])});
+ let sp=UTSUB.bp;const g=G.find(x=>x.id==sp),BK=tt("Payslip","Busta paga");
+ if(g)h=utSubHd(BK,g.t,esc(g.s)+(g.a?" · "+g.a:"")+" · "+esc(g.mo?pm:am3))+'<div class="grp bpgb2">'+g.b+'</div>'+(g.x||"")
+  +(g.mo?'':(g.m?'<button class="rsrst" data-bpre="1">'+tt("Back to the values from the roster","Torna ai valori del roster")+'</button>':'<p class="ft">'+tt("Counted from the "+am2+" roster: if they are not right, change them here.","Contati dal roster di "+am2.toLowerCase()+": se non tornano, cambiali qui.")+'</p>'));
+ else if(sp=="det")h=utSubHd(BK,tt("Earnings and deductions","Competenze e ritenute"),esc(pm))
+  +'<div class="hd">'+tt("Earnings","Competenze")+'</div><div class="grp">'+c.comp.map(x=>row(x,eur(x[2]))).join("")+'<div class="row nl bptot"><span class="bd"><span class="t">'+tt("Total gross","Totale lordo")+'</span></span><span class="bpv">'+eur(c.lordo)+'</span></div></div>'
+  +'<div class="hd">'+tt("Deductions","Ritenute")+'</div><div class="grp">'+c.ritL.map(x=>row(x,(x[2]<0?"+":"−")+eur(Math.abs(x[2])),x[2]<0?"ok":"no")).join("")+'<div class="row nl bptot"><span class="bd"><span class="t">'+tt("Total deductions","Totale ritenute")+'</span></span><span class="bpv no">−'+eur(c.rit)+'</span></div></div>'
+  +'<p class="ft">TFR '+tt("this month","del mese")+' '+eur(c.tfr)+'. '+tt("Approximate estimate with the rules of the “Busta Export V. 8.5” spreadsheet (2026–28 renewal, IRPEF 2026). Tax credits and surcharges are counted only if you enter them in Account. Always check your real payslip.","Stima approssimativa con le regole del foglio “Busta Export V. 8.5” (rinnovo 2026–28, IRPEF 2026). Detrazioni e addizionali contano solo se le inserisci in Account. Controlla sempre la busta paga reale.")+'</p>';
+ else if(sp=="pr")h=utSubHd(BK,tt("Your profile","Il tuo profilo"),esc(prof))
+  +'<div class="grp"><div class="row nl"><span class="bd"><span class="s">'+tt("Role, seniority, union, INPS and Fondaereo are set in Account.","Ruolo, anzianità, sindacato, INPS e Fondaereo si impostano in Account.")+'</span></span></div></div><button class="lbgo2" id="bpAcc2">'+tt("Open Account","Apri Account")+'</button>';
+ else{sp=UTSUB.bp=null;
+  h+='<div class="bph"><span class="l">'+tt("Estimated net pay","Netto stimato")+'</span><div class="bpn">'+eur(c.netto)+'</div>'
+   +'<div class="bpbar"><i style="width:'+netP.toFixed(2)+'%;background:var(--grn)"></i><i style="width:'+irP.toFixed(2)+'%;background:var(--red)"></i><i style="width:'+inpsP.toFixed(2)+'%;background:var(--org)"></i><i style="width:'+oth.toFixed(2)+'%;background:var(--pur)"></i></div>'
+   +'<div class="bplg"><em style="--c:var(--grn)">'+tt("Net","Netto")+'</em><em style="--c:var(--red)">IRPEF</em><em style="--c:var(--org)">INPS</em><em style="--c:var(--pur)">'+tt("Other","Altro")+'</em></div>'
+   +'<div class="bp3"><div><b>'+eur(c.lordo)+'</b><span>'+tt("Gross","Lordo")+'</span></div><div><b>'+eur(c.rit)+'</b><span>'+tt("Deductions","Ritenute")+'</span></div><div><b>'+eur(c.imp)+'</b><span>'+tt("Taxable","Imponibile")+'</span></div></div></div>';
+  h+='<div class="grp utls bpls">'+G.map(x=>utRow(x.id,x.ic,x.col,x.t+(x.m?' <i class="bpmod">'+tt("edited","modificato")+'</i>':''),esc(x.s),x.a)).join("")
+   +utRow("det",UIC('<path d="M7 3h10v18l-2.5-1.6L12 21l-2.5-1.6L7 21z"/><path d="M10 8h4M10 12h4"/>'),"#5e5ce6",tt("Earnings and deductions","Competenze e ritenute"),tt("Gross ","Lordo ")+eur(c.lordo)+" · "+tt("deductions ","ritenute ")+eur(c.rit),"")
+   +utRow("pr",UIC('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'),"#30b0c7",tt("Your profile","Il tuo profilo"),esc(prof),"")+'</div>'
+   +(any(Object.keys(auto))?'<button class="rsrst" data-bpre="1">'+tt("Reload everything from the roster","Ricarica tutto dal roster")+'</button>':'')}
+ X.innerHTML=h;if(!sp)bpNav(y,m);
  X.querySelectorAll("[data-bpk]").forEach(b=>b.onclick=()=>{const k=b.dataset.bpk;bpSet(ym,{[k]:Math.max(0,(+I[k]||0)+ +b.dataset.d)});bpRender()});
  X.querySelectorAll("[data-bpt]").forEach(b=>b.onclick=()=>{const k=b.dataset.bpt;bpSet(ym,{[k]:I[k]?0:1});bpRender()});
  X.querySelectorAll(".bphm").forEach(e=>{e.onfocus=()=>setTimeout(()=>e.select(),0);e.onchange=()=>{const d=e.value.replace(/[^\d:]/g,"");let hh,mm;if(d.includes(":")){[hh,mm]=d.split(":").map(Number)}else{const n=d.replace(/\D/g,"");if(n.length<=2){hh=+n;mm=0}else{hh=+n.slice(0,n.length-2);mm=+n.slice(-2)}}
   if(isNaN(hh)||isNaN(mm)||mm>59){toast(tt("Use hh:mm","Usa hh:mm"));return}bpSet(ym,{[e.dataset.h]:hh,[e.dataset.m]:Math.floor(mm/5)*5});bpRender()}});
- const re=$("#bpRe");if(re)re.onclick=()=>{const m2=loadMeta();if(m2.bpm&&m2.bpm[ym]){Object.keys(auto).forEach(k=>delete m2.bpm[ym][k]);saveMeta(m2)}bpRender();toast(tt("Reloaded from the roster","Ricaricato dal roster"))};
- $("#bpPdr").onchange=e=>{bpSet(ym,{pdr:e.target.value});bpRender()};
+ /* torna ai valori del roster: nella pagina di una voce solo quella voce, nel riepilogo tutto */
+ X.querySelectorAll("[data-bpre]").forEach(b=>b.onclick=()=>{const m2=loadMeta(),ks=g?Object.keys(auto).filter(k=>g.b.includes('"'+k+'"')):Object.keys(auto);if(m2.bpm&&m2.bpm[ym]){ks.forEach(k=>delete m2.bpm[ym][k]);saveMeta(m2)}bpRender();toast(tt("Reloaded from the roster","Ricaricato dal roster"))});
+ const pd=$("#bpPdr");if(pd)pd.onchange=e=>{bpSet(ym,{pdr:e.target.value});bpRender()};
  const eb=$("#bpEb");if(eb)eb.onchange=()=>{const v=parseFloat(eb.value.replace(",","."));if(isNaN(v)||v<0||v>300)return;bpSet(ym,{eb:v/100});bpRender()};
- $("#bpAcc2").onclick=()=>go("acc");
+ const ac=$("#bpAcc2");if(ac)ac.onclick=()=>go("acc");
 }
 function bpNav(y,m){$("#bpPv").onclick=()=>{bpView=new Date(y,m-1,1);bpRender()};$("#bpNx").onclick=()=>{bpView=new Date(y,m+1,1);bpRender()}}
 const CTS=[["A320F - Capo pilota",["+39 366 672 2208"]],["Airport Control Manager",["+39 06 6562 1449","+39 335 578 6447"]],["CAR 3000 Parcheggio Naviganti",["+39 334 316 6022","+39 392 997 6512"]],["Cartine Lido",["+39 06 6562 2394"]],["CBC FCO/LIN",["+39 06 6562 2790"]],["Centraggio",["+39 06 6563 6374"]],["Centro Rampa",["+39 06 6563 6377"]],["Comm. Cust. Cont.",["+39 06 6562 7256"]],["Coord. Flight Dispatch",["+39 06 6562 4112"]],["Crew Bus FCO",["+39 06 65956 0284"]],["Crew Bus LIN",["+39 02 7485 7074"]],["Crew Bus MXP",["+39 335 135 7693"]],["Crew Control",["+39 06 6562 7232","+39 06 6562 7233","+39 06 6562 7234","+39 06 6562 7237","+39 06 6562 7238"]],["EFB Help Desk",["+39 06 6562 7600"]],["Ferie PNC",["+39 06 6562 3653"]],["Ferie PNT",["+39 06 6562 0853"]],["Flight Dispatch",["+39 06 6562 7241","+39 06 6562 7242","+39 06 6562 7243"]],["Flight Dispatch L/R",["+39 06 6562 4065"]],["HCC FCO",["+39 06 6562 4890"]],["HCC MXP",["+39 335 193 6456"]],["Load and Balance",["+39 06 6595 60374"]],["Maintenance Control Center",["+39 06 6562 4444","+39 06 6562 7224","+39 06 6562 4291","+39 06 6562 7221","+39 06 6562 1213","+39 06 6562 7226","+39 06 6562 7227","+39 06 6562 7252","+39 06 6562 1214"]],["Maintenance LIN",["+39 02 3592 9462"]],["OCC A220",["+39 06 6562 7211"]],["OCC A319-A321",["+39 06 6562 7209"]],["OCC A320-A320S",["+39 06 6562 7210"]],["OCC Duty Manager",["+39 06 6562 7200"]],["OCC FCO Long Haul",["+39 06 6562 7205"]],["Reperibilità (SCOM)",["800 776 533"]],["Sanivolo",["800 887 333"]],["SCM Coord",["+39 337 104 6581"]],["Security ITA",["+39 06 6562 5000"]],["Security ITA · Oggetti rinvenuti a bordo",["+39 06 6562 6419"]],["Station Manager FCO",["+39 06 6562 2155"]],["Vice SCM Coord",["+39 331 189 9553"]]];
 let ctQ="";
-function ctRender(){const X=$("#ctx"),q=ctQ.trim().toLowerCase(),L=CTS.filter(c=>!q||c[0].toLowerCase().includes(q)||c[1].some(n=>n.replace(/\s/g,"").includes(q.replace(/\s/g,""))));
- const PH='<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>';
- let h='',L0="";
- L.forEach(c=>{const l=c[0][0].toUpperCase();if(l!=L0){if(L0)h+='</div>';h+='<div class="hd">'+l+'</div><div class="grp">';L0=l}
-  h+='<div class="row nl ctr"><span class="bd"><span class="t">'+esc(c[0])+'</span>'+(c[1].length>1?'<span class="s">'+c[1].length+' '+tt("numbers","numeri")+'</span>':'')+'</span><div class="ctn">'+c[1].map(n=>'<a href="tel:'+n.replace(/\s/g,"")+'">'+PH+esc(n)+'</a>').join("")+'</div></div>'});
- if(L0)h+='</div>';
- $("#ctl").innerHTML=h||'<p class="ft" style="text-align:center;margin-top:20px">'+tt("No contacts found","Nessun contatto trovato")+'</p>'}
+/* Contatti (v1.2.44): un contatto per riga. Con un solo numero la riga chiama; con più numeri apre la pagina del contatto con tutti i numeri */
+function ctRender(){const q=ctQ.trim().toLowerCase(),L=CTS.filter(c=>!q||c[0].toLowerCase().includes(q)||c[1].some(n=>n.replace(/\s/g,"").includes(q.replace(/\s/g,""))));
+ const PH='<span class="ctc" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></span>';
+ const tel=(n,t,s)=>'<a class="row nl ctr2" href="tel:'+n.replace(/\s/g,"")+'"><span class="bd"><span class="t">'+t+'</span>'+(s?'<span class="s">'+s+'</span>':'')+'</span>'+PH+'</a>';
+ const sp=UTSUB.ct,ci=sp&&/^c\d+$/.test(sp)?CTS[+sp.slice(1)]:null,P=$("#p-ct");
+ if(sp&&!ci)UTSUB.ct=null;
+ [$("#ctTop"),P.querySelector(".cts"),P.querySelector(":scope>.ft")].forEach(e=>{if(e)e.hidden=!!ci});
+ if(ci){$("#ctl").innerHTML=utSubHd(tt("Contacts","Contatti"),ci[0],ci[1].length+" "+tt("numbers","numeri"))+'<div class="grp ctl2">'+ci[1].map(n=>tel(n,esc(n),"")).join("")+'</div>';return}
+ const h=L.map(c=>c[1].length>1?utRow("c"+CTS.indexOf(c),"",null,esc(c[0]),c[1].length+" "+tt("numbers","numeri"),""):tel(c[1][0],esc(c[0]),esc(c[1][0]))).join("");
+ $("#ctl").innerHTML=h?'<div class="grp ctl2">'+h+'</div>':'<p class="ft" style="text-align:center;margin-top:20px">'+tt("No contacts found","Nessun contatto trovato")+'</p>'}
 $("#ctS").addEventListener("input",e=>{ctQ=e.target.value;ctRender()});
 /* ===== HOME (boarding pass) ===== */
 const HIC={cal:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
@@ -2886,52 +2990,70 @@ const UTI=[
  ["stats",()=>"Stats",'<path d="M6 19v-6M12 19V5M18 19v-9"/>'],
  ["ct",()=>tt("Contacts","Contatti"),'<path d="M8.6 3.8 6.1 4a2 2 0 0 0-1.8 2.2 16 16 0 0 0 13.5 13.5 2 2 0 0 0 2.2-1.8l.2-2.5-4.2-1.7-1.8 1.8a11.5 11.5 0 0 1-5.7-5.7L10.3 8z"/>']];
 let UTS="rest";
+/* ===== v1.2.44: ogni finestra è una schermata di app. Il riepilogo sta nello schermo; le parti lunghe si aprono con un pulsante in una pagina
+   di dettaglio con "‹" per tornare (anche il pulsante in alto a sinistra torna indietro). UTSUB[finestra] = pagina aperta, o null per il riepilogo ===== */
+var UTSUB={};
+const utSubK=()=>PG=="ut"?UTS:/^(stats|rc|bp|ct|rest)$/.test(PG)?PG:null;
+const UTCH='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+const UIC=d=>'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
+function utSubHd(back,title,sub){return'<div class="utsh"><button type="button" class="utbk" data-utbk="1">'+UTCH+'<span>'+esc(back)+'</span></button><h2>'+esc(title)+'</h2>'+(sub?'<p>'+sub+'</p>':'')+'</div>'}
+/* riga che apre una pagina: icona colorata, titolo, sottotitolo, valore e › */
+const utRow=(id,ic,col,t,s,v)=>'<button type="button" class="row utlr" data-usub="'+id+'">'+(ic?'<span class="ic" style="background:'+col+'">'+ic+'</span>':'')+'<span class="bd"><span class="t">'+t+'</span>'+(s?'<span class="s">'+s+'</span>':'')+'</span>'+(v?'<span class="v">'+v+'</span>':'')+'<span class="utcv" aria-hidden="true">›</span></button>';
+function utSubRe(k){try{if(k=="rest")rsAll(1);else if(k=="rc")rcRender();else if(k=="bp")bpRender();else if(k=="stats")stRender();else if(k=="ct")ctRender()}catch(e){console.log(e)}}
+var UTSCR={};
+function utSubGo(k,id){const y=window.scrollY||0;UTSUB[k]=id||null;utSubRe(k);if(id){UTSCR[k]=y;window.scrollTo(0,0)}else{window.scrollTo(0,UTSCR[k]||0);UTSCR[k]=0}hbSync()}
+function utSubReset(){for(const k in UTSUB)UTSUB[k]=null}
+function hbSync(){const b=$("#hb");if(!b)return;const k=utSubK(),on=!!(k&&UTSUB[k])||b.dataset.par=="1";b.classList.toggle("back",on);b.setAttribute("aria-label",on?"Back":"Home")}
+document.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;const k=utSubK();if(!k)return;
+ if(t.closest("[data-utbk]")){utSubGo(k,null);return}const o=t.closest("[data-usub]");if(o)utSubGo(k,o.dataset.usub)});
 function utRender(){const X=$("#utx");if(!X)return;
  X.innerHTML='<nav class="utr" aria-label="Utilities">'+UTI.map(([k,l,ic])=>'<button type="button" data-ut="'+k+'"><span class="utri"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ic+'</svg></span><span class="utrl">'+l()+'</span></button>').join("")+'</nav>';
  X.querySelectorAll("[data-ut]").forEach(b=>b.onclick=()=>{if(b.dataset.ut!=UTS)utShow(b.dataset.ut)})}
 /* mostra la finestra k accanto al menù; "en" = appena entrati in Utilities (la pagina è già in cima) */
-function utShow(k,en){if(!UTI.some(x=>x[0]==k))k="rest";UTS=k;
+function utShow(k,en){if(!UTI.some(x=>x[0]==k))k="rest";UTS=k;utSubReset();hbSync();
  UTI.forEach(([x])=>{const s=$("#p-"+x);if(s)s.hidden=x!=k});
  $("#utx").querySelectorAll("[data-ut]").forEach(b=>{const on=b.dataset.ut==k;b.classList.toggle("on",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
  if(!en)window.scrollTo(0,0);
- try{if(k=="rest"){rsRender();utRestTop()}else if(k=="rc")rcRender();else if(k=="ftl")ftRender();else if(k=="bp")bpRender();else if(k=="stats")stRender();else if(k=="ct"){ctQ="";$("#ctS").value="";ctRender();utCallTop()}}catch(e){console.log(e)}}
+ try{if(k=="rest")rsAll();else if(k=="rc")rcRender();else if(k=="ftl")ftRender();else if(k=="bp")bpRender();else if(k=="stats")stRender();else if(k=="ct"){ctQ="";$("#ctS").value="";ctRender();utCallTop()}}catch(e){console.log(e)}}
 /* Riposi in volo: il calcolo parte dal prossimo volo lungo (come toccando la vecchia scheda) e in cima c'è la sua rest timeline */
 const utU=x=>{const d=new Date(x);return p2(d.getUTCHours())+":"+p2(d.getUTCMinutes())};
 function utNextLong(){const now=Date.now();try{return rsFlights().find(f=>f.t1>now&&f.t1-f.t0>=6*36e5)||null}catch(e){return null}}
 function utRestLoad(){const f=utNextLong();if(!f)return;const d=new Date(f.t0);
  rsSet({rf:{fn:f.fn,from:f.from,to:f.to,d:f.ds},dep:utU(f.t0),arr:utU(f.t1),lab:f.k,ft:f.fn+" "+f.from+"–"+f.to+" · "+d.getUTCDate()+" "+d.toLocaleDateString("en-GB",{month:"short",year:"numeric",timeZone:"UTC"})})}
-/* la rest timeline del prossimo volo lungo (salita, turni dei piloti, discesa), con l'arco dei turni e l'aereo che segna dove sei */
+/* la rest timeline del volo scelto nel calcolo (all'apertura il prossimo volo lungo): salita, turni dei piloti, discesa, con l'arco dei turni
+   e l'aereo che segna dove sei. Nella testata si sceglie il volo (tendina del telefono sopra il nome del volo) o "Orari a mano" */
 function utRestTop(still){const X=$("#rsTop");if(!X)return;const now=Date.now(),U=utU;
  const ARC="<svg class='ut3arc' viewBox='0 0 320 64' preserveAspectRatio='none' aria-hidden='true'><path d='M-12 60 Q160 -16 332 60'/></svg>",
   lite=c=>"color-mix(in srgb,"+c+" 62%,#fff)",RT="<span class='ut3rt'><i></i>REST TIMELINE<i></i>→</span>";
- const lf=utNextLong();let h="";
- if(lf){const R0=rsGet(),R=Object.assign(R0,{dep:U(lf.t0),arr:U(lf.t1),ord:R0.lab==lf.k?R0.ord:null}),c=rsCalc(R),d=new Date(lf.t0);let tl="",lb="",pin="";
-  if(c.err)tl="<span class='ut3err'>"+esc(c.err)+"</span>";
-  else{/* larghezze schematiche: salita e discesa fisse, i turni si dividono il centro */
-   const n=c.crew.length,G=2,W0=23,W2=23,WC=(100-W0-W2-G*(n+1))/n,xs=c.crew.map((k,i)=>W0+G+i*(WC+G)),
-    seg=(cls,x,w,css,txt)=>"<i class='"+cls+"' style='left:"+x.toFixed(2)+"%;width:"+w.toFixed(2)+"%"+css+"'>"+txt+"</i>";
-   tl=seg("ut3cl",0,W0,"","<b>↑</b> "+tt("Climb (TOC)","Salita (TOC)"))
-    +c.crew.map((k,i)=>seg("ut3cr",xs[i],WC,";background:"+RSC[k.g%RSC.length]+";color:"+RSCT[k.g%RSCT.length],esc(k.sh))).join("")
-    +seg("ut3ds",100-W2,W2,"",tt("Descent/<br>Landing","Discesa/<br>Atterraggio"));
-   lb=c.crew.map((k,i)=>"<span style='left:"+xs[i].toFixed(2)+"%;width:"+WC.toFixed(2)+"%;color:"+lite(RSC[k.g%RSC.length])+"'>"+rsT(k.s)+"</span>").join("");
-   /* in volo l'ora UTC sopra; l'aereo piccolo bianco sull'arco dei turni segna il punto in cui sei e ci scivola quando apri la pagina */
-   const ax0=xs[0],ax1=xs[n-1]+WC,air=now>=lf.t0&&now<lf.t1;let u=0;
-   if(air){const m=c.D+(now-lf.t0)/6e4,P=[[c.D,c.st,0,W0]].concat(c.crew.map((k,i)=>[k.s,k.e,xs[i],WC]),[[c.en,c.A,100-W2,W2]]);let x=0;
-    for(const[a,b,x0,w]of P)if(m>=a)x=x0+Math.min(1,(m-a)/Math.max(1,b-a))*w;
-    u=Math.max(0,Math.min(1,(x-ax0)/(ax1-ax0)));
-    const tn=new Date(now);pin="<em class='ut3now' style='left:"+Math.min(82,Math.max(18,x)).toFixed(1)+"%'>"+tt("Now","Ora")+": "+p2(tn.getUTCHours())+":"+p2(tn.getUTCMinutes())+" UTC</em>"}
-   else pin="<em class='ut3now' style='left:18%'>"+tt("Departs in ","Partenza tra ")+hLeft(lf.t0-now)+"</em>";
-   pin+=ut3Arc(c.crew,xs,WC,G,ax0,ax1,u,air&&!hRM()&&!still)}
-  h="<div class='ut3rest'>"+ARC
-   +"<span class='ut3h'><span>"+tt("IN-FLIGHT REST","RIPOSI IN VOLO")+"</span><b>"+esc(lf.fn)+" · "+esc(fmtD(d,{day:"numeric",month:"short",timeZone:"UTC"}).replace(".","").toUpperCase())+"</b></span>"
-   +"<span class='ut3r'><span class='ut3ap'><b>"+esc(lf.from)+"</b><small>"+U(lf.t0)+" UTC</small></span>"+RT+"<span class='ut3ap r'><b>"+esc(lf.to)+"</b><small>"+U(lf.t1)+" UTC</small></span></span>"
-   +"<span class='ut3tl'>"+pin+"<span class='ut3sg'>"+tl+"</span>"+(lb?"<span class='ut3lb'>"+lb+"</span>":"")+"</span>"
-   +"<span class='ut3f'><span>"+(c.err?"":tt("Rest window ","Finestra riposi ")+"<b>"+rsT(c.st)+" - "+rsT(c.en)+"</b>")+"</span><b>"+R.n+" "+tt("pilots","piloti")+"</b></span></div>"}
- else h="<div class='ut3rest'>"+ARC+"<span class='ut3h'><span>"+tt("IN-FLIGHT REST","RIPOSI IN VOLO")+"</span><b>"+tt("CALCULATOR","CALCOLO")+"</b></span>"
-   +"<span class='ut3e'><b>"+tt("Rest shifts on board","Turni di riposo a bordo")+"</b><span>"+tt("Takeoff, landing and pilots: Rotate splits the rest window.","Decollo, atterraggio e piloti: Rotate divide la finestra dei riposi.")+"</span></span>"
-   +"<span class='ut3tl e'><span class='ut3sg'><i class='ut3cl' style='left:0;width:23%'><b>↑</b> "+tt("Climb (TOC)","Salita (TOC)")+"</i><i class='ut3cl ut3rs' style='left:25%;width:50%'>"+tt("Rest shifts","Turni di riposo")+"</i><i class='ut3ds' style='left:77%;width:23%'>"+tt("Descent/<br>Landing","Discesa/<br>Atterraggio")+"</i></span></span>"
-   +"<span class='ut3f'><span>"+tt("No long flight in the roster: enter the times below.","Nessun volo lungo nel roster: inserisci gli orari qui sotto.")+"</span></span></div>";
- X.innerHTML=h;ut3Fly(X)}
+ const R=rsGet(),c=rsCalc(R),FL=rsFlights(),lf=R.lab&&FL.find(f=>f.k==R.lab)||null;let tl="",lb="",pin="";
+ if(c.err)tl="<span class='ut3err'>"+esc(c.err)+"</span>";
+ else{/* larghezze schematiche: salita e discesa fisse, i turni si dividono il centro */
+  const n=c.crew.length,G=2,W0=23,W2=23,WC=(100-W0-W2-G*(n+1))/n,xs=c.crew.map((k,i)=>W0+G+i*(WC+G)),
+   seg=(cls,x,w,css,txt)=>"<i class='"+cls+"' style='left:"+x.toFixed(2)+"%;width:"+w.toFixed(2)+"%"+css+"'>"+txt+"</i>";
+  tl=seg("ut3cl",0,W0,"","<b>↑</b> "+tt("Climb (TOC)","Salita (TOC)"))
+   +c.crew.map((k,i)=>seg("ut3cr",xs[i],WC,";background:"+RSC[k.g%RSC.length]+";color:"+RSCT[k.g%RSCT.length],esc(k.sh))).join("")
+   +seg("ut3ds",100-W2,W2,"",tt("Descent/<br>Landing","Discesa/<br>Atterraggio"));
+  lb=c.crew.map((k,i)=>"<span style='left:"+xs[i].toFixed(2)+"%;width:"+WC.toFixed(2)+"%;color:"+lite(RSC[k.g%RSC.length])+"'>"+rsT(k.s)+"</span>").join("");
+  /* in volo l'ora UTC sopra; l'aereo piccolo bianco sull'arco dei turni segna il punto in cui sei e ci scivola quando apri la pagina */
+  const ax0=xs[0],ax1=xs[n-1]+WC,air=!!lf&&now>=lf.t0&&now<lf.t1;let u=0;
+  if(air){const m=c.D+(now-lf.t0)/6e4,P=[[c.D,c.st,0,W0]].concat(c.crew.map((k,i)=>[k.s,k.e,xs[i],WC]),[[c.en,c.A,100-W2,W2]]);let x=0;
+   for(const[a,b,x0,w]of P)if(m>=a)x=x0+Math.min(1,(m-a)/Math.max(1,b-a))*w;
+   u=Math.max(0,Math.min(1,(x-ax0)/(ax1-ax0)));
+   const tn=new Date(now);pin="<em class='ut3now' style='left:"+Math.min(82,Math.max(18,x)).toFixed(1)+"%'>"+tt("Now","Ora")+": "+p2(tn.getUTCHours())+":"+p2(tn.getUTCMinutes())+" UTC</em>"}
+  else if(lf&&lf.t0>now)pin="<em class='ut3now' style='left:18%'>"+tt("Departs in ","Partenza tra ")+hLeft(lf.t0-now)+"</em>";
+  pin+=ut3Arc(c.crew,xs,WC,G,ax0,ax1,u,air&&!hRM()&&!still)}
+ const d=lf&&new Date(lf.t0),hl=lf?esc(lf.fn)+" · "+esc(fmtD(d,{day:"numeric",month:"short",timeZone:"UTC"}).replace(".","").toUpperCase()):tt("MANUAL TIMES","ORARI A MANO"),
+  sel=FL.length?"<svg viewBox='0 0 24 24' width='14' height='14' fill='none' stroke='currentColor' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M6 9l6 6 6-6'/></svg><select id='rsF' aria-label='"+tt("Choose the flight","Scegli il volo")+"'><option value=''>"+tt("Manual times","Orari a mano")+"</option>"
+   +FL.map((f,i)=>{const e=new Date(f.t0);return"<option value='"+i+"'"+(lf&&lf.k==f.k?" selected":"")+">"+e.getUTCDate()+" "+e.toLocaleDateString(LOC(),{month:"short",timeZone:"UTC"})+" · "+esc(f.fn)+" "+esc(f.from)+"–"+esc(f.to)+" · "+U(f.t0)+"Z</option>"}).join("")+"</select>":"",
+  ap=(b,s,r)=>"<span class='ut3ap"+(r?" r":"")+"'><b>"+b+"</b><small>"+s+"</small></span>";
+ X.innerHTML="<div class='ut3rest"+(lf?"":" man")+"'>"+ARC
+  +"<span class='ut3h'><span>"+tt("IN-FLIGHT REST","RIPOSI IN VOLO")+"</span>"+(sel?"<label class='ut3sel'><b>"+hl+"</b>"+sel+"</label>":"<b>"+hl+"</b>")+"</span>"
+  +"<span class='ut3r'>"+(lf?ap(esc(lf.from),U(lf.t0)+" UTC"):ap(esc(R.dep),tt("Takeoff","Decollo")))+RT+(lf?ap(esc(lf.to),U(lf.t1)+" UTC",1):ap(esc(R.arr),tt("Landing","Atterraggio"),1))+"</span>"
+  +"<span class='ut3tl'>"+pin+"<span class='ut3sg'>"+tl+"</span>"+(lb?"<span class='ut3lb'>"+lb+"</span>":"")+"</span>"
+  +"<span class='ut3f'><span>"+(c.err?"":tt("Rest window ","Finestra riposi ")+"<b>"+rsT(c.st)+" - "+rsT(c.en)+"</b>")+"</span><b>"+R.n+" "+tt("pilots","piloti")+"</b></span></div>";
+ const sf=$("#rsF");if(sf)sf.onchange=e=>{const v=e.target.value;if(v===""){rsSet({lab:"",ft:"",rf:null});rsAll(1);return}
+  const f=FL[+v];if(!f)return;const e2=new Date(f.t0);rsSet({rf:{fn:f.fn,from:f.from,to:f.to,d:f.ds},dep:U(f.t0),arr:U(f.t1),lab:f.k,ft:f.fn+" "+f.from+"–"+f.to+" · "+e2.getUTCDate()+" "+e2.toLocaleDateString("en-GB",{month:"short",year:"numeric",timeZone:"UTC"})});rsAll(1)};
+ ut3Fly(X)}
 /* Limiti FTL (EASA ORO.FTL.210): 100 h in 28 giorni, 900 h nell'anno solare, 1000 h in 12 mesi; stessi voli delle Statistiche. Nessun collegamento ad altre pagine */
 function ftRender(){const X=$("#ftx");if(!X)return;const t=new Date(),now=Date.now();
  let rf=[],xf=[];try{rf=lbFlights().filter(f=>!f.sim&&f.t0<=now);xf=stFile(rf)}catch(e){}
@@ -3758,7 +3880,7 @@ function stMap(cv,fl){
  /* immagine già in memoria: la callback arriva subito, quindi si rimanda a dopo la preparazione del globo */
  const gli=()=>{try{E=glEarth(gc)}catch(e){E=null}if(E)earthImg(i=>Promise.resolve().then(()=>{if(!E)return;try{E.setImg(i);gc.style.visibility=""}catch(e){E=null}dirty=true;go_()}))};gli();
  gc.addEventListener("webglcontextlost",e=>{e.preventDefault();E=null;gc.style.visibility="hidden";dirty=true;go_()});gc.addEventListener("webglcontextrestored",()=>{gli();dirty=true;go_()});
- function size(){const fs=box.classList.contains("gfs");W=box.clientWidth||340;H=fs?window.innerHeight:Math.round(W*.95);dpr=Math.min(3,window.devicePixelRatio||1);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.style.height=H+"px";gc.width=cv.width;gc.height=cv.height;gc.style.height=H+"px";dirty=true}
+ function size(){const fs=box.classList.contains("gfs");W=box.clientWidth||340;H=fs?window.innerHeight:Math.round(W*(box.classList.contains("gsm")?.64:.95));dpr=Math.min(3,window.devicePixelRatio||1);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.style.height=H+"px";gc.width=cv.width;gc.height=cv.height;gc.style.height=H+"px";dirty=true}
  function draw(c,W,H,keep){const R=Math.min(W,H)*.43*V.z,cx=W/2,cy=H/2,lo0=lbRad(V.lo),la0=lbRad(V.la),C0=Math.cos(lo0),S0=Math.sin(lo0),cL=Math.cos(la0),sL=Math.sin(la0);
   let g;const gle=!!(E&&E.has);if(gle){if(!keep)c.clearRect(0,0,W,H)}else{
   g=c.createRadialGradient(cx,cy*.6,0,cx,cy,Math.max(W,H)*.9);g.addColorStop(0,"#0d1b38");g.addColorStop(1,"#03060f");c.fillStyle=g;c.fillRect(0,0,W,H);
@@ -3872,6 +3994,8 @@ function stFleetHtml(fl){const ac={};fl.forEach(f=>{const k=stFam(f.ac);ac[k]=(a
 function stPfHtml(pf,pm){const n=pf+pm;if(!n)return"";const q=Math.round(pf/n*100);let w="";for(let i=0;i<100;i++)w+=i<q?"<i class='a'></i>":"<i></i>";
  return"<div class='hd'>Pilot flying · Pilot monitoring</div><div class='stpf2'><div class='stpfh'><div><b>"+q+"%</b><span><i class='a'></i>PF · "+stVo(pf)+"</span></div><div><b>"+(100-q)+"%</b><span><i></i>PM · "+stVo(pm)+"</span></div></div>"
   +"<div class='stwf' role='img' aria-label='PF "+q+"%, PM "+(100-q)+"%'>"+w+"</div></div>"}
+/* Stats (v1.2.44): in una schermata il globo, il riquadro delle ore totali e le voci; ogni voce apre la sua pagina
+   (ore di volo per mese e anno, destinazioni, flotta, PF e PM, totali carriera) con "‹ Stats" per tornare */
 function stRender(){
  const el=$("#stx"),now=Date.now(),all=lbFlights().filter(f=>!f.sim),rf=all.filter(f=>f.t0<=now),pl=all.filter(f=>f.t0>now),xf=stFile(rf),fl=rf.concat(xf),flk=fl.filter(f=>stA(f.from)&&stA(f.to)),{rows,S}=lbRows(),lr=rows.filter(r=>!r.sim);
  const g=k=>pm(S[k])||0,c=k=>parseInt(String(S[k]).replace(/[.\s]/g,""),10)||0,sm=k=>lr.reduce((a,r)=>a+(r[k]||0),0),ct=(k,v)=>lr.filter(r=>r[k]==v).length;
@@ -3879,24 +4003,41 @@ function stRender(){
  const aps=new Set();fl.forEach(f=>{aps.add(f.from);aps.add(f.to)});const nr=Object.keys(fl.reduce((o,f)=>(o[[f.from,f.to].sort().join("-")]=1,o),{})).length;
  const tot=g("tot")+sm("tt"),LB=loadMetaRO().lb||{},LBX2=k=>lr.reduce((a,r)=>a+(parseInt(String((LB[r.f.k]||{})[k]||(r.fx&&r.fx[k])||"").replace(/[.,\s]/g,""),10)||0),0);
  const yrs=[...new Set(fl.map(f=>new Date(f.t0).getUTCFullYear()))].sort(),span=yrs.length?(yrs[0]==yrs[yrs.length-1]?String(yrs[0]):yrs[0]+" – "+yrs[yrs.length-1]):"",laps=km>=40075?Math.round(km/40075):0;
- let h=(window.__stOld?"<button class='stold' data-go='setlb'>"+tt("Re-import the old logbook file to see it in routes, destinations, months and fleet ›","Ricarica il file del vecchio logbook per vederlo in rotte, destinazioni, mesi e flotta ›")+"</button>":"");
- /* in cima il globo con le rotte */
- h+="<div class='hd'>"+tt("Routes flown","Rotte percorse")+"</div><div class='mapc glb'><canvas id='stmap'></canvas><div class='gbt'><button id='gSh' aria-label='Share'><svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6'/></svg></button><button id='gFs' aria-label='Full screen'>⤢</button></div>"
-  +(fl.length?"":"<div class='mcap'>"+tt("Import a roster to see your routes","Importa un roster per vedere le tue rotte")+"</div>")+"</div>";
- /* ore totali: voli, aeroporti e rotte su tre colonne, i km su una riga a sé così i numeri lunghi non si accavallano */
- h+="<div class='lbh sth'><div class='lbhh'><span>"+tt("STATS","STATISTICHE")+"</span><b>"+esc(span)+"</b></div><div class='lbhb'><small>"+tt("Total flight time","Ore di volo totali")+"</small><b class='lbhv'>"+stHM(tot)+"</b>"
-  +"<div class='lbhs'><span><b>"+stN(fl.length)+"</b><i>"+tt(fl.length==1?"flight":"flights",fl.length==1?"volo":"voli")+"</i></span><span><b>"+stN(aps.size)+"</b><i>"+tt(aps.size==1?"airport":"airports",aps.size==1?"aeroporto":"aeroporti")+"</i></span><span><b>"+stN(nr)+"</b><i>"+tt(nr==1?"route":"routes",nr==1?"rotta":"rotte")+"</i></span></div>"
-  +(km>=1?"<div class='stkm'><b>"+stN(km)+" km</b>"+(laps>=1?"<span>≈ "+stN(laps)+" "+tt(laps==1?"time around the Earth":"times around the Earth",laps==1?"giro della Terra":"giri della Terra")+"</span>":"")+"</div>":"")+"</div></div>";
- h+="<div class='hd'>"+tt("Flight hours","Ore di volo")+"</div><div class='sthk' id='sthk'></div>";
- h+=stDestHtml(fl)+stFleetHtml(fl);
+ /* le parti lunghe: ognuna è una pagina, senza il titoletto (il titolo è nella testata della pagina) */
+ const nh=s=>s.replace(/^<div class='hd'>[^<]*<\/div>/,""),dH=stDestHtml(fl),fH=stFleetHtml(fl);
  /* nel vecchio logbook i voli senza PF contano come PM solo se il file ha la colonna PF */
- const xp=xf.some(f=>f.pf);h+=stPfHtml(lr.filter(r=>r.role=="PF").length+(xp?xf.filter(f=>f.pf).length:0),lr.filter(r=>r.role=="PM").length+(xp?xf.filter(f=>!f.pf).length:0));
+ const xp=xf.some(f=>f.pf),nPF=lr.filter(r=>r.role=="PF").length+(xp?xf.filter(f=>f.pf).length:0),nPM=lr.filter(r=>r.role=="PM").length+(xp?xf.filter(f=>!f.pf).length:0),pH=stPfHtml(nPF,nPM);
  const T=[[tt("Night","Notte"),stHM(g("night")+sm("night"))],["IFR",stHM(g("ifr")+sm("ifr"))],["PIC",stHM(g("pic")+sm("pf"))],[tt("Co-pilot","Copilota"),stHM(g("cop")+sm("cop"))],
   [tt("Takeoffs day / night","Decolli giorno / notte"),stN(c("tod")+ct("to","D"))+" / "+stN(c("ton")+ct("to","N"))],[tt("Landings day / night","Atterraggi giorno / notte"),stN(c("ldd")+ct("ld","D"))+" / "+stN(c("ldn")+ct("ld","N"))],
   [tt("Passengers carried","Passeggeri trasportati"),stN(c("pax")+LBX2("pax"))],[tt("Fuel burned (kg)","Carburante bruciato (kg)"),stN(c("fuel")+LBX2("fuel"))]];
- h+="<div class='hd'>"+tt("Career totals","Totali carriera")+"</div><div class='stk8'>"+T.map(t=>"<div><b>"+t[1]+"</b><span>"+t[0]+"</span></div>").join("")+"</div>";
  window.__gst={n:fl.length,r:nr,a:aps.size,km:Math.round(km)};
- el.innerHTML=h;STH.D=stHrsData(fl,pl);STH.v="m";STH.k=null;stHrsDraw();const cv=$("#stmap");if(cv)stMap(cv,flk)}
+ const D=stHrsData(fl,pl),BK="Stats",sp=UTSUB.stats;
+ if(sp=="hrs"){el.innerHTML=utSubHd(BK,tt("Flight hours","Ore di volo"),tt("Flown and scheduled, by month or by year","Volate e in programma, per mese o per anno"))+"<div class='sthk' id='sthk'></div>";STH.D=D;STH.v="m";STH.k=null;stHrsDraw();return}
+ if(sp=="dst"&&dH){el.innerHTML=utSubHd(BK,tt("Most frequent destinations","Destinazioni più frequenti"),tt("Your base is not counted","Senza la tua base"))+nh(dH);return}
+ if(sp=="flt"&&fH){el.innerHTML=utSubHd(BK,tt("Fleet","Flotta"),tt("Share of your block hours","Quota delle tue ore blocco"))+nh(fH);return}
+ if(sp=="pf"&&pH){el.innerHTML=utSubHd(BK,"PF · PM","Pilot flying · Pilot monitoring")+nh(pH);return}
+ if(sp=="tot"){el.innerHTML=utSubHd(BK,tt("Career totals","Totali carriera"),esc(span))+"<div class='stk8'>"+T.map(t=>"<div><b>"+t[1]+"</b><span>"+t[0]+"</span></div>").join("")+"</div>";return}
+ UTSUB.stats=null;
+ let h=(window.__stOld?"<button class='stold' data-go='setlb'>"+tt("Re-import the old logbook file to see it in routes, destinations, months and fleet ›","Ricarica il file del vecchio logbook per vederlo in rotte, destinazioni, mesi e flotta ›")+"</button>":"");
+ /* in cima il globo con le rotte, più basso perché tutto stia nello schermo (a tutto schermo con ⤢) */
+ h+="<div class='mapc glb gsm'><canvas id='stmap' aria-label='"+tt("Routes flown","Rotte percorse")+"' role='img'></canvas><div class='gbt'><button id='gSh' aria-label='Share'><svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6'/></svg></button><button id='gFs' aria-label='Full screen'>⤢</button></div>"
+  +(fl.length?"":"<div class='mcap'>"+tt("Import a roster to see your routes","Importa un roster per vedere le tue rotte")+"</div>")+"</div>";
+ /* ore totali: voli, aeroporti e rotte su tre colonne, i km su una riga a sé così i numeri lunghi non si accavallano */
+ h+="<div class='lbh sth stsum'><div class='lbhh'><span>"+tt("STATS","STATISTICHE")+"</span><b>"+esc(span)+"</b></div><div class='lbhb'><small>"+tt("Total flight time","Ore di volo totali")+"</small><b class='lbhv'>"+stHM(tot)+"</b>"
+  +"<div class='lbhs'><span><b>"+stN(fl.length)+"</b><i>"+tt(fl.length==1?"flight":"flights",fl.length==1?"volo":"voli")+"</i></span><span><b>"+stN(aps.size)+"</b><i>"+tt(aps.size==1?"airport":"airports",aps.size==1?"aeroporto":"aeroporti")+"</i></span><span><b>"+stN(nr)+"</b><i>"+tt(nr==1?"route":"routes",nr==1?"rotta":"rotte")+"</i></span></div>"
+  +(km>=1?"<div class='stkm'><b>"+stN(km)+" km</b>"+(laps>=1?"<span>≈ "+stN(laps)+" "+tt(laps==1?"time around the Earth":"times around the Earth",laps==1?"giro della Terra":"giri della Terra")+"</span>":"")+"</div>":"")+"</div></div>";
+ /* le voci, con un'anteprima del contenuto */
+ const base=loadMetaRO().base||"FCO",ap={};fl.forEach(f=>{if(f.to&&f.to!=base)ap[f.to]=(ap[f.to]||0)+1});
+ const top=Object.entries(ap).sort((a,b)=>b[1]-a[1]||(a[0]<b[0]?-1:1))[0];
+ const ac={};fl.forEach(f=>{const k=stFam(f.ac);ac[k]=(ac[k]||0)+f.blk});const at=Object.values(ac).reduce((s,x)=>s+x,0),A=Object.entries(ac).filter(x=>x[0]!="?").sort((a,b)=>b[1]-a[1]);
+ const q=nPF+nPM?Math.round(nPF/(nPF+nPM)*100):0;
+ h+="<div class='grp utls stls'>"
+  +utRow("hrs",UIC('<path d="M5 20V11M10 20V5M15 20v-7M20 20V8"/>'),"var(--blue)",tt("Flight hours","Ore di volo"),tt("Flown in ","Volate nel ")+D.cy,stHM((D.Y[D.cy]||{f:0}).f)+" h")
+  +(dH?utRow("dst",UIC('<path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>'),"var(--org)",tt("Destinations","Destinazioni"),top?esc("1° "+(CITY[top[0]]?hpCity(top[0]):top[0]))+" · "+stVo(top[1]):"",""):"")
+  +(fH?utRow("flt",IC.plane.replace('class="ico pl"','width="18" height="18" style="color:#fff"'),"var(--ind)",tt("Fleet","Flotta"),esc(A.slice(0,2).map(x=>x[0]+" "+Math.round(x[1]/at*100)+"%").join(" · ")),""):"")
+  +(pH?utRow("pf",UIC('<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5V12h8.5"/>'),"var(--lgrn)","PF · PM","PF "+q+"% · PM "+(100-q)+"%",""):"")
+  +utRow("tot",UIC('<path d="M5 6h14M5 12h14M5 18h9"/>'),"#8e8e93",tt("Career totals","Totali carriera"),esc(tt("Night ","Notte ")+T[0][1]+" · PIC "+T[2][1]),"")+"</div>";
+ el.innerHTML=h;const cv=$("#stmap");if(cv)stMap(cv,flk)}
 function accLoad(){pfLoad()}
 function bkxUi(){const e=$("#bkxs");if(!e)return;let t=0;try{t=+localStorage.getItem("rot_bkx")||0}catch(x){}
  e.textContent=t?tt("Last export: ","Ultima esportazione: ")+new Date(t).toLocaleDateString(LOC(),{day:"numeric",month:"long",year:"numeric"}):tt("Duties, logbook and settings in one file, to keep in Files or iCloud Drive","Turni, logbook e impostazioni in un file, da tenere in File o iCloud Drive")}
@@ -3921,13 +4062,13 @@ function donOpen(){let d=document.getElementById("donBg");if(!d){d=document.crea
  d.hidden=false;requestAnimationFrame(()=>d.classList.add("on"))}
 function donClose(){const d=document.getElementById("donBg");if(d){d.classList.remove("on");setTimeout(()=>d.hidden=true,250)}}
 function menu(o){if(o&&typeof drUi=="function")drUi();const was=dr.classList.contains("open");dr.classList.toggle("open",o);bk.hidden=!o;dr.inert=!o;mb.setAttribute("aria-expanded",o);if(o)(dr.querySelector(".cur")||dr.querySelector(".row")).focus();else if(was)mb.focus()}
-let PG="home",setTab="setapp";function go(p){window.scrollTo(0,0);if(p!="setcl"&&!(p=="setapp"&&GATE&&GATE.nt))GATE=null;else if(p=="setcl"&&GATE)GATE.nt=0;if(p=="set"){setFrom=null;p=setTab}if(p=="setapp"||p=="setlb"||p=="setcl")setTab=p;PG=p;if(/^(roster|log|rest|dp|cl)$/.test(p))setTimeout(()=>{needLib("PDFLib");if(p!="log"&&p!="rest")needLib("pdfjsLib")},400);document.querySelector(".top").hidden=p=="home";for(const k in PGS)$("#p-"+k).hidden=k!=p;document.querySelector("main").classList.toggle("uts",p=="ut");$("#ttl").textContent=p=="home"?"":PGS[p];mb.hidden=true;$("#hb").hidden=p=="home";if(p=="acc")accLoad();if(p=="set"){langUi();verUi()}document.documentElement.style.setProperty("--tabh",p=="home"?"78px":"0px");if(p=="stats")stRender();if(p=="ut")try{UTS="rest";const n=new Date();bpView=new Date(n.getFullYear(),n.getMonth(),1);utRestLoad();utRender();utShow(UTS,1)}catch(e){console.log(e)}if(!UTP.includes(p)&&p!="ut")utFrom=false;if(p=="rc")rcRender();if(p=="rest")rsRender();if(p=="bp")bpRender();if(p=="ct"){ctQ="";$("#ctS").value="";ctRender()}if(p=="setcl")try{setclRender()}catch(e){console.log(e)}if(p=="home"){sysUp();try{homeRender()}catch(e){console.log(e)}try{hMerge()}catch(e){}}else{try{hMergeFinal&&hStatusReset()}catch(e){}}if(p=="set")setFrom=null;const par=utFrom&&UTP.includes(p)?"ut":p=="dp"?"cl":p=="bp"?"roster":p=="setapp"&&GATE&&GATE.nt?"setcl":p=="setlb"||p=="setcl"?(setFrom||null):null;$("#hb").classList.toggle("back",!!par);$("#hb").setAttribute("aria-label",par?"Back":"Home");if(p=="setlb"){const ok=loadMetaRO().lbOk||{};lbOpen=LBK.find(x=>!ok[x])||null;slbRender()}if(p=="setapp"){langUi();verUi();try{ntRender()}catch(e){}}if(p=="dp")dpUi();if(p=="dati"){if(typeof gdUi=="function")gdUi();bkxUi()}const hs=false;$("#sm").hidden=!hs;$("#sp").hidden=hs;$("#rtb").hidden=p!="roster";ddo(false);dr.querySelectorAll(".row").forEach(b=>b.classList.toggle("cur",b.dataset.p==p||(b.dataset.p=="set"&&/^set/.test(p))));if(p=="log"){lbTab="";lbRender()}if(p=="roster")requestAnimationFrame(fitCells);menu(false)}
+let PG="home",setTab="setapp";function go(p){window.scrollTo(0,0);utSubReset();if(p!="setcl"&&!(p=="setapp"&&GATE&&GATE.nt))GATE=null;else if(p=="setcl"&&GATE)GATE.nt=0;if(p=="set"){setFrom=null;p=setTab}if(p=="setapp"||p=="setlb"||p=="setcl")setTab=p;PG=p;if(/^(roster|log|rest|dp|cl)$/.test(p))setTimeout(()=>{needLib("PDFLib");if(p!="log"&&p!="rest")needLib("pdfjsLib")},400);document.querySelector(".top").hidden=p=="home";for(const k in PGS)$("#p-"+k).hidden=k!=p;document.querySelector("main").classList.toggle("uts",p=="ut");$("#ttl").textContent=p=="home"?"":PGS[p];mb.hidden=true;$("#hb").hidden=p=="home";if(p=="acc")accLoad();if(p=="set"){langUi();verUi()}document.documentElement.style.setProperty("--tabh",p=="home"?"78px":"0px");if(p=="stats")stRender();if(p=="ut")try{UTS="rest";const n=new Date();bpView=new Date(n.getFullYear(),n.getMonth(),1);utRestLoad();utRender();utShow(UTS,1)}catch(e){console.log(e)}if(!UTP.includes(p)&&p!="ut")utFrom=false;if(p=="rc")rcRender();if(p=="rest")rsRender();if(p=="bp")bpRender();if(p=="ct"){ctQ="";$("#ctS").value="";ctRender()}if(p=="setcl")try{setclRender()}catch(e){console.log(e)}if(p=="home"){sysUp();try{homeRender()}catch(e){console.log(e)}try{hMerge()}catch(e){}}else{try{hMergeFinal&&hStatusReset()}catch(e){}}if(p=="set")setFrom=null;const par=utFrom&&UTP.includes(p)?"ut":p=="dp"?"cl":p=="bp"?"roster":p=="setapp"&&GATE&&GATE.nt?"setcl":p=="setlb"||p=="setcl"?(setFrom||null):null;$("#hb").dataset.par=par?"1":"";hbSync();if(p=="setlb"){const ok=loadMetaRO().lbOk||{};lbOpen=LBK.find(x=>!ok[x])||null;slbRender()}if(p=="setapp"){langUi();verUi();try{ntRender()}catch(e){}}if(p=="dp")dpUi();if(p=="dati"){if(typeof gdUi=="function")gdUi();bkxUi()}const hs=false;$("#sm").hidden=!hs;$("#sp").hidden=hs;$("#rtb").hidden=p!="roster";ddo(false);dr.querySelectorAll(".row").forEach(b=>b.classList.toggle("cur",b.dataset.p==p||(b.dataset.p=="set"&&/^set/.test(p))));if(p=="log"){lbTab="";lbRender()}if(p=="roster")requestAnimationFrame(fitCells);menu(false)}
 function ddo(o){$("#sm").setAttribute("aria-expanded",false)}
 $("#sm").onclick=e=>{e.stopPropagation();ddo($("#dd").hidden)};
 document.addEventListener("click",e=>{if(!e.target.closest(".dd,#sm"))ddo(false)});
 
 document.querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>{if(b.dataset.st!=PG){setFrom=null;go(b.dataset.st);window.scrollTo(0,0)}});
-$("#hb").onclick=()=>{if(PG=="setapp"&&GATE&&GATE.nt){go("setcl");return}if(utFrom&&UTP.includes(PG)){go("ut");return}if(PG=="log"&&lbTab){lbGo("");return}if(PG=="dp"){go("cl");return}if(PG=="bp"){go("roster");return}if(PG=="setlb"||PG=="setcl"){const f=setFrom;setFrom=null;go(f||"home");return}go("home")};
+$("#hb").onclick=()=>{{const k=utSubK();if(k&&UTSUB[k]){utSubGo(k,null);return}}if(PG=="setapp"&&GATE&&GATE.nt){go("setcl");return}if(utFrom&&UTP.includes(PG)){go("ut");return}if(PG=="log"&&lbTab){lbGo("");return}if(PG=="dp"){go("cl");return}if(PG=="bp"){go("roster");return}if(PG=="setlb"||PG=="setcl"){const f=setFrom;setFrom=null;go(f||"home");return}go("home")};
 mb.onclick=()=>menu(!dr.classList.contains("open"));bk.onclick=()=>menu(false);
 document.addEventListener("keydown",e=>{if(e.key=="Escape"&&dr.classList.contains("open"))menu(false)});
 dr.querySelectorAll(".row").forEach(b=>b.onclick=()=>go(b.dataset.p));
@@ -4109,6 +4250,7 @@ function drUi(){const m=loadMeta(),n=(m.name||"").trim(),ini=n?n.split(/\s+/).ma
 
 /* ===== Changelog ===== */
 const CHLOG=[
+ ["v1.2.44","02/12/2026",["Utilities works like an app: each window fits on the screen and its items open their own page, with “‹” (or the button at the top left) to go back. The side menu is narrower.", "In-flight rest: the calculation is on one line (pilots, takeoff, landing) with the shifts below. You choose the flight from the card at the top; the rules are in “How it works”.", "Recency, Payslip and Stats: a summary on one screen. Flights to mark, simulator, flights and events, the payslip items, the hours chart, destinations, fleet, PF/PM and career totals each open on their own page.", "Contacts: one row per contact. A contact with one number calls with a tap; with more numbers it opens the list of its numbers. The search stays at the top while you scroll."],["Utilities funziona come un'app: ogni finestra sta nello schermo e le sue voci aprono la loro pagina, con “‹” (o il pulsante in alto a sinistra) per tornare indietro. Il menù laterale è più stretto.", "Riposi in volo: il calcolo sta in una riga (piloti, decollo, atterraggio) con i turni sotto. Il volo si sceglie dalla scheda in alto; le regole sono in “Come si calcola”.", "Recency, Busta paga e Stats: un riepilogo in una schermata. Voli da segnare, simulatore, voli ed eventi, le voci della busta, il grafico delle ore, destinazioni, flotta, PF/PM e totali carriera si aprono ognuno nella sua pagina.", "Contatti: una riga per contatto. Con un solo numero chiami con un tocco; con più numeri si apre l'elenco dei suoi numeri. La ricerca resta in alto mentre scorri."]],
  ["v1.2.43","02/12/2026",["Utilities has a side menu: In-flight rest, Recency, FTL, Payslip, Stats and Contacts. Tap an item to open its window next to the menu; Utilities opens with In-flight rest already showing. FTL now has its own window with the three limits and the hours still available, instead of opening Stats.", "In-flight rest: PF and PM are no longer labelled “landing”, in the app and in the PDF. The card at the top follows the calculator when you change the number of pilots or the shift order.", "App notifications have moved to Settings › Rotate App. Settings › CrewLink keeps a link to them, and in the CrewLink setup checklist the Notifications line takes you there, with a button to go back to the setup.", "Roster: when you come back to the Roster from the Home, the calendar is collapsed again, without the day you had opened before."],["Utilities ha un menù laterale: Riposi, Recency, FTL, Busta paga, Stats e Contatti. Tocca una voce per aprire la sua finestra accanto al menù; entrando in Utilities è già aperta quella dei riposi in volo. FTL ha ora una finestra sua con i tre limiti e le ore ancora disponibili, invece di aprire Statistiche.", "Riposi in volo: PF e PM non hanno più la scritta “atterraggio”, nell'app e nel PDF. La scheda in alto segue il calcolatore quando cambi il numero di piloti o l'ordine dei turni.", "Le notifiche dell'app sono ora in Impostazioni › Rotate App. In Impostazioni › CrewLink resta un collegamento, e nella lista della configurazione CrewLink la riga Notifiche ti porta lì, con un pulsante per tornare alla configurazione.", "Roster: quando torni al Roster dalla Home il calendario è di nuovo compatto, senza il giorno che avevi aperto prima."]],
  ["v1.2.42","02/12/2026",["The Stats page has a new layout: the globe with your routes is at the top, followed by your total flight time. Flights, airports and routes sit on one line and the kilometres on a line of their own, so long numbers no longer overlap, and every number uses your language's thousands separator. The flight time limits are no longer on this page (they are in Utilities).", "Flight hours: switch between months and years. The months scroll on a single strip across all your years and the page always opens with the current month in the middle; the lighter part of a column is still scheduled in your roster. Tap a column to see its hours.", "New charts for destinations, fleet and PF/PM: your most frequent destinations (your base excluded) as a mosaic of city photos, the fleet as one bar split by aircraft type, and PF and PM as a grid of 100 squares."],["Nuova pagina Statistiche: in cima il globo con le tue rotte, poi le ore di volo totali. Voli, aeroporti e rotte stanno su una riga e i chilometri su una riga a parte, così i numeri lunghi non si sovrappongono più, e tutti i numeri hanno il separatore delle migliaia della lingua. I limiti FTL non sono più in questa pagina (sono in Utilities).", "Ore di volo: scegli tra mesi e anni. I mesi scorrono su un'unica striscia per tutti gli anni e la pagina si apre sempre con il mese in corso al centro; la parte chiara della colonna è quella ancora in programma nel roster. Tocca una colonna per vederne le ore.", "Grafici nuovi per destinazioni, flotta e PF/PM: le destinazioni più frequenti (esclusa la tua base) in un mosaico con le foto delle città, la flotta in un'unica barra divisa per tipo di aereo, PF e PM in una griglia di 100 quadretti."]],
  ["v1.2.41","02/12/2026",["Next duties on the Home now include the day you get back to base: when your last flight lands the day after it departs, a new row below it shows the landing time and the end of duty, like the Return day in the Roster calendar.", "Flights that land the day after departure show a small raised +1 after the arrival time, like an exponent: in Next duties, on the boarding pass, in the Roster day detail and in the briefing. Layover nights are written more briefly (2 nights), so they fit on the line."],["Nei prossimi servizi della Home ora c'è anche il giorno del rientro: quando l'ultimo volo atterra in base il giorno dopo la partenza, sotto compare la riga Rientro con l'orario di atterraggio e la fine servizio, come nel calendario del Roster.", "I voli che atterrano il giorno dopo la partenza hanno il +1 piccolo in alto dopo l'orario di arrivo, come un esponente: nei prossimi servizi, nella carta d'imbarco, nel dettaglio del giorno del Roster e nel briefing. Le notti di layover sono scritte in breve (2 notti), così stanno nella riga."]],
