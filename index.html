@@ -1431,8 +1431,8 @@ button.avh{cursor:pointer}button.avh:active{transform:scale(.99)}
 
 <div id="brief" role="dialog" aria-modal="true" aria-label="Flight briefing" hidden></div>
 <script>
-const VER="v1.2.46";
-const BUILD="202612030637";
+const VER="v1.2.47";
+const BUILD="202612030818";
 let THEME="auto";try{THEME=localStorage.getItem("rot_theme")||"auto"}catch(e){}
 function themeApply(){const r=document.documentElement;if(THEME=="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",THEME);try{bgColors();bgDraw(performance.now())}catch(e){}}
 themeApply();
@@ -3437,7 +3437,7 @@ function briefRender(){const b=$("#brief"),D=days[brDay]||{ev:[]},fl=(D.ev||[]).
  $("#brX").onclick=briefClose;ofpBind(b,f,O,pv);b.querySelectorAll(".brs button").forEach(x=>x.onclick=()=>{brSel=+x.dataset.i;briefRender()});
  b.querySelectorAll(".brm input").forEach(x=>x.onchange=()=>{const v=x.value.trim().toUpperCase();if(/^[A-Z]{4}$/.test(v)){const m=loadMeta();m.icao=m.icao||{};m.icao[x.dataset.ap]=v;saveMeta(m);briefRender()}});
  if(!O){const H=36e5;brLive(f,[{ap:ia,iata:f.from,k:"dep",dep:1,t:d0,w0:d0-H,w1:d0+H},{ap:ib,iata:f.to,k:"arr",t:a0,w0:a0-H,w1:a0+H}].filter(r=>r.ap),null);return}
- ofpXLoad(O).then(X=>{if(tok!=BRTOK||!document.body.contains(b.querySelector("#brLive")))return;const R=ofpAps(O,X);brLive(f,R,X,{note:'<p class="brn">'+tt("Windows from the OFP: takeoff and landing ±1 h, alternates ETA ±1 h, ERA and ETOPS as planned in the OFP. TAF and METAR lines inside the window are highlighted.","Finestre dall'OFP: decollo e atterraggio ±1 h, alternati ETA ±1 h, ERA ed ETOPS come pianificate nell'OFP. Le righe di TAF e METAR nella finestra sono evidenziate.")+'</p>'});
+ ofpXLoad(O).then(X=>{if(tok!=BRTOK||!document.body.contains(b.querySelector("#brLive")))return;const R=ofpAps(O,X,sch);brLive(f,R,X,{note:'<p class="brn">'+(R.rs?tt("The OFP plan pages are missing: windows from the roster times, takeoff and landing ±1 h, alternates at arrival ±1 h, ERA and ETOPS for the whole flight. TAF and METAR lines inside the window are highlighted.","Mancano le pagine del piano dell'OFP: finestre dagli orari del roster, decollo e atterraggio ±1 h, alternati all'arrivo ±1 h, ERA ed ETOPS per tutto il volo. Le righe di TAF e METAR nella finestra sono evidenziate."):tt("Windows from the OFP: takeoff and landing ±1 h, alternates ETA ±1 h, ERA and ETOPS as planned in the OFP. TAF and METAR lines inside the window are highlighted.","Finestre dall'OFP: decollo e atterraggio ±1 h, alternati ETA ±1 h, ERA ed ETOPS come pianificate nell'OFP. Le righe di TAF e METAR nella finestra sono evidenziate."))+'</p>'});
   const ms=$("#ofpMs");if(ms){const m=ofpMiss(O,X);ms.textContent=m.length?tt("Not found in this PDF: ","Non trovati in questo PDF: ")+m.join(", "):""}
   const rb=$("#ofpR"),nb=$("#ofpN");if(rb){rb.innerHTML=ofpRouteSec(O,X);ofpRouteBind(rb,O,X,R)}if(nb){nb.innerHTML=ofpNtHtml(X&&X.nt,O,R);ofpNtBind(nb,X&&X.nt,O,R)}})}
 
@@ -3473,7 +3473,8 @@ async function ofpText(pdf){const L=[],C=[];let GM=null;
   for(const r of rows){let t=" ".repeat(Math.min(80,Math.max(0,Math.round((r.a[0].x-mg)/pcw)))),ex=null;for(const i of r.a){const cw=i.s.length&&i.w?i.w/i.s.length:i.f*.6;if(ex!=null)t+=" ".repeat(Math.max(1,Math.round((i.x-ex)/cw)));t+=i.s;ex=i.x+i.w}t=t.replace(/\s+$/,"");L.push(t);all+=" "+t}
   if(all.replace(/Page\s*\d+\s*of\s*\d+/gi,"").replace(/\s+/g,"").length<3)C.push(n);L.push("\f")}
  return{L,C}}
-const ofpClean=L=>L.filter(l=>l!="\f"&&!/^\s*Page \d+ of \d+\s*$/.test(l)&&!/^\s*[A-Z0-9]{2}\s?\d{1,4}\/\d{2}[A-Za-z]{3}\d{2}\/[A-Z]{3}-[A-Z]{3}\s+Reg:/.test(l));
+/* via le righe di servizio: "Page 2 of 117" e la testata della pagina, che finisce con "Reg:EITYA OFP:18/0/1" (sia IATA sia ICAO) */
+const ofpClean=L=>L.filter(l=>l!="\f"&&!/^\s*Page \d+ of \d+\s*$/.test(l)&&!/Reg:\s*[A-Z0-9-]+\s+OFP:\s*\d+\/\d+\/\d+\s*$/.test(l));
 /* carte del briefing (SIGWX, vento e temperatura): ritagliate sull'immagine della carta, alla sua risoluzione; miniatura per la galleria */
 const ofpBlob=(c,q)=>new Promise(r=>{try{c.toBlob(b=>b?b.arrayBuffer().then(r,()=>r(null)):r(null),"image/jpeg",q)}catch(e){r(null)}});
 async function ofpCharts(pdf,C,onp){const OP=pdfjsLib.OPS,out=[],mul=(a,b)=>[a[0]*b[0]+a[2]*b[1],a[1]*b[0]+a[3]*b[1],a[0]*b[2]+a[2]*b[3],a[1]*b[2]+a[3]*b[3],a[0]*b[4]+a[2]*b[5]+a[4],a[1]*b[4]+a[3]*b[5]+a[5]];
@@ -3498,13 +3499,38 @@ async function ofpCharts(pdf,C,onp){const OP=pdfjsLib.OPS,out=[],mul=(a,b)=>[a[0
  return out}
 const OFPM={JAN:0,FEB:1,MAR:2,APR:3,MAY:4,JUN:5,JUL:6,AUG:7,SEP:8,OCT:9,NOV:10,DEC:11};
 const ofpLL=(h,d,m)=>(h=="S"||h=="W"?-1:1)*(+d+m/60);
-function ofpParse(L){const T=L.join("\n"),g=(re,i=1)=>{const m=T.match(re);return m?m[i]:null},nm=x=>x==null?null:+x;
- const h=T.match(/\b([A-Z0-9]{2})\s?0*(\d{1,4})\/(\d{2})([A-Za-z]{3})(\d{2})\/([A-Z]{3})-([A-Z]{3})\s+Reg:\s*([A-Z0-9-]+)\s+OFP:\s*([\d\/]+)/);
- if(!h||!(h[4].toUpperCase()in OFPM))return null;
- const O={v:3,fn:h[1]+" "+h[2],date:new Date(Date.UTC(2000+ +h[5],OFPM[h[4].toUpperCase()],+h[3])).toISOString().slice(0,10),from:h[6],to:h[7],reg:h[8],ofp:h[9],at:Date.now()};
+/* di che volo è l'OFP: si guarda in più punti, così basta anche un PDF con pagine in meno o con la testata cambiata.
+   - riga in cima a ogni pagina: "AZ 608/28Jun26/FCO-JFK Reg:EITYH OFP:21/0/1" (IATA) o, da dicembre 2026, "ITY 608/03Dec26/LIRF-KJFK Reg:EITYA OFP:18/0/1" (ICAO)
+   - riga OFP del piano: "OFP AZ608/03 03DEC LIRF/ FCO KJFK/ JFK" e sotto "18/0/1 EITYA (102.1)"
+   - piano ATS: "(FPL-ITY608-IS", "-LIRF0915", "-KJFK0838 KEWR", "DOF/261203 REG/EITYA"
+   - note di compagnia "AZ00608/03 EITYA FCO-JFK" e nome del file ("AZ_608_03Dec2026_FCO_JFK.pdf"): solo per completare */
+const OFPHD=/\b([A-Z]{3}|[A-Z0-9]{2})\s?0*(\d{1,4}[A-Z]?)\/(\d{2})([A-Za-z]{3})(\d{2})\/([A-Z]{3,4})-([A-Z]{3,4})\s+Reg:\s*([A-Z0-9-]+)\s+OFP:\s*(\d+\/\d+\/\d+)/;
+const OFPAL={ITY:"AZ",AZA:"AZ"};
+function ofpIata(c){c=String(c||"");if(/^[A-Z]{3}$/.test(c))return c;if(!/^[A-Z]{4}$/.test(c))return null;const m=loadMetaRO().icao||{};for(const k in m)if(m[k]==c)return k;for(const k in ICAO)if(ICAO[k]==c)return k;for(const k in AIR)if(AIR[k][0]==c)return k;return null}
+function ofpId(L,T,name){const mo=x=>OFPM[String(x||"").toUpperCase()],ymd=(y,m,d)=>m==null||!(+d>=1&&+d<=31)?null:new Date(Date.UTC(y,m,+d)).toISOString().slice(0,10);
+ const h=T.match(OFPHD),ob=T.match(/\bOFP\s+([A-Z0-9]{2})0*(\d{1,4}[A-Z]?)\/(\d{2})\s+(\d{2})([A-Z]{3})\s+([A-Z]{4})\/\s*([A-Z]{3})\s+([A-Z]{4})\/\s*([A-Z]{3})\b/),
+  o2=T.match(/^\s*(\d+\/\d+\/\d+)\s+([A-Z0-9]{4,7})\s+\(\d/m),fp=T.match(/\(FPL-([A-Z]{3}|[A-Z0-9]{2})0*(\d{1,4}[A-Z]?)-/),dof=T.match(/\bDOF\/(\d{2})(\d{2})(\d{2})\b/),rg=T.match(/\bREG\/([A-Z0-9]{4,7})\b/),
+  op=T.match(/Flight number\s*:\s*([A-Z]{3}|[A-Z0-9]{2})0*(\d{1,4}[A-Z]?)\s+Date\s*:\s*(\d{4})-(\d{2})-(\d{2})/),opa=T.match(/\bFrom\s*:\s*([A-Z]{4})\s+To\s*:\s*([A-Z]{4})\b/),opr=T.match(/\bA\/C\s*:\s*([A-Z0-9]{4,7})\b/),opv=T.match(/OFP version\s*:\s*OFP\s*(\d+\/\d+\/\d+)/),
+  fnm=String(name||"").match(/(?:^|[^A-Z0-9])([A-Z0-9]{2})[._ -]?0*(\d{1,4})[._ -](\d{2})([A-Za-z]{3})(\d{4}|\d{2})[._ -]([A-Z]{3})[._ -]([A-Z]{3})(?![A-Z])/);
+ if(!h&&!ob&&!fp&&!op)return null;
+ /* aeroporti di partenza e arrivo del piano ATS: le prime due righe "-LIRF0915" dopo "(FPL-" */
+ const fa=[],fi=L.findIndex(l=>/^\s*\(FPL-/.test(l));if(fi>=0)for(let j=fi+1;j<L.length&&j<fi+30&&fa.length<2;j++){const m=L[j].match(/^\s*-([A-Z]{4})(\d{4})\b/);if(m)fa.push(m[1])}
+ const al=c=>c.length==3?OFPAL[c]||c:c,fn=ob?ob[1]+" "+ob[2]:h?al(h[1])+" "+h[2]:fp?al(fp[1])+" "+fp[2]:op?al(op[1])+" "+op[2]:null;if(!fn)return null;
+ let date=h?ymd(2000+ +h[5],mo(h[4]),h[3]):dof?ymd(2000+ +dof[1],+dof[2]-1,dof[3]):op?ymd(+op[3],+op[4]-1,op[5]):null;
+ if(!date&&ob){const y=new Date().getUTCFullYear(),c=[y-1,y,y+1].map(x=>ymd(x,mo(ob[5]),ob[4])).filter(Boolean);date=c.sort((a,b)=>Math.abs(Date.parse(a)-Date.now())-Math.abs(Date.parse(b)-Date.now()))[0]||null}
+ if(!date&&fnm)date=ymd(fnm[5].length==2?2000+ +fnm[5]:+fnm[5],mo(fnm[4]),fnm[3]);if(!date)return null;
+ /* aeroporti: IATA per il roster e le carte d'imbarco, ICAO per meteo e NOTAM */
+ const hi=h?[h[6],h[7]]:[null,null],fi4=ob?ob[6]:/^[A-Z]{4}$/.test(hi[0]||"")?hi[0]:fa[0]||(opa&&opa[1])||null,ti4=ob?ob[8]:/^[A-Z]{4}$/.test(hi[1]||"")?hi[1]:fa[1]||(opa&&opa[2])||null;
+ const cn=T.match(new RegExp("\\b"+fn.split(" ")[0]+"0*"+fn.split(" ")[1]+"\\/\\d{2}\\s+[A-Z0-9]{4,7}\\s+([A-Z]{3})-([A-Z]{3})\\b")),fnf=fnm&&fnm[1]+" "+fnm[2]==fn?fnm:null;
+ const from=(ob&&ob[7])||ofpIata(hi[0])||ofpIata(fi4)||(cn&&cn[1])||(fnf&&fnf[6])||fi4,to=(ob&&ob[9])||ofpIata(hi[1])||ofpIata(ti4)||(cn&&cn[2])||(fnf&&fnf[7])||ti4;
+ if(!from||!to)return null;
+ return{fn,date,from,to,fi:fi4||undefined,ti:ti4||undefined,reg:(h&&h[8])||(o2&&o2[2])||(rg&&rg[1])||(opr&&opr[1])||"",ofp:(h&&h[9])||(o2&&o2[1])||(opv&&opv[1])||""}}
+function ofpParse(L,name){const T=L.join("\n"),g=(re,i=1)=>{const m=T.match(re);return m?m[i]:null},nm=x=>x==null?null:+x;
+ const id=ofpId(L,T,name);if(!id)return null;
+ const O=Object.assign({v:3,at:Date.now()},id);if(!O.fi)delete O.fi;if(!O.ti)delete O.ti;
  const ic=T.match(/\bOFP\s+\S+\s+\d{2}[A-Z]{3}\s+([A-Z]{4})\/\s*[A-Z]{3}\s+([A-Z]{4})\/\s*[A-Z]{3}\s+[A-Z]{4}\s+(\w+)\//);if(ic){O.fi=ic[1];O.ti=ic[2];O.rd=ic[3]}
  const tm=T.match(/\b(\d{4})\/(\d{4})\s+(\d{4})\/(\d{4})\s+[A-Z]{4}\s+(\w+)\//);if(tm){O.off=tm[1];O.tko=tm[2];O.ldg=tm[3];O.on=tm[4];O.ra=tm[5]}
- O.ac=g(/\b([AB]\d{3}-\d{3})\b/);O.ci=nm(g(/COST INDEX\s+(\d+)/));O.gnd=nm(g(/GND DIST\s+(\d+)/));O.air=nm(g(/AIR DIST\s+(\d+)/));O.gc=nm(g(/G\/C DIST\s+(\d+)/));
+ O.ac=g(/\b([AB]\d{3}-\d{3})\b(?=[^\n]*\bCOST INDEX\b)/)||g(/\b([AB]\d{3}-\d{3})\/[A-Z]{1,2}\b/)||(/\(FPL-/.test(T)?g(/\b([AB]\d{3}-\d{3})\b/):null);O.ci=nm(g(/COST INDEX\s+(\d+)/));O.gnd=nm(g(/GND DIST\s+(\d+)/));O.air=nm(g(/AIR DIST\s+(\d+)/));O.gc=nm(g(/G\/C DIST\s+(\d+)/));
  O.wc=g(/AVGE WC\s+([PM]\d+)/);O.isa=g(/AVGE ISA DEV\s+([PM]\d+)/);O.etops=nm(g(/ETOPS\s+(\d+)\s*MIN FLIGHT/));O.sat=g(/MIN ENROUTE SAT\s+(-?\d+)/);
  const we=T.match(/\bEST\s+(\d+)\s+(\d+)\s+\S+\s+MAL\s+(\d+)\s+(\d+)/),wp=T.match(/\bPLN\s+(\d+)\s+(\d+)\s+\S+\s+PLN\s+(\d+)\s+(\d+)/);
  if(wp){O.load=+wp[1];O.zfw=+wp[2];O.lw=+wp[3];O.tow=+wp[4]}if(we){O.mlw=+we[3];O.mtow=+we[4]}
@@ -3515,7 +3541,7 @@ function ofpParse(L){const T=L.join("\n"),g=(re,i=1)=>{const m=T.match(re);retur
  const cm=T.match(/^\s*CONT\s*(\S*?)\s+(\d+)\s+(\d\d\.\d\d)(?:\s+([A-Z]{4}))?/m);if(cm)F.cont={pc:cm[1],kg:+cm[2],t:cm[3],ap:cm[4]||""};
  const am=T.match(/^\s*ALTN\s+(\d+)\s+(\d\d\.\d\d)(?:\s+([A-Z]{4}))?/m);if(am)F.altn={kg:+am[1],t:am[2],ap:am[3]||""};
  const xm=T.match(/^\s*(?:EXTRA|ADD|DSCRTNRY)\s+(\d+)\s+(\d\d\.\d\d)/m);if(xm)F.extra={kg:+xm[1],t:xm[2]};
- O.fuel=F;O.tcap=nm(g(/TCAP\s+(\d+)/));if(!F.trip)return null;
+ O.fuel=F;O.tcap=nm(g(/TCAP\s+(\d+)/));
  const blk=(re)=>{const i=L.findIndex(l=>re.test(l));if(i<0)return[];const o=[];for(let j=i+1;j<L.length&&j<i+8;j++){const m=L[j].trim().match(/^([A-Z]{4})\s*\((\d{4})-(\d{4})\)/);if(m)o.push({ap:m[1],a:m[2],b:m[3]});else if(o.length)break}return o};
  O.era=blk(/FUEL ERA SUITABILITY/);O.eta=blk(/ENRTE ALTNS/);
  const fe=T.match(/^\s*-([A-Z]{4})(\d{4})\s+([A-Z]{4})/m);if(fe)O.eet=fe[2];
@@ -3540,11 +3566,11 @@ function ofpParse(L){const T=L.join("\n"),g=(re,i=1)=>{const m=T.match(re);retur
  O.cs=g(/ATS C\/S\s+([A-Z0-9]{3,8})\b/);
  /* MEL: voci differite dell'aereo (pagina AIRCRAFT DEFERRED DEFECTS); null se la pagina non c'è */
  const mi=L.findIndex(l=>/AIRCRAFT\s+DEFERRED\s+DEFECTS/.test(l));O.mel=null;
- if(mi>=0){const M=[];let cur=null;for(let j=mi+1;j<L.length&&j<mi+90;j++){const t=L[j].trim();
+ if(mi>=0){const M=[];let cur=null,sep=0;for(let j=mi+1;j<L.length&&j<mi+90;j++){const t=L[j].trim();
    if(!t||t=="\f"||/^-{4,}$/.test(t)||/^\*\*.*\*\*$/.test(t)||/DEFERRED\s+ITEMS\s+ACCORDING/.test(t)||/^Page \d+ of \d+$/.test(t)||/Reg:\s*[A-Z0-9-]+\s+OFP:/.test(t)||/^Company Information$/.test(t))continue;
-   if(/^_{4,}$/.test(t)||/^--\s?[A-Z]/.test(t))break;
-   if(/^\d{5,}\s+Iss\b/.test(t)||!cur){cur={x:t};M.push(cur)}else cur.x+=" · "+t}
-  O.mel=M.filter(m=>!/^(NIL|NONE|NO DEFERRED.*)$/i.test(m.x)).map(m=>{const r=m.x.match(/^(\d{5,})\s+Iss\.?\s*:?\s*(\d{2}-\d{2}-\d{4})/),me=m.x.match(/\b(\d{2}-\d{2}-\d{2}[A-Z]?\d?)\b/),at=m.x.match(/\bATA\s+(\d{2})(?:-(\d{2}))?/);return{x:m.x,id:r?r[1]:"",d:r?r[2]:"",ref:me?me[1]:"",ata:at?at[1]+(at[2]?"-"+at[2]:""):""}})}
+   if(/^_{4,}$/.test(t)){cur=null;sep=1;continue}if(/^--\s?[A-Z]/.test(t)||sep&&!/^\d{5,}\s+Iss\b/.test(t))break;
+   if(/^\d{5,}\s+Iss\b/.test(t)||!cur){cur={x:t};M.push(cur);sep=0}else cur.x+=" · "+t}
+  O.mel=M.filter(m=>!/^(NIL|NONE|NO DEFERRED.*)$/i.test(m.x)).map(m=>{const r=m.x.match(/^(\d{5,})\s+Iss\.?\s*:?\s*(\d{2}-\d{2}-\d{4})/),me=m.x.match(/\b(CDL\s+)?(\d{2}-\d{2}(?:-\d{2}[A-Z]?\d?)?)\s+ATA\b/)||m.x.match(/\b()(\d{2}-\d{2}-\d{2}[A-Z]?\d?)\b/),at=m.x.match(/\bATA\s+(\d{2})(?:-(\d{2}))?/);return{x:m.x,id:r?r[1]:"",d:r?r[2]:"",ref:me?me[2]:"",k:me&&me[1]?"CDL":"",ata:at?at[1]+(at[2]?"-"+at[2]:""):""}})}
  O.melpp=g(/^\s*(\S.*MEL PERFORMANCE PENALTY.*?)\s*$/m);
  return O}
 /* meteo del briefing LIDO: METAR e TAF degli aeroporti, SIGMET e AIRMET, com'erano all'emissione (riserva se il meteo in diretta non arriva) */
@@ -3619,15 +3645,19 @@ function ofpTimes(O){const b=Date.parse(O.date+"T00:00:00Z"),z0=s=>s&&/^\d{4}$/.
  const tko=z(O.tko)||off,ldg=z(O.ldg)||z(O.on);return{off,tko,ldg,on:z(O.on),z}}
 const tcase=s=>String(s||"").toLowerCase().replace(/(^|[\s\/(.-])([a-zà-ù])/g,(m,a,b)=>a+b.toUpperCase());
 /* aeroporti dell'OFP con la finestra in cui servono: partenza, alternato al decollo, ERA ed ETOPS (finestre dell'OFP), destinazione, alternati (ETA ±1 h) */
-function ofpAps(O,X){const T=ofpTimes(O),H=36e5,R=[],seen={};
+function ofpAps(O,X,sch){const T=Object.assign({},ofpTimes(O)),H=36e5,R=[],seen={};
+ /* OFP senza le pagine del piano (orari, alternati, ERA/ETOPS): orari del roster e aeroporti dalle sezioni NOTAM del briefing */
+ if(sch&&sch.d0&&sch.a0){if(T.tko==null){T.tko=sch.d0;R.rs=1}if(T.ldg==null){T.ldg=sch.a0;R.rs=1}}
+ const NS=X&&X.nt&&X.nt.S||[],nts=re=>[...new Set(NS.filter(S=>re.test(S.nm)).flatMap(S=>S.L.map(l=>l.c)))].filter(c=>/^[A-Z]{4}$/.test(c));
  const who=ic=>{const a=X&&X.wx&&X.wx.ap[ic];let ia=a&&a.ia,nm=a&&a.nm;if(X&&X.nt)X.nt.S.forEach(S=>S.L.forEach(l=>{if(l.c==ic){ia=ia||l.ia;nm=nm||l.nm}}));if(!ia)for(const k in ICAO)if(ICAO[k]==ic){ia=k;break}return{iata:ia||"",nm:ia&&CITY[ia]?cityN(ia):tcase(nm)}};
  const add=(ap,k,lab,t,w0,w1,ex)=>{if(!ap||seen[k]||t==null)return;seen[k]=1;R.push(Object.assign({ap,k,lab,t,w0,w1},who(ap),ex||{}))};
  add(O.fi,"dep",tt("TAKEOFF","DECOLLO"),T.tko,T.tko-H,T.tko+H,{dep:1});
- if(O.toalt)add(O.toalt,"toa",tt("TAKEOFF ALTERNATE","ALTERNATO AL DECOLLO"),T.tko,T.tko,T.tko+2*H);
+ (O.toalt?[O.toalt]:O.route?[]:nts(/^TAKE-?\s?OFF ALTERNATE/)).forEach(a=>add(a,"toa",tt("TAKEOFF ALTERNATE","ALTERNATO AL DECOLLO"),T.tko,T.tko,T.tko+2*H));
  const E={},en=(x,r)=>{const e=E[x.ap]=E[x.ap]||{r:[],a:[],b:[]};if(!e.r.includes(r))e.r.push(r);e.a.push(T.z(x.a));e.b.push(T.z(x.b))};(O.era||[]).forEach(x=>en(x,"ERA"));(O.eta||[]).forEach(x=>en(x,"ETOPS"));
+ if(!Object.keys(E).length&&!O.route&&T.tko!=null&&T.ldg!=null){const fb=(ap,r)=>{const e=E[ap]=E[ap]||{r:[],a:[T.tko],b:[T.ldg]};if(!e.r.includes(r))e.r.push(r)};nts(/^FUEL ENROUTE/).forEach(a=>fb(a,"ERA"));nts(/^ETOPS/).forEach(a=>fb(a,"ETOPS"))}
  Object.keys(E).map(ap=>({ap,r:E[ap].r,a:Math.min(...E[ap].a),b:Math.max(...E[ap].b)})).sort((p,q)=>p.a-q.a).forEach(x=>add(x.ap,"en"+x.ap,x.r.join(" · "),x.a,x.a,x.b));
  add(O.ti,"arr",tt("LANDING","ATTERRAGGIO"),T.ldg,T.ldg-H,T.ldg+H);
- const A=O.alts&&O.alts.length?O.alts:O.altn?[{ap:O.altn,t:String(O.fuel&&O.fuel.altn&&O.fuel.altn.t||"").replace(".","")}]:[];
+ const A=O.alts&&O.alts.length?O.alts:O.altn?[{ap:O.altn,t:String(O.fuel&&O.fuel.altn&&O.fuel.altn.t||"").replace(".","")}]:O.route?[]:nts(/^DESTINATION ALTERNATE/).map(ap=>({ap,t:""}));
  A.forEach(a=>{const m=String(a.t||"").match(/^(\d{2})(\d{2})$/),eta=T.ldg+(m?(+m[1]*60+ +m[2])*6e4:0);add(a.ap,"alt"+a.ap,a.info?tt("ALTERNATE · INFO","ALTERNATO · INFO"):tt("ALTERNATE","ALTERNATO"),eta,eta-H,eta+H,{rwy:a.rwy})});
  return R}
 const ofpT=x=>{if(!x)return"—";const m=String(x).match(/^(\d\d)\.(\d\d)$/);return m?(+m[1])+":"+m[2]:x};
@@ -3650,25 +3680,28 @@ const ofpReg=r=>{r=String(r||"");const m=r.match(/^(EI|EC|OE|OO|OY|LN|SE|OH|HB|P
 const ofpSpd=v=>{const m=String(v||"").match(/^([NKM])(\d+)([FASM])(\d+)$/);if(!m)return{lv:v,sp:""};return{sp:m[1]=="M"?"M ."+m[2].slice(-2):m[1]=="N"?(+m[2])+" kt":(+m[2])+" km/h",lv:m[3]=="F"?"FL"+m[4]:m[3]=="A"?(+m[4]*100)+" ft":(+m[4]*10)+" m",m:m[1]=="M"}};
 const ofpDur=ms=>{if(ms==null||!(ms>=0))return"—";const m=Math.round(ms/6e4);return Math.floor(m/60)+":"+p2(m%60)};
 /* cosa non si è riusciti a leggere da questo PDF (per capire subito se un OFP diverso è letto bene) */
-function ofpMiss(O,X){const m=[];if(!O||O.v<3)return m;if(!O.tko||!O.ldg)m.push(tt("times","orari"));if(!/^\d{2}[LRC]?$/.test(O.rd||"")||!/^\d{2}[LRC]?$/.test(O.ra||""))m.push(tt("runways","piste"));if(!(O.lv&&O.lv.length))m.push(tt("ATS plan levels","livelli del piano ATS"));
- if(!(O.wp&&O.wp.length))m.push("navigation log");if(!(O.alts&&O.alts.length)&&!O.altn)m.push(tt("alternates","alternati"));if(O.mel==null)m.push("MEL");if(O.v>=2&&X){if(!X.nt)m.push("NOTAM");if(!X.wx)m.push(tt("briefing weather","meteo del briefing"))}return m}
+function ofpMiss(O,X){const m=[];if(!O||O.v<3)return m;if(!O.tko||!O.ldg)m.push(tt("times","orari"));if(!(O.fuel&&O.fuel.trip))m.push(tt("fuel","carburante"));if(!O.route)m.push(tt("route","rotta"));if(!/^\d{2}[LRC]?$/.test(O.rd||"")||!/^\d{2}[LRC]?$/.test(O.ra||""))m.push(tt("runways","piste"));if(!(O.lv&&O.lv.length))m.push(tt("ATS plan levels","livelli del piano ATS"));
+ if(!(O.wp&&O.wp.length))m.push("navigation log");if(!(O.alts&&O.alts.length)&&!O.altn)m.push(tt("alternates","alternati"));if(O.mel==null)m.push("MEL");if(O.v>=2&&X){if(!X.nt)m.push("NOTAM");if(!X.wx)m.push(tt("briefing weather","meteo del briefing"))}if(O.nc===0)m.push(tt("briefing charts","carte del briefing"));return m}
 function ofpSec(O,pv,sch,X){const imp='<input type="file" id="ofpF" accept="application/pdf,.pdf" hidden>',H4='<h4>'+tt("Flight plan (OFP)","Piano di volo (OFP)")+'</h4>';
  if(!O)return'<div class="brg">'+H4+'<div class="brd ofpe"><p>'+tt("Import the LIDO briefing PDF of this flight: weather and NOTAM of its airports and alternates, MEL, en-route weather, the briefing charts and the route on SkyVector. Read only on this iPhone: Rotate keeps the flight plan figures, NOTAM, weather and charts (not the PDF, not the names), out of the backup, deleted 2 days after the flight.","Importa il PDF del briefing LIDO di questo volo: meteo e NOTAM dei suoi aeroporti e alternati, MEL, meteo in rotta, le carte del briefing e la rotta su SkyVector. Letto solo su questo iPhone: Rotate tiene i dati del piano di volo, NOTAM, meteo e carte (non il PDF, non i nomi), fuori dal backup, cancellati 2 giorni dopo il volo.")+'</p><button class="dpb" type="button" id="ofpB">'+tt("Import OFP (PDF)","Importa OFP (PDF)")+'</button>'+imp+'</div></div>';
- const F=O.fuel||{},T=ofpTimes(O),blkf=F.tof&&F.taxi?F.tof.kg+F.taxi.kg:null,W=O.wp||[],kv=(k,v,s)=>'<div><small>'+k+'</small><b>'+v+'</b>'+(s?'<em>'+s+'</em>':'')+'</div>',dc=x=>String(x).replace(".",LANG=="it"?",":".");
+ const F=O.fuel||{},T=ofpTimes(O),blkf=F.tof&&F.taxi?F.tof.kg+F.taxi.kg:null,W=O.wp||[],kv=(k,v,s)=>'<div><small>'+k+'</small><b>'+v+'</b>'+(s&&s!="—"?'<em>'+s+'</em>':'')+'</div>',dc=x=>String(x).replace(".",LANG=="it"?",":".");
  const ft=T.tko&&T.ldg?T.ldg-T.tko:null,bt=T.off&&T.on?T.on-T.off:null,sd=sch&&T.off&&T.on&&(Math.abs(sch.d0-T.off)>12e4||Math.abs(sch.a0-T.on)>12e4),miss=ofpMiss(O,X);
+ const hT=O.off||O.tko||O.ldg||O.on,hW=O.tow||O.lw||O.zfw||O.load||F.trip||F.tof||F.fin,hD=hW||O.route||W.length||(O.alts||[]).length||O.gnd!=null;
  const lv=(O.lv||[]).map(x=>{const s=ofpSpd(x.v);return'<span'+(s.m?' class="m"':'')+'>'+(x.n?'<i>'+esc(x.n)+'</i>':'')+'<b>'+esc(s.lv)+'</b>'+(s.sp?' · '+esc(s.sp):'')+'</span>'}).join('<u aria-hidden="true">›</u>');
  return'<div class="brg">'+H4+'<div class="brd ofp">'
   +(pv?'<div class="ofpv">'+tt("Preview: OFP of another flight","Anteprima: OFP di un altro volo")+' · '+esc(O.fn)+' · '+esc(O.from+"–"+O.to)+' · '+ofpDl(O)+'</div>':'')
   +'<div class="ofph"><b>OFP '+esc(O.ofp||"—")+'</b><span>'+(O.at?tt("Imported ","Importato ")+fmtAt(O.at):'')+'</span></div>'
-  +'<div class="ofk ofk3">'+kv(tt("Aircraft","Aereo"),esc(O.ac||"—"))+kv(tt("Registration","Marche"),esc(ofpReg(O.reg)||"—"))+kv(tt("Callsign","Nominativo"),esc(O.cs||"—"))
+  +'<div class="ofk ofk3">'+(!hT&&!hD?(O.ac?kv(tt("Aircraft","Aereo"),esc(O.ac)):"")+kv(tt("Registration","Marche"),esc(ofpReg(O.reg)||"—"))+kv(tt("Departure","Partenza"),esc(O.fi||"—"),esc(O.from||""))+kv(tt("Destination","Destinazione"),esc(O.ti||"—"),esc(O.to||""))
+  :kv(tt("Aircraft","Aereo"),esc(O.ac||"—"))+kv(tt("Registration","Marche"),esc(ofpReg(O.reg)||"—"))+kv(tt("Callsign","Nominativo"),esc(O.cs||"—"))
   +kv("ETOPS",O.etops?O.etops+" min":"—")+kv("NAT",O.nat?esc(O.nat):"—")+kv("Cost index",O.ci!=null?O.ci:"—")
-  +kv(tt("Takeoff runway","Pista decollo"),esc(O.rd||"—"),esc(O.fi||""))+kv(tt("Landing runway","Pista arrivo"),esc(O.ra||"—"),esc(O.ti||""))+kv(tt("Alternate","Alternato"),esc(O.altn||"—"))+'</div>'
-  +'<small class="brdt">'+tt("Times · OFP","Orari · OFP")+'</small><div class="ofk">'+kv(tt("Off-block","Sblocco"),ofpZ(O.off))+kv("T/O",ofpZ(O.tko))+kv("LDG",ofpZ(O.ldg))+kv(tt("On-block","Blocco"),ofpZ(O.on))+'</div>'
+  +kv(tt("Takeoff runway","Pista decollo"),esc(O.rd||"—"),esc(O.fi||""))+kv(tt("Landing runway","Pista arrivo"),esc(O.ra||"—"),esc(O.ti||""))+kv(tt("Alternate","Alternato"),esc(O.altn||"—")))+'</div>'
+  +(hT?'<small class="brdt">'+tt("Times · OFP","Orari · OFP")+'</small><div class="ofk">'+kv(tt("Off-block","Sblocco"),ofpZ(O.off))+kv("T/O",ofpZ(O.tko))+kv("LDG",ofpZ(O.ldg))+kv(tt("On-block","Blocco"),ofpZ(O.on))+'</div>'
   +'<div class="ofdu"><span>'+tt("Flight time ","Tempo di volo ")+'<b>'+ofpDur(ft)+'</b></span><span>'+tt("Block time ","Tempo di blocco ")+'<b>'+ofpDur(bt)+'</b></span>'+(sd?'<span>'+tt("Scheduled ","Schedulato ")+'<b>'+brZ(sch.d0)+' – '+brZ(sch.a0)+'</b></span>':'')+'</div>'
+  :sch&&sch.d0&&sch.a0?'<small class="brdt">'+tt("Times · roster","Orari · roster")+'</small><div class="ofdu"><span>'+tt("Scheduled ","Schedulato ")+'<b>'+brZ(sch.d0)+' – '+brZ(sch.a0)+'</b></span></div>':'')
   +(lv?'<small class="brdt">'+tt("Levels and speed · ATS plan","Livelli e velocità · piano ATS")+'</small><div class="oflv">'+lv+'</div>':'')
-  +'<small class="brdt">'+tt("Weights and fuel","Pesi e carburante")+'</small><div class="ofk">'+kv("TOW",ofpKg(O.tow),O.mtow?"max "+ofpKg(O.mtow):"")+kv("LW",ofpKg(O.lw),O.mlw?"max "+ofpKg(O.mlw):"")+kv("ZFW",ofpKg(O.zfw))+kv(tt("Load","Carico"),ofpKg(O.load))
-  +kv("Trip",ofpKg(F.trip&&F.trip.kg),ofpT(F.trip&&F.trip.t))+kv("Block fuel",ofpKg(blkf))+kv("T/O fuel",ofpKg(F.tof&&F.tof.kg))+kv("Final res",ofpKg(F.fin&&F.fin.kg),ofpT(F.fin&&F.fin.t))+'</div>'
-  +'<details class="ofw ofd"><summary>'+tt("OFP details","Dettagli OFP")+'</summary>'
+  +(hW?'<small class="brdt">'+tt("Weights and fuel","Pesi e carburante")+'</small><div class="ofk">'+kv("TOW",ofpKg(O.tow),O.mtow?"max "+ofpKg(O.mtow):"")+kv("LW",ofpKg(O.lw),O.mlw?"max "+ofpKg(O.mlw):"")+kv("ZFW",ofpKg(O.zfw))+kv(tt("Load","Carico"),ofpKg(O.load))
+  +kv("Trip",ofpKg(F.trip&&F.trip.kg),ofpT(F.trip&&F.trip.t))+kv("Block fuel",ofpKg(blkf))+kv("T/O fuel",ofpKg(F.tof&&F.tof.kg))+kv("Final res",ofpKg(F.fin&&F.fin.kg),ofpT(F.fin&&F.fin.t))+'</div>':'')
+  +(hD?'<details class="ofw ofd"><summary>'+tt("OFP details","Dettagli OFP")+'</summary>'
   +ofpProfile(O)
   +'<small class="brdt">'+tt("Fuel","Carburante")+'</small><div class="ofk">'+kv("Trip",ofpKg(F.trip&&F.trip.kg),ofpT(F.trip&&F.trip.t))+kv("Cont"+(F.cont&&F.cont.pc?" "+esc(F.cont.pc):""),ofpKg(F.cont&&F.cont.kg),esc([ofpT(F.cont&&F.cont.t),F.cont&&F.cont.ap].filter(Boolean).join(" · ")))+kv("Altn",ofpKg(F.altn&&F.altn.kg),esc([ofpT(F.altn&&F.altn.t),F.altn&&F.altn.ap].filter(Boolean).join(" · ")))+kv("Final res",ofpKg(F.fin&&F.fin.kg),ofpT(F.fin&&F.fin.t))
   +(F.extra?kv("Extra",ofpKg(F.extra.kg),ofpT(F.extra.t)):"")+kv("T/O fuel",ofpKg(F.tof&&F.tof.kg),ofpT(F.tof&&F.tof.t))+kv("Taxi",ofpKg(F.taxi&&F.taxi.kg))+kv("Block fuel",ofpKg(blkf))+'</div>'
@@ -3679,7 +3712,7 @@ function ofpSec(O,pv,sch,X){const imp='<input type="file" id="ofpF" accept="appl
   +(O.sat?'<p class="ofa">'+tt("Min en-route SAT ","SAT minima in rotta ")+esc(O.sat)+'°C</p>':'')
   +(W.length?'<details class="ofw"><summary>'+tt("Waypoints","Punti di rotta")+' ('+W.length+')</summary><div class="ofwl"><div class="ofwr ofwh"><span>'+tt("Point","Punto")+'</span><span>ETO</span><span>LVL</span><span>'+tt("Fuel","Carb.")+'</span></div>'
    +W.map(w=>'<div class="ofwr"><span>'+esc(w.n)+'</span><span>'+(w.eto?w.eto.slice(0,2)+":"+w.eto.slice(2):"—")+'</span><span>'+esc(ofpLvl(O,w.d))+'</span><span>'+(w.f!=null?dc(w.f.toFixed(1)):"—")+'</span></div>').join("")+'</div></details>':'')
-  +'</details>'
+  +'</details>':'')
   +'<p class="ofms" id="ofpMs">'+(miss.length?tt("Not found in this PDF: ","Non trovati in questo PDF: ")+esc(miss.join(", ")):'')+'</p>'
   +'<div class="ofpx"><button class="clbsl" type="button" id="ofpB">'+(pv?tt("Import OFP","Importa OFP"):tt("Update OFP","Aggiorna OFP"))+'</button>'+(pv?'<button class="clbsl" type="button" id="ofpC">'+tt("Close preview","Chiudi anteprima")+'</button>':'<button class="clbsl" type="button" id="ofpD" style="color:var(--red)">'+tt("Delete","Elimina")+'</button>')+'</div>'+imp
   +'<p class="brn">'+(pv?tt("Only the OFP of this flight is kept: the preview is gone when you close it.","Si tiene solo l'OFP di questo volo: l'anteprima sparisce quando la chiudi."):tt("New OFP version? Tap Update OFP and pick the new PDF: it replaces this one. Only on this iPhone, deleted 2 days after the flight. The official documents are the OFP and LIDO.","Nuova versione dell'OFP? Tocca Aggiorna OFP e scegli il nuovo PDF: sostituisce questo. Solo su questo iPhone, cancellato 2 giorni dopo il volo. I documenti ufficiali restano OFP e LIDO."))+'</p>'
@@ -3690,7 +3723,7 @@ const ATA={21:["Air conditioning","Condizionamento"],22:["Auto flight","Pilota a
 function ofpMelHtml(O){if(!O||O.v<3&&O.mel==null)return"";const M=O.mel||[],n=M.length,chev='<svg class="brchev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
  return'<details class="brd brdd mel" data-k="mel"'+(BROPEN.mel?" open":"")+'><summary class="brds"><div class="brdr"><span class="brrole">MEL</span><span class="brin">'+esc(ofpReg(O.reg))+'</span></div><div class="brdh"><b>'+(O.mel==null?tt("MEL page not found","Pagina MEL non trovata"):n?n+" "+(n==1?tt("deferred item","voce differita"):tt("deferred items","voci differite")):tt("No deferred items","Nessuna voce differita"))+'</b>'+chev+'</div>'
   +(O.melpp?'<div class="brsum"><span class="brz '+(/\bNO\b/.test(O.melpp)?"ok":"amb")+'">'+esc(O.melpp)+'</span></div>':'')+'<span class="brhint">'+tt("Show MEL","Mostra MEL")+'</span></summary><div class="brdb">'
-  +(n?M.map(m=>{const a=m.ata&&ATA[+m.ata.slice(0,2)];return'<div class="meli"><div class="melh"><b>'+(m.ref?'MEL '+esc(m.ref):tt("Deferred item","Voce differita"))+'</b>'+(m.d?'<span>'+tt("issued ","emessa ")+esc(m.d.replace(/-/g,"/"))+'</span>':'')+'</div>'+(m.ata?'<div class="mela">ATA '+esc(m.ata)+(a?' · '+tt(a[0],a[1]):'')+'</div>':'')+'<code>'+esc(m.x)+'</code></div>'}).join(""):'<p class="brn">'+(O.mel==null?tt("This OFP has no AIRCRAFT DEFERRED DEFECTS page.","Questo OFP non ha la pagina AIRCRAFT DEFERRED DEFECTS."):tt("The OFP lists no deferred items for this aircraft.","L'OFP non riporta voci differite per questo aereo."))+'</p>')
+  +(n?M.map(m=>{const a=m.ata&&ATA[+m.ata.slice(0,2)];return'<div class="meli"><div class="melh"><b>'+(m.ref?(m.k||'MEL')+' '+esc(m.ref):tt("Deferred item","Voce differita"))+'</b>'+(m.d?'<span>'+tt("issued ","emessa ")+esc(m.d.replace(/-/g,"/"))+'</span>':'')+'</div>'+(m.ata?'<div class="mela">ATA '+esc(m.ata)+(a?' · '+tt(a[0],a[1]):'')+'</div>':'')+'<code>'+esc(m.x)+'</code></div>'}).join(""):'<p class="brn">'+(O.mel==null?tt("This OFP has no AIRCRAFT DEFERRED DEFECTS page.","Questo OFP non ha la pagina AIRCRAFT DEFERRED DEFECTS."):tt("The OFP lists no deferred items for this aircraft.","L'OFP non riporta voci differite per questo aereo."))+'</p>')
   +'<p class="brn">'+tt("From the AIRCRAFT DEFERRED DEFECTS page of the OFP. The official status is in the aircraft tech log.","Dalla pagina AIRCRAFT DEFERRED DEFECTS dell'OFP. Lo stato ufficiale è nel tech log dell'aereo.")+'</p></div></details>'}
 function ofpBind(b,f,O,pv){const inp=b.querySelector("#ofpF"),bt=b.querySelector("#ofpB");if(bt&&inp){bt.onclick=()=>inp.click();inp.onchange=()=>{const x=inp.files&&inp.files[0];inp.value="";if(x)ofpImport(x,f)}}
  const cp=b.querySelector("#ofpC");if(cp)cp.onclick=()=>{if(OFPX&&OFPX.x)ofpXFree(OFPX.x);OFPX=null;briefRender()};
@@ -3698,7 +3731,7 @@ function ofpBind(b,f,O,pv){const inp=b.querySelector("#ofpF"),bt=b.querySelector
   const A=ofpAll(),k=ofpKey(O);for(const j in A)if(A[j].date==O.date&&ofpFn(A[j].fn)==ofpFn(O.fn))delete A[j];ofpSave(A);ofpXDrop(k);if(OFPXC[k]){ofpXFree(OFPXC[k]);delete OFPXC[k]}toast(tt("OFP deleted","OFP eliminato"),tt("Import it again when you need it","Importalo di nuovo quando ti serve"));briefRender()}}
 async function ofpImport(file,f){let pdf=null,shown=false;try{toast(tt("Reading the OFP…","Leggo l'OFP…"));pdf=await ofpPdf(await file.arrayBuffer());const{L,C}=await ofpText(pdf);
   const fi=L.findIndex(l=>/^\s*\(FPL-/.test(l));let end=L.length;if(fi>=0)for(let j=fi,p=0;j<L.length;j++)if(L[j]=="\f"&&++p==2){end=j;break}
-  const O=ofpParse(L.slice(0,end));
+  const O=ofpParse(L.slice(0,end),file.name);
   if(!O){toast(tt("This does not look like a LIDO OFP","Non sembra un OFP LIDO"),tt("Pick the briefing PDF","Scegli il PDF del briefing"),1);return}
   const Lc=ofpClean(L),X={v:2,nt:ofpNotams(Lc),wx:ofpWxSec(Lc),ch:[],urls:[]};O.nc=C.length;
   if(!O.fi||!O.ti){const S0=X.nt&&X.nt.S||[],sec=re=>{const q=S0.find(x=>re.test(x.nm));return q&&q.L[0]&&/^[A-Z]{4}$/.test(q.L[0].c)?q.L[0].c:null};O.fi=O.fi||sec(/^DEPARTURE/)||brIcao(O.from)||null;O.ti=O.ti||sec(/^DESTINATION(?! ALTERNATE)/)||brIcao(O.to)||null}
@@ -3707,7 +3740,8 @@ async function ofpImport(file,f){let pdf=null,shown=false;try{toast(tt("Reading 
   if(!old){const A=ofpAll();for(const j in A)if(ofpFn(A[j].fn)==ofpFn(O.fn)&&A[j].date==O.date)delete A[j];A[k]=O;ofpSave(A);await ofpXDrop(k);await ofpXPut(k,ofpXStrip(X));OFPXC[k]=X}
   const same=f&&ofpFn(f.fn)==ofpFn(O.fn)&&Math.abs(Date.parse(O.date)-Date.parse(brDay))<=864e5;
   if(OFPX&&OFPX.x&&OFPX.x!==X)ofpXFree(OFPX.x);OFPX=same?null:Object.assign({},O,{x:X});
-  toast(same?tt("OFP imported","OFP importato"):tt("Preview: OFP of another flight","Anteprima: OFP di un altro volo"),same?O.fn+" · OFP "+O.ofp+(C.length?" · "+tt("preparing the charts…","preparo le carte…"):""):O.fn+" · "+ofpDl(O)+(old?tt(" · old, not saved"," · vecchio, non salvato"):tt(" · saved for that flight"," · salvato per quel volo")),same?0:1);
+  const part=ofpMiss(O,X).length>0;
+  toast(same?(part?tt("OFP imported, some parts missing","OFP importato, mancano alcune parti"):tt("OFP imported","OFP importato")):tt("Preview: OFP of another flight","Anteprima: OFP di un altro volo"),same?O.fn+" · OFP "+(O.ofp||"—")+(C.length?" · "+tt("preparing the charts…","preparo le carte…"):""):O.fn+" · "+ofpDl(O)+(old?tt(" · old, not saved"," · vecchio, non salvato"):tt(" · saved for that flight"," · salvato per quel volo")),same?0:1);
   if(C.length)OFPJOB={O,n:0,tot:C.length};if(!$("#brief").hidden){briefRender();shown=true}if(!C.length)return;
   const ch=await ofpCharts(pdf,C,n=>{if(OFPJOB)OFPJOB.n=n;ofpGalUpd()});
   X.ch=ch.map(c=>({n:c.n,w:c.w,h:c.h,tb:c.tb}));
@@ -4545,6 +4579,7 @@ function drUi(){const m=loadMeta(),n=(m.name||"").trim(),ini=n?n.split(/\s+/).ma
 
 /* ===== Changelog ===== */
 const CHLOG=[
+ ["v1.2.47","03/12/2026",["OFP: the OFP with the new page header (ITY 608/03Dec26/LIRF-KJFK, ICAO codes instead of IATA, no cover page) is recognized again.","OFP: a PDF with missing pages is read anyway. The flight is identified by the page header, the OFP block, the ATC flight plan or the OPTIFLIGHT page; whatever is in the PDF is shown and the card lists what is missing. Without the plan pages the times are those of the roster and the airports for METAR + TAF come from the NOTAM sections.","OFP › MEL: all the deferred items are shown (before only the first one), CDL items included."],["OFP: viene di nuovo riconosciuto l'OFP con la nuova testata di pagina (ITY 608/03Dec26/LIRF-KJFK, codici ICAO al posto di IATA, senza copertina).","OFP: un PDF con pagine mancanti viene letto lo stesso. Il volo si riconosce dalla testata di pagina, dal blocco OFP, dal piano ATC o dalla pagina OPTIFLIGHT; si vede quello che c'è nel PDF e la scheda dice cosa manca. Senza le pagine del piano gli orari sono quelli del roster e gli aeroporti di METAR + TAF arrivano dalle sezioni NOTAM.","OFP › MEL: si vedono tutte le voci differite (prima solo la prima), comprese quelle CDL."]],
  ["v1.2.46","03/12/2026",["Utilities › Pairings: load the monthly pairings sheet (the PDF from Crew Planning). It is read only on the phone and stays there. Search by destination, flight, pairing number or aircraft, and filter by departure day, number of days and report time (morning, afternoon, evening). Each pairing opens its own page with the days, flights, rests, the calendar of departures and the data for the CrewLink request. The star saves the pairings you like.", "Settings › Account: the fleet A350 is now A330/A350, after A330."],["Utilities › Avvicendamenti: carichi il foglio avvicendamenti del mese (il PDF di Crew Planning). Viene letto solo sul telefono e resta lì. Cerchi per destinazione, volo, numero del turno o aereo, e filtri per giorno di partenza, numero di giorni e orario di presentazione (mattina, pomeriggio, sera). Ogni turno apre la sua pagina con i giorni, i voli, i riposi, il calendario delle partenze e i dati per la richiesta su CrewLink. Con la stella salvi i turni che ti interessano.", "Impostazioni › Account: la flotta A350 ora è A330/A350, dopo A330."]],
  ["v1.2.45","02/12/2026",["CrewLink: Preferences opens in Safari, where the calendar works. In the window inside Rotate, picking a day in the calendar reloaded the page instead of filling in the date."],["CrewLink: Preferenze si apre in Safari, dove il calendario funziona. Nella finestra dentro Rotate, quando sceglievi il giorno nel calendario, la pagina si ricaricava invece di scrivere la data."]],
  ["v1.2.44","02/12/2026",["Utilities works like an app: each window fits on the screen and its items open their own page, with “‹” (or the button at the top left) to go back. The side menu is narrower.", "In-flight rest: the calculation is on one line (pilots, takeoff, landing) with the shifts below. You choose the flight from the card at the top; the rules are in “How it works”.", "Recency, Payslip and Stats: a summary on one screen. Flights to mark, simulator, flights and events, the payslip items, the hours chart, destinations, fleet, PF/PM and career totals each open on their own page.", "Contacts: one row per contact. A contact with one number calls with a tap; with more numbers it opens the list of its numbers. The search stays at the top while you scroll."],["Utilities funziona come un'app: ogni finestra sta nello schermo e le sue voci aprono la loro pagina, con “‹” (o il pulsante in alto a sinistra) per tornare indietro. Il menù laterale è più stretto.", "Riposi in volo: il calcolo sta in una riga (piloti, decollo, atterraggio) con i turni sotto. Il volo si sceglie dalla scheda in alto; le regole sono in “Come si calcola”.", "Recency, Busta paga e Stats: un riepilogo in una schermata. Voli da segnare, simulatore, voli ed eventi, le voci della busta, il grafico delle ore, destinazioni, flotta, PF/PM e totali carriera si aprono ognuno nella sua pagina.", "Contatti: una riga per contatto. Con un solo numero chiami con un tocco; con più numeri si apre l'elenco dei suoi numeri. La ricerca resta in alto mentre scorri."]],
