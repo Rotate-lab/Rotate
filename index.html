@@ -1231,6 +1231,7 @@ button.avh{cursor:pointer}button.avh:active{transform:scale(.99)}
 .avcs::-webkit-scrollbar{display:none}
 .avc{flex:none;min-height:40px;padding:0 13px;border:0;border-radius:99px;background:var(--card);box-shadow:var(--sh);color:var(--tx);font:600 13px var(--fb);white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .avc.on{background:var(--ac);color:var(--prit);box-shadow:none}
+.avnt{margin:3px 4px 0;font-size:12.5px;line-height:1.35;color:var(--tx2)}
 .avrh{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:32px;margin:10px 4px 6px;font-size:13px;color:var(--tx2)}
 .avrh b{color:var(--tx);font-weight:700}
 .avclr{flex:none;min-height:44px;margin:-6px 0;border:0;background:none;color:var(--ac);font:600 13.5px var(--fb);padding:0 2px;cursor:pointer}
@@ -1431,8 +1432,8 @@ button.avh{cursor:pointer}button.avh:active{transform:scale(.99)}
 
 <div id="brief" role="dialog" aria-modal="true" aria-label="Flight briefing" hidden></div>
 <script>
-const VER="v1.2.47";
-const BUILD="202612030818";
+const VER="v1.2.48";
+const BUILD="202612041327";
 let THEME="auto";try{THEME=localStorage.getItem("rot_theme")||"auto"}catch(e){}
 function themeApply(){const r=document.documentElement;if(THEME=="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",THEME);try{bgColors();bgDraw(performance.now())}catch(e){}}
 themeApply();
@@ -2874,7 +2875,7 @@ function avvParse(L,fname){
 /* ===== v1.2.46: la finestra Avvicendamenti. I fogli caricati stanno in IndexedDB su questo telefono (fuori dal backup); si cercano i turni
    per destinazione, volo, numero, giorno di partenza, durata, presentazione; ogni turno apre la sua pagina (giorni, voli, riposi, calendario
    delle partenze, dati per la richiesta in CrewLink). La stella salva i turni che interessano. ===== */
-let AVS=null,AVN=60,AVSEL=null,AVDB=null;const AVQ={q:"",d1:"",d2:"",g:[],ci:[],sv:0,sh:[]},AVSK="rot_avsv";
+let AVS=null,AVN=60,AVSEL=null,AVDB=null;const AVQ={q:"",d1:"",d2:"",g:[],ci:[],ac:[],sv:0,sh:[]},AVSK="rot_avsv";
 function avDb(){return AVDB||(AVDB=new Promise(res=>{try{const r=indexedDB.open("rotate-avv",1);r.onupgradeneeded=()=>r.result.createObjectStore("s");r.onsuccess=()=>res(r.result);r.onerror=r.onblocked=()=>res(null)}catch(e){res(null)}}))}
 /* risultato {r} se la transazione è andata a buon fine, null se no */
 function avTx(mode,fn){return avDb().then(db=>db?new Promise(res=>{let out;try{const tx=db.transaction("s",mode),r=fn(tx.objectStore("s"));if(r)r.onsuccess=()=>{out=r.result};tx.oncomplete=()=>res({r:out});tx.onerror=tx.onabort=()=>res(null)}catch(e){res(null)}}):null)}
@@ -2899,6 +2900,10 @@ function avShort(S){const same=AVS.every(x=>avFl(x)==avFl(S)&&avRo(x)==avRo(S)),
 const avFn=f=>{const m=String(f).match(/^(\d+)([A-Z]{2})$/);return m?m[2]+" "+m[1]:/^\d+$/.test(f)?"AZ "+f:String(f)};
 const AVAC={"330":"A330","332":"A330","333":"A330","339":"A330neo","359":"A350","351":"A350","320":"A320","321":"A321","319":"A319","32N":"A320neo","32Q":"A321neo","221":"A220","223":"A220","220":"A220"};
 const avAc=c=>AVAC[c]||c;
+/* aereo del turno per il filtro: "a350" se ha almeno un volo in A350 (serve l'abilitazione A330/A350), "a330" se i voli di lungo raggio sono tutti A330;
+   le tratte su altri vettori (posizionamento) e i trasferimenti via terra non contano */
+const avKind=p=>{const A=p.L.filter(l=>/^\d+$/.test(l.fn)).map(l=>l.ac);return A.some(c=>/^35/.test(c))?"a350":A.some(c=>/^33/.test(c))?"a330":""};
+const avWide=()=>AVS.some(S=>S.P.some(p=>avKind(p)));
 /* tappe del turno senza la base, nell'ordine */
 function avStops(p,hub){const o=[];p.L.forEach(l=>[l.a,l.b].forEach(x=>{if(x!=hub&&!o.includes(x))o.push(x)}));return o}
 function avTitle(S,p){const s=avStops(p,S.hub),c=s.length==1?hpCity(s[0]):"";return s.length==1?(c&&c!=s[0]?c+" "+s[0]:s[0]):s.length?s.join(" · "):S.hub}
@@ -2923,13 +2928,14 @@ function avMatch(){const AP=new Set();AVS.forEach(S=>S.P.forEach(p=>p.L.forEach(
  const toks=avToks(AVQ.q,AP),sv=AVQ.sv?avSv():null,out=[];let lo=AVQ.d1,hi=AVQ.d2||AVQ.d1;if(lo&&hi&&hi<lo)[lo,hi]=[hi,lo];
  AVS.forEach((S,i)=>{if(AVQ.sh.length&&!AVQ.sh.includes(S.id))return;
   for(const p of S.P){if(AVQ.g.length&&!AVQ.g.includes(Math.min(5,p.g)))continue;
+   if(AVQ.ac.length&&!AVQ.ac.includes(avKind(p)))continue;
    if(AVQ.ci.length){const h=+String(p.ci).slice(0,2);if(!AVQ.ci.includes(h<12?"m":h<18?"p":"s"))continue}
    if(sv&&!sv.has(avKey(S,p)))continue;
    if(toks.length&&!toks.some(t=>avHit(S,p,t)))continue;
    const ds=lo||hi?p.S.filter(k=>(!lo||k>=lo)&&(!hi||k<=hi)):p.S;if(!ds.length)continue;out.push({S,i,p,ds})}});
  if(lo||hi)out.sort((a,b)=>a.ds[0].localeCompare(b.ds[0])||String(a.p.ci).localeCompare(String(b.p.ci))||a.i-b.i||a.p.n-b.p.n);
  return out}
-const avActive=()=>!!(AVQ.q.trim()||AVQ.d1||AVQ.d2||AVQ.g.length||AVQ.ci.length||AVQ.sv||AVQ.sh.length);
+const avActive=()=>!!(AVQ.q.trim()||AVQ.d1||AVQ.d2||AVQ.g.length||AVQ.ci.length||AVQ.ac.length||AVQ.sv||AVQ.sh.length);
 const AVSI='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>';
 function avRender(){const X=$("#avx");if(!X)return;
  if(!AVS){X.innerHTML="<p class='ft'>"+tt("Opening…","Apro…")+"</p>";avLoad().then(()=>{if(PG=="ut"&&UTS=="av")avRender()});return}
@@ -2946,20 +2952,25 @@ function avHeroHtml(){const n=AVS.length,S=AVS[0],same=AVS.every(x=>avFl(x)==avF
  return"<button type='button' class='avh' data-usub='fogli'><span class='avhh'><span>"+tt("PAIRINGS","AVVICENDAMENTI")+"</span><b>"+esc(mo==1?avMo(S.from):mo+" "+tt("months","mesi"))+"</b></span><span class='avhb'><span class='avhbt'><b>"
   +esc(n==1?avName(S):same?[avFl(S),avRo(S)].filter(Boolean).join(" · "):n+" "+tt("sheets","fogli"))+"</b><small>"+esc((n>1&&n<4?AVS.map(avShort).join(" + ")+" · ":"")+np+" "+tt(np==1?"pairing":"pairings",np==1?"turno":"turni")+" · "+oc+" "+tt(oc==1?"departure":"departures",oc==1?"partenza":"partenze"))
   +"</small></span><span class='utcv' aria-hidden='true'>›</span></span></button>"}
-function avFiltHtml(){const mn=AVS.reduce((a,S)=>!a||S.from<a?S.from:a,""),mx=AVS.reduce((a,S)=>S.to>a?S.to:a,"");
+function avFiltHtml(){const mn=AVS.reduce((a,S)=>!a||S.from<a?S.from:a,""),mx=AVS.reduce((a,S)=>S.to>a?S.to:a,""),wb=avWide();
  const ch=(a,v,l,on)=>"<button type='button' class='avc"+(on?" on":"")+"' data-"+a+"='"+v+"' aria-pressed='"+(on?"true":"false")+"'>"+l+"</button>";
  const dt=(id,lab,v,ph)=>"<label class='avdt"+(v?" on":"")+"'><span>"+lab+"</span><em>"+(v?esc(avDs(v)):ph)+"</em><input type='date' id='"+id+"' min='"+mn+"' max='"+mx+"' value='"+v+"' aria-label='"+lab+"'></label>";
  return"<div class='cts avs'>"+AVSI+"<input id='avS' type='search' enterkeyhint='search' autocomplete='off' autocorrect='off' spellcheck='false' placeholder='"+tt("Destination, flight or no.","Destinazione, volo o n. turno")+"' value='"+esc(AVQ.q)+"' aria-label='"+tt("Search pairings","Cerca turni")+"'></div>"
  +"<div class='avdr'>"+dt("avD1",tt("Departs","Partenza"),AVQ.d1,tt("any day","qualsiasi"))+(AVQ.d1||AVQ.d2?dt("avD2",tt("until","fino al"),AVQ.d2,"—")+"<button type='button' class='avdx' data-avdx='1' aria-label='"+tt("Clear the dates","Togli le date")+"'>✕</button>":"")+"</div>"
  +"<div class='avcs' role='group' aria-label='"+tt("Filters","Filtri")+"'>"+ch("avsv",1,"★ "+tt("Saved","Salvati"),AVQ.sv)
+ +(wb?[["a330","A330"],["a350","A330/A350"]].map(([k,l])=>ch("avac",k,l,AVQ.ac.includes(k))).join(""):"")
  +[1,2,3,4,5].map(g=>ch("avg",g,(g==5?"5+":g)+" "+tt(g==1?"day":"days",g==1?"giorno":"giorni"),AVQ.g.includes(g))).join("")
  +[["m",tt("Morning","Mattina")],["p",tt("Afternoon","Pomeriggio")],["s",tt("Evening","Sera")]].map(([k,l])=>ch("avci",k,l,AVQ.ci.includes(k))).join("")
- +(AVS.length>1?AVS.map((S,i)=>ch("avsh",i,esc(avShort(S)),AVQ.sh.includes(S.id))).join(""):"")+"</div>"}
+ +(AVS.length>1?AVS.map((S,i)=>ch("avsh",i,esc(avShort(S)),AVQ.sh.includes(S.id))).join(""):"")+"</div>"
+ +(wb&&AVQ.ac.length?"<p class='avnt'>"+(AVQ.ac.length>1?tt("A330 and A330/A350: all the long-haul pairings.","A330 e A330/A350: tutti i turni di lungo raggio."):AVQ.ac[0]=="a330"?tt("A330: pairings flown only on the A330 (330 and 339).","A330: turni solo su A330 (330 e 339)."):tt("A330/A350: pairings with at least one A350 flight, for crews rated on both.","A330/A350: turni con almeno un volo in A350, per chi ha entrambe le abilitazioni."))+"</p>":"")}
 function avList(){const R=$("#avR");if(!R)return;const M=avMatch(),sv=avSv(),multi=AVS.length>1&&AVQ.sh.length!=1,oc=M.reduce((a,r)=>a+r.ds.length,0),dated=!!(AVQ.d1||AVQ.d2);
+ /* nome del foglio nelle righe: solo quello che distingue i fogli dei turni in elenco (niente flotta se è la stessa per tutti) */
+ const SS=[...new Set(M.map(r=>r.S))],f0=SS[0],sF=SS.every(x=>avFl(x)==avFl(f0)),sR=SS.every(x=>avRo(x)==avRo(f0)),mm=new Set(SS.map(x=>String(x.from).slice(0,7))).size>1;
+ const lab=S=>([sF?"":avFl(S),sR?"":avRo(S),avBa(S)].filter(Boolean).join(" · ")||avShort(S))+(mm?" "+new Date(S.from+"T12:00:00Z").toLocaleDateString(LOC(),{month:"short",timeZone:"UTC"}):"");
  let h="<div class='avrh'><span><b>"+M.length+"</b> "+tt(M.length==1?"pairing":"pairings",M.length==1?"turno":"turni")+" · "+oc+" "+tt(oc==1?"departure":"departures",oc==1?"partenza":"partenze")+"</span>"+(avActive()?"<button type='button' class='avclr' data-avclr='1'>"+tt("Clear filters","Azzera filtri")+"</button>":"")+"</div>";
  const row=({S,i,p,ds})=>{const dd=dated?ds.slice(0,2).map(k=>avDs(k)).join(", ")+(ds.length>2?" +"+(ds.length-2):""):p.S.length==1?avDs(p.S[0]):p.S.length+" "+tt("departures","partenze")+" · "+avRg(p.S[0],p.S[p.S.length-1]);
   return"<button type='button' class='row utlr avr' data-usub='p"+i+"."+p.n+"' data-avsel='"+ds[0]+"'><span class='ic avgd avg"+Math.min(5,p.g)+"'>"+p.g+"<small>"+tt("d","g")+"</small></span><span class='bd'><span class='t'>"+esc(avTitle(S,p))+(sv.has(avKey(S,p))?" <i class='avst' aria-label='"+tt("saved","salvato")+"'>★</i>":"")+"</span>"
-   +"<span class='s'>"+esc(tt("No. ","N. ")+p.n+" · "+tt("report ","pres. ")+p.ci+" · "+tt("block ","volo ")+String(p.bt).replace(/^0(?=\d)/,""))+"</span><span class='s avrd'>"+esc(dd+(multi?" · "+avShort(S):""))+"</span></span><span class='utcv' aria-hidden='true'>›</span></button>"};
+   +"<span class='s'>"+esc(tt("No. ","N. ")+p.n+" · "+tt("report ","pres. ")+p.ci+" · "+tt("block ","volo ")+String(p.bt).replace(/^0(?=\d)/,""))+"</span><span class='s avrd'>"+esc(dd+(multi?" · "+lab(S):""))+"</span></span><span class='utcv' aria-hidden='true'>›</span></button>"};
  h+=M.length?"<div class='grp avl'>"+M.slice(0,AVN).map(row).join("")+"</div>"+(M.length>AVN?"<button type='button' class='avmore' data-avmore='1'>"+tt("Show more","Mostra altri")+" ("+(M.length-AVN)+")</button>":""):"<p class='ft avnone'>"+tt("No pairings with these filters.","Nessun turno con questi filtri.")+"</p>";
  R.innerHTML=h}
 function avSheetsHtml(){return utSubHd(tt("Pairings","Avvicendamenti"),tt("Sheets","Fogli"),tt("On this phone only","Solo su questo telefono"))
@@ -3005,10 +3016,10 @@ async function avFiles(inp){const fs=[...(inp.files||[])];inp.value="";if(!fs.le
    else toast(tt("Loaded, but not saved on this phone","Caricato, ma non salvato sul telefono"),tt("It will be gone when you close Rotate","Sparirà quando chiudi Rotate"),1)}
   catch(e){const m=String(e&&e.message||e);toast(tt("Could not read the PDF","PDF non leggibile"),/pdf\.?js/i.test(m)?tt("The first time it needs the internet to load the PDF reader","La prima volta serve internet per caricare il lettore PDF"):f.name,1)}
   finally{if(pdf)try{pdf.destroy()}catch(e){}}}
- if(ok){if(fs.length>1)toast(tt("Sheets loaded","Fogli caricati"),ok+"/"+fs.length+" · "+AVS.map(avShort).join(" + "),ok<fs.length?1:0);AVQ.sh=AVQ.sh.filter(id=>AVS.some(S=>S.id==id));AVN=60;if(UTSUB.av)UTSUB.av=null;hbSync()}if(PG=="ut"&&UTS=="av")avRender()}
+ if(ok){if(fs.length>1)toast(tt("Sheets loaded","Fogli caricati"),ok+"/"+fs.length+" · "+AVS.map(avShort).join(" + "),ok<fs.length?1:0);AVQ.sh=AVQ.sh.filter(id=>AVS.some(S=>S.id==id));if(!avWide())AVQ.ac=[];AVN=60;if(UTSUB.av)UTSUB.av=null;hbSync()}if(PG=="ut"&&UTS=="av")avRender()}
 async function avRemove(i){const S=AVS&&AVS[i];if(!S||!confirm(tt("Remove the sheet ","Rimuovere il foglio ")+avName(S)+" · "+avMo(S.from)+"?"))return;
  await avTx("readwrite",s=>s.delete(S.id));AVS=AVS.filter(x=>x!==S);const sv=avSv();[...sv].forEach(k=>{if(k.startsWith(S.id+"#"))sv.delete(k)});avSvPut(sv);
- AVQ.sh=AVQ.sh.filter(id=>id!=S.id);if(!AVS.length){UTSUB.av=null;hbSync()}avRender()}
+ AVQ.sh=AVQ.sh.filter(id=>id!=S.id);if(!avWide())AVQ.ac=[];if(!AVS.length){UTSUB.av=null;hbSync()}avRender()}
 (()=>{const P=$("#p-av");if(!P)return;
  P.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("button,label");if(!t||!P.contains(t))return;const d=t.dataset;
   if(d.usub&&d.avsel){AVSEL=d.avsel;return}
@@ -3017,9 +3028,10 @@ async function avRemove(i){const S=AVS&&AVS[i];if(!S||!confirm(tt("Remove the sh
   if(d.avsv){AVQ.sv=AVQ.sv?0:1;AVN=60;avRender();return}
   if(d.avg){const g=+d.avg,a=AVQ.g;a.includes(g)?a.splice(a.indexOf(g),1):a.push(g);AVN=60;avRender();return}
   if(d.avci){const a=AVQ.ci;a.includes(d.avci)?a.splice(a.indexOf(d.avci),1):a.push(d.avci);AVN=60;avRender();return}
+  if(d.avac){const a=AVQ.ac;a.includes(d.avac)?a.splice(a.indexOf(d.avac),1):a.push(d.avac);AVN=60;avRender();return}
   if(d.avsh){const S=AVS[+d.avsh];if(!S)return;const a=AVQ.sh;a.includes(S.id)?a.splice(a.indexOf(S.id),1):a.push(S.id);AVN=60;avRender();return}
   if(d.avdx){AVQ.d1=AVQ.d2="";AVN=60;avRender();return}
-  if(d.avclr){AVQ.q="";AVQ.d1=AVQ.d2="";AVQ.g=[];AVQ.ci=[];AVQ.sv=0;AVQ.sh=[];AVN=60;avRender();return}
+  if(d.avclr){AVQ.q="";AVQ.d1=AVQ.d2="";AVQ.g=[];AVQ.ci=[];AVQ.ac=[];AVQ.sv=0;AVQ.sh=[];AVN=60;avRender();return}
   if(d.avday){AVSEL=d.avday;avRender();return}
   if(d.avrm){avRemove(+d.avrm);return}
   if(d.avstar){const[i,n]=d.avstar.split(".").map(Number),S=AVS&&AVS[i],p=S&&S.P.find(x=>x.n==n);if(!p)return;const s=avSv(),k=avKey(S,p);s.has(k)?s.delete(k):s.add(k);avSvPut(s);avRender();return}
@@ -4579,6 +4591,7 @@ function drUi(){const m=loadMeta(),n=(m.name||"").trim(),ini=n?n.split(/\s+/).ma
 
 /* ===== Changelog ===== */
 const CHLOG=[
+ ["v1.2.48","04/12/2026",["Utilities › Pairings: new aircraft filter. A330 shows the pairings flown only on the A330 (330 and 339); A330/A350 shows the pairings with at least one A350 flight, for crews rated on both. Flights on other airlines (positioning) do not count. With both selected you see all the long-haul pairings.","Utilities › Pairings: in the list the sheet name says only what tells the sheets apart (for example Cabin · Rome)."],["Utilities › Avvicendamenti: nuovo filtro per aereo. A330 mostra i turni solo su A330 (330 e 339); A330/A350 mostra i turni con almeno un volo in A350, per chi ha entrambe le abilitazioni. I voli su altre compagnie (posizionamento) non contano. Con tutti e due selezionati vedi tutti i turni di lungo raggio.","Utilities › Avvicendamenti: nell'elenco il nome del foglio dice solo quello che distingue i fogli (per esempio Cabina · Roma)."]],
  ["v1.2.47","03/12/2026",["OFP: the OFP with the new page header (ITY 608/03Dec26/LIRF-KJFK, ICAO codes instead of IATA, no cover page) is recognized again.","OFP: a PDF with missing pages is read anyway. The flight is identified by the page header, the OFP block, the ATC flight plan or the OPTIFLIGHT page; whatever is in the PDF is shown and the card lists what is missing. Without the plan pages the times are those of the roster and the airports for METAR + TAF come from the NOTAM sections.","OFP › MEL: all the deferred items are shown (before only the first one), CDL items included."],["OFP: viene di nuovo riconosciuto l'OFP con la nuova testata di pagina (ITY 608/03Dec26/LIRF-KJFK, codici ICAO al posto di IATA, senza copertina).","OFP: un PDF con pagine mancanti viene letto lo stesso. Il volo si riconosce dalla testata di pagina, dal blocco OFP, dal piano ATC o dalla pagina OPTIFLIGHT; si vede quello che c'è nel PDF e la scheda dice cosa manca. Senza le pagine del piano gli orari sono quelli del roster e gli aeroporti di METAR + TAF arrivano dalle sezioni NOTAM.","OFP › MEL: si vedono tutte le voci differite (prima solo la prima), comprese quelle CDL."]],
  ["v1.2.46","03/12/2026",["Utilities › Pairings: load the monthly pairings sheet (the PDF from Crew Planning). It is read only on the phone and stays there. Search by destination, flight, pairing number or aircraft, and filter by departure day, number of days and report time (morning, afternoon, evening). Each pairing opens its own page with the days, flights, rests, the calendar of departures and the data for the CrewLink request. The star saves the pairings you like.", "Settings › Account: the fleet A350 is now A330/A350, after A330."],["Utilities › Avvicendamenti: carichi il foglio avvicendamenti del mese (il PDF di Crew Planning). Viene letto solo sul telefono e resta lì. Cerchi per destinazione, volo, numero del turno o aereo, e filtri per giorno di partenza, numero di giorni e orario di presentazione (mattina, pomeriggio, sera). Ogni turno apre la sua pagina con i giorni, i voli, i riposi, il calendario delle partenze e i dati per la richiesta su CrewLink. Con la stella salvi i turni che ti interessano.", "Impostazioni › Account: la flotta A350 ora è A330/A350, dopo A330."]],
  ["v1.2.45","02/12/2026",["CrewLink: Preferences opens in Safari, where the calendar works. In the window inside Rotate, picking a day in the calendar reloaded the page instead of filling in the date."],["CrewLink: Preferenze si apre in Safari, dove il calendario funziona. Nella finestra dentro Rotate, quando sceglievi il giorno nel calendario, la pagina si ricaricava invece di scrivere la data."]],
