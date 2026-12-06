@@ -1310,8 +1310,8 @@ main.cgm{max-width:none;padding:0}
 .cgb{position:relative;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border-top:1px solid var(--sep);outline:0;background:var(--bg)}
 .cgi{position:relative;width:max-content;min-width:100%;padding-bottom:18px}
 .cgdh{position:sticky;top:0;z-index:4;width:max-content;min-width:100%;box-sizing:border-box;padding:5px 0 6px 8px;background:var(--bg);box-shadow:0 1px 0 var(--sep)}
-.cgmo{display:flex;height:17px}.cgmo span{flex:none}
-.cgmo b{display:inline-block;position:sticky;left:12px;font:700 10.5px var(--fb);letter-spacing:.1em;text-transform:uppercase;color:var(--tx2);white-space:nowrap}
+.cgmo{display:flex;height:17px;font-size:10.5px;line-height:15px}.cgmo span{flex:none}
+.cgmo b{display:inline-block;vertical-align:top;position:sticky;left:12px;font:700 10.5px/15px var(--fb);letter-spacing:.1em;text-transform:uppercase;color:var(--tx2);white-space:nowrap}
 .cgdd{display:flex}
 .cgdd span{flex:none;width:calc(var(--cw) - var(--gp));margin-right:var(--gp);height:36px;border-radius:9px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;font-variant-numeric:tabular-nums}
 .cgdd i{font-style:normal;font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--tx2)}
@@ -1532,8 +1532,8 @@ main.cgm{max-width:none;padding:0}
 
 <div id="brief" role="dialog" aria-modal="true" aria-label="Flight briefing" hidden></div>
 <script>
-const VER="v1.2.50";
-const BUILD="202612061539";
+const VER="v1.2.51";
+const BUILD="202612061550";
 let THEME="auto";try{THEME=localStorage.getItem("rot_theme")||"auto"}catch(e){}
 function themeApply(){const r=document.documentElement;if(THEME=="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",THEME);try{bgColors();bgDraw(performance.now())}catch(e){}}
 themeApply();
@@ -4888,6 +4888,7 @@ function drUi(){const m=loadMeta(),n=(m.name||"").trim(),ini=n?n.split(/\s+/).ma
 
 /* ===== Changelog ===== */
 const CHLOG=[
+ ["v1.2.51","06/12/2026",["Roster › Colleagues: the month name above the dates no longer touches today's date."],["Roster › Colleghi: il nome del mese sopra le date non tocca più la data di oggi."]],
  ["v1.2.50","06/12/2026",["Roster › Colleagues (new, the people button next to import and export): your duties and your colleagues' duties in rows, one above the other, day by day as in the PDF export. Days view with the day cards, Month view with the whole month at a glance, Today button; tap a day for the details.","Sharing with a personal code: tap your name (You) › Share my duties and send the code to the colleagues you choose (WhatsApp, Messages…). They add it in Colleagues › Add and see your duties update by themselves at every import. Only duties and times: no crew, hotels or phone numbers. Everything is encrypted on your phone; New code or Stop sharing revoke it at once.","Colleagues: when a colleague stops sharing, their row says No longer shared; tap the name to remove them from the list. Your code and your colleagues' codes are included in the backup."],["Roster › Colleghi (nuovo, il pulsante con le persone accanto a import ed export): i tuoi turni e quelli dei colleghi in righe, uno sopra l'altro, giorno per giorno come nell'export PDF. Vista Giorni con le card della giornata, vista Mese con tutto il mese a colpo d'occhio, pulsante Oggi; tocca un giorno per i dettagli.","Condivisione con codice personale: tocca il tuo nome (Tu) › Condividi i miei turni e manda il codice ai colleghi che scegli (WhatsApp, Messaggi…). Loro lo aggiungono in Colleghi › Aggiungi e vedono i tuoi turni aggiornarsi da soli a ogni import. Solo turni e orari: niente equipaggio, hotel o telefoni. Tutto è cifrato sul telefono; Nuovo codice o Smetti di condividere lo revocano subito.","Colleghi: quando un collega smette di condividere, la sua riga dice Non più condiviso; tocca il nome per toglierlo dalla lista. Il tuo codice e quelli dei colleghi sono inclusi nel backup."]],
  ["v1.2.49","05/12/2026",["CrewLink: new Main page tile in the CrewLink card, in place of the link on the CrewLink title. It opens the CrewLink home page, the same one the Roster wheel opens, where you move freely between all the sections. On iPhone it opens in Safari, where your CrewLink session is."],["CrewLink: nuovo riquadro Pagina principale nella scheda CrewLink, al posto del collegamento sul titolo CrewLink. Apre la pagina iniziale di CrewLink, la stessa della rotella del Roster, da cui ti muovi tra tutte le sezioni. Su iPhone si apre in Safari, dove c'è la tua sessione di CrewLink."]],
  ["v1.2.48","04/12/2026",["Utilities › Pairings: new aircraft filter. A330 shows the pairings flown only on the A330 (330 and 339); A330/A350 shows the pairings with at least one A350 flight, for crews rated on both. Flights on other airlines (positioning) do not count. With both selected you see all the long-haul pairings.","Utilities › Pairings: in the list the sheet name says only what tells the sheets apart (for example Cabin · Rome)."],["Utilities › Avvicendamenti: nuovo filtro per aereo. A330 mostra i turni solo su A330 (330 e 339); A330/A350 mostra i turni con almeno un volo in A350, per chi ha entrambe le abilitazioni. I voli su altre compagnie (posizionamento) non contano. Con tutti e due selezionati vedi tutti i turni di lungo raggio.","Utilities › Avvicendamenti: nell'elenco il nome del foglio dice solo quello che distingue i fogli (per esempio Cabina · Roma)."]],
