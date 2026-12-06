@@ -1356,6 +1356,40 @@ main.cgm{max-width:none;padding:0}
 .cgsi{flex:none;min-width:34px;height:34px;padding:0 4px;box-sizing:border-box;border-radius:10px;display:grid;place-items:center;background:var(--c,var(--ac));color:var(--ct,#fff);font:700 11px var(--fb)}
 .cgsi .ico,.cgsi .palm{width:18px;height:18px}
 .cgsr span:last-child{display:flex;flex-direction:column;min-width:0}.cgsr b{font-size:15px}.cgsr small{font-size:13px;color:var(--tx2);font-variant-numeric:tabular-nums}
+:root{--cgok:#1B7A4A;--cgbad:#B83232;--cgac:#1A4FBF}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--cgok:#74D6A8;--cgbad:#F48A8A;--cgac:#8FB4FF}}
+:root[data-theme="dark"]{--cgok:#74D6A8;--cgbad:#F48A8A;--cgac:#8FB4FF}
+.cgn{-webkit-appearance:none;appearance:none;margin:0;border:0;border-radius:10px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cgn:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}
+.cga{transition:transform .12s}.cgn:active .cga{transform:scale(.9)}
+.cgn .cgch{padding:3px 9px;border-radius:99px;background:color-mix(in srgb,var(--cgac) 11%,transparent);color:var(--cgac);font-weight:650;white-space:nowrap}
+.cgn .cgch.on{background:color-mix(in srgb,var(--cgok) 13%,transparent);color:var(--cgok)}
+.cgn .cgch.warn{background:color-mix(in srgb,var(--cgbad) 12%,transparent);color:var(--cgbad)}
+.cgs{box-sizing:border-box;max-height:calc(100vh - 12px);max-height:calc(100dvh - 12px);overflow:auto;overscroll-behavior:contain}
+.cgfl{display:block;margin:14px 0 0}
+.cgfl>span{display:block;margin:0 0 6px;font-size:12.5px;font-weight:600;color:var(--tx2)}
+.cgfl input,.cgs textarea{-webkit-appearance:none;appearance:none;display:block;width:100%;box-sizing:border-box;border:0;border-radius:12px;padding:11px 12px;background:var(--sel);color:var(--tx);font:16px var(--fb);outline:0}
+.cgs textarea{min-height:66px;padding:12px;font:600 16px/1.35 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.02em;resize:none;text-transform:uppercase}
+.cgs textarea::placeholder{color:var(--tx2);opacity:.75}
+.cgfl input:focus,.cgs textarea:focus{box-shadow:0 0 0 2px var(--ac)}
+.cgfl .seg{margin:0}
+.cgbr{display:flex;gap:8px;margin-top:12px}.cgbr>*{flex:1}.cgbr>.cgbig.sec{flex:0 1 auto;min-width:96px}
+.cgbig{-webkit-appearance:none;appearance:none;min-height:46px;padding:0 16px;border:0;border-radius:14px;background:var(--pri);color:var(--prit);font:600 15px var(--fb);cursor:pointer}
+.cgbig.sec{background:var(--sel);color:var(--pri)}
+.cgbig.cgw{display:block;width:100%;margin-top:18px}
+.cgbig:disabled,.cglnk:disabled{opacity:.5;cursor:default}
+.cge .cgbr{flex-direction:column;max-width:320px;margin:0 auto}.cge .cgbr>.cgbig.sec{flex:1}
+.cgcode{display:block;text-align:center;text-wrap:balance;padding:14px 10px;border-radius:14px;background:var(--sel);color:var(--tx);font:700 19px/1.35 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.04em;-webkit-user-select:all;user-select:all}
+.cgcode span{display:inline-block;white-space:nowrap}
+.cgs .cgst{margin:10px 0 0;font-size:13px;line-height:1.4;color:var(--tx2)}.cgs .cgst.warn{color:var(--cgbad)}.cgs .cgst:empty{display:none}
+.cglnk{-webkit-appearance:none;appearance:none;border:0;background:none;padding:10px 2px;color:var(--cgac);font:600 14.5px var(--fb);cursor:pointer}
+.cgbr>.cglnk{flex:none}.cglnk.red{color:var(--cgbad)}
+.cgend{justify-content:space-between;margin-top:16px;padding-top:4px;border-top:1px solid var(--sep)}
+.cgs .cgnt{margin:0;font-size:12.5px;line-height:1.4}
+.cgme{margin-top:18px;padding:12px 14px 2px;border-radius:14px;background:var(--sel)}
+.cgme b{display:block;font-size:14px;color:var(--tx)}
+.cgs .cgme p{margin:3px 0 0;font-size:13px;line-height:1.4}
+.cgme .cgcode{text-align:left;padding:2px 0 0;background:none;font-size:14px;letter-spacing:.02em}
 @media (max-width:350px){.cgt{padding:2px 10px 8px;gap:6px}.cgtb{padding:0 10px;font-size:13px}.rbar{gap:5px}.rbb{width:36px;height:36px}.top:has(.rbar:not([hidden])) .tt{font-size:21px;padding-left:6px}}
 </style>
 </head>
@@ -1498,8 +1532,8 @@ main.cgm{max-width:none;padding:0}
 
 <div id="brief" role="dialog" aria-modal="true" aria-label="Flight briefing" hidden></div>
 <script>
-const VER="v1.2.49";
-const BUILD="202612051711";
+const VER="v1.2.50";
+const BUILD="202612061539";
 let THEME="auto";try{THEME=localStorage.getItem("rot_theme")||"auto"}catch(e){}
 function themeApply(){const r=document.documentElement;if(THEME=="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",THEME);try{bgColors();bgDraw(performance.now())}catch(e){}}
 themeApply();
@@ -1610,7 +1644,7 @@ function ingest(res,label,ls){
  const [y,m,d]=ks[0].split("-").map(Number);view=new Date(y,m-1,1);sel=null;
  const P2=res.per,cnt={};ks.forEach(k=>{const x=k.slice(0,7);cnt[x]=(cnt[x]||0)+1});const mk=P2&&P2.y!=null&&P2.m!=null?P2.y+"-"+p2(P2.m+1):Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];
  const mn=new Date(+mk.slice(0,4),+mk.slice(5,7)-1,1).toLocaleDateString(LOC(),{month:"long",year:"numeric"});
- $("#msg").textContent="";toast(tt("Roster imported","Roster importato"),mn[0].toUpperCase()+mn.slice(1)+" · "+ks.length+" "+tt("days","giorni"));render();return ks.length;
+ $("#msg").textContent="";toast(tt("Roster imported","Roster importato"),mn[0].toUpperCase()+mn.slice(1)+" · "+ks.length+" "+tt("days","giorni"));render();try{cgPushSoon()}catch(e){}return ks.length;
 }
 
 $("#pdf").addEventListener("click",()=>{needLib("pdfjsLib")});
@@ -1997,7 +2031,8 @@ function cgPill(s,cw,gp){const w=(s.i1-s.i0+1)*cw-gp,cpx=CGZ=="m"?6.3:7.2,tr=s.g
 function cgRender(keep){const x=$("#cgx");if(!x)return;markLay();
  const mt=loadMetaRO(),o=cgLoad(),t=new Date(),T0=new Date(t.getFullYear(),t.getMonth(),t.getDate()),tk=key(T0.getFullYear(),T0.getMonth(),T0.getDate());
  const CL=o.L.map(c=>Object.assign({},c,{d:cgClean(c.d)})).sort((a,b)=>cgNm(a.n).localeCompare(cgNm(b.n),LOC()));CL.forEach(c=>markLay(c.d,c.b||"FCO"));
- const P=CGP=[{me:1,n:mt.name||"",r:mt.bp&&mt.bp.role?(mt.bp.role=="COMANDANTE"?"CPT":"FO"):"",f:mt.fleet||"",b:mt.base||"FCO",d:days}].concat(CL);
+ const SH=!!(cgMe()||{}).on,me0=cgMe()||{};
+ const P=CGP=[{me:1,n:me0.n||mt.name||"",r:me0.r!=null?me0.r:cgRk(mt),f:mt.fleet||"",b:mt.base||"FCO",d:days}].concat(CL);
  const st=new Date(T0.getFullYear(),T0.getMonth()-1,1),cap=new Date(T0.getFullYear(),T0.getMonth()+4,0);let en=new Date(T0.getFullYear(),T0.getMonth()+2,0);
  P.forEach(p=>{for(const k in p.d){const D=new Date(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8,10));if(D>en&&D<=cap)en=D}});
  const DT=[];for(const d=new Date(st);d<=en;d.setDate(d.getDate()+1))DT.push(new Date(d));
@@ -2008,10 +2043,11 @@ function cgRender(keep){const x=$("#cgx");if(!x)return;markLay();
  const used=new Set();let rows="";
  P.forEach((p,pi)=>{const C=K.map(k=>cgDay(p.d[k])),S=cgSegs(C,p.b||"FCO"),nm=cgNm(p.n),fl=p.f=="A320 family"?"A320":p.f;S.forEach(s=>used.add(s.g));
   const sub=[p.me?nm:"",p.r,fl,p.b].filter(Boolean).join(" · "),who=p.me?tt("You","Tu"):nm||"—";
-  rows+='<div class="cgp"><div class="cgn'+(p.me?" me":"")+'"><span class="cga" aria-hidden="true">'+esc(cgIni(p.me&&!nm?who:nm))+'</span><span class="cgnm"><b>'+esc(who)+"</b>"+(sub?"<small>"+esc(sub)+"</small>":"")+"</span>"+(!p.me&&p.u?'<em title="'+esc(tt("Updated","Aggiornato"))+'">'+esc(cgAgo(p.u))+"</em>":"")+"</div>"
+  const chip=p.me?(SH?'<em class="cgch on">✓ '+tt("Shared","Condiviso")+"</em>":'<em class="cgch">'+tt("Share","Condividi")+"</em>"):p.gone||p.bad?'<em class="cgch warn">'+tt("No longer shared","Non più condiviso")+"</em>":p.u?'<em title="'+esc(tt("Updated","Aggiornato"))+'">'+esc(cgAgo(p.u))+"</em>":"";
+  rows+='<div class="cgp"><button type="button" class="cgn'+(p.me?" me":"")+'" data-p="'+pi+'" aria-label="'+esc(p.me?tt("You: share your duties","Tu: condividi i tuoi turni"):who+": "+tt("options","opzioni"))+'"><span class="cga" aria-hidden="true">'+esc(cgIni(p.me&&!nm?who:nm))+'</span><span class="cgnm"><b>'+esc(who)+"</b>"+(sub?"<small>"+esc(sub)+"</small>":"")+"</span>"+chip+"</button>"
    +'<div class="cgr" data-p="'+pi+'" style="width:'+(N*cw).toFixed(2)+'px"><div class="cgrb">'+S.map(s=>cgPill(s,cw,gp)).join("")+"</div>"
    +(M?"":'<div class="cgc">'+C.map((c,i)=>{const q=c.k=="none",h=cgCard(c);return'<button type="button" class="cgd kg-'+cgGrp(c.k)+(q?" q":"")+(i==ti?" td":"")+'" data-i="'+i+'"'+(q?' tabindex="-1" aria-hidden="true"':' aria-label="'+esc(who+", "+DT[i].toLocaleDateString(LOC(),{weekday:"long",day:"numeric",month:"long"})+": "+cgKL(c.k)+" "+cgTxt(h))+'"')+">"+h+"</button>"}).join("")+"</div>")+"</div></div>"});
- if(!CL.length)rows+='<div class="cge"><div><b>'+tt("Your colleagues' duties","I turni dei colleghi")+"</b><p>"+tt("Add a colleague: their duties appear here under yours, day by day, so you can compare them at a glance.","Aggiungi un collega: i suoi turni compaiono qui sotto i tuoi, giorno per giorno, da confrontare a colpo d'occhio.")+'</p><button type="button" class="cgtb pri" data-cgadd>'+tt("Add a colleague","Aggiungi un collega")+"</button></div></div>";
+ if(!CL.length)rows+='<div class="cge"><div><b>'+tt("Your colleagues' duties","I turni dei colleghi")+"</b><p>"+tt("Add a colleague: their duties appear here under yours, day by day, so you can compare them at a glance.","Aggiungi un collega: i suoi turni compaiono qui sotto i tuoi, giorno per giorno, da confrontare a colpo d'occhio.")+'</p><div class="cgbr"><button type="button" class="cgbig" data-cgadd>'+tt("Add a colleague","Aggiungi un collega")+"</button>"+(SH?"":'<button type="button" class="cgbig sec" data-cgme>'+tt("Share my duties","Condividi i miei turni")+"</button>")+"</div></div></div>";
  const LG=[["trip",tt("Flights","Voli")],["sby","Standby"],["rsv",tt("Reserve","Riserva")],["sim",tt("Sim / training","Sim / corsi")],["rest",tt("Rest","Riposi")],["off",tt("Days off","Liberi")],["leave",tt("Vacation","Ferie")],["sick",tt("Sick leave","Malattia")]].filter(([g])=>used.has(g));
  x.innerHTML='<div class="cgt"><div class="seg" role="group" aria-label="'+esc(tt("View","Vista"))+'">'+[["d",tt("Days","Giorni")],["m",tt("Month","Mese")]].map(([z,l])=>'<button type="button" data-z="'+z+'" class="'+(CGZ==z?"on":"")+'" aria-pressed="'+(CGZ==z)+'">'+l+"</button>").join("")+'</div><button type="button" class="cgtb" id="cgTd">'+tt("Today","Oggi")+'</button><button type="button" class="cgtb pri" data-cgadd>'+tt("Add","Aggiungi")+"</button></div>"
   +(M&&LG.length?'<div class="cglg" aria-hidden="true">'+LG.map(([g,l])=>'<span class="kg-'+g+'"><i></i>'+esc(l)+"</span>").join("")+"</div>":"")
@@ -2023,8 +2059,8 @@ function cgRender(keep){const x=$("#cgx");if(!x)return;markLay();
  const pos=()=>({i:Math.round(b.scrollLeft/cw),top:b.scrollTop});
  x.querySelectorAll(".cgt .seg button").forEach(B=>B.onclick=()=>{if(CGZ==B.dataset.z)return;const p=pos();CGZ=B.dataset.z;try{localStorage.setItem("rot_cgz",CGZ)}catch(e){}cgRender({i:p.i})});
  $("#cgTd").onclick=()=>b.scrollTo({left:sx(M?mi:ti),behavior:"smooth"});
- x.querySelectorAll("[data-cgadd]").forEach(B=>B.onclick=cgAdd);
- b.onclick=e=>{const r=e.target.closest(".cgr");if(!r)return;const c=e.target.closest(".cgd");if(c&&c.classList.contains("q"))return;const i=c?+c.dataset.i:Math.floor((e.clientX-r.getBoundingClientRect().left)/cw),p=P[+r.dataset.p];if(!p||i<0||i>=N||!p.d[K[i]])return;cgOpen(p,K[i],DT[i],c||r)};
+ x.querySelectorAll("[data-cgadd]").forEach(B=>B.onclick=cgAdd);x.querySelectorAll("[data-cgme]").forEach(B=>B.onclick=cgMine);
+ b.onclick=e=>{const n=e.target.closest(".cgn");if(n){const p=P[+n.dataset.p];if(p&&p.me)cgMine();else if(p)cgWho(p);return}const r=e.target.closest(".cgr");if(!r)return;const c=e.target.closest(".cgd");if(c&&c.classList.contains("q"))return;const i=c?+c.dataset.i:Math.floor((e.clientX-r.getBoundingClientRect().left)/cw),p=P[+r.dataset.p];if(!p||i<0||i>=N||!p.d[K[i]])return;cgOpen(p,K[i],DT[i],c||r)};
  CGF=pos}
 function cgFit(){const b=$("#cgb");if(!b||PG!="cg")return;const top=b.getBoundingClientRect().top+(window.scrollY||0),sb=parseFloat(getComputedStyle(document.documentElement).paddingBottom)||0;b.style.height=Math.max(240,Math.round(innerHeight-top-sb))+"px"}
 {let rt=0;window.addEventListener("resize",()=>{if(PG!="cg")return;clearTimeout(rt);rt=setTimeout(()=>{const k=CGF?CGF():null;cgRender(k)},150)})}
@@ -2044,7 +2080,107 @@ function cgSheet(title,body,from){let d=$("#cgBg");if(!d){d=document.createEleme
  d.cgFrom=from||document.activeElement;d.hidden=false;requestAnimationFrame(()=>{d.classList.add("on");const c=d.querySelector(".donx");if(c)c.focus()})}
 function cgClose(now){const d=$("#cgBg");if(!d||d.hidden)return;d.classList.remove("on");const f=d.cgFrom;d.cgFrom=null;if(now){d.hidden=true;return}setTimeout(()=>{if(!d.classList.contains("on"))d.hidden=true},260);if(f&&f.focus)try{f.focus({preventScroll:true})}catch(e){}}
 document.addEventListener("keydown",e=>{if(e.key=="Escape"){const d=$("#cgBg");if(d&&!d.hidden)cgClose()}});
-function cgAdd(){cgSheet(esc(tt("Add a colleague","Aggiungi un collega")),"<p>"+esc(tt("Sharing duties between colleagues is being prepared.","La condivisione dei turni tra colleghi è in preparazione."))+"</p>")}
+/* ---- condivisione con codice personale: il turno viaggia cifrato sul server della rotella ----
+ * codice RT-XXXX-… = 120 bit casuali; dal codice derivano l'indirizzo sul server (impronta) e la chiave AES-GCM.
+ * Chi ha il codice legge; solo il proprietario (codice di scrittura, mai condiviso) aggiorna o cancella. */
+const CGA="0123456789ABCDEFGHJKMNPQRSTVWXYZ",CGKC=new Map(),CG_MAX=60;
+const cgB32=u=>{let b=0,v=0,o="";for(const x of u){v=((v<<8)|x)&65535;b+=8;while(b>=5){o+=CGA[(v>>>(b-5))&31];b-=5}}return o};
+const cgFmt=s=>"RT-"+String(s).match(/.{4}/g).join("-"),cgCodeH=s=>cgFmt(s).split("-").map((g,i,a)=>"<span>"+g+(i<a.length-1?"-":"")+"</span>").join("");
+const cgNorm=s=>{s=String(s||"").toUpperCase().replace(/O/g,"0").replace(/[IL]/g,"1").replace(/U/g,"V").replace(/[^0-9A-Z]/g,"");if(s.length==26&&s.startsWith("RT"))s=s.slice(2);return s.length==24&&[...s].every(c=>CGA.includes(c))?s:""};
+/* tutti i codici in un testo incollato (anche più messaggi copiati insieme da WhatsApp) */
+const cgFind=t=>{const o=[];for(const m of String(t||"").toUpperCase().matchAll(/\bRT[-\s]?((?:[0-9A-Z]{4}[-\s]?){5}[0-9A-Z]{4})\b/g)){const c=cgNorm(m[1]);if(c&&!o.includes(c))o.push(c)}if(!o.length){const c=cgNorm(t);if(c)o.push(c)}return o};
+async function cgKeys(c){if(CGKC.has(c))return CGKC.get(c);const E=new TextEncoder(),H=async t=>new Uint8Array(await crypto.subtle.digest("SHA-256",E.encode(t))),a=await H("rotate-cg/id/"+c),k=await H("rotate-cg/key/"+c);
+ const o={id:[...a.slice(0,16)].map(x=>x.toString(16).padStart(2,"0")).join(""),key:await crypto.subtle.importKey("raw",k,"AES-GCM",false,["encrypt","decrypt"])};CGKC.set(c,o);return o}
+async function cgSeal(key,o){const iv=crypto.getRandomValues(new Uint8Array(12)),ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},key,new TextEncoder().encode(JSON.stringify(o))));return{iv:b64std(iv),ct:b64std(ct)}}
+async function cgUnseal(key,x){return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:u8of(x.iv)},key,u8of(x.ct))))}
+function cgMe(){try{const o=JSON.parse(localStorage.getItem("rot_cgme")||"null");return o&&cgNorm(o.s)==o.s&&/^[A-Za-z0-9_-]{32,128}$/.test(o.w||"")?o:null}catch(e){return null}}
+function cgMeSave(o){try{if(o)localStorage.setItem("rot_cgme",JSON.stringify(o));else localStorage.removeItem("rot_cgme")}catch(e){}}
+const cgRk=mt=>mt.bp&&mt.bp.role?(mt.bp.role=="COMANDANTE"?"CPT":"FO"):"";
+const cgApi=(p,o)=>fetch(BOX_DEF+"/cg/"+p,Object.assign({cache:"no-store"},o||{}));
+/* quello che vedono i colleghi: dal primo del mese scorso in avanti, senza equipaggio, hotel e telefoni */
+function cgSnap(){const mt=loadMetaRO(),me=cgMe()||{},t=new Date(),f=new Date(t.getFullYear(),t.getMonth()-1,1),from=key(f.getFullYear(),f.getMonth(),f.getDate()),d={};for(const k in days)if(k>=from)d[k]=days[k];
+ return{v:1,n:String(me.n||cgNm(mt.name)).slice(0,40),r:me.r!=null?me.r:cgRk(mt),f:mt.fleet||"",b:mt.base||"FCO",d:cgClean(d)}}
+const cgHash=async s=>b64url(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)))).slice(0,22);
+let cgBusy=0,cgPT=0;
+function cgPushSoon(ms){const m=cgMe();if(!m||!m.on)return;clearTimeout(cgPT);cgPT=setTimeout(()=>cgPush().catch(()=>{}),ms==null?1500:ms)}
+async function cgPush(force){const me=cgMe();if(!me||!me.on)return null;if(cgBusy){cgPushSoon(3000);return null}cgBusy=1;
+ try{if(!force&&!Object.keys(days).length)return false;const S=cgSnap(),h=await cgHash(JSON.stringify(S));if(!force&&me.h==h&&me.t&&Date.now()-me.t<5*864e5)return false;
+  const K=await cgKeys(me.s);S.u=Date.now();
+  const r=await cgApi(K.id,{method:"PUT",headers:{Authorization:"Bearer "+me.w,"Content-Type":"application/json"},body:JSON.stringify(await cgSeal(K.key,S))});
+  if(!r.ok)throw new Error("HTTP "+r.status);const m=cgMe();if(m&&m.s==me.s){m.h=h;m.t=S.u;delete m.err;cgMeSave(m)}return true}
+ catch(e){const m=cgMe();if(m&&m.s==me.s){m.err=1;cgMeSave(m)}throw e}finally{cgBusy=0}}
+async function cgUnpub(me){const K=await cgKeys(me.s),r=await cgApi(K.id,{method:"DELETE",headers:{Authorization:"Bearer "+me.w}});if(!r.ok&&r.status!=404&&r.status!=401)throw new Error("HTTP "+r.status)}
+/* turni dei colleghi: una sola richiesta per tutti, decifrati sul telefono */
+async function cgFetch(C){const K=await Promise.all(C.map(cgKeys)),r=await cgApi("get",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({ids:K.map(k=>k.id)})});
+ if(!r.ok)throw new Error("HTTP "+r.status);const R=await r.json()||{};return C.map((c,i)=>({c,k:K[i],x:R[K[i].id]||null}))}
+const cgFrom=(S,x)=>({n:String(S.n||"").slice(0,40),r:String(S.r||"").slice(0,6),f:String(S.f||"").slice(0,20),b:/^[A-Z]{3}$/.test(S.b||"")?S.b:"FCO",u:+S.u||x.t||0,d:cgClean(S.d),st:x.t||0});
+let cgPulling=null;
+function cgPull(force){if(cgPulling)return cgPulling;cgPulling=(async()=>{const o=cgLoad(),C=o.L.map(c=>c.s).filter(s=>cgNorm(s)==s);if(!C.length||(!force&&Date.now()-(o.ft||0)<12e4))return false;
+  const F=await cgFetch(C),o2=cgLoad();let ch=false;
+  for(const{c,k,x}of F){const e=o2.L.find(y=>y.s==c);if(!e)continue;
+   if(!x){if(!e.gone||Object.keys(e.d||{}).length){e.gone=1;e.d={};ch=true}continue}if(e.gone){delete e.gone;ch=true}if(x.t&&x.t==e.st&&!e.bad)continue;
+   try{const S=await cgUnseal(k.key,x);Object.assign(e,cgFrom(S,x));delete e.bad}catch(y){e.bad=1}ch=true}
+  o2.ft=Date.now();cgSave(o2);return ch})().finally(()=>{cgPulling=null});return cgPulling}
+async function cgAddCodes(t){const C=cgFind(t),me=cgMe(),o=cgLoad(),R={ok:[],dup:0,nf:0,bad:0,mine:0,full:0};if(!C.length)return R;
+ const F=await cgFetch(C.slice(0,CG_MAX)),o2=cgLoad();
+ for(const{c,k,x}of F){if(me&&me.s==c){R.mine++;continue}if(o2.L.some(y=>y.s==c)){R.dup++;continue}if(!x){R.nf++;continue}if(o2.L.length>=CG_MAX){R.full++;continue}
+  try{const S=await cgUnseal(k.key,x),e=Object.assign({s:c,at:Date.now()},cgFrom(S,x));o2.L.push(e);R.ok.push(cgNm(e.n)||cgFmt(c))}catch(y){R.bad++}}
+ cgSave(o2);return R}
+async function cgCopy(t,ok){try{await navigator.clipboard.writeText(t);toast(ok||tt("Copied","Copiato"),t.length<40?t:"")}catch(e){toast(tt("Copy it by hand","Copialo a mano"),t,1)}}
+const cgMsg=s=>tt("Here is my Rotate code to see my duties:","Ecco il mio codice Rotate per vedere i miei turni:")+"\n"+cgFmt(s)+"\n"+tt("In Rotate: Roster › Colleagues › Add, then paste it.","In Rotate: Roster › Colleghi › Aggiungi, poi incollalo.")+"\n"+tt("No Rotate yet?","Non hai Rotate?")+" "+new URL("./",location.href).href.replace(/^http:\/\/localhost[^/]*\//,"https://rotate-lab.github.io/Rotate/");
+async function cgShare(s){const t=cgMsg(s);if(navigator.share)try{await navigator.share({text:t});return}catch(e){if(e&&e.name=="AbortError")return}cgCopy(t,tt("Message copied: paste it in WhatsApp","Messaggio copiato: incollalo su WhatsApp"))}
+const cgWhen=u=>{const d=new Date(u),t=new Date(),y=new Date(t.getFullYear(),t.getMonth(),t.getDate()-1),hm=d.toLocaleTimeString(LOC(),{hour:"2-digit",minute:"2-digit"});return d.toDateString()==t.toDateString()?tt("today at ","oggi alle ")+hm:d.toDateString()==y.toDateString()?tt("yesterday at ","ieri alle ")+hm:d.toLocaleDateString(LOC(),{day:"numeric",month:"long"})};
+function cgRefresh(){if(PG=="cg")cgRender(CGF?CGF():null)}
+/* la mia condivisione: attiva, invia il codice, nome e ruolo, nuovo codice, smetti */
+function cgMine(){const me=cgMe(),mt=loadMetaRO(),on=!!(me&&me.on),nm=me&&me.n?me.n:cgNm(mt.name),rk=me&&me.r!=null?me.r:cgRk(mt);
+ const who='<label class="cgfl"><span>'+tt("Name your colleagues see","Nome che vedono i colleghi")+'</span><input id="cgNm" maxlength="40" autocomplete="name" value="'+esc(nm)+'"></label>'
+  +'<div class="cgfl"><span id="cgRkL">'+tt("Rank","Ruolo")+'</span><div class="seg cgrk" role="group" aria-labelledby="cgRkL">'+[["CPT","CPT"],["FO","FO"],["",tt("None","Nessuno")]].map(([v,l])=>'<button type="button" data-rk="'+v+'" class="'+(rk==v?"on":"")+'" aria-pressed="'+(rk==v)+'">'+l+"</button>").join("")+"</div></div>";
+ const st=!on?"":me.t?tt("Published ","Pubblicato ")+cgWhen(me.t)+(me.err?" · "+tt("last update failed, it retries by itself","ultimo aggiornamento non riuscito, riprova da solo"):""):tt("Not published yet: it needs a connection, it retries by itself.","Non ancora pubblicato: serve la connessione, riprova da solo.");
+ cgSheet(esc(on?tt("Your shared duties","I tuoi turni condivisi"):tt("Share your duties","Condividi i tuoi turni")),
+  on?"<p>"+tt("Send this code to the colleagues you choose: they add it in Roster › Colleagues › Add. They see your duties update by themselves at every import.","Manda questo codice ai colleghi che scegli: lo aggiungono in Roster › Colleghi › Aggiungi. Vedono i tuoi turni aggiornarsi da soli a ogni import.")+'</p><div class="cgcode">'+cgCodeH(me.s)+'</div><div class="cgbr"><button type="button" class="cgbig" id="cgSend">'+tt("Send the code","Invia il codice")+'</button><button type="button" class="cgbig sec" id="cgCp">'+tt("Copy","Copia")+'</button></div><p class="cgst" role="status">'+esc(st)+"</p>"+who
+   +'<div class="cgbr cgend"><button type="button" class="cglnk" id="cgNew">'+tt("New code","Nuovo codice")+'</button><button type="button" class="cglnk red" id="cgOff">'+tt("Stop sharing","Smetti di condividere")+'</button></div><p class="cgnt">'+tt("With a new code, whoever has the old one no longer sees your duties.","Con un nuovo codice, chi ha quello vecchio non vede più i tuoi turni.")+"</p>"
+  :"<p>"+tt("The colleagues you send your code to see your duties in Rotate, updated at every import. Only duties and times: no crew, hotels or phone numbers. Everything is encrypted on your phone: the server only keeps unreadable data.","I colleghi a cui mandi il tuo codice vedono i tuoi turni in Rotate, aggiornati a ogni import. Solo turni e orari: niente equipaggio, hotel o telefoni. Tutto è cifrato sul telefono: il server conserva solo dati illeggibili.")+"</p>"+who+'<p class="cgst warn" id="cgMs" role="status"></p><button type="button" class="cgbig cgw" id="cgOn">'+tt("Share my duties","Condividi i miei turni")+"</button>");
+ const d=$("#cgBg"),q=s=>d.querySelector(s),sv=f=>{const m=cgMe();if(m){f(m);cgMeSave(m);cgPushSoon(800)}cgRefresh()};
+ q("#cgNm").onchange=e=>{const v=e.target.value.replace(/\s+/g," ").trim().slice(0,40);if(v)sv(m=>m.n=v);else if(on)e.target.value=me.n||cgNm(mt.name)};
+ d.querySelectorAll("[data-rk]").forEach(B=>B.onclick=()=>{d.querySelectorAll("[data-rk]").forEach(x=>{x.classList.toggle("on",x==B);x.setAttribute("aria-pressed",x==B)});sv(m=>m.r=B.dataset.rk)});
+ if(!on){q("#cgOn").onclick=async e=>{const B=e.currentTarget;if(!q("#cgNm").value.trim()){q("#cgMs").textContent=tt("Write the name your colleagues will see.","Scrivi il nome che vedranno i colleghi.");q("#cgNm").focus();return}B.disabled=true;const m={s:cgB32(crypto.getRandomValues(new Uint8Array(15))),w:rnd(32),on:1,at:Date.now(),n:q("#cgNm").value.replace(/\s+/g," ").trim().slice(0,40),r:(d.querySelector("[data-rk].on")||{dataset:{rk:rk}}).dataset.rk};cgMeSave(m);
+   try{await cgPush(true);toast(tt("Sharing is on","Condivisione attiva"),tt("Now send your code","Ora manda il tuo codice"))}catch(x){toast(tt("Saved: it will be published when there is a connection","Salvato: sarà pubblicato appena c'è connessione"),"",1)}cgMine();cgRefresh()};return}
+ q("#cgSend").onclick=()=>cgShare(me.s);q("#cgCp").onclick=()=>cgCopy(cgFmt(me.s));
+ q("#cgNew").onclick=async e=>{if(!confirm(tt("Create a new code? Whoever has the old one will no longer see your duties.","Creare un nuovo codice? Chi ha quello vecchio non vedrà più i tuoi turni.")))return;const B=e.currentTarget;B.disabled=true;
+  try{await cgUnpub(me)}catch(x){B.disabled=false;toast(tt("Server not reachable: try again","Server non raggiungibile: riprova"),"",1);return}
+  const m=Object.assign({},me,{s:cgB32(crypto.getRandomValues(new Uint8Array(15))),w:rnd(32),at:Date.now()});delete m.h;delete m.t;delete m.err;cgMeSave(m);try{await cgPush(true)}catch(x){}toast(tt("New code ready","Nuovo codice pronto"),tt("Send it to the colleagues you choose","Mandalo ai colleghi che scegli"));cgMine()};
+ q("#cgOff").onclick=async e=>{if(!confirm(tt("Stop sharing? Colleagues will no longer see your duties.","Smettere di condividere? I colleghi non vedranno più i tuoi turni.")))return;const B=e.currentTarget;B.disabled=true;
+  try{await cgUnpub(me)}catch(x){B.disabled=false;toast(tt("Server not reachable: try again","Server non raggiungibile: riprova"),"",1);return}
+  cgMeSave(null);toast(tt("Sharing is off","Condivisione disattivata"));cgClose();cgRefresh()}}
+/* aggiungi uno o più colleghi incollando il loro codice */
+function cgAdd(){const me=cgMe(),on=!!(me&&me.on);
+ cgSheet(esc(tt("Add a colleague","Aggiungi un collega")),"<p>"+tt("Paste the code your colleague sent you: it starts with RT-. Then their duties update by themselves.","Incolla il codice che ti ha mandato il collega: inizia con RT-. Poi i suoi turni si aggiornano da soli.")+'</p><textarea id="cgIn" rows="2" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="'+esc(tt("Colleague's code","Codice del collega"))+'" placeholder="RT-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX"></textarea>'
+  +'<div class="cgbr">'+(navigator.clipboard&&navigator.clipboard.readText?'<button type="button" class="cgbig sec" id="cgPaste">'+tt("Paste","Incolla")+"</button>":"")+'<button type="button" class="cgbig" id="cgGo">'+tt("Add","Aggiungi")+'</button></div><p class="cgst" id="cgMsg" role="status"></p>'
+  +'<div class="cgme"><b>'+(on?tt("Your code","Il tuo codice"):tt("Do you want to be seen too?","Vuoi farti vedere anche tu?"))+"</b>"+(on?'<p class="cgcode">'+cgCodeH(me.s)+"</p>":"<p>"+tt("Turn on sharing and send your code.","Attiva la condivisione e manda il tuo codice.")+"</p>")+'<button type="button" class="cglnk" id="cgMy">'+(on?tt("Send my code","Invia il mio codice"):tt("Share my duties","Condividi i miei turni"))+"</button></div>");
+ const d=$("#cgBg"),q=s=>d.querySelector(s),msg=(t,w)=>{const m=q("#cgMsg");m.textContent=t;m.classList.toggle("warn",!!w)};
+ const go2=async()=>{const t=q("#cgIn").value;if(!cgFind(t).length){msg(tt("No code found: it must start with RT- followed by 24 letters and numbers.","Nessun codice trovato: deve iniziare con RT- seguito da 24 lettere e numeri."),1);return}
+  const B=q("#cgGo");B.disabled=true;msg(tt("Looking for the duties…","Cerco i turni…"));let R;
+  try{R=await cgAddCodes(t)}catch(e){B.disabled=false;msg(tt("Server not reachable: check the connection and try again.","Server non raggiungibile: controlla la connessione e riprova."),1);return}
+  B.disabled=false;const W=[];if(R.nf)W.push(tt("Code not found. If your colleague has just turned on sharing, try again in a minute; otherwise ask them to send the code again.","Codice non trovato. Se il collega ha appena attivato la condivisione riprova tra un minuto, altrimenti chiedigli di rimandarti il codice."));if(R.bad)W.push(tt("Code not valid.","Codice non valido."));if(R.dup)W.push(tt("Already in your list.","Già nella tua lista."));if(R.mine)W.push(tt("This is your own code.","Questo è il tuo codice."));if(R.full)W.push(tt("The list is full ("+CG_MAX+" colleagues).","La lista è piena ("+CG_MAX+" colleghi)."));
+  if(R.ok.length){toast(tt("Added","Aggiunto")+": "+R.ok.join(", "),W.join(" "),!!W.length);cgClose();cgRefresh();return}msg(W.join(" "),1)};
+ q("#cgGo").onclick=go2;q("#cgIn").onkeydown=e=>{if(e.key=="Enter"){e.preventDefault();go2()}};
+ if(q("#cgPaste"))q("#cgPaste").onclick=async()=>{try{const t=await navigator.clipboard.readText();q("#cgIn").value=t.trim();if(cgFind(t).length)go2();else msg(tt("The copied text has no Rotate code.","Il testo copiato non contiene un codice Rotate."),1)}catch(e){q("#cgIn").focus();msg(tt("Touch and hold the box, then Paste.","Tieni premuto nel riquadro, poi Incolla."))}};
+ q("#cgMy").onclick=()=>{if(on)cgShare(me.s);else cgMine()}}
+/* un collega: quando è stato aggiornato, togli dalla lista */
+function cgWho(p){const S=p.gone?tt("Their code no longer works: they stopped sharing or created a new code. Ask them for the new one.","Il suo codice non funziona più: ha smesso di condividere o ne ha creato uno nuovo. Chiedigli quello nuovo."):p.bad?tt("The duties could not be read: ask for the code again.","Non riesco a leggere i turni: chiedigli di nuovo il codice."):p.u?tt("Updated ","Aggiornato ")+cgWhen(p.u):"";
+ cgSheet(esc(cgNm(p.n)||"—"),"<p>"+esc([p.r,p.f=="A320 family"?"A320":p.f,p.b].filter(Boolean).join(" · "))+'</p><p class="cgst'+(p.gone||p.bad?" warn":"")+'">'+esc(S)+'</p><div class="cgbr cgend"><button type="button" class="cglnk red" id="cgDel">'+tt("Remove from the list","Togli dalla lista")+"</button></div>");
+ $("#cgDel").onclick=()=>{const o=cgLoad();o.L=o.L.filter(c=>c.s!=p.s);cgSave(o);cgClose();toast(tt("Removed","Tolto dalla lista"),cgNm(p.n));cgRefresh()}}
+/* Cancella tutti i dati: anche la condivisione (tolta dal server se c'è connessione) e la lista dei colleghi */
+async function cgWipe(){const me=cgMe();if(me)try{await Promise.race([cgUnpub(me),new Promise(r=>setTimeout(r,4000))])}catch(e){}for(const k of["rot_cgme",CGK,"rot_cgz"])try{localStorage.removeItem(k)}catch(e){}}
+/* nel backup: il mio codice e quelli dei colleghi (i loro turni si riscaricano) */
+function cgBk(){const me=cgMe(),L=cgLoad().L.filter(c=>cgNorm(c.s)==c.s).map(c=>({s:c.s,n:c.n||""}));return me||L.length?{me:me?{s:me.s,w:me.w,n:me.n||"",r:me.r||"",on:me.on?1:0}:null,L}:undefined}
+function cgRestore(x){if(!x||typeof x!="object")return;try{const m=x.me;
+ if(m&&!cgMe()&&cgNorm(m.s)==m.s&&/^[A-Za-z0-9_-]{32,128}$/.test(m.w||""))cgMeSave({s:m.s,w:m.w,n:String(m.n||"").slice(0,40),r:String(m.r||"").slice(0,6),on:m.on?1:0,at:Date.now()});
+ const o=cgLoad();for(const c of Array.isArray(x.L)?x.L:[])if(c&&cgNorm(c.s)==c.s&&!o.L.some(y=>y.s==c.s)&&o.L.length<CG_MAX)o.L.push({s:c.s,n:String(c.n||"").slice(0,40),d:{},at:Date.now()});cgSave(o)}catch(e){}}
+/* aggiorna mentre la pagina è aperta: pubblica il mio turno se è cambiato, scarica quelli dei colleghi */
+function cgSync(force){cgPushSoon(400);cgPull(force).then(ch=>{if(ch)cgRefresh()}).catch(()=>{})}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState=="visible"){cgPushSoon(2500);if(PG=="cg")cgSync()}});
+setTimeout(()=>cgPushSoon(5000),0);
 $("#cgB").onclick=()=>go("cg");
 $("#pv").onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);render()};
 $("#nx").onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);render()};
@@ -4551,9 +4687,9 @@ $("#bki").onchange=async e=>{const f=e.target.files[0],o=$("#bkm");if(!f)return;
  const S=x=>typeof x=="string"?x:JSON.stringify(x),J=x=>{try{return typeof x=="string"?JSON.parse(x):x}catch(y){return null}},D=J(d.days)||{},nd=Object.keys(D).length,nf=Object.values(D).reduce((a,v)=>a+((v&&v.ev)||[]).filter(x=>x&&x.t=="fl").length,0);
  const when=d.ts?new Date(+d.ts).toLocaleDateString(LOC(),{day:"numeric",month:"long",year:"numeric"}):"";
  if(!confirm(tt("Replace the data on this phone with this backup?","Sostituire i dati di questo telefono con questo backup?")+"\n\n"+(when?tt("Backup of ","Backup del ")+when+"\n":"")+nd+tt(" days · "," giorni · ")+nf+tt(" flights"," voli")))return;
- try{if(d.days)localStorage.setItem("turni_v1",S(d.days));if(d.meta)localStorage.setItem("turni_meta_v1",S(d.meta));if(d.lbf)localStorage.setItem("turni_lbf_v1",S(d.lbf));localStorage.setItem("turni_ts",String(Date.now()));o.textContent="Backup restored.";setTimeout(()=>location.reload(),600)}catch(x){o.textContent=tt("Not restored: storage full","Non ripristinato: memoria piena")}};
+ try{if(d.days)localStorage.setItem("turni_v1",S(d.days));if(d.meta)localStorage.setItem("turni_meta_v1",S(d.meta));if(d.lbf)localStorage.setItem("turni_lbf_v1",S(d.lbf));cgRestore(d.cg);localStorage.setItem("turni_ts",String(Date.now()));o.textContent="Backup restored.";setTimeout(()=>location.reload(),600)}catch(x){o.textContent=tt("Not restored: storage full","Non ripristinato: memoria piena")}};
 let bkc=0;$("#bkd").onclick=()=>{if(!bkc){bkc=1;$("#bkds").textContent="Tap again to confirm";setTimeout(()=>{bkc=0;$("#bkds").textContent="Remove duties and logbook from this device"},4000);return}
- (async()=>{await syncWipe();try{localStorage.removeItem("turni_v1");localStorage.removeItem("turni_meta_v1");localStorage.removeItem("turni_ts");localStorage.removeItem("turni_lbf_v1")}catch(e){}location.reload()})()};
+ (async()=>{await syncWipe();await cgWipe();try{localStorage.removeItem("turni_v1");localStorage.removeItem("turni_meta_v1");localStorage.removeItem("turni_ts");localStorage.removeItem("turni_lbf_v1")}catch(e){}location.reload()})()};
 const PGS={home:"Rotate",ut:"Utilities",roster:"Roster",log:"Logbook",stats:"Stats",rc:"Recency",rest:"In-flight rest",ftl:"FTL limits",bp:"Payslip",cg:"Colleagues",ct:"Contacts",av:"Pairings",cl:"CrewLink",acc:"Account",set:"Settings",setapp:"Settings",dp:"Duty plan",setlb:"Settings",setcl:"Settings",dati:"Backup"},dr=$("#dr"),bk=$("#bk"),mb=$("#mb");
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#drDon"))donOpen();if(e.target.closest&&(e.target.closest("#donX")||e.target.id=="donBg"))donClose();if(e.target.closest&&e.target.closest("#donCp")){const em="locaoneshot@gmail.com";(navigator.clipboard?navigator.clipboard.writeText(em):Promise.reject()).then(()=>toast(tt("PayPal e-mail copied","E-mail PayPal copiata"),em),()=>toast(em))}});
 function donOpen(){let d=document.getElementById("donBg");if(!d){d=document.createElement("div");d.id="donBg";d.className="donbg";document.body.appendChild(d)}
@@ -4564,7 +4700,7 @@ function donOpen(){let d=document.getElementById("donBg");if(!d){d=document.crea
  d.hidden=false;requestAnimationFrame(()=>d.classList.add("on"))}
 function donClose(){const d=document.getElementById("donBg");if(d){d.classList.remove("on");setTimeout(()=>d.hidden=true,250)}}
 function menu(o){if(o&&typeof drUi=="function")drUi();const was=dr.classList.contains("open");dr.classList.toggle("open",o);bk.hidden=!o;dr.inert=!o;mb.setAttribute("aria-expanded",o);if(o)(dr.querySelector(".cur")||dr.querySelector(".row")).focus();else if(was)mb.focus()}
-let PG="home",setTab="setapp";function go(p){window.scrollTo(0,0);utSubReset();if(p!="setcl"&&!(p=="setapp"&&GATE&&GATE.nt))GATE=null;else if(p=="setcl"&&GATE)GATE.nt=0;if(p=="set"){setFrom=null;p=setTab}if(p=="setapp"||p=="setlb"||p=="setcl")setTab=p;PG=p;if(/^(roster|log|rest|dp|cl)$/.test(p))setTimeout(()=>{needLib("PDFLib");if(p!="log"&&p!="rest")needLib("pdfjsLib")},400);document.querySelector(".top").hidden=p=="home";for(const k in PGS)$("#p-"+k).hidden=k!=p;document.querySelector("main").classList.toggle("uts",p=="ut");document.querySelector("main").classList.toggle("cgm",p=="cg");if(p!="cg")try{cgClose(1)}catch(e){}$("#ttl").textContent=p=="home"?"":PGS[p];mb.hidden=true;$("#hb").hidden=p=="home";if(p=="acc")accLoad();if(p=="set"){langUi();verUi()}document.documentElement.style.setProperty("--tabh",p=="home"?"78px":"0px");if(p=="stats")stRender();if(p=="ut")try{UTS="rest";const n=new Date();bpView=new Date(n.getFullYear(),n.getMonth(),1);utRestLoad();utRender();utShow(UTS,1)}catch(e){console.log(e)}if(!UTP.includes(p)&&p!="ut")utFrom=false;if(p=="rc")rcRender();if(p=="rest")rsRender();if(p=="bp")bpRender();if(p=="cg")try{cgRender()}catch(e){console.log(e)}if(p=="ct"){ctQ="";$("#ctS").value="";ctRender()}if(p=="setcl")try{setclRender()}catch(e){console.log(e)}if(p=="home"){sysUp();try{homeRender()}catch(e){console.log(e)}try{hMerge()}catch(e){}}else{try{hMergeFinal&&hStatusReset()}catch(e){}}if(p=="set")setFrom=null;const par=utFrom&&UTP.includes(p)?"ut":p=="dp"?"cl":p=="bp"||p=="cg"?"roster":p=="setapp"&&GATE&&GATE.nt?"setcl":p=="setlb"||p=="setcl"?(setFrom||null):null;$("#hb").dataset.par=par?"1":"";hbSync();if(p=="setlb"){const ok=loadMetaRO().lbOk||{};lbOpen=LBK.find(x=>!ok[x])||null;slbRender()}if(p=="setapp"){langUi();verUi();try{ntRender()}catch(e){}}if(p=="dp")dpUi();if(p=="dati"){if(typeof gdUi=="function")gdUi();bkxUi()}const hs=false;$("#sm").hidden=!hs;$("#sp").hidden=hs;$("#rtb").hidden=p!="roster";ddo(false);dr.querySelectorAll(".row").forEach(b=>b.classList.toggle("cur",b.dataset.p==p||(b.dataset.p=="set"&&/^set/.test(p))));if(p=="log"){lbTab="";lbRender()}if(p=="roster")requestAnimationFrame(fitCells);menu(false)}
+let PG="home",setTab="setapp";function go(p){window.scrollTo(0,0);utSubReset();if(p!="setcl"&&!(p=="setapp"&&GATE&&GATE.nt))GATE=null;else if(p=="setcl"&&GATE)GATE.nt=0;if(p=="set"){setFrom=null;p=setTab}if(p=="setapp"||p=="setlb"||p=="setcl")setTab=p;PG=p;if(/^(roster|log|rest|dp|cl)$/.test(p))setTimeout(()=>{needLib("PDFLib");if(p!="log"&&p!="rest")needLib("pdfjsLib")},400);document.querySelector(".top").hidden=p=="home";for(const k in PGS)$("#p-"+k).hidden=k!=p;document.querySelector("main").classList.toggle("uts",p=="ut");document.querySelector("main").classList.toggle("cgm",p=="cg");if(p!="cg")try{cgClose(1)}catch(e){}$("#ttl").textContent=p=="home"?"":PGS[p];mb.hidden=true;$("#hb").hidden=p=="home";if(p=="acc")accLoad();if(p=="set"){langUi();verUi()}document.documentElement.style.setProperty("--tabh",p=="home"?"78px":"0px");if(p=="stats")stRender();if(p=="ut")try{UTS="rest";const n=new Date();bpView=new Date(n.getFullYear(),n.getMonth(),1);utRestLoad();utRender();utShow(UTS,1)}catch(e){console.log(e)}if(!UTP.includes(p)&&p!="ut")utFrom=false;if(p=="rc")rcRender();if(p=="rest")rsRender();if(p=="bp")bpRender();if(p=="cg")try{cgRender();cgSync()}catch(e){console.log(e)}if(p=="ct"){ctQ="";$("#ctS").value="";ctRender()}if(p=="setcl")try{setclRender()}catch(e){console.log(e)}if(p=="home"){sysUp();try{homeRender()}catch(e){console.log(e)}try{hMerge()}catch(e){}}else{try{hMergeFinal&&hStatusReset()}catch(e){}}if(p=="set")setFrom=null;const par=utFrom&&UTP.includes(p)?"ut":p=="dp"?"cl":p=="bp"||p=="cg"?"roster":p=="setapp"&&GATE&&GATE.nt?"setcl":p=="setlb"||p=="setcl"?(setFrom||null):null;$("#hb").dataset.par=par?"1":"";hbSync();if(p=="setlb"){const ok=loadMetaRO().lbOk||{};lbOpen=LBK.find(x=>!ok[x])||null;slbRender()}if(p=="setapp"){langUi();verUi();try{ntRender()}catch(e){}}if(p=="dp")dpUi();if(p=="dati"){if(typeof gdUi=="function")gdUi();bkxUi()}const hs=false;$("#sm").hidden=!hs;$("#sp").hidden=hs;$("#rtb").hidden=p!="roster";ddo(false);dr.querySelectorAll(".row").forEach(b=>b.classList.toggle("cur",b.dataset.p==p||(b.dataset.p=="set"&&/^set/.test(p))));if(p=="log"){lbTab="";lbRender()}if(p=="roster")requestAnimationFrame(fitCells);menu(false)}
 function ddo(o){$("#sm").setAttribute("aria-expanded",false)}
 $("#sm").onclick=e=>{e.stopPropagation();ddo($("#dd").hidden)};
 document.addEventListener("click",e=>{if(!e.target.closest(".dd,#sm"))ddo(false)});
@@ -4656,7 +4792,7 @@ async function gdList(){const q="name='"+GD_GZ+"' or name='"+GD_FILE+"'";const r
 async function gdFind(){return(await gdList())[0]||null}
 async function gzip(str){if(!window.CompressionStream)return null;try{return await new Response(new Blob([str]).stream().pipeThrough(new CompressionStream("gzip"))).blob()}catch(e){return null}}
 async function gunzip(buf){return await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"))).text()}
-function gdJson(){const P=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}};return JSON.stringify({v:2,days:noCrew(P("turni_v1")||{}),meta:P("turni_meta_v1")||{},lbf:P("turni_lbf_v1"),ts:+localStorage.getItem("turni_ts")||Date.now()})}
+function gdJson(){const P=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}};return JSON.stringify({v:2,days:noCrew(P("turni_v1")||{}),meta:P("turni_meta_v1")||{},lbf:P("turni_lbf_v1"),cg:cgBk(),ts:+localStorage.getItem("turni_ts")||Date.now()})}
 function gdKeep(){try{localStorage.setItem("rot_gdl",JSON.stringify({t:GD.last,s:GD.size,r:GD.rmt||""}))}catch(e){}}
 async function gdPush(force){if(GD.busy){GD.again=true;return false}GD.busy=true;GD.again=false;gdUi();let ok=false;const seq=GD.seq||0;try{
   const json=gdJson();let blob=await gzip(json),name=GD_GZ,type="application/gzip";if(!blob){blob=new Blob([json]);name=GD_FILE;type="application/json"}
@@ -4693,7 +4829,7 @@ async function gdRestore(f){try{await gdToken(true);f=f||await gdFind();if(!f){t
   const r=await gdApi("https://www.googleapis.com/drive/v3/files/"+f.id+"?alt=media");
   const txt=/\.gz$/.test(f.name||"")?await gunzip(await r.arrayBuffer()):await r.text(),d=JSON.parse(txt);
   if(!d||!(d.v===1||d.v===2))throw 0;const S=x=>typeof x=="string"?x:JSON.stringify(x);
-  if(d.days)localStorage.setItem("turni_v1",S(d.days));if(d.meta)localStorage.setItem("turni_meta_v1",S(d.meta));if(d.lbf)localStorage.setItem("turni_lbf_v1",S(d.lbf));localStorage.setItem("turni_ts",String(Date.now()));
+  if(d.days)localStorage.setItem("turni_v1",S(d.days));if(d.meta)localStorage.setItem("turni_meta_v1",S(d.meta));if(d.lbf)localStorage.setItem("turni_lbf_v1",S(d.lbf));cgRestore(d.cg);localStorage.setItem("turni_ts",String(Date.now()));
   GD.pend=false;GD.conflict=0;GD.rmt=f.modifiedTime||"";GD.last=Date.now();GD.size=+f.size||GD.size;gdKeep();
   toast(tt("Synced from Drive","Sincronizzato da Drive"),tt("Reloading…","Ricarico…"));setTimeout(()=>location.reload(),900)}catch(e){toast(tt("Could not sync from Drive","Impossibile sincronizzare da Drive"))}}
 let gdrc=0;$("#gdr").onclick=()=>{const s2=$("#gdrs");if(!gdrc){gdrc=1;s2.textContent=tt("Tap again to replace the data on this phone","Tocca ancora per sostituire i dati di questo telefono");s2.style.color="var(--red)";setTimeout(()=>{gdrc=0;s2.style.color="";s2.textContent=tt("Replace the data on this phone with the Drive backup","Sostituisce i dati del telefono con il backup su Drive")},4000);return}gdrc=0;s2.style.color="";gdRestore()};
@@ -4752,6 +4888,7 @@ function drUi(){const m=loadMeta(),n=(m.name||"").trim(),ini=n?n.split(/\s+/).ma
 
 /* ===== Changelog ===== */
 const CHLOG=[
+ ["v1.2.50","06/12/2026",["Roster › Colleagues (new, the people button next to import and export): your duties and your colleagues' duties in rows, one above the other, day by day as in the PDF export. Days view with the day cards, Month view with the whole month at a glance, Today button; tap a day for the details.","Sharing with a personal code: tap your name (You) › Share my duties and send the code to the colleagues you choose (WhatsApp, Messages…). They add it in Colleagues › Add and see your duties update by themselves at every import. Only duties and times: no crew, hotels or phone numbers. Everything is encrypted on your phone; New code or Stop sharing revoke it at once.","Colleagues: when a colleague stops sharing, their row says No longer shared; tap the name to remove them from the list. Your code and your colleagues' codes are included in the backup."],["Roster › Colleghi (nuovo, il pulsante con le persone accanto a import ed export): i tuoi turni e quelli dei colleghi in righe, uno sopra l'altro, giorno per giorno come nell'export PDF. Vista Giorni con le card della giornata, vista Mese con tutto il mese a colpo d'occhio, pulsante Oggi; tocca un giorno per i dettagli.","Condivisione con codice personale: tocca il tuo nome (Tu) › Condividi i miei turni e manda il codice ai colleghi che scegli (WhatsApp, Messaggi…). Loro lo aggiungono in Colleghi › Aggiungi e vedono i tuoi turni aggiornarsi da soli a ogni import. Solo turni e orari: niente equipaggio, hotel o telefoni. Tutto è cifrato sul telefono; Nuovo codice o Smetti di condividere lo revocano subito.","Colleghi: quando un collega smette di condividere, la sua riga dice Non più condiviso; tocca il nome per toglierlo dalla lista. Il tuo codice e quelli dei colleghi sono inclusi nel backup."]],
  ["v1.2.49","05/12/2026",["CrewLink: new Main page tile in the CrewLink card, in place of the link on the CrewLink title. It opens the CrewLink home page, the same one the Roster wheel opens, where you move freely between all the sections. On iPhone it opens in Safari, where your CrewLink session is."],["CrewLink: nuovo riquadro Pagina principale nella scheda CrewLink, al posto del collegamento sul titolo CrewLink. Apre la pagina iniziale di CrewLink, la stessa della rotella del Roster, da cui ti muovi tra tutte le sezioni. Su iPhone si apre in Safari, dove c'è la tua sessione di CrewLink."]],
  ["v1.2.48","04/12/2026",["Utilities › Pairings: new aircraft filter. A330 shows the pairings flown only on the A330 (330 and 339); A330/A350 shows the pairings with at least one A350 flight, for crews rated on both. Flights on other airlines (positioning) do not count. With both selected you see all the long-haul pairings.","Utilities › Pairings: in the list the sheet name says only what tells the sheets apart (for example Cabin · Rome)."],["Utilities › Avvicendamenti: nuovo filtro per aereo. A330 mostra i turni solo su A330 (330 e 339); A330/A350 mostra i turni con almeno un volo in A350, per chi ha entrambe le abilitazioni. I voli su altre compagnie (posizionamento) non contano. Con tutti e due selezionati vedi tutti i turni di lungo raggio.","Utilities › Avvicendamenti: nell'elenco il nome del foglio dice solo quello che distingue i fogli (per esempio Cabina · Roma)."]],
  ["v1.2.47","03/12/2026",["OFP: the OFP with the new page header (ITY 608/03Dec26/LIRF-KJFK, ICAO codes instead of IATA, no cover page) is recognized again.","OFP: a PDF with missing pages is read anyway. The flight is identified by the page header, the OFP block, the ATC flight plan or the OPTIFLIGHT page; whatever is in the PDF is shown and the card lists what is missing. Without the plan pages the times are those of the roster and the airports for METAR + TAF come from the NOTAM sections.","OFP › MEL: all the deferred items are shown (before only the first one), CDL items included."],["OFP: viene di nuovo riconosciuto l'OFP con la nuova testata di pagina (ITY 608/03Dec26/LIRF-KJFK, codici ICAO al posto di IATA, senza copertina).","OFP: un PDF con pagine mancanti viene letto lo stesso. Il volo si riconosce dalla testata di pagina, dal blocco OFP, dal piano ATC o dalla pagina OPTIFLIGHT; si vede quello che c'è nel PDF e la scheda dice cosa manca. Senza le pagine del piano gli orari sono quelli del roster e gli aeroporti di METAR + TAF arrivano dalle sezioni NOTAM.","OFP › MEL: si vedono tutte le voci differite (prima solo la prima), comprese quelle CDL."]],
