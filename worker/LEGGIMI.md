@@ -54,9 +54,17 @@ Se il server non riconosce più il segnalibro (per esempio dopo aver ricreato lo
 Se CrewLink chiede il login, l'indirizzo con la richiesta si perde: dopo il login tocca il segnalibro, Rotate recupera la richiesta dal Worker e ricarica CrewLink; poi tocca di nuovo il segnalibro.
 Se il duty plan contiene voli nuovi, Rotate lascia pronta la richiesta del loro equipaggio per il giro successivo (con Userscripts parte da sola alla prossima apertura di CrewLink).
 
+## Turni dei colleghi
+
+Lo stesso Worker conserva anche i turni condivisi in **Roster › Colleghi** (indirizzi `/cg/...`). Non serve configurare altro: basta il codice aggiornato del Worker, con lo stesso spazio dati `BOX`.
+
+- Chi attiva la condivisione riceve un codice personale `RT-XXXX-…`. Dal codice il telefono ricava l'indirizzo sul server e la chiave: il turno parte già cifrato e il Worker vede solo dati illeggibili.
+- Chi ha il codice legge; solo il telefono che ha creato il codice può aggiornare o cancellare (ha un secondo codice, di scrittura, che non lascia mai il telefono).
+- Ogni aggiornamento sostituisce il precedente. Senza aggiornamenti i dati spariscono dopo 60 giorni; con *Smetti di condividere*, *Nuovo codice* o *Cancella tutti i dati* spariscono subito e il vecchio codice non funziona più.
+
 ## Costi e limiti
 
-Il piano gratuito di Cloudflare (KV: circa 1.000 scritture e 100.000 letture al giorno) basta per qualche centinaio di aggiornamenti al giorno. Ogni aggiornamento usa 2–3 scritture. Oltre, il piano Workers a pagamento costa 5 $ al mese.
+Il piano gratuito di Cloudflare (KV: circa 1.000 scritture e 100.000 letture al giorno) basta per qualche centinaio di aggiornamenti al giorno. Ogni aggiornamento usa 2–3 scritture. Per i turni dei colleghi ogni pubblicazione usa 1 scrittura (solo quando il turno cambia, al massimo una volta ogni 5 giorni se resta uguale) e ogni apertura della pagina Colleghi 1 lettura per collega, al massimo ogni 2 minuti. Oltre, il piano Workers a pagamento costa 5 $ al mese.
 
 ## Interfaccia (per sviluppatori)
 
@@ -70,6 +78,10 @@ Il piano gratuito di Cloudflare (KV: circa 1.000 scritture e 100.000 letture al 
 | `GET` / `DELETE /box/:id/drop?n=` | `rt` | l'app ritira e cancella le consegne |
 | `PUT` / `POST` / `DELETE /box/:id/push` | `rt` | iscrizione alle notifiche, notifica di prova |
 | `DELETE /box/:id` | `rt` | scollega e cancella tutto |
+| `POST /cg/get` con `{ids}` | — | turni cifrati dei colleghi `{id: {iv, ct, t}}`, fino a 60 per richiesta (`id` = impronta del codice personale) |
+| `GET /cg/:id` | — | turni cifrati di un collega |
+| `PUT /cg/:id` con `{iv, ct}` | scrittura | pubblica o aggiorna i propri turni; il primo `PUT` lega l'indirizzo all'impronta del codice di scrittura |
+| `DELETE /cg/:id` | scrittura | ritira i propri turni; l'indirizzo resta occupato, senza dati, per 60 giorni |
 | `GET /vapid` | — | chiave pubblica per le notifiche (creata la prima volta) |
 
 Origini permesse: `https://rotate-lab.github.io` e `https://crewlink.ita-airways.com` (altre con la variabile `ORIGINS`).

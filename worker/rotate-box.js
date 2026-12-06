@@ -12,12 +12,18 @@
  * Ogni cassetta ha due codici segreti: "rt" (solo l'app: legge le consegne) e
  * "wt" (app e segnalibro: lascia consegne e legge la richiesta). Il Worker conserva
  * soltanto l'impronta SHA-256 dei codici, mai i codici.
+ *
+ * Turni dei colleghi (/cg): ognuno pubblica il proprio turno CIFRATO con la chiave del suo
+ * codice personale; chi ha il codice lo legge. L'indirizzo è l'impronta del codice e solo chi
+ * ha il codice di scrittura lo cambia o lo cancella. Il Worker non vede mai codici né turni.
+ * Un codice ritirato resta occupato (senza dati) per 60 giorni: chi lo conosceva non può riusarlo.
  */
 const ORIGINS = ["https://rotate-lab.github.io", "https://crewlink.ita-airways.com"];
 const PUSH_HOSTS = ["web.push.apple.com", "fcm.googleapis.com", "push.services.mozilla.com", "notify.windows.com", "push.apple.com"];
 const DROP_TTL = 86400, REQ_TTL = 40 * 86400, BOX_TTL = 400 * 86400;
 const MAX_DROP = 8e6, MAX_REQ = 2e5, MAX_KEEP = 4;
 const ID = /^[A-Za-z0-9_-]{22,64}$/, TOK = /^[A-Za-z0-9_-]{32,128}$/;
+const CGID = /^[a-f0-9]{32}$/, CG_TTL = 60 * 86400, MAX_CG = 1e5, MAX_CG_GET = 60;
 const enc = new TextEncoder();
 
 const b64u = {
@@ -48,6 +54,7 @@ export default {
       const p = url.pathname.split("/").filter(Boolean);
       if (p[0] === "health") return J({ ok: true });
       if (p[0] === "vapid" && req.method === "GET") return J({ key: (await vapid(env)).pub });
+      if (p[0] === "cg") return await colleagues(req, env, p, J);
       if (p[0] !== "box") return J({ error: "not found" }, 404);
 
       // nuova cassetta: l'app sceglie id e codici, il Worker salva solo le impronte
@@ -165,6 +172,41 @@ export default {
     }
   },
 };
+
+/* ---------- turni dei colleghi, cifrati ----------
+ * POST /cg/get {ids:[…]}  più turni in una richiesta (quelli che non esistono mancano)
+ * GET  /cg/<id>           un turno
+ * PUT  /cg/<id>           pubblica o aggiorna {iv,ct}; serve "Authorization: Bearer <codice di scrittura>"
+ * DELETE /cg/<id>         smetti di condividere (stesso codice di scrittura)
+ * Il primo PUT fissa l'impronta del codice di scrittura; il turno scade dopo 60 giorni senza aggiornamenti. */
+async function colleagues(req, env, p, J) {
+  const pub = x => ({ iv: x.iv, ct: x.ct, t: x.t }), live = x => x && !x.off && x.ct;
+  if (p[1] === "get" && p.length === 2) {
+    if (req.method !== "POST") return J({ error: "not found" }, 404);
+    const b = await req.json().catch(() => ({}));
+    const ids = [...new Set((Array.isArray(b && b.ids) ? b.ids : []).filter(x => CGID.test(String(x))))].slice(0, MAX_CG_GET);
+    const out = {};
+    await Promise.all(ids.map(async i => { const x = await env.BOX.get("cg:" + i, { type: "json" }); if (live(x)) out[i] = pub(x); }));
+    return J(out);
+  }
+  const id = p[1];
+  if (p.length !== 2 || !CGID.test(id || "")) return J({ error: "not found" }, 404);
+  if (req.method === "GET") { const x = await env.BOX.get("cg:" + id, { type: "json" }); return live(x) ? J(pub(x)) : J({ error: "not found" }, 404); }
+  if (req.method !== "PUT" && req.method !== "DELETE") return J({ error: "not found" }, 404);
+  const t = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
+  if (!TOK.test(t)) return J({ error: "unauthorized" }, 401);
+  const h = await sha("cg:" + t), cur = await env.BOX.get("cg:" + id, { type: "json" });
+  if (cur && cur.w !== h) return J({ error: "unauthorized" }, 401);
+  // ritirato: resta solo l'impronta del proprietario, così nessun altro può ripubblicare con lo stesso codice
+  if (req.method === "DELETE") { if (live(cur)) await env.BOX.put("cg:" + id, JSON.stringify({ off: 1, w: h, t: Date.now() }), { expirationTtl: CG_TTL }); return J({ ok: true }); }
+  const x = await req.text();
+  if (x.length > MAX_CG) return J({ error: "too large" }, 413);
+  let d; try { d = JSON.parse(x); } catch (e) { return J({ error: "bad json" }, 400); }
+  if (!d || typeof d.iv !== "string" || typeof d.ct !== "string" || !/^[A-Za-z0-9+/=]{16,24}$/.test(d.iv) || !/^[A-Za-z0-9+/=]{24,}$/.test(d.ct)) return J({ error: "bad request" }, 400);
+  const at = Date.now();
+  await env.BOX.put("cg:" + id, JSON.stringify({ iv: d.iv, ct: d.ct, w: h, t: at }), { expirationTtl: CG_TTL });
+  return J({ ok: true, t: at });
+}
 
 /* ---------- pagine mostrate su Safari dopo l'invio da CrewLink ---------- */
 const HOME = "https://crewlink.ita-airways.com/crewlink/clApp?crewlinkService=crewlinkForCrew&crewlinkOperation=loadMainFrameSet";
