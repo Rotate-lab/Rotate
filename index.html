@@ -1696,7 +1696,7 @@ main.wzm{padding-bottom:0}
 <div id="brief" role="dialog" aria-modal="true" aria-label="Flight briefing" hidden></div>
 <script>
 const VER="v1.2.57";
-const BUILD="202612080117";
+const BUILD="202612080129";
 let THEME="auto";try{THEME=localStorage.getItem("rot_theme")||"auto"}catch(e){}
 function themeApply(){const r=document.documentElement;if(THEME=="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",THEME);try{bgColors();bgDraw(performance.now())}catch(e){}}
 themeApply();
@@ -4872,7 +4872,7 @@ function donClose(){const d=document.getElementById("donBg");if(d){d.classList.r
 /* Condividi con gli amici: WhatsApp si apre col messaggio già scritto e il link di Rotate; si sceglie a chi mandarlo.
    Dall'app sulla schermata Home di iPhone con whatsapp:// (se WhatsApp non si apre, dopo un attimo la pagina wa.me), altrimenti wa.me */
 const APP_URL="https://rotate-lab.github.io/Rotate/";
-function shareMsg(){return tt("*V1, Rotate!* ✈️\nRoster, logbook, FTL and briefing in one app.\nMade by crew, for crew. And it's free.","*V1, Rotate!* ✈️\nRoster, logbook, FTL e briefing in un'unica app.\nFatta da chi vola, per chi vola. Ed è gratis.")+"\n"+APP_URL}
+function shareMsg(){return tt("*V1, Rotate!* ✈️\nRoster, logbook, FTL and briefing in one app.\nMade by crew, for crew. And it's free: 4ever.","*V1, Rotate!* ✈️\nRoster, logbook, FTL e briefing in un'unica app.\nFatta da chi vola, per chi vola. Ed è gratis: 4ever.")+"\n"+APP_URL}
 function waShare(){const q=encodeURIComponent(shareMsg()),web="https://wa.me/?text="+q;
  if(IOS&&isStandalone()){let left=false;const h=()=>{if(document.hidden)left=true};document.addEventListener("visibilitychange",h);
   try{const a=document.createElement("a");a.href="whatsapp://send?text="+q;document.body.appendChild(a);a.click();a.remove()}catch(x){}
