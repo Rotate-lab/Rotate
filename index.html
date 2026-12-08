@@ -858,6 +858,12 @@ details[open]>summary .brhint{display:none}
 .utlamp em{font:700 10.5px var(--fb);font-style:normal;letter-spacing:.08em;opacity:.85;margin-right:1px}
 .utlamp u{width:11px;height:11px;border-radius:50%;background:#1c2e4e;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
 .utlamp u.on{background:#3ddc84;box-shadow:0 0 7px rgba(61,220,132,.9),inset 0 0 0 1px rgba(255,255,255,.4)}
+/* recency degli assistenti di volo: una spia per tipo di aereo (verde valida, arancione in scadenza, rossa scaduta, spenta senza voli) */
+.utlamp u.mid{background:#F0B35A;box-shadow:0 0 7px rgba(240,179,90,.85),inset 0 0 0 1px rgba(255,255,255,.4)}
+.utlamp u.off{background:#ff6b6b;box-shadow:0 0 7px rgba(255,107,107,.8),inset 0 0 0 1px rgba(255,255,255,.4)}
+.utlamps.rcavl{flex-wrap:wrap;gap:5px 12px}
+.utbad.rcx{background:var(--red);color:#2a0000}
+.rcavg .utlr .s,.rcavg .utlr .t{white-space:normal;line-height:1.3}
 .utg2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .utbp,.uthrs{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:3px;border-radius:20px;padding:12px 13px;min-height:150px;transition:transform .15s}
 .utbp{color:#fff;background:linear-gradient(140deg,#0B2545 0%,#173f8c 58%,#2a63d9 100%);box-shadow:0 10px 24px rgba(31,91,214,.30)}
@@ -1700,7 +1706,7 @@ main.wzm{padding-bottom:0}
 <div id="brief" role="dialog" aria-modal="true" aria-label="Flight briefing" hidden></div>
 <script>
 const VER="v1.2.58";
-const BUILD="202612081050";
+const BUILD="202612081122";
 let THEME="auto";try{THEME=localStorage.getItem("rot_theme")||"auto"}catch(e){}
 function themeApply(){const r=document.documentElement;if(THEME=="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",THEME);try{bgColors();bgDraw(performance.now())}catch(e){}}
 themeApply();
@@ -2937,13 +2943,14 @@ function rcUp(){const e=document.getElementById("rcb");if(!e)return;const c=rcCa
  e.innerHTML='<span class="sem '+c.st+'"></span><span>'+esc(c.st=="off"?tt("Not current","Non current"):(c.st=="mid"?tt("Expiring","In scadenza"):"Current")+" · "+tt(c.left+" days",c.left+" giorni"))+'</span>'}
 let rcTy="sec";
 /* quadrante della recency, come uno strumento di bordo: 0–90 giorni, arco arancione negli ultimi 20 giorni, lancetta sui giorni che restano */
-function rcDial(lv){const pt=(v,r)=>{const g=Math.PI*(1+v/90);return[60+r*Math.cos(g),62+r*Math.sin(g)]},ap=(v0,v1,r)=>{const p=pt(v0,r),q=pt(v1,r);return"M"+p[0].toFixed(1)+" "+p[1].toFixed(1)+" A"+r+" "+r+" 0 0 1 "+q[0].toFixed(1)+" "+q[1].toFixed(1)};
- let dl="<svg viewBox='0 0 120 70' class='utdial' aria-hidden='true'><path d='"+ap(0,90,47)+"' class='trk'/><path d='"+ap(0,20,47)+"' class='amb'/><path d='"+ap(20.6,90,47)+"' class='grn'/>";
- for(let v=0;v<=90;v+=10){const p=pt(v,41),q=pt(v,v%30?37:34);dl+="<line x1='"+p[0].toFixed(1)+"' y1='"+p[1].toFixed(1)+"' x2='"+q[0].toFixed(1)+"' y2='"+q[1].toFixed(1)+"' class='tk"+(v%30?"":" mj")+"'/>"}
- [0,30,60,90].forEach(v=>{const p=pt(v,27);dl+="<text x='"+p[0].toFixed(1)+"' y='"+(p[1]+3).toFixed(1)+"'>"+v+"</text>"});
+/* o (v1.2.58, assistenti di volo): fondo scala mx, arco arancione fino ad am, tacche ogni st (grandi ogni mj), numeri ogni lb */
+function rcDial(lv,o){o=o||{};const M=o.mx||90,AM=o.am||20,ST=o.st||10,MJ=o.mj||30,LB=o.lb||30,pt=(v,r)=>{const g=Math.PI*(1+v/M);return[60+r*Math.cos(g),62+r*Math.sin(g)]},ap=(v0,v1,r)=>{const p=pt(v0,r),q=pt(v1,r);return"M"+p[0].toFixed(1)+" "+p[1].toFixed(1)+" A"+r+" "+r+" 0 0 1 "+q[0].toFixed(1)+" "+q[1].toFixed(1)};
+ let dl="<svg viewBox='0 0 120 70' class='utdial' aria-hidden='true'><path d='"+ap(0,M,47)+"' class='trk'/><path d='"+ap(0,AM,47)+"' class='amb'/><path d='"+ap(AM+M/150,M,47)+"' class='grn'/>";
+ for(let v=0;v<=M;v+=ST){const p=pt(v,41),q=pt(v,v%MJ?37:34);dl+="<line x1='"+p[0].toFixed(1)+"' y1='"+p[1].toFixed(1)+"' x2='"+q[0].toFixed(1)+"' y2='"+q[1].toFixed(1)+"' class='tk"+(v%MJ?"":" mj")+"'/>"}
+ for(let v=0;v<=M;v+=LB){const p=pt(v,27);dl+="<text x='"+p[0].toFixed(1)+"' y='"+(p[1]+3).toFixed(1)+"'>"+v+"</text>"}
  const np=pt(lv,42);return dl+"<line x1='60' y1='62' x2='"+np[0].toFixed(1)+"' y2='"+np[1].toFixed(1)+"' class='nd'/><circle cx='60' cy='62' r='5' class='hub'/></svg>"}
 /* Recency (v1.2.44): in una schermata quadrante, ultimi 90 giorni e le voci che aprono le pagine (PF o PM?, simulatore, voli ed eventi, aggiungi) */
-function rcRender(){const c=rcCalc(),has=c.ev.length>0,st=has?c.st:"none",lv=has&&st!="off"&&c.nx?Math.max(0,Math.min(90,c.left)):0,X=$("#rcx");
+function rcRender(){if(pfRole()=="AV")return rcAvRender();const c=rcCalc(),has=c.ev.length>0,st=has?c.st:"none",lv=has&&st!="off"&&c.nx?Math.max(0,Math.min(90,c.left)):0,X=$("#rcx");
  const dc=d=>{const[y,m,dd]=d.split("-").map(Number);return lbDc2(Date.UTC(y,m-1,dd,12))};
  /* solo i voli a cui manca PF/PM e che servono alla recency */
  const need=c.ev.filter(e=>e.need).sort((x,y)=>x.d<y.d?1:x.d>y.d?-1:0);
@@ -2995,6 +3002,80 @@ function rcRender(){const c=rcCalc(),has=c.ev.length>0,st=has?c.st:"none",lv=has
  const ra=$("#rcA");if(ra)ra.onclick=()=>{const d=$("#rcD").value,to=Math.max(0,Math.min(9,parseInt($("#rcT").value,10)||0)),ld=Math.max(0,Math.min(9,parseInt($("#rcL").value,10)||0));
   if(!/^\d{4}-\d\d-\d\d$/.test(d)||(!to&&!ld)){toast(tt("Enter a date and at least 1 TO or LDG","Inserisci una data e almeno 1 TO o LDG"));return}
   const m=loadMeta();m.rc=m.rc||{};(m.rc.man=m.rc.man||[]).push({d,t:rcTy,to,ld,n:$("#rcN").value.trim()});saveMeta(m);UTSUB.rc=null;rcRender();hbSync();window.scrollTo(0,0);toast(tt("Event added","Evento aggiunto"))};
+}
+/* ===== RECENCY degli assistenti di volo (v1.2.58): almeno 1 volo ogni 6 mesi su ogni tipo di aereo.
+   Il tipo viene dall'aereo del roster (A319, A320 e A321 sono la famiglia A320). I tipi sono quelli della flotta del Profilo più quelli volati
+   nell'ultimo anno, oppure quelli scelti in "Tipi di aereo" (m.rc.avT). I voli fuori roster stanno in m.rc.av = [{d, ty, n}] ===== */
+const RCAV=["A220","A320","A330","A350"];
+const rcAvT=a=>{a=String(a||"").toUpperCase().replace(/\s+/g,"");return!a?"":/^(BD-?500|BCS|22[13]|A22)/.test(a)?"A220":/^(A3(18|19|20|21)|A(19|20|21)N|3(1[89]|2))/.test(a)?"A320":/^A?33/.test(a)?"A330":/^A?35/.test(a)?"A350":a};
+const rcAvL=t=>t=="A320"?tt("A320 family","Famiglia A320"):t;
+const rcAvF=f=>({"A220":["A220"],"A320 family":["A320"],"A330":["A330"],"A330/A350":["A330","A350"],"A350":["A330","A350"]})[f]||[];
+/* n mesi di calendario; se il giorno non esiste (31 → febbraio) prende l'ultimo del mese */
+const rcAddM=(s,n)=>{const[y,m,d]=s.split("-").map(Number);return rcIso(new Date(y,m-1+n,Math.min(d,new Date(y,m+n,0).getDate())))};
+function rcAvCalc(){const mt=loadMetaRO(),R=mt.rc||{},T=rcIso(new Date()),lim=rcAddM(T,-6),now=Date.now(),ev=[];let fl=[];try{fl=lbFlights()}catch(e){}
+ fl.forEach(f=>{if(f.sim||f.t1>now)return;ev.push({k:f.k,d:f.ds,ty:"fl",typ:rcAvT(f.ac),ac:f.ac||"",lab:f.from+" – "+f.to,fn:f.fn})});
+ (R.av||[]).forEach((m,i)=>{if(m&&/^\d{4}-\d\d-\d\d$/.test(m.d))ev.push({k:"a"+i,i,d:m.d,ty:"man",typ:String(m.ty||""),lab:m.n||""})});
+ ev.sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0);
+ const U=a=>[...new Set(a.filter(Boolean))],so=(a,b)=>{const i=RCAV.indexOf(a),j=RCAV.indexOf(b);return(i<0?99:i)-(j<0?99:j)||(a<b?-1:a>b?1:0)};
+ /* tipi proposti: flotta del Profilo + tipi volati nell'ultimo anno (così un tipo scaduto resta in vista per altri 6 mesi) + voli aggiunti a mano */
+ const y1=rcAddM(T,-12),cus=Array.isArray(R.avT),act=(cus?U(R.avT):U(rcAvF(mt.fleet).concat(ev.filter(e=>e.d>=y1||e.ty=="man").map(e=>e.typ)))).sort(so);
+ /* un solo tipo: i voli senza aereo nel roster sono di quel tipo */
+ if(act.length==1)ev.forEach(e=>{if(!e.typ)e.typ=act[0]});
+ const all=U(RCAV.concat(ev.map(e=>e.typ),act)).sort(so);
+ const ty=act.map(t=>{const es=ev.filter(e=>e.typ==t&&e.d<=T),last=es.length?es[0].d:null,exp=last?rcAddM(last,6):null,left=exp?rcDiff(exp,T):null;
+  return{t,es,last,exp,left,st:!last?"none":left<0?"off":left<=30?"mid":"on"}});
+ const W={off:0,mid:1,on:2},hero=ty.filter(x=>x.st!="none").sort((a,b)=>W[a.st]-W[b.st]||a.left-b.left)[0]||null;
+ return{ev,T,lim,ty,act,all,cus,hero,st:hero?hero.st:"none",left:hero?hero.left:null}}
+/* stato della recency per il pallino di sistema: assistenti di volo per tipo di aereo, piloti con il logbook acceso; null se non c'è niente da dire */
+function rcAny(){if(pfRole()=="AV"){const c=rcAvCalc();return c.hero?{st:c.st,left:c.left,t:c.hero.t}:null}if(!lbOn())return null;const c=rcCalc();return c.ev.length?{st:c.st,left:c.left}:null}
+function rcAvRender(){const c=rcAvCalc(),X=$("#rcx"),T=c.T,df=s=>rcFmt(s,Math.abs(rcDiff(s,T))<300?{day:"numeric",month:"short"}:{day:"numeric",month:"short",year:"numeric"}).replace(/ /g,"\u00a0");
+ const dc=d=>{const[y,m,dd]=d.split("-").map(Number);return lbDc2(Date.UTC(y,m-1,dd,12))};
+ const PL='<path d="M12 3c.8 0 1.3.7 1.3 1.6V9l7 4.2v2l-7-2.1v4.4l2 1.6V21L12 20l-3.3 1v-1.9l2-1.6v-4.4l-7 2.1v-2l7-4.2V4.6C10.7 3.7 11.2 3 12 3z"/>';
+ const COL={on:"var(--grn)",mid:"var(--org)",off:"var(--red)",none:"var(--tx2)"},gg=n=>tt(n+" d",n+" gg");
+ const sub=x=>x.st=="none"?tt("No flights found: add the last one","Nessun volo trovato: aggiungi l'ultimo"):(x.st=="off"?tt("Expired on ","Scaduta il "):tt("Until ","Fino al "))+df(x.exp)+" · "+tt("last flight ","ultimo volo ")+df(x.last);
+ let sp=UTSUB.rc,h="";
+ if(sp&&sp!="add"&&sp!="ty"&&!(sp.slice(0,2)=="t:"&&c.all.includes(sp.slice(2)))){sp=UTSUB.rc=null;hbSync()}
+ if(sp&&sp.slice(0,2)=="t:"){const t=sp.slice(2),es=c.ev.filter(e=>e.typ==t&&e.d<=T),win=es.filter(e=>e.d>=c.lim),old=es.filter(e=>e.d<c.lim).slice(0,1);
+  /* conta solo l'ultimo volo: dà la scadenza del tipo */
+  const row=(e,i,x)=>'<div class="row nl rce'+(x?" x":"")+'">'+dc(e.d)+'<span class="bd"><span class="t">'+esc(e.ty=="man"?(e.lab||tt("Flight","Volo")):e.lab)+'</span><span class="s">'+esc(e.ty=="man"?tt("Added by you","Inserito da te"):e.fn+(e.ac?" · "+e.ac:""))+'</span></span>'
+   +(i==0?'<span class="rcn'+(x?"":" in")+'">'+(x?"":'<u>'+tt("counts","conta")+'</u>')+'<i>'+(x?tt("expired ","scaduta "):tt("until ","fino al "))+esc(df(rcAddM(e.d,6)))+'</i></span>':'')
+   +(e.ty=="man"?'<button class="rcd" data-ad="'+e.i+'" aria-label="'+tt("Delete","Elimina")+'">✕</button>':'')+'</div>';
+  h=utSubHd("Recency",rcAvL(t),tt("Flights in the last 6 months. The most recent one sets the expiry.","Voli degli ultimi 6 mesi. Il più recente dà la scadenza."))
+   +"<div class='grp'>"+(win.map((e,i)=>row(e,i)).join("")||'<div class="row nl"><span class="bd"><span class="s">'+tt("No flights on this type in the last 6 months.","Nessun volo su questo tipo negli ultimi 6 mesi.")+'</span></span></div>')+"</div>"
+   +(old.length?'<div class="hd">'+tt("Last flight","Ultimo volo")+'</div><div class="grp">'+old.map(e=>row(e,0,1)).join("")+'</div>':"")}
+ else if(sp=="add"){const d0=(c.hero&&c.hero.t)||c.act[0]||"A320";
+  h=utSubHd("Recency",tt("Add a flight","Aggiungi un volo"),tt("Flights that are not in the roster, for example from months you have not imported.","Voli che non sono nel roster, per esempio dei mesi che non hai importato."))
+   +'<div class="grp pf rcf">'
+   +'<label class="row nl"><span class="bd">'+tt("Date","Data del volo")+'</span><input class="sv" type="date" id="rcD" value="'+T+'" max="'+T+'"></label>'
+   +'<label class="row nl"><span class="bd">'+tt("Aircraft type","Tipo di aereo")+'</span><select class="sv" id="rcY">'+c.all.map(t=>'<option value="'+esc(t)+'"'+(t==d0?" selected":"")+'>'+esc(rcAvL(t))+'</option>').join("")+'</select></label>'
+   +'<label class="row nl"><span class="bd">'+tt("Route / notes","Tratta / note")+'</span><input class="sv" id="rcN" placeholder="FCO-JFK" autocomplete="off"></label></div>'
+   +'<button class="lbsv pfsv" id="rcA" type="button">'+tt("Add","Aggiungi")+'</button>'}
+ else if(sp=="ty"){
+  h=utSubHd("Recency",tt("Aircraft types","Tipi di aereo"),tt("The types you fly. At first they come from the fleet in your Profile and from your flights of the last 12 months.","I tipi su cui voli. All'inizio vengono dalla flotta del Profilo e dai tuoi voli dell'ultimo anno."))
+   +"<div class='grp'>"+c.all.map(t=>{const on=c.act.includes(t),e=c.ev.find(x=>x.typ==t&&x.d<=T);
+    return'<div class="row nl rce"><span class="bd"><span class="t">'+esc(rcAvL(t))+'</span><span class="s">'+(e?tt("Last flight ","Ultimo volo ")+esc(df(e.d)):tt("No flights found","Nessun volo trovato"))+'</span></span><button class="tg-b" data-avt="'+esc(t)+'" aria-pressed="'+on+'" aria-label="'+esc(rcAvL(t))+'"><span class="tg'+(on?" tgon":"")+'"></span></button></div>'}).join("")+"</div>"
+   +(c.cus?'<button class="rsrst" id="rcT0" type="button">'+tt("Back to the suggested types","Torna ai tipi proposti")+'</button>':"")}
+ else{UTSUB.rc=null;const H=c.hero,st=H?H.st:"none",lv=H&&st!="off"?Math.max(0,Math.min(180,H.left)):0,A320=H&&H.t=="A320";
+  const al=c.ty.map(x=>x.t+": "+(x.st=="none"?tt("no flights","nessun volo"):x.st=="off"?tt("expired","scaduta"):tt(x.left+" days left","ancora "+x.left+" giorni"))).join(", ");
+  h="<div class='utrc2 rchero rcav "+st+"' role='group' aria-label='Recency'>"+rcDial(lv,{mx:180,am:30,st:15,mj:30,lb:60})+"<span class='utrcx'><small>RECENCY</small><b>"+(H&&st!="off"?H.left+"<small>"+tt("days","giorni")+"</small>":"—")+"</b>"
+   +"<span class='utrcs'>"+(!H?(c.ev.length&&c.act.length?tt("No flights on your types","Nessun volo sui tuoi tipi"):tt("No flights yet","Nessun volo ancora")):st=="off"?"✕ "+esc(H.t)+tt(" expired"," scaduta"):(st=="mid"?"⚠︎ ":"✓ ")+esc(H.t)+tt(" until "," fino al ")+esc(df(H.exp)))+"</span>"
+   +(c.ty.length?"<span class='utlamps rcavl' role='img' aria-label='"+esc(al)+"'>"+c.ty.map(x=>"<span class='utlamp'><em>"+esc(x.t)+"</em><u class='"+(x.st=="none"?"":x.st)+"'></u></span>").join("")+"</span>":"")+"</span></div>"
+   +"<p class='rcmsg'>"+esc(!c.act.length?tt("Choose the aircraft types you fly in “Aircraft types” below.","Scegli i tipi di aereo su cui voli in «Tipi di aereo» qui sotto.")
+    :!c.ev.length?tt("Import the duty plan: Rotate finds by itself the last flight on each aircraft type.","Importa il duty plan: Rotate trova da sola l'ultimo volo su ogni tipo di aereo.")
+    :!H?tt("No flights found on your aircraft types: add the last one or check the types below.","Nessun volo trovato sui tuoi tipi di aereo: aggiungi l'ultimo o controlla i tipi qui sotto.")
+    :st=="off"?tt(rcAvL(H.t)+": no flights in the last 6 months, expired on "+df(H.exp)+".",rcAvL(H.t)+": nessun volo negli ultimi 6 mesi, scaduta il "+df(H.exp)+".")
+    :tt("Operate at least 1 flight on the "+rcAvL(H.t)+" by "+df(H.exp)+".","Fai almeno 1 volo "+(A320?"sulla famiglia A320":"su "+H.t)+" entro il "+df(H.exp)+"."))+"</p>";
+  h+="<div class='grp utls rcavg'>"+c.ty.map(x=>utRow("t:"+esc(x.t),UIC(PL),COL[x.st],esc(rcAvL(x.t)),esc(sub(x)),x.st=="on"?gg(x.left):x.st=="mid"?"<b class='utbad'>"+gg(x.left)+"</b>":x.st=="off"?"<b class='utbad rcx'>"+tt("Expired","Scaduta")+"</b>":"—")).join("")
+   +utRow("add",UIC('<path d="M12 5v14M5 12h14"/>'),"var(--ind)",tt("Add a flight","Aggiungi un volo"),tt("A flight that is not in the roster","Un volo che non è nel roster"),"")
+   +utRow("ty",UIC('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>'),"var(--blue)",tt("Aircraft types","Tipi di aereo"),esc(c.act.map(rcAvL).join(", ")||tt("None chosen","Nessuno scelto")),"")
+   +"</div><p class='ft'>"+tt("Rule: at least 1 flight every 6 months on each aircraft type. Flights on duty count, deadhead (DH) flights do not.","Regola: almeno 1 volo ogni 6 mesi su ogni tipo di aereo. Contano i voli in servizio, non quelli in DH.")+"</p>"}
+ X.innerHTML=h;
+ X.querySelectorAll("[data-ad]").forEach(b=>b.onclick=()=>{const m=loadMeta();((m.rc||{}).av||[]).splice(+b.dataset.ad,1);saveMeta(m);rcRender();toast(tt("Flight deleted","Volo eliminato"))});
+ X.querySelectorAll("[data-avt]").forEach(b=>b.onclick=()=>{const m=loadMeta(),t=b.dataset.avt,a=c.act.includes(t)?c.act.filter(x=>x!=t):c.act.concat(t);m.rc=m.rc||{};m.rc.avT=c.all.filter(x=>a.includes(x));saveMeta(m);rcRender()});
+ const r0=$("#rcT0");if(r0)r0.onclick=()=>{const m=loadMeta();if(m.rc)delete m.rc.avT;saveMeta(m);rcRender();toast(tt("Suggested aircraft types","Tipi di aereo proposti"))};
+ const ra=$("#rcA");if(ra)ra.onclick=()=>{const d=$("#rcD").value,ty=$("#rcY").value;
+  if(!/^\d{4}-\d\d-\d\d$/.test(d)||d>T||!ty){toast(tt("Enter the date of the flight","Inserisci la data del volo"));return}
+  const m=loadMeta();m.rc=m.rc||{};(m.rc.av=m.rc.av||[]).push({d,ty,n:$("#rcN").value.trim()});if(Array.isArray(m.rc.avT)&&!m.rc.avT.includes(ty))m.rc.avT.push(ty);saveMeta(m);UTSUB.rc=null;rcRender();hbSync();window.scrollTo(0,0);toast(tt("Flight added","Volo aggiunto"))};
 }
 
 /* ===== CREW REST: same rules as "Turni di riposo" (start TO+30 min, end LDG-1 h, split equally) ===== */
@@ -3796,7 +3877,8 @@ const UTI=[
  ["ct",()=>tt("Contacts","Contatti"),'<path d="M8.6 3.8 6.1 4a2 2 0 0 0-1.8 2.2 16 16 0 0 0 13.5 13.5 2 2 0 0 0 2.2-1.8l.2-2.5-4.2-1.7-1.8 1.8a11.5 11.5 0 0 1-5.7-5.7L10.3 8z"/>'],
  ["av",()=>tt("Pairings","Avvicen\u00addamenti"),'<rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4M8 14h2.5M13.5 14H16M8 17h2.5"/>']];
 let UTS="rest";
-const utOn=k=>k=="rc"?lbOn():k=="bp"?pfRole()!="AV":true;
+/* Recency: per gli assistenti di volo sempre (1 volo ogni 6 mesi per tipo di aereo), per i piloti solo con il logbook acceso (servono PF e PM) */
+const utOn=k=>k=="rc"?pfRole()=="AV"||lbOn():k=="bp"?pfRole()!="AV":true;
 /* ===== v1.2.44: ogni finestra è una schermata di app. Il riepilogo sta nello schermo; le parti lunghe si aprono con un pulsante in una pagina
    di dettaglio con "‹" per tornare (anche il pulsante in alto a sinistra torna indietro). UTSUB[finestra] = pagina aperta, o null per il riepilogo ===== */
 var UTSUB={};
@@ -4609,11 +4691,11 @@ document.addEventListener("click",e=>{const t=e.target;if(t.closest&&t.closest("
 /* System status: profile + logbook settings saved (missing flight data not counted) */
 function sysChk(){const m=loadMetaRO(),ok=m.lbOk||{};return[["acc",tt("Profile","Profilo"),!!m.pfAt]].concat(lbOn(m)?[["prev",tt("Previous logbook totals","Totali del vecchio logbook"),!!ok.prev],["auto",tt("Autoload","Autoload"),!!ok.auto],["sim",tt("Simulator","Simulatore"),!!ok.sim]]:[])}
 function sysUp(){const e=document.getElementById("sem2");if(!e)return;const c=sysChk(),n=c.filter(x=>x[2]).length;let st=n==c.length?"on":n?"mid":"off";
- let r=null;try{if(lbOn())r=rcCalc()}catch(x){}const W={on:0,mid:1,off:2};if(r&&r.ev.length&&W[r.st]>W[st])st=r.st;e.className="sem "+st;
+ let r=null;try{r=rcAny()}catch(x){}const W={on:0,mid:1,off:2};if(r&&W[r.st]>W[st])st=r.st;e.className="sem "+st;
  document.getElementById("sst").setAttribute("aria-label",tt("System status","Stato sistema")+": "+n+"/"+c.length)}
-$("#sst").onclick=()=>{const c=sysChk(),miss=c.filter(x=>!x[2]),lo=lbOn();let r=null;try{if(lo)r=rcCalc()}catch(x){}
- const rl=r&&r.ev.length&&r.st!="on"?"Recency: "+(r.st=="off"?tt("not current","non current"):tt("expires in "+r.left+" days","scade tra "+r.left+" giorni")):"";
- if(!miss.length&&!rl){toast(lo?tt("All settings saved · Recency current","Impostazioni salvate · Recency current"):tt("All settings saved","Impostazioni salvate"),"✓");return}
+$("#sst").onclick=()=>{const c=sysChk(),miss=c.filter(x=>!x[2]);let r=null;try{r=rcAny()}catch(x){}
+ const rl=r&&r.st!="on"?"Recency"+(r.t?" "+r.t:"")+": "+(r.st=="off"?(r.t?tt("expired","scaduta"):tt("not current","non current")):tt("expires in "+r.left+" days","scade tra "+r.left+" giorni")):"";
+ if(!miss.length&&!rl){toast(r?tt("All settings saved · Recency current","Impostazioni salvate · Recency current"):tt("All settings saved","Impostazioni salvate"),"✓");return}
  toast([miss.length?tt("To complete: ","Da completare: ")+miss.map(x=>x[1]).join(", "):"",rl].filter(Boolean).join(" · "),(c.length-miss.length)+"/"+c.length);
  setTimeout(()=>{if(miss.length)wzOpen("ok");else go("rc")},900)};
 sysUp();
@@ -5094,7 +5176,7 @@ function pfLoad(){const m=loadMeta(),ro=pfRole(m);pfComm=!!m.comm;$("#pfRo").val
  pfCmUi();pfHint();pfAt()}
 /* assistente di volo: niente busta paga (le tabelle sono dei piloti) e una nota su logbook e Stats */
 function bpPfUi(){const r=$("#pfRo").value,av=r=="AV",n=$("#pfRoFt");$("#bpIcR").hidden=r!="COMANDANTE";["#bpHd","#bpG","#bpFt"].forEach(q=>$(q).hidden=av);
- n.hidden=!(av&&(pfRole()!="AV"||!lbOn()));n.textContent=tt("As a flight attendant the Logbook is off: on the home screen you get Stats in its place, and the pilot tools (Recency, Payslip) are hidden. You can turn the Logbook back on in Settings › Logbook.","Da assistente di volo il Logbook è spento: nella home al suo posto trovi le Stats, e gli strumenti da pilota (Recency, Busta paga) non compaiono. Puoi riaccendere il Logbook in Impostazioni › Logbook.");
+ n.hidden=!(av&&(pfRole()!="AV"||!lbOn()));n.textContent=tt("As a flight attendant the Logbook is off: on the home screen you get Stats in its place, the Payslip is hidden and Recency checks 1 flight every 6 months on each aircraft type. You can turn the Logbook back on in Settings › Logbook.","Da assistente di volo il Logbook è spento: nella home al suo posto trovi le Stats, la Busta paga non compare e la Recency controlla 1 volo ogni 6 mesi su ogni tipo di aereo. Puoi riaccendere il Logbook in Impostazioni › Logbook.");
  $("#bpFt").textContent=tt("Used only by the payslip simulator in Roster. Tax credits and surcharges: copy them from a recent payslip (optional). Table B exists only for first officers.","Servono solo al simulatore di busta paga in Roster. Detrazioni e addizionali: copiale da una busta paga recente (facoltativo). La tabella B esiste solo per i primi ufficiali.")}
 function pfCmUi(){$("#pfCm").classList.toggle("on",pfComm);$("#pfCm").setAttribute("aria-pressed",pfComm);$("#pfHr").hidden=!pfComm}
 function pfAt(){const a=loadMeta().pfAt;$("#pfAt").textContent=a?"✓ "+tt("Last saved","Ultimo salvataggio")+" · "+fmtAt(a):tt("Not saved yet","Non ancora salvato")}
@@ -5124,7 +5206,7 @@ function drUi(){const m=loadMeta(),n=(m.name||"").trim(),ini=n?n.split(/\s+/).ma
 
 /* ===== Changelog ===== */
 const CHLOG=[
- ["v1.2.58","08/12/2026",["Profile › Role (new): First officer, Commander or Flight attendant. It used to be in the payslip settings, which keep everything else.", "Flight attendants: the Logbook is off and Stats takes its place on the home screen. Stats shows flight hours, routes, destinations and fleet from the roster, without PF · PM and career totals; Recency, Payslip and the payslip simulation in the Roster are hidden, and the guided setup skips Payslip and Logbook.", "Settings › Logbook: a switch to turn the Logbook on or off by hand. When you change role, it goes back to the role's default (on for pilots, off for flight attendants). Your logbook data is never deleted.", "In-flight rest for flight attendants: AV1 and AV2 instead of PF and PM. The rest window runs from the end of the service to the start of the pre-landing service and is split into two equal shifts. You can change the service times (at first 2:30 h after takeoff and 2 h before landing), and the PDF is made for the cabin crew."],["Profilo › Ruolo (nuovo): Primo ufficiale, Comandante o Assistente di volo. Prima stava nelle impostazioni della busta paga, che tengono tutto il resto.", "Assistenti di volo: il Logbook è spento e nella home al suo posto ci sono le Stats. Le Stats mostrano ore di volo, rotte, destinazioni e flotta dal roster, senza PF · PM e totali carriera; Recency, Busta paga e la simulazione della busta paga nel Roster non compaiono, e la configurazione guidata salta Busta paga e Logbook.", "Impostazioni › Logbook: un interruttore per accendere o spegnere il Logbook a mano. Quando cambi ruolo torna quello del ruolo (acceso per i piloti, spento per gli assistenti di volo). I dati del logbook non vengono mai cancellati.", "Riposi in volo per gli assistenti di volo: AV1 e AV2 al posto di PF e PM. La finestra riposi va dalla fine del servizio all'inizio del servizio prima dell'atterraggio e si divide in due turni uguali. Gli orari del servizio li puoi cambiare (all'inizio 2:30 h dopo il decollo e 2 h prima dell'atterraggio) e il PDF è fatto per la cabina."]],
+ ["v1.2.58","08/12/2026",["Profile › Role (new): First officer, Commander or Flight attendant. It used to be in the payslip settings, which keep everything else.", "Flight attendants: the Logbook is off and Stats takes its place on the home screen. Stats shows flight hours, routes, destinations and fleet from the roster, without PF · PM and career totals; Payslip and the payslip simulation in the Roster are hidden, and the guided setup skips Payslip and Logbook.", "Settings › Logbook: a switch to turn the Logbook on or off by hand. When you change role, it goes back to the role's default (on for pilots, off for flight attendants). Your logbook data is never deleted.", "In-flight rest for flight attendants: AV1 and AV2 instead of PF and PM. The rest window runs from the end of the service to the start of the pre-landing service and is split into two equal shifts. You can change the service times (at first 2:30 h after takeoff and 2 h before landing), and the PDF is made for the cabin crew.", "Recency for flight attendants: at least 1 flight every 6 months on each aircraft type (A220, A320 family, A330, A350). Rotate finds the last flight on each type in the roster and shows until when it is valid; types come from the fleet in your Profile and from the flights you made, and you can change them. You can add flights that are not in the roster, and the status dot turns orange 30 days before the expiry."],["Profilo › Ruolo (nuovo): Primo ufficiale, Comandante o Assistente di volo. Prima stava nelle impostazioni della busta paga, che tengono tutto il resto.", "Assistenti di volo: il Logbook è spento e nella home al suo posto ci sono le Stats. Le Stats mostrano ore di volo, rotte, destinazioni e flotta dal roster, senza PF · PM e totali carriera; Busta paga e la simulazione della busta paga nel Roster non compaiono, e la configurazione guidata salta Busta paga e Logbook.", "Impostazioni › Logbook: un interruttore per accendere o spegnere il Logbook a mano. Quando cambi ruolo torna quello del ruolo (acceso per i piloti, spento per gli assistenti di volo). I dati del logbook non vengono mai cancellati.", "Riposi in volo per gli assistenti di volo: AV1 e AV2 al posto di PF e PM. La finestra riposi va dalla fine del servizio all'inizio del servizio prima dell'atterraggio e si divide in due turni uguali. Gli orari del servizio li puoi cambiare (all'inizio 2:30 h dopo il decollo e 2 h prima dell'atterraggio) e il PDF è fatto per la cabina.", "Recency per gli assistenti di volo: almeno 1 volo ogni 6 mesi su ogni tipo di aereo (A220, famiglia A320, A330, A350). Rotate trova nel roster l'ultimo volo su ogni tipo e mostra fino a quando vale; i tipi vengono dalla flotta del Profilo e dai voli che hai fatto, e li puoi cambiare. Puoi aggiungere i voli che non sono nel roster, e il pallino di stato diventa arancione 30 giorni prima della scadenza."]],
  ["v1.2.57","08/12/2026",["Share with friends: a new WhatsApp message."],["Condividi con gli amici: nuovo messaggio per WhatsApp."]],
  ["v1.2.56","08/12/2026",["Settings › Rotate App › Support › Share with friends (new): WhatsApp opens with a ready-made message and the Rotate link, and you choose who to send it to. The message is in the app's language."],["Impostazioni › Rotate App › Supporto › Condividi con gli amici (nuovo): si apre WhatsApp con un messaggio già scritto e il link di Rotate, e scegli tu a chi mandarlo. Il messaggio è nella lingua dell'app."]],
  ["v1.2.55","08/12/2026",["Settings › Buy me a coffee: a coffee cup instead of the heart, in the row and in the window that opens.", "CrewLink: the box at the top no longer repeats “CrewLink · ITA Airways crew portal”, which is already the page title, and shows the three shortcuts straight away.", "CrewLink on narrow screens: the shortcut names, such as Notifications, no longer spill out of their boxes."],["Impostazioni › Buy me a coffee: una tazzina di caffè al posto del cuore, nella riga e nella finestra che si apre.", "CrewLink: il riquadro in alto non ripete più “CrewLink · Portale equipaggi ITA Airways”, già scritto come titolo della pagina, e mostra subito le tre scorciatoie.", "CrewLink su schermi stretti: i nomi delle scorciatoie, come Notifiche, non escono più dai riquadri."]],
