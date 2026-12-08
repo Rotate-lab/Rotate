@@ -938,7 +938,7 @@ details[open]>summary .brhint{display:none}
 .ut3e span{font-size:13px;color:#c2cddd}
 .ut3tl.e{padding-top:12px}
 .ut3f{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.1);font-size:13px;color:#c2cddd}
-.ut3f span b{color:#fff;font-weight:700;font-variant-numeric:tabular-nums}
+.ut3f span b{color:#fff;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .ut3f>b{color:#8ab8ff;font-weight:700;white-space:nowrap}
 .ut3g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .ut3w{position:relative;overflow:hidden;display:flex;flex-direction:column;min-width:0;padding:13px 12px 12px;border-radius:22px;color:#fff;background:linear-gradient(160deg,#212c40 0%,#151d2c 100%);box-shadow:0 10px 26px rgba(11,37,69,.24)}
@@ -1163,6 +1163,8 @@ main.uts{grid-template-columns:52px minmax(0,1fr);column-gap:8px;padding-left:8p
 .rsr2 .t{display:block;font:700 16.5px var(--ff);font-variant-numeric:tabular-nums;white-space:nowrap}
 .rsr2 .s{font-size:12px;white-space:nowrap}
 .rsr2 .rso{flex:none;margin:0}
+.rsh.rsc.rsav{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.rsr2 .rsdu{flex:none;font-size:13px;color:var(--tx2);white-space:nowrap;font-variant-numeric:tabular-nums}.rsr2 .rsdu b{font:700 17px var(--ff);color:var(--tx)}
 .grp.rsl2 .row+.row::before{left:54px}
 .rsmode2{margin:8px 4px 0;font-size:12.5px;line-height:1.35;color:var(--tx2)}
 .rsft{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.rsft .rsbt{flex:1 1 150px}.rsft .rsbt2{flex:1 1 auto}
@@ -1698,7 +1700,7 @@ main.wzm{padding-bottom:0}
 <div id="brief" role="dialog" aria-modal="true" aria-label="Flight briefing" hidden></div>
 <script>
 const VER="v1.2.58";
-const BUILD="202612081027";
+const BUILD="202612081050";
 let THEME="auto";try{THEME=localStorage.getItem("rot_theme")||"auto"}catch(e){}
 function themeApply(){const r=document.documentElement;if(THEME=="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",THEME);try{bgColors();bgDraw(performance.now())}catch(e){}}
 themeApply();
@@ -2997,8 +2999,11 @@ function rcRender(){const c=rcCalc(),has=c.ev.length>0,st=has?c.st:"none",lv=has
 
 /* ===== CREW REST: same rules as "Turni di riposo" (start TO+30 min, end LDG-1 h, split equally) ===== */
 const RSC=["#1F5BD6","#237A4F","#E39B2D","#8E5BD8","#C04F70","#2BA59A","#C9A028","#6E62E0","#C23B3B","#4A90E2","#9C6B3F","#5A6B85"],RSCT=["#fff","#fff","#0B2545","#fff","#fff","#0B2545","#0B2545","#fff","#fff","#0B2545","#fff","#fff"];
-function rsGet(){const m=loadMeta(),r=m.rest||{};const N=(v,d)=>{v=parseInt(v,10);return isNaN(v)||v<0?d:v};return{n:Math.min(6,Math.max(3,parseInt(r.n,10)||3)),dep:r.dep||"08:00",arr:r.arr||"20:00",lab:r.lab||"",ft:r.ft||"",rf:r.rf||null,so:40,eo:60,ord:Array.isArray(r.ord)?r.ord:null}}
-function rsSet(o){const m=loadMeta();m.rest=Object.assign(rsGet(),o);saveMeta(m)}
+const RSV1=150,RSV2=120;
+function rsGet(){const m=loadMeta(),r=m.rest||{};const N=(v,d)=>{v=parseInt(v,10);return isNaN(v)||v<0?d:v};return{n:Math.min(6,Math.max(3,parseInt(r.n,10)||3)),dep:r.dep||"08:00",arr:r.arr||"20:00",lab:r.lab||"",ft:r.ft||"",rf:r.rf||null,so:40,eo:60,ord:Array.isArray(r.ord)?r.ord:null,
+ /* assistenti di volo (v1.2.58): il servizio finisce sv1 min dopo il decollo, quello prima dell'atterraggio inizia sv2 min prima; i riposi stanno in mezzo */
+ av:pfRole(m)=="AV",sv1:N(r.sv1,RSV1),sv2:N(r.sv2,RSV2),svc:r.sv1!=null||r.sv2!=null}}
+function rsSet(o){const m=loadMeta(),p=m.rest||{},r=Object.assign(rsGet(),o);delete r.av;delete r.svc;["sv1","sv2"].forEach(k=>{if((p[k]==null&&o[k]===undefined)||o[k]===null)delete r[k]});m.rest=r;saveMeta(m)}
 const rsM=t=>{const a=String(t||"").split(":").map(Number);return isNaN(a[0])||isNaN(a[1])?null:a[0]*60+a[1]};
 const rsT=x=>{const f=Math.floor(x+1e-6),d=Math.floor(f/1440),r=(f%1440+1440)%1440;return p2(Math.floor(r/60))+":"+p2(r%60)+(d>0?" (+1)":"")};
 const rsO=m=>m%60?(m>=60?Math.floor(m/60)+" h "+m%60+"′":m+"′"):m/60+" h";
@@ -3006,7 +3011,13 @@ const rsD=x=>{const f=Math.floor(x+1e-6);return Math.floor(f/60)+":"+p2(f%60)};
 function rsFlights(){let fl=[];try{fl=lbFlights().filter(f=>!f.sim)}catch(e){}const now=Date.now();
  const up=fl.filter(f=>f.t1>now-36e5*12).slice(0,12),past=fl.filter(f=>f.t1<=now-36e5*12).slice(-4);return up.length?up:past}
 function rsCalc(R){const D=rsM(R.dep);let A=rsM(R.arr);if(D==null||A==null)return{err:tt("Enter takeoff and landing times","Inserisci orario di decollo e atterraggio")};
- if(A<=D)A+=1440;const st=D+R.so,en=A-R.eo,tot=en-st;if(tot<=0)return{err:tt("Times not valid: no time left for rest","Orari non validi: non resta tempo per i riposi")};
+ if(A<=D)A+=1440;
+ /* assistenti di volo: la finestra va dalla fine del servizio all'inizio del servizio prima dell'atterraggio e si divide in due turni uguali */
+ if(R.av){const st=D+R.sv1,en=A-R.sv2,tot=en-st,Z=R.rf||R.ft?"Z":"",h=x=>rsT(x).replace(/^(\d\d:\d\d)/,"$1"+Z);
+  if(tot<=0)return{err:tt("No time left for rest: the service ends at "+h(st)+" and the pre-landing service starts at "+h(en)+". Change the service times.","Non resta tempo per i riposi: il servizio finisce alle "+h(st)+" e quello prima dell'atterraggio inizia alle "+h(en)+". Cambia gli orari del servizio."),av:1};
+  const mid=Math.round(st+tot/2),crew=[[tt("1st shift","1° turno"),st,mid],[tt("2nd shift","2° turno"),mid,en]].map(([lab,s,e],i)=>({lab,sh:"AV"+(i+1),i,g:i,s,e,d:e-s}));
+  return{D,A,st,en,tot,per:tot/2,mode:"av",av:1,crew,slots:crew.map(x=>({g:x.g,s:x.s,e:x.e,m:[x.i]})),g:2}}
+ const st=D+R.so,en=A-R.eo,tot=en-st;if(tot<=0)return{err:tt("Times not valid: no time left for rest","Orari non validi: non resta tempo per i riposi")};
  const n=R.n,k=n-2,eq=tot/n;let dL,dO,mode;
  if(eq>=120){dL=dO=eq;mode="eq"}
  else{dL=120;dO=(tot-240)/k;mode="min";if(dO<90){const need=240+90*k;return{err:tt("Not enough time for the minimum rest: the rest window is "+rsD(tot)+" h, at least "+rsD(need)+" h are needed (2 h each for PF and PM, 1:30 h for every other pilot).","Tempo insufficiente per il riposo minimo: la finestra riposi è di "+rsD(tot)+" h, ne servono almeno "+rsD(need)+" (2 h a testa per PF e PM, 1:30 h per ogni altro pilota).")}}}
@@ -3018,32 +3029,47 @@ function rsCalc(R){const D=rsM(R.dep);let A=rsM(R.arr);if(D==null||A==null)retur
 /* Riposi in volo (v1.2.44): sotto la scheda in alto il calcolo in una riga (piloti, decollo, atterraggio) e i turni in righe basse.
    Il volo si sceglie dalla testata della scheda; le regole sono in una pagina a parte ("Come si calcola"). */
 function rsAll(still){rsRender();if(!UTSUB.rest)try{utRestTop(still)}catch(e){console.log(e)}}
-function rsRender(){const R=rsGet(),c=rsCalc(R),X=$("#rsx"),sp=UTSUB.rest,top=$("#rsTop");if(top)top.hidden=!!sp;
- if(sp=="rules"){const RL=[[tt("Rest window","Finestra riposi"),tt("From takeoff +40 min to landing −60 min.","Dal decollo +40 min all'atterraggio −60 min.")],
+function rsRender(){const R=rsGet(),c=rsCalc(R),X=$("#rsx"),sp=UTSUB.rest,top=$("#rsTop"),av=R.av;if(top)top.hidden=!!sp;
+ if(sp=="rules"){const RL=av?[[tt("Rest window","Finestra riposi"),tt("From the end of the service to the start of the pre-landing service.","Dalla fine del servizio all'inizio del servizio prima dell'atterraggio.")],
+   [tt("Two shifts","Due turni"),tt("The window is split in two equal halves: AV1 rests in the first, AV2 in the second.","La finestra si divide in due parti uguali: AV1 riposa nella prima metà, AV2 nella seconda.")],
+   [tt("Service times","Orari del servizio"),tt("At first the service ends "+rsD(RSV1)+" h after takeoff and the pre-landing service starts "+rsD(RSV2)+" h before landing. Change them in the box above the shifts: Rotate keeps them for your next flights.","All'inizio il servizio finisce "+rsD(RSV1)+" h dopo il decollo e quello prima dell'atterraggio inizia "+rsD(RSV2)+" h prima. Li cambi nel riquadro sopra i turni: Rotate li tiene per i voli successivi.")],
+   [tt("Times","Orari"),tt("(+1) means the next day. Use takeoff and landing in the same time zone (e.g. UTC).","(+1) indica il giorno dopo. Usa decollo e atterraggio nello stesso fuso (es. UTC).")]]
+  :[[tt("Rest window","Finestra riposi"),tt("From takeoff +40 min to landing −60 min.","Dal decollo +40 min all'atterraggio −60 min.")],
    [tt("One shift per pilot","Un turno per pilota"),tt("One after the other, splitting the window in equal parts.","Uno dopo l'altro, dividendo la finestra in parti uguali.")],
    [tt("Minimum rest","Riposo minimo"),tt("PF and PM at least 2 h in a row, every other pilot at least 1:30 h. If equal parts would be under 2 h, PF and PM get 2 h and the others share what is left.","PF e PM almeno 2 h consecutive, ogni altro pilota almeno 1:30 h. Se le parti uguali sono sotto le 2 h, PF e PM hanno 2 h e gli altri si dividono il resto.")],
    [tt("Order","Ordine"),tt("The other pilots first, then PM, then PF. Change it from the menu on each shift.","Prima gli altri piloti, poi il PM e infine il PF. Lo cambi dal menu di ogni turno.")],
    [tt("Times","Orari"),tt("(+1) means the next day. Use takeoff and landing in the same time zone (e.g. UTC).","(+1) indica il giorno dopo. Usa decollo e atterraggio nello stesso fuso (es. UTC).")]];
   X.innerHTML=utSubHd(tt("In-flight rest","Riposi in volo"),tt("How it is calculated","Come si calcola"))+'<div class="grp rsrul">'+RL.map(r=>'<div class="row nl"><span class="bd"><span class="t">'+r[0]+'</span><span class="s">'+r[1]+'</span></span></div>').join("")+'</div>';return}
  const TI=(id,v,l,ph)=>'<label class="rsci"><span>'+l+'</span><input id="'+id+'" inputmode="numeric" maxlength="5" placeholder="'+ph+'" autocomplete="off" value="'+v+'"></label>';
- let h='<div class="rsh rsc"><div class="rsci rscn"><span>'+tt("Pilots","Piloti")+'</span><div class="rsst"><button id="rsMi" aria-label="'+tt("Fewer pilots","Meno piloti")+'"'+(R.n<=3?" disabled":"")+'>−</button><b id="rsN">'+R.n+'</b><button id="rsPl" aria-label="'+tt("More pilots","Più piloti")+'"'+(R.n>=6?" disabled":"")+'>+</button></div></div>'
+ const D0=rsM(R.dep);let A0=rsM(R.arr);if(D0!=null&&A0!=null&&A0<=D0)A0+=1440;const hh5=x=>x==null||isNaN(x)?"":rsT(x).slice(0,5);
+ let h=av?'<div class="rsh rsc rsav">'+TI("rsDp",R.dep,tt("Takeoff","Decollo"),"08:00")+TI("rsAr",R.arr,tt("Landing","Atterraggio"),"20:00")
+   +TI("rsS1",D0==null?"":hh5(D0+R.sv1),tt("Service ends","Fine servizio"),"10:30")+TI("rsS2",D0==null||A0==null?"":hh5(A0-R.sv2),tt("Service starts","Inizio servizio"),"18:00")+'</div>'
+  :'<div class="rsh rsc"><div class="rsci rscn"><span>'+tt("Pilots","Piloti")+'</span><div class="rsst"><button id="rsMi" aria-label="'+tt("Fewer pilots","Meno piloti")+'"'+(R.n<=3?" disabled":"")+'>−</button><b id="rsN">'+R.n+'</b><button id="rsPl" aria-label="'+tt("More pilots","Più piloti")+'"'+(R.n>=6?" disabled":"")+'>+</button></div></div>'
   +TI("rsDp",R.dep,tt("Takeoff","Decollo"),"08:00")+TI("rsAr",R.arr,tt("Landing","Atterraggio"),"20:00")+'</div>';
  if(c.err)h+='<div class="rserr">'+esc(c.err)+'</div>';
+ else if(av)h+='<div class="grp rsl2">'+c.crew.map(k=>'<div class="row nl rsr2"><span class="rsn" style="background:'+RSC[k.g%RSC.length]+';color:'+RSCT[k.g%RSC.length]+'">'+k.sh+'</span><span class="bd"><span class="t">'+rsT(k.s)+' – '+rsT(k.e)+'</span><span class="s">'+k.lab+'</span></span><span class="v rsdu"><b>'+rsD(k.d)+'</b> h</span></div>').join("")+'</div>';
  else h+='<div class="grp rsl2">'+c.crew.map(k=>'<div class="row nl rsr2"><span class="rsn" style="background:'+RSC[k.g%RSC.length]+';color:'+RSCT[k.g%RSC.length]+'">'+k.sh+'</span><span class="bd"><span class="t">'+rsT(k.s)+' – '+rsT(k.e)+'</span><span class="s">'+rsD(k.d)+' h · min '+(k.land?"2:00":"1:30")+'</span></span>'
    +'<select class="rso" data-sh="'+k.sh+'" aria-label="'+tt("Shift of ","Turno di ")+k.sh+'">'+c.crew.map((x,j)=>'<option value="'+j+'"'+(j==k.i?" selected":"")+'>'+(j+1)+(LANG=="it"?"° turno":(["st","nd","rd"][j]||"th")+" shift")+'</option>').join("")+'</select></div>').join("")+'</div>'
   +(c.cus?'<button class="rsrst" id="rsOr">'+tt("Back to the default order","Torna all'ordine predefinito")+'</button>':'')
   +(c.mode=="min"?'<p class="rsmode2">'+tt("Equal parts would be under 2 h: PF and PM get 2:00 h, the other pilots "+rsD(c.dO)+" h each.","Parti uguali sotto le 2 h: PF e PM hanno 2:00 h, gli altri piloti "+rsD(c.dO)+" h a testa.")+'</p>':'');
+ if(av&&R.svc)h+='<button class="rsrst" id="rsSv0">'+tt("Back to the default service times","Torna agli orari di servizio predefiniti")+'</button>';
  h+='<div class="rsft">'+(c.err?'':'<button class="rsbt" id="rsPdf" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 14v6h14v-6"/></svg>'+tt("Share PDF","Condividi PDF")+'</button>')
   +'<button class="rsbt2" type="button" data-usub="rules">'+tt("How it works","Come si calcola")+'</button></div><p class="ft" id="rsMsg"></p>';
  X.innerHTML=h;
  const up=o=>{rsSet(o);rsAll(1)};
- $("#rsMi").onclick=()=>up({n:R.n-1});$("#rsPl").onclick=()=>up({n:R.n+1});
- const tm=(id,k)=>{const el=$(id);if(!el)return;el.oninput=()=>{const d=el.value.replace(/\D/g,"").slice(0,4);el.value=d.length>2?d.slice(0,d.length-2)+":"+d.slice(-2):d};
+ if(!av){$("#rsMi").onclick=()=>up({n:R.n-1});$("#rsPl").onclick=()=>up({n:R.n+1})}
+ const tm=(id,k,fn)=>{const el=$(id);if(!el)return;el.oninput=()=>{const d=el.value.replace(/\D/g,"").slice(0,4);el.value=d.length>2?d.slice(0,d.length-2)+":"+d.slice(-2):d};
   el.onchange=()=>{const d=el.value.replace(/\D/g,"");let hh,m;if(d.length<=2){hh=+d;m=0}else{hh=+d.slice(0,d.length-2);m=+d.slice(-2)}
    if(!d||hh>23||m>59){el.classList.add("bad");toast(tt("Time not valid (00:00–23:59)","Orario non valido (00:00–23:59)"));return}
-   up({[k]:p2(hh)+":"+p2(m),lab:"",ft:"",rf:null})};
+   const v=p2(hh)+":"+p2(m);if(fn)fn(v,el);else up({[k]:v,lab:"",ft:"",rf:null})};
   el.onfocus=()=>setTimeout(()=>el.select(),0)};
  tm("#rsDp","dep");tm("#rsAr","arr");
+ /* AV: l'orario del servizio diventa minuti dopo il decollo (fine) o prima dell'atterraggio (inizio), così vale anche per gli altri voli */
+ if(av&&D0!=null&&A0!=null){const sv=k=>(v,el)=>{const x=rsM(v),off=k=="sv1"?((x-D0)%1440+1440)%1440:((A0-x)%1440+1440)%1440;
+   if(off>=A0-D0){el.classList.add("bad");toast(tt("Pick a time between takeoff and landing","Scegli un orario tra decollo e atterraggio"));return}
+   up({[k]:off})};
+  tm("#rsS1","sv1",sv("sv1"));tm("#rsS2","sv2",sv("sv2"))}
+ const s0=$("#rsSv0");if(s0)s0.onclick=()=>{up({sv1:null,sv2:null});toast(tt("Default service times","Orari di servizio predefiniti"))};
  X.querySelectorAll(".rso").forEach(el=>el.onchange=()=>{const o=c.crew.map(x=>x.sh),a=o.indexOf(el.dataset.sh),b=+el.value;[o[a],o[b]]=[o[b],o[a]];up({ord:o});toast(tt("Shift order updated","Ordine dei turni aggiornato"))});
  const ro=$("#rsOr");if(ro)ro.onclick=()=>up({ord:null});
  const pb=$("#rsPdf");if(pb)pb.onclick=()=>rsShare(R,c);
@@ -3086,12 +3112,12 @@ async function rsPdf(R,c){const{PDFDocument,StandardFonts,rgb,degrees}=PDFLib,do
   if(rf&&rf.from&&rf.to){const z=26,w1=T(rf.from,X0+6,hy+23.5,z,B,WH),a=X0+6+w1+4,b=a+20;
    Ln(a,hy+19.2,b,hy+19.2,PALE,.6,[.3,1.4],.8);Rc(a+7,hy+16.5,6,5.4,NAV);plane(a+10,hy+19.2,4.6,0,LBL);T(rf.to,b+4,hy+23.5,z,B,WH);
    T([rf.fn,cityN(rf.from)+" – "+cityN(rf.to)].filter(Boolean).join("  ·  "),X0+6,hy+30.5,8.2,F,PALE)}
-  else{const w1=T(tt("In-flight ","Riposi "),X0+6,hy+23.5,26,B,WH);T(tt("rest","in volo"),X0+6+w1+1.5,hy+23.5,26,F,PALE);T(tt("Rest shifts for the pilots on board","Turni di riposo dei piloti a bordo"),X0+6,hy+30.5,8.2,F,PALE)}
+  else{const w1=T(tt("In-flight ","Riposi "),X0+6,hy+23.5,26,B,WH);T(tt("rest","in volo"),X0+6+w1+1.5,hy+23.5,26,F,PALE);T(R.av?tt("Rest shifts for the cabin crew","Turni di riposo del personale di cabina"):tt("Rest shifts for the pilots on board","Turni di riposo dei piloti a bordo"),X0+6,hy+30.5,8.2,F,PALE)}
   const dl=rf&&rf.d?new Date(rf.d+"T12:00:00").toLocaleDateString(LOC(),{weekday:"short",day:"numeric",month:"long",year:"numeric"}):"";
   const nm=[mt.name,dl].filter(Boolean).join("  ·  ");if(nm)T(nm,X0+6,hy+36,8,B,WH);
   const sx=xp+6;TS(tt("TAKEOFF","DECOLLO"),sx,hy+8.4,5.8,F,PALE,.4);tm(c.D,sx,hy+16.4,15,B,LBL);
   TS(tt("LANDING","ATTERRAGGIO"),sx,hy+22,5.8,F,PALE,.4);tm(c.A,sx,hy+30,15,B,LBL);
-  TS(tt("PILOTS","PILOTI"),sx,hy+36,5.8,F,PALE,.4);T(String(R.n),X1-6,hy+36.4,9.5,B,WH,"r");
+  TS(R.av?tt("SHIFTS","TURNI"):tt("PILOTS","PILOTI"),sx,hy+36,5.8,F,PALE,.4);T(String(R.av?2:R.n),X1-6,hy+36.4,9.5,B,WH,"r");
   y=hy+hh+9}
  /* ---------- timeline ---------- */
  const L=c.A-c.D,X=v=>X0+(v-c.D)/L*TW,cols=c.crew.map(k=>hx(RSC[k.g%RSC.length]));
@@ -3103,6 +3129,7 @@ async function rsPdf(R,c){const{PDFDocument,StandardFonts,rgb,degrees}=PDFLib,do
  {const lab=tt("Rest window  ","Finestra riposi  ")+rsD(c.tot)+" h",w=tw(lab,B,6.4)+4,mx=(X(c.st)+X(c.en))/2;Rc(mx-w/2,ty-6.4,w,4.4,WH);T(lab,mx,ty-3.2,6.4,B,AC,"c")}
  RR(X0,ty,TW,th,th/2,SOFT);
  const hatch=(a,b)=>{for(let x=a;x<b-1;x+=2.4)Ln(x,ty+th-2.2,Math.min(x+2,b-.4),ty+2.2,HAT,.5)};hatch(X0+5,X(c.st)-.6);hatch(X(c.en)+1,X1-5);
+ if(R.av){const sl=tt("SERVICE","SERVIZIO"),sw=tw(sl,B,5.6)+3;[[X0,X(c.st)],[X(c.en),X1]].forEach(([a,b])=>{if(b-a>sw+6){const m=(a+b)/2;RR(m-sw/2,ty+th/2-2.6,sw,5.2,1.6,SOFT);TS(sl,m,ty+th/2+1.2,5.6,B,SUB,.3,"c")}})}
  c.crew.forEach((k,i)=>{const x0=X(k.s)+.35,x1=X(k.e)-.35,w=x1-x0;RR(x0,ty+1,w,th-2,(th-2)/2,cols[i]);
   const l1=k.sh,l2=rsD(k.d)+" h";if(w>tw(l1,B,8)+tw(l2,F,7)+7){const tot=tw(l1,B,8)+2+tw(l2,F,7),sx=(x0+x1)/2-tot/2;T(l1,sx,ty+th/2+1.4,8,B,WH);T(l2,sx+tw(l1,B,8)+2,ty+th/2+1.4,7,F,WH,null,.85)}else if(w>tw(l1,B,8)+2)T(l1,(x0+x1)/2,ty+th/2+1.4,8,B,WH,"c")});
  /* hour axis */
@@ -3110,36 +3137,37 @@ async function rsPdf(R,c){const{PDFDocument,StandardFonts,rgb,degrees}=PDFLib,do
  for(let t=first;t<c.A;t+=step*60){const x=X(t);if(x<X0+14||x>X1-14)continue;Ln(x,ay,x,ay+1.4,MUT,.4);T(rsT(t).slice(0,5),x,ay+4.6,6,F,MUT,"c")}
  plane(X0+2,ay+9.5,3.4,45,AC);tm(c.D,X0+5,ay+10.6,8.4,B,INK);T(tt("takeoff","decollo"),X0+5,ay+14.2,6.2,F,SUB);
  plane(X1-2,ay+9.5,3.4,135,AC);tm(c.A,X1-5,ay+10.6,8.4,B,INK,"r");T(tt("landing","atterraggio"),X1-5,ay+14.2,6.2,F,SUB,"r");
- {const s1=tt("rest from ","riposi da ")+hm(c.st),s2=tt("to ","a ")+hm(c.en);T(tt("No rest: ","Niente riposi: ")+"TO +"+R.so+" min  ·  LDG -"+R.eo+" min",X0+TW/2,ay+14.2,6.2,F,MUT,"c")}
+ {const s1=tt("rest from ","riposi da ")+hm(c.st),s2=tt("to ","a ")+hm(c.en);T(R.av?tt("Service until ","Servizio fino alle ")+hm(c.st)+"  ·  "+tt("again from ","di nuovo dalle ")+hm(c.en):tt("No rest: ","Niente riposi: ")+"TO +"+R.so+" min  ·  LDG -"+R.eo+" min",X0+TW/2,ay+14.2,6.2,F,MUT,"c")}
  y=ay+25;
  /* ---------- who rests when ---------- */
  TS(tt("WHO RESTS WHEN","CHI RIPOSA E QUANDO"),X0,y,5.8,B,SUB,.5);y+=4.5;
  {const gx=X0+30,G=v=>gx+(v-c.D)/L*(X1-gx),gh=7.4;
-  c.crew.forEach((k,i)=>{const cy=y+gh/2;const cw=tw(k.sh,B,6.6)+4;RR(X0,cy-2.4,cw,4.8,1.5,cols[i]);T(k.sh,X0+2,cy+1.1,6.6,B,WH);if(!k.land)T(tt("relief","rinforzo"),X0+cw+2,cy+1.1,6.2,F,SUB);
+  c.crew.forEach((k,i)=>{const cy=y+gh/2;const cw=tw(k.sh,B,6.6)+4;RR(X0,cy-2.4,cw,4.8,1.5,cols[i]);T(k.sh,X0+2,cy+1.1,6.6,B,WH);if(R.av)T(k.lab,X0+cw+2,cy+1.1,6.2,F,SUB);else if(!k.land)T(tt("relief","rinforzo"),X0+cw+2,cy+1.1,6.2,F,SUB);
    Ln(gx,cy,X1,cy,LN,1.1);Dot(gx,cy,.7,MUT);Dot(X1,cy,.7,MUT);RR(G(k.s),cy-2.3,G(k.e)-G(k.s),4.6,2.3,cols[i]);
    const lab=hm(k.s)+" – "+hm(k.e);if(G(k.e)-G(k.s)>tw(lab,B,6.2)+4)T(lab,(G(k.s)+G(k.e))/2,cy+1.1,6.2,B,WH,"c");
    y+=gh});
   Ln(G(c.st),y-c.crew.length*gh-1,G(c.st),y+.6,AC,.35,[.6,.9]);Ln(G(c.en),y-c.crew.length*gh-1,G(c.en),y+.6,AC,.35,[.6,.9]);
-  T(tt("at the controls when not resting","ai comandi quando non riposa"),X1,y+3.4,6,F,MUT,"r");y+=12}
+  T(R.av?tt("in the cabin when not resting","in cabina quando non riposa"):tt("at the controls when not resting","ai comandi quando non riposa"),X1,y+3.4,6,F,MUT,"r");y+=12}
  /* ---------- shifts table ---------- */
  TS(tt("REST SHIFTS","TURNI DI RIPOSO"),X0,y,5.8,B,SUB,.5);y+=6;
  const cS=X0+4.6,cP=X0+22,cB=X0+92,cE=X0+117,cDu=X0+152,cM=X1-2;
- TS(tt("SHIFT","TURNO"),cS-.4,y,5.6,B,MUT,.35);TS(tt("PILOT","PILOTA"),cP,y,5.6,B,MUT,.35);TS(tt("START","INIZIO"),cB,y,5.6,B,MUT,.35);TS(tt("END","FINE"),cE,y,5.6,B,MUT,.35);TS(tt("DURATION","DURATA"),cDu,y,5.6,B,MUT,.35);TS(tt("MINIMUM","MINIMO"),cM,y,5.6,B,MUT,.35,"r");
+ TS(tt("SHIFT","TURNO"),cS-.4,y,5.6,B,MUT,.35);TS(R.av?tt("GROUP","GRUPPO"):tt("PILOT","PILOTA"),cP,y,5.6,B,MUT,.35);TS(tt("START","INIZIO"),cB,y,5.6,B,MUT,.35);TS(tt("END","FINE"),cE,y,5.6,B,MUT,.35);TS(tt("DURATION","DURATA"),cDu,y,5.6,B,MUT,.35);if(!R.av)TS(tt("MINIMUM","MINIMO"),cM,y,5.6,B,MUT,.35,"r");
  y+=2;Ln(X0,y,X1,y,INK,.6);
  const rh=R.n>4?10:12.5;
  c.crew.forEach((k,i)=>{const cy=y+rh/2,col=cols[i];RR(X0,y+1.2,1.4,rh-2.4,.7,col);
   T((i+1)+(LANG=="it"?"°":["st","nd","rd"][i]||"th"),cS,cy+2,12,B,INK);
-  const cw=tw(k.sh,B,7)+4.4;RR(cP,cy-2.6,cw,5.2,1.6,col);T(k.sh,cP+2.2,cy+1.2,7,B,WH);if(k.lab!=k.sh)T(k.lab,cP+cw+2.6,cy+1.6,9.5,B,INK);
+  const cw=tw(k.sh,B,7)+4.4;RR(cP,cy-2.6,cw,5.2,1.6,col);T(k.sh,cP+2.2,cy+1.2,7,B,WH);if(R.av)T(i?tt("second half","seconda metà"):tt("first half","prima metà"),cP+cw+2.6,cy+1.6,9.5,B,INK);else if(k.lab!=k.sh)T(k.lab,cP+cw+2.6,cy+1.6,9.5,B,INK);
   tm(k.s,cB,cy+1.6,10,B,INK);tm(k.e,cE,cy+1.6,10,B,INK);T(rsD(k.d)+" h",cDu,cy+1.8,11,B,AC);
-  const mn=k.land?120:90,ok=k.d>=mn;T((ok?"":"! ")+rsD(mn)+" h",cM,cy+1.6,8,F,ok?SUB:[214,69,69],"r");
+  if(!R.av){const mn=k.land?120:90,ok=k.d>=mn;T((ok?"":"! ")+rsD(mn)+" h",cM,cy+1.6,8,F,ok?SUB:[214,69,69],"r")}
   y+=rh;Ln(X0,y,X1,y,LN,.4)});
  /* ---------- tiles ---------- */
  y+=8;const gap=2.5,w4=(TW-3*gap)/4;
- const t1=[[tt("Rest window","Finestra riposi"),rsD(c.tot)+" h"],[tt("Flight time","Tempo di volo"),rsD(L)+" h"],c.mode=="eq"?[tt("Rest each","Riposo a testa"),rsD(c.per)+" h"]:["PF / PM","2:00 h"],c.mode=="eq"?[tt("Pilots","Piloti"),String(R.n)]:[tt("Other pilots","Altri piloti"),rsD(c.dO)+" h"]];
+ const t1=R.av?[[tt("Rest window","Finestra riposi"),rsD(c.tot)+" h"],[tt("Flight time","Tempo di volo"),rsD(L)+" h"],[tt("Rest per shift","Riposo a turno"),rsD(c.per)+" h"],[tt("Shifts","Turni"),"2"]]:[[tt("Rest window","Finestra riposi"),rsD(c.tot)+" h"],[tt("Flight time","Tempo di volo"),rsD(L)+" h"],c.mode=="eq"?[tt("Rest each","Riposo a testa"),rsD(c.per)+" h"]:["PF / PM","2:00 h"],c.mode=="eq"?[tt("Pilots","Piloti"),String(R.n)]:[tt("Other pilots","Altri piloti"),rsD(c.dO)+" h"]];
  t1.forEach(([l,v],i)=>{const x=X0+i*(w4+gap),hero=i==0;RR(x,y,w4,15,2.6,hero?NAV:SOFT);TS(l.toUpperCase(),x+4,y+5.3,5.6,F,hero?PALE:MUT,.35);T(v,x+4,y+12.2,fitZ(v,B,15,w4-8),B,hero?LBL:INK)});
  y+=15+8;
  /* ---------- how it is calculated ---------- */
- const rules=[tt("Rest window: from takeoff +"+R.so+" min to landing -"+R.eo+" min. One shift per pilot, one after the other.","Finestra riposi: dal decollo +"+R.so+" min all'atterraggio -"+R.eo+" min. Un turno per pilota, uno dopo l'altro."),
+ const hp=x=>hm(x)+(nx(x)?" (+1)":""),rules=R.av?[tt("Rest window: from the end of the service ("+hp(c.st)+") to the start of the pre-landing service ("+hp(c.en)+").","Finestra riposi: dalla fine del servizio ("+hp(c.st)+") all'inizio del servizio prima dell'atterraggio ("+hp(c.en)+")."),
+  tt("Two equal shifts of "+rsD(c.per)+" h: AV1 rests in the first half, AV2 in the second.","Due turni uguali di "+rsD(c.per)+" h: AV1 riposa nella prima metà, AV2 nella seconda.")]:[tt("Rest window: from takeoff +"+R.so+" min to landing -"+R.eo+" min. One shift per pilot, one after the other.","Finestra riposi: dal decollo +"+R.so+" min all'atterraggio -"+R.eo+" min. Un turno per pilota, uno dopo l'altro."),
   c.mode=="eq"?tt("Equal parts: "+rsD(c.per)+" h for each pilot. Minimum consecutive rest: 2 h for PF and PM, 1:30 h for every other pilot.","Parti uguali: "+rsD(c.per)+" h per ogni pilota. Riposo minimo consecutivo: 2 h per PF e PM, 1:30 h per ogni altro pilota."):tt("Equal parts would be under 2 h, so PF and PM get 2 h each and the other pilots share the rest (at least 1:30 h each).","Le parti uguali sarebbero sotto le 2 h, quindi PF e PM hanno 2 h a testa e gli altri piloti si dividono il resto (almeno 1:30 h a testa)."),
   c.cus?tt("Shift order chosen by the crew.","Ordine dei turni scelto dall'equipaggio."):tt("Order: other pilots first, then PM, then PF.","Ordine: prima gli altri piloti, poi PM e infine PF.")];
  const rl=rules.flatMap(r=>wrap(r,F,7.6,TW-12)),rhh=9+rl.length*3.9;
@@ -3147,7 +3175,7 @@ async function rsPdf(R,c){const{PDFDocument,StandardFonts,rgb,degrees}=PDFLib,do
  /* ---------- footer ---------- */
  const now=new Date(),fy=PH-8;Ln(X0,fy-4.2,X1,fy-4.2,LN,.4);plane(X0+1.5,fy-.9,2.8,45,AC);
  T(tt("Created with Rotate · ","Creato con Rotate · ")+p2(now.getDate())+"/"+p2(now.getMonth()+1)+"/"+now.getFullYear(),X0+4,fy,6.4,F,MUT);
- T((Z?tt("UTC times  ·  ","Orari UTC  ·  "):"")+tt("+1 = next day  ·  Estimate: always follow the commander","+1 = giorno dopo  ·  Stima: segui sempre il comandante"),X1,fy,6.4,F,MUT,"r");
+ T((Z?tt("UTC times  ·  ","Orari UTC  ·  "):"")+(R.av?tt("+1 = next day  ·  Estimate: always follow the cabin manager","+1 = giorno dopo  ·  Stima: segui sempre il capo cabina"):tt("+1 = next day  ·  Estimate: always follow the commander","+1 = giorno dopo  ·  Stima: segui sempre il comandante")),X1,fy,6.4,F,MUT,"r");
  return doc.save()}
 
 /* ===== PAYSLIP SIMULATOR: rules of "Busta Export V. 8.5" (BUSTA RIN, rinnovo 2026-28) by F/O Pietro Cecchi ===== */
@@ -3809,9 +3837,9 @@ function utRestTop(still){const X=$("#rsTop");if(!X)return;const now=Date.now(),
  else{/* larghezze schematiche: salita e discesa fisse, i turni si dividono il centro */
   const n=c.crew.length,G=2,W0=23,W2=23,WC=(100-W0-W2-G*(n+1))/n,xs=c.crew.map((k,i)=>W0+G+i*(WC+G)),
    seg=(cls,x,w,css,txt)=>"<i class='"+cls+"' style='left:"+x.toFixed(2)+"%;width:"+w.toFixed(2)+"%"+css+"'>"+txt+"</i>";
-  tl=seg("ut3cl",0,W0,"","<b>↑</b> "+tt("Climb (TOC)","Salita (TOC)"))
+  tl=seg("ut3cl",0,W0,"","<b>↑</b> "+(R.av?tt("Service","Servizio"):tt("Climb (TOC)","Salita (TOC)")))
    +c.crew.map((k,i)=>seg("ut3cr",xs[i],WC,";background:"+RSC[k.g%RSC.length]+";color:"+RSCT[k.g%RSCT.length],esc(k.sh))).join("")
-   +seg("ut3ds",100-W2,W2,"",tt("Descent/<br>Landing","Discesa/<br>Atterraggio"));
+   +seg("ut3ds",100-W2,W2,"",R.av?tt("Service/<br>Landing","Servizio/<br>Atterraggio"):tt("Descent/<br>Landing","Discesa/<br>Atterraggio"));
   lb=c.crew.map((k,i)=>"<span style='left:"+xs[i].toFixed(2)+"%;width:"+WC.toFixed(2)+"%;color:"+lite(RSC[k.g%RSC.length])+"'>"+rsT(k.s)+"</span>").join("");
   /* in volo l'ora UTC sopra; l'aereo piccolo bianco sull'arco dei turni segna il punto in cui sei e ci scivola quando apri la pagina */
   const ax0=xs[0],ax1=xs[n-1]+WC,air=!!lf&&now>=lf.t0&&now<lf.t1;let u=0;
@@ -3829,7 +3857,7 @@ function utRestTop(still){const X=$("#rsTop");if(!X)return;const now=Date.now(),
   +"<span class='ut3h'><span>"+tt("IN-FLIGHT REST","RIPOSI IN VOLO")+"</span>"+(sel?"<label class='ut3sel'><b>"+hl+"</b>"+sel+"</label>":"<b>"+hl+"</b>")+"</span>"
   +"<span class='ut3r'>"+(lf?ap(esc(lf.from),U(lf.t0)+" UTC"):ap(esc(R.dep),tt("Takeoff","Decollo")))+RT+(lf?ap(esc(lf.to),U(lf.t1)+" UTC",1):ap(esc(R.arr),tt("Landing","Atterraggio"),1))+"</span>"
   +"<span class='ut3tl'>"+pin+"<span class='ut3sg'>"+tl+"</span>"+(lb?"<span class='ut3lb'>"+lb+"</span>":"")+"</span>"
-  +"<span class='ut3f'><span>"+(c.err?"":tt("Rest window ","Finestra riposi ")+"<b>"+rsT(c.st)+" - "+rsT(c.en)+"</b>")+"</span><b>"+R.n+" "+tt("pilots","piloti")+"</b></span></div>";
+  +"<span class='ut3f'><span>"+(c.err?"":tt("Rest window ","Finestra riposi ")+"<b>"+rsT(c.st)+" - "+rsT(c.en)+"</b>")+"</span><b>"+(R.av?tt("2 shifts","2 turni"):R.n+" "+tt("pilots","piloti"))+"</b></span></div>";
  const sf=$("#rsF");if(sf)sf.onchange=e=>{const v=e.target.value;if(v===""){rsSet({lab:"",ft:"",rf:null});rsAll(1);return}
   const f=FL[+v];if(!f)return;const e2=new Date(f.t0);rsSet({rf:{fn:f.fn,from:f.from,to:f.to,d:f.ds},dep:U(f.t0),arr:U(f.t1),lab:f.k,ft:f.fn+" "+f.from+"–"+f.to+" · "+e2.getUTCDate()+" "+e2.toLocaleDateString("en-GB",{month:"short",year:"numeric",timeZone:"UTC"})});rsAll(1)};
  ut3Fly(X)}
@@ -5096,7 +5124,7 @@ function drUi(){const m=loadMeta(),n=(m.name||"").trim(),ini=n?n.split(/\s+/).ma
 
 /* ===== Changelog ===== */
 const CHLOG=[
- ["v1.2.58","08/12/2026",["Profile › Role (new): First officer, Commander or Flight attendant. It used to be in the payslip settings, which keep everything else.", "Flight attendants: the Logbook is off and Stats takes its place on the home screen. Stats shows flight hours, routes, destinations and fleet from the roster, without PF · PM and career totals; Recency, Payslip and the payslip simulation in the Roster are hidden, and the guided setup skips Payslip and Logbook.", "Settings › Logbook: a switch to turn the Logbook on or off by hand. When you change role, it goes back to the role's default (on for pilots, off for flight attendants). Your logbook data is never deleted."],["Profilo › Ruolo (nuovo): Primo ufficiale, Comandante o Assistente di volo. Prima stava nelle impostazioni della busta paga, che tengono tutto il resto.", "Assistenti di volo: il Logbook è spento e nella home al suo posto ci sono le Stats. Le Stats mostrano ore di volo, rotte, destinazioni e flotta dal roster, senza PF · PM e totali carriera; Recency, Busta paga e la simulazione della busta paga nel Roster non compaiono, e la configurazione guidata salta Busta paga e Logbook.", "Impostazioni › Logbook: un interruttore per accendere o spegnere il Logbook a mano. Quando cambi ruolo torna quello del ruolo (acceso per i piloti, spento per gli assistenti di volo). I dati del logbook non vengono mai cancellati."]],
+ ["v1.2.58","08/12/2026",["Profile › Role (new): First officer, Commander or Flight attendant. It used to be in the payslip settings, which keep everything else.", "Flight attendants: the Logbook is off and Stats takes its place on the home screen. Stats shows flight hours, routes, destinations and fleet from the roster, without PF · PM and career totals; Recency, Payslip and the payslip simulation in the Roster are hidden, and the guided setup skips Payslip and Logbook.", "Settings › Logbook: a switch to turn the Logbook on or off by hand. When you change role, it goes back to the role's default (on for pilots, off for flight attendants). Your logbook data is never deleted.", "In-flight rest for flight attendants: AV1 and AV2 instead of PF and PM. The rest window runs from the end of the service to the start of the pre-landing service and is split into two equal shifts. You can change the service times (at first 2:30 h after takeoff and 2 h before landing), and the PDF is made for the cabin crew."],["Profilo › Ruolo (nuovo): Primo ufficiale, Comandante o Assistente di volo. Prima stava nelle impostazioni della busta paga, che tengono tutto il resto.", "Assistenti di volo: il Logbook è spento e nella home al suo posto ci sono le Stats. Le Stats mostrano ore di volo, rotte, destinazioni e flotta dal roster, senza PF · PM e totali carriera; Recency, Busta paga e la simulazione della busta paga nel Roster non compaiono, e la configurazione guidata salta Busta paga e Logbook.", "Impostazioni › Logbook: un interruttore per accendere o spegnere il Logbook a mano. Quando cambi ruolo torna quello del ruolo (acceso per i piloti, spento per gli assistenti di volo). I dati del logbook non vengono mai cancellati.", "Riposi in volo per gli assistenti di volo: AV1 e AV2 al posto di PF e PM. La finestra riposi va dalla fine del servizio all'inizio del servizio prima dell'atterraggio e si divide in due turni uguali. Gli orari del servizio li puoi cambiare (all'inizio 2:30 h dopo il decollo e 2 h prima dell'atterraggio) e il PDF è fatto per la cabina."]],
  ["v1.2.57","08/12/2026",["Share with friends: a new WhatsApp message."],["Condividi con gli amici: nuovo messaggio per WhatsApp."]],
  ["v1.2.56","08/12/2026",["Settings › Rotate App › Support › Share with friends (new): WhatsApp opens with a ready-made message and the Rotate link, and you choose who to send it to. The message is in the app's language."],["Impostazioni › Rotate App › Supporto › Condividi con gli amici (nuovo): si apre WhatsApp con un messaggio già scritto e il link di Rotate, e scegli tu a chi mandarlo. Il messaggio è nella lingua dell'app."]],
  ["v1.2.55","08/12/2026",["Settings › Buy me a coffee: a coffee cup instead of the heart, in the row and in the window that opens.", "CrewLink: the box at the top no longer repeats “CrewLink · ITA Airways crew portal”, which is already the page title, and shows the three shortcuts straight away.", "CrewLink on narrow screens: the shortcut names, such as Notifications, no longer spill out of their boxes."],["Impostazioni › Buy me a coffee: una tazzina di caffè al posto del cuore, nella riga e nella finestra che si apre.", "CrewLink: il riquadro in alto non ripete più “CrewLink · Portale equipaggi ITA Airways”, già scritto come titolo della pagina, e mostra subito le tre scorciatoie.", "CrewLink su schermi stretti: i nomi delle scorciatoie, come Notifiche, non escono più dai riquadri."]],
