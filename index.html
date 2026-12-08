@@ -1695,8 +1695,8 @@ main.wzm{padding-bottom:0}
 
 <div id="brief" role="dialog" aria-modal="true" aria-label="Flight briefing" hidden></div>
 <script>
-const VER="v1.2.56";
-const BUILD="202612080051";
+const VER="v1.2.57";
+const BUILD="202612080135";
 let THEME="auto";try{THEME=localStorage.getItem("rot_theme")||"auto"}catch(e){}
 function themeApply(){const r=document.documentElement;if(THEME=="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",THEME);try{bgColors();bgDraw(performance.now())}catch(e){}}
 themeApply();
@@ -4872,7 +4872,7 @@ function donClose(){const d=document.getElementById("donBg");if(d){d.classList.r
 /* Condividi con gli amici: WhatsApp si apre col messaggio già scritto e il link di Rotate; si sceglie a chi mandarlo.
    Dall'app sulla schermata Home di iPhone con whatsapp:// (se WhatsApp non si apre, dopo un attimo la pagina wa.me), altrimenti wa.me */
 const APP_URL="https://rotate-lab.github.io/Rotate/";
-function shareMsg(){return tt("Hi! Try Rotate, the free app for airline crew: roster, logbook, flight hours and briefing, all in one place. On iPhone open it in Safari and add it to your Home Screen:","Ciao! Ti consiglio Rotate, l'app gratuita per gli equipaggi: roster, logbook, ore di volo e briefing, tutto in un posto. Su iPhone aprila con Safari e aggiungila alla schermata Home:")+"\n"+APP_URL}
+function shareMsg(){return tt("*Rotate!* The new app for your roster, your logbook, your stats and utilities, like never before!\nMade by crew, for crew. And it's free: 4ever 🚀🚀🚀\nOpen it in Safari and add it to your Home Screen:","*Rotate!* La nuova app per i tuoi turni, il tuo logbook, le tue statistiche e utilities, come mai visto prima!\nFatta da chi vola, per chi vola. Ed è gratis: 4ever 🚀🚀🚀\nAprila in Safari e aggiungila alla schermata Home:")+"\n"+APP_URL}
 function waShare(){const q=encodeURIComponent(shareMsg()),web="https://wa.me/?text="+q;
  if(IOS&&isStandalone()){let left=false;const h=()=>{if(document.hidden)left=true};document.addEventListener("visibilitychange",h);
   try{const a=document.createElement("a");a.href="whatsapp://send?text="+q;document.body.appendChild(a);a.click();a.remove()}catch(x){}
@@ -5072,6 +5072,7 @@ function drUi(){const m=loadMeta(),n=(m.name||"").trim(),ini=n?n.split(/\s+/).ma
 
 /* ===== Changelog ===== */
 const CHLOG=[
+ ["v1.2.57","08/12/2026",["Share with friends: a new WhatsApp message."],["Condividi con gli amici: nuovo messaggio per WhatsApp."]],
  ["v1.2.56","08/12/2026",["Settings › Rotate App › Support › Share with friends (new): WhatsApp opens with a ready-made message and the Rotate link, and you choose who to send it to. The message is in the app's language."],["Impostazioni › Rotate App › Supporto › Condividi con gli amici (nuovo): si apre WhatsApp con un messaggio già scritto e il link di Rotate, e scegli tu a chi mandarlo. Il messaggio è nella lingua dell'app."]],
  ["v1.2.55","08/12/2026",["Settings › Buy me a coffee: a coffee cup instead of the heart, in the row and in the window that opens.", "CrewLink: the box at the top no longer repeats “CrewLink · ITA Airways crew portal”, which is already the page title, and shows the three shortcuts straight away.", "CrewLink on narrow screens: the shortcut names, such as Notifications, no longer spill out of their boxes."],["Impostazioni › Buy me a coffee: una tazzina di caffè al posto del cuore, nella riga e nella finestra che si apre.", "CrewLink: il riquadro in alto non ripete più “CrewLink · Portale equipaggi ITA Airways”, già scritto come titolo della pagina, e mostra subito le tre scorciatoie.", "CrewLink su schermi stretti: i nomi delle scorciatoie, come Notifiche, non escono più dai riquadri."]],
  ["v1.2.54","07/12/2026",["Settings › Rotate App in a new order: Language, Software update, Notifications, Appearance and, at the bottom, Buy me a coffee.", "Notifications: a smaller box with the status and the Turn on or Test button.", "Loading screen: one random line, then “V1, Rotate!” just before the plane takes off.","Guided setup is no longer listed in Settings: it opens by itself the first time and after Delete all data. If your profile or logbook settings are still missing, the coloured dot next to the version at the top of the home screen opens it."],["Impostazioni › Rotate App in un nuovo ordine: Lingua, Aggiornamento software, Notifiche, Aspetto e in fondo Buy me a coffee.", "Notifiche: riquadro più piccolo, con lo stato e il pulsante Attiva o Prova.", "Schermata di caricamento: una frase a caso e poi “V1, Rotate!” subito prima del decollo.","La configurazione guidata non è più nelle Impostazioni: si apre da sola la prima volta e dopo Cancella tutti i dati. Se mancano ancora profilo o impostazioni del logbook, la apre il pallino colorato accanto alla versione, in alto nella home."]],
