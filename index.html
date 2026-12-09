@@ -1717,7 +1717,7 @@ main.wzm{padding-bottom:0}
 <div id="brief" role="dialog" aria-modal="true" aria-label="Flight briefing" hidden></div>
 <script>
 const VER="v1.2.62";
-const BUILD="202612091651";
+const BUILD="202612091708";
 let THEME="auto";try{THEME=localStorage.getItem("rot_theme")||"auto"}catch(e){}
 function themeApply(){const r=document.documentElement;if(THEME=="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",THEME);try{bgColors();bgDraw(performance.now())}catch(e){}}
 themeApply();
@@ -5014,7 +5014,8 @@ const PGS={home:"Rotate",ut:"Utilities",roster:"Roster",log:"Logbook",stats:"Sta
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#drShr"))waShare();if(e.target.closest&&e.target.closest("#drRep"))repOpen();if(e.target.closest&&e.target.closest("#drDon"))donOpen();if(e.target.closest&&(e.target.closest("#donX")||e.target.id=="donBg"))donClose();if(e.target.closest&&e.target.closest("#donCp")){const em="locaoneshot@gmail.com";(navigator.clipboard?navigator.clipboard.writeText(em):Promise.reject()).then(()=>toast(tt("PayPal e-mail copied","E-mail PayPal copiata"),em),()=>toast(em))}});
 /* Segnalaci un problema: si apre la mail con le informazioni sull'app già scritte (versione, telefono, lingua, ruolo).
    Per un roster non letto ci sono anche le righe lette dal PDF, senza nome e matricola, e si possono togliere. Non parte niente da solo. */
-var SUP_MAIL="",REPX=null;
+/* destinatario: indirizzo provvisorio per la fase di prova, poi un indirizzo dedicato a Rotate */
+var SUP_MAIL="locaoneshot@gmail.com",REPX=null;
 var REP_P='<path d="M5.5 4h13A2.5 2.5 0 0 1 21 6.5v8a2.5 2.5 0 0 1-2.5 2.5H12l-5 4v-4H5.5A2.5 2.5 0 0 1 3 14.5v-8A2.5 2.5 0 0 1 5.5 4z"/><path d="M12 7.6v4.2M12 14.4v.01"/>',
  REP_IC='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+REP_P+'</svg>';
 function repDev(){const u=navigator.userAgent||"";let m;
