@@ -1716,8 +1716,8 @@ main.wzm{padding-bottom:0}
 
 <div id="brief" role="dialog" aria-modal="true" aria-label="Flight briefing" hidden></div>
 <script>
-const VER="v1.2.62";
-const BUILD="202612091708";
+const VER="v1.2.63";
+const BUILD="202612121210";
 let THEME="auto";try{THEME=localStorage.getItem("rot_theme")||"auto"}catch(e){}
 function themeApply(){const r=document.documentElement;if(THEME=="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",THEME);try{bgColors();bgDraw(performance.now())}catch(e){}}
 themeApply();
@@ -3135,12 +3135,38 @@ function rsRender(){const R=rsGet(),c=rsCalc(R),X=$("#rsx"),sp=UTSUB.rest,top=$(
    [tt("Order","Ordine"),tt("The other pilots first, then PM, then PF. Change it from the menu on each shift.","Prima gli altri piloti, poi il PM e infine il PF. Lo cambi dal menu di ogni turno.")],
    [tt("Times","Orari"),tt("(+1) means the next day. Use takeoff and landing in the same time zone (e.g. UTC).","(+1) indica il giorno dopo. Usa decollo e atterraggio nello stesso fuso (es. UTC).")]];
   X.innerHTML=utSubHd(tt("In-flight rest","Riposi in volo"),tt("How it is calculated","Come si calcola"))+'<div class="grp rsrul">'+RL.map(r=>'<div class="row nl"><span class="bd"><span class="t">'+r[0]+'</span><span class="s">'+r[1]+'</span></span></div>').join("")+'</div>';return}
- const TI=(id,v,l,ph)=>'<label class="rsci"><span>'+l+'</span><input id="'+id+'" inputmode="numeric" maxlength="5" placeholder="'+ph+'" autocomplete="off" value="'+v+'"></label>';
+ const TI=(id,v,l,ph)=>'<label class="rsci"><span>'+l+'</span><input id="'+id+'" inputmode="numeric" maxlength="5" placeholder="'+ph+'" data-ph="'+ph+'" autocomplete="off" value="'+v+'"></label>';
  const D0=rsM(R.dep);let A0=rsM(R.arr);if(D0!=null&&A0!=null&&A0<=D0)A0+=1440;const hh5=x=>x==null||isNaN(x)?"":rsT(x).slice(0,5);
  let h=av?'<div class="rsh rsc rsav">'+TI("rsDp",R.dep,tt("Takeoff","Decollo"),"08:00")+TI("rsAr",R.arr,tt("Landing","Atterraggio"),"20:00")
    +TI("rsS1",D0==null?"":hh5(D0+R.sv1),tt("Service ends","Fine servizio"),"10:30")+TI("rsS2",D0==null||A0==null?"":hh5(A0-R.sv2),tt("Service starts","Inizio servizio"),"18:00")+'</div>'
   :'<div class="rsh rsc"><div class="rsci rscn"><span>'+tt("Pilots","Piloti")+'</span><div class="rsst"><button id="rsMi" aria-label="'+tt("Fewer pilots","Meno piloti")+'"'+(R.n<=3?" disabled":"")+'>−</button><b id="rsN">'+R.n+'</b><button id="rsPl" aria-label="'+tt("More pilots","Più piloti")+'"'+(R.n>=6?" disabled":"")+'>+</button></div></div>'
   +TI("rsDp",R.dep,tt("Takeoff","Decollo"),"08:00")+TI("rsAr",R.arr,tt("Landing","Atterraggio"),"20:00")+'</div>';
+ X.innerHTML=h+'<div id="rsRes"></div>';
+ if(!av){$("#rsMi").onclick=()=>rsUp({n:R.n-1});$("#rsPl").onclick=()=>rsUp({n:R.n+1})}
+ /* orari (v1.2.63): toccando un campo si svuota (l'orario di prima resta in grigio e torna se esci senza scrivere);
+    con 4 cifre valide il calcolo si aggiorna subito, senza ridisegnare i campi, così si passa al campo dopo senza perdere niente */
+ const tm=(id,fn,msg)=>{const el=$(id);if(!el)return;el.dataset.v=el.value;
+  const P=(d,fin)=>{if(!d||!fin&&d.length<4)return null;const k=d.length>2?d.length-2:d.length,hh=+d.slice(0,k),m=+d.slice(k)||0;return hh>23||m>59?false:p2(hh)+":"+p2(m)},
+   go=v=>{if(v==el.dataset.v)return true;if(fn(v)===false)return false;el.dataset.v=v;return true};
+  el.onfocus=()=>{el.placeholder=el.dataset.v||el.dataset.ph;el.value="";el.classList.remove("bad")};
+  el.oninput=()=>{const d=el.value.replace(/\D/g,"").slice(0,4);el.value=d.length>2?d.slice(0,-2)+":"+d.slice(-2):d;const v=P(d);let ok=v!==false;if(v)ok=go(v);el.classList.toggle("bad",!ok)};
+  el.onchange=()=>{const d=el.value.replace(/\D/g,""),v=P(d,1);if(!d)return;
+   if(v===false){el.classList.add("bad");toast(tt("Time not valid (00:00–23:59)","Orario non valido (00:00–23:59)"));return}
+   if(!go(v)){el.classList.add("bad");toast(msg);return}
+   el.value=v;el.classList.remove("bad")};
+  el.onblur=()=>{el.placeholder=el.dataset.ph;if(!el.value)el.value=el.dataset.v}};
+ const tk=k=>v=>{rsSet({[k]:v,lab:"",ft:"",rf:null});rsRes()};
+ tm("#rsDp",tk("dep"));tm("#rsAr",tk("arr"));
+ /* AV: l'orario del servizio diventa minuti dopo il decollo (fine) o prima dell'atterraggio (inizio), così vale anche per gli altri voli */
+ if(av){const M=tt("Pick a time between takeoff and landing","Scegli un orario tra decollo e atterraggio"),
+   sv=k=>v=>{const Q=rsGet(),d0=rsM(Q.dep);let a0=rsM(Q.arr);if(d0==null||a0==null)return false;if(a0<=d0)a0+=1440;
+    const x=rsM(v),off=k=="sv1"?((x-d0)%1440+1440)%1440:((a0-x)%1440+1440)%1440;if(off>=a0-d0)return false;rsSet({[k]:off});rsRes()};
+  tm("#rsS1",sv("sv1"),M);tm("#rsS2",sv("sv2"),M)}
+ rsRes(1)}
+function rsUp(o){rsSet(o);rsAll(1)}
+function rsH5(x){return x==null||isNaN(x)?"":rsT(x).slice(0,5)}
+/* turni, messaggi e tasti sotto gli orari; con noTop non ridisegna la scheda in alto (ci pensa rsAll) */
+function rsRes(noTop){const Y=$("#rsRes");if(!Y)return;const R=rsGet(),c=rsCalc(R),av=R.av;let h="";
  if(c.err)h+='<div class="rserr">'+esc(c.err)+'</div>';
  else if(av)h+='<div class="grp rsl2">'+c.crew.map(k=>'<div class="row nl rsr2"><span class="rsn" style="background:'+RSC[k.g%RSC.length]+';color:'+RSCT[k.g%RSC.length]+'">'+k.sh+'</span><span class="bd"><span class="t">'+rsT(k.s)+' – '+rsT(k.e)+'</span><span class="s">'+k.lab+'</span></span><span class="v rsdu"><b>'+rsD(k.d)+'</b> h</span></div>').join("")+'</div>';
  else h+='<div class="grp rsl2">'+c.crew.map(k=>'<div class="row nl rsr2"><span class="rsn" style="background:'+RSC[k.g%RSC.length]+';color:'+RSCT[k.g%RSC.length]+'">'+k.sh+'</span><span class="bd"><span class="t">'+rsT(k.s)+' – '+rsT(k.e)+'</span><span class="s">'+rsD(k.d)+' h · min '+(k.land?"2:00":"1:30")+'</span></span>'
@@ -3150,25 +3176,15 @@ function rsRender(){const R=rsGet(),c=rsCalc(R),X=$("#rsx"),sp=UTSUB.rest,top=$(
  if(av&&R.svc)h+='<button class="rsrst" id="rsSv0">'+tt("Back to the default service times","Torna agli orari di servizio predefiniti")+'</button>';
  h+='<div class="rsft">'+(c.err?'':'<button class="rsbt" id="rsPdf" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 14v6h14v-6"/></svg>'+tt("Share PDF","Condividi PDF")+'</button>')
   +'<button class="rsbt2" type="button" data-usub="rules">'+tt("How it works","Come si calcola")+'</button></div><p class="ft" id="rsMsg"></p>';
- X.innerHTML=h;
- const up=o=>{rsSet(o);rsAll(1)};
- if(!av){$("#rsMi").onclick=()=>up({n:R.n-1});$("#rsPl").onclick=()=>up({n:R.n+1})}
- const tm=(id,k,fn)=>{const el=$(id);if(!el)return;el.oninput=()=>{const d=el.value.replace(/\D/g,"").slice(0,4);el.value=d.length>2?d.slice(0,d.length-2)+":"+d.slice(-2):d};
-  el.onchange=()=>{const d=el.value.replace(/\D/g,"");let hh,m;if(d.length<=2){hh=+d;m=0}else{hh=+d.slice(0,d.length-2);m=+d.slice(-2)}
-   if(!d||hh>23||m>59){el.classList.add("bad");toast(tt("Time not valid (00:00–23:59)","Orario non valido (00:00–23:59)"));return}
-   const v=p2(hh)+":"+p2(m);if(fn)fn(v,el);else up({[k]:v,lab:"",ft:"",rf:null})};
-  el.onfocus=()=>setTimeout(()=>el.select(),0)};
- tm("#rsDp","dep");tm("#rsAr","arr");
- /* AV: l'orario del servizio diventa minuti dopo il decollo (fine) o prima dell'atterraggio (inizio), così vale anche per gli altri voli */
- if(av&&D0!=null&&A0!=null){const sv=k=>(v,el)=>{const x=rsM(v),off=k=="sv1"?((x-D0)%1440+1440)%1440:((A0-x)%1440+1440)%1440;
-   if(off>=A0-D0){el.classList.add("bad");toast(tt("Pick a time between takeoff and landing","Scegli un orario tra decollo e atterraggio"));return}
-   up({[k]:off})};
-  tm("#rsS1","sv1",sv("sv1"));tm("#rsS2","sv2",sv("sv2"))}
- const s0=$("#rsSv0");if(s0)s0.onclick=()=>{up({sv1:null,sv2:null});toast(tt("Default service times","Orari di servizio predefiniti"))};
- X.querySelectorAll(".rso").forEach(el=>el.onchange=()=>{const o=c.crew.map(x=>x.sh),a=o.indexOf(el.dataset.sh),b=+el.value;[o[a],o[b]]=[o[b],o[a]];up({ord:o});toast(tt("Shift order updated","Ordine dei turni aggiornato"))});
- const ro=$("#rsOr");if(ro)ro.onclick=()=>up({ord:null});
+ Y.innerHTML=h;
+ const s0=$("#rsSv0");if(s0)s0.onclick=()=>{rsUp({sv1:null,sv2:null});toast(tt("Default service times","Orari di servizio predefiniti"))};
+ Y.querySelectorAll(".rso").forEach(el=>el.onchange=()=>{const o=c.crew.map(x=>x.sh),a=o.indexOf(el.dataset.sh),b=+el.value;[o[a],o[b]]=[o[b],o[a]];rsUp({ord:o});toast(tt("Shift order updated","Ordine dei turni aggiornato"))});
+ const ro=$("#rsOr");if(ro)ro.onclick=()=>rsUp({ord:null});
  const pb=$("#rsPdf");if(pb)pb.onclick=()=>rsShare(R,c);
-}
+ /* AV: fine e inizio del servizio seguono decollo e atterraggio (tranne il campo in cui stai scrivendo) */
+ if(av){const D0=rsM(R.dep);let A0=rsM(R.arr);if(D0!=null&&A0!=null&&A0<=D0)A0+=1440;
+  [["#rsS1",D0==null?"":rsH5(D0+R.sv1)],["#rsS2",D0==null||A0==null?"":rsH5(A0-R.sv2)]].forEach(([q,v])=>{const e=$(q);if(e&&e!==document.activeElement&&e.dataset.v!==v){e.value=v;e.dataset.v=v;e.classList.remove("bad")}})}
+ if(!noTop&&!UTSUB.rest)try{utRestTop(1)}catch(e){console.log(e)}}
 async function rsShare(R,c){const msg=$("#rsMsg");msg.textContent="";
  try{const dl=await getDl();if(!dl){msg.textContent=tt("Sharing is not available in this view.","La condivisione non è disponibile in questa visualizzazione.");return}
   if(!await needLib("PDFLib")){msg.textContent=tt("PDF library not loaded.","Libreria PDF non caricata.");return}
@@ -5278,6 +5294,7 @@ function drUi(){const m=loadMeta(),n=(m.name||"").trim(),ini=n?n.split(/\s+/).ma
 
 /* ===== Changelog ===== */
 const CHLOG=[
+ ["v1.2.63","12/12/2026",["In-flight rest: the shifts update as soon as you type a time (takeoff, landing or service, 4 digits: e.g. 1030). You can move straight to the next field without losing what you type.","When you tap a time the field clears, so you can type the new one; if you leave it empty, the previous time stays."],["Riposi in volo: i turni si aggiornano appena scrivi un orario (decollo, atterraggio o servizio, 4 cifre: es. 1030). Puoi passare subito al campo dopo senza perdere quello che scrivi.","Quando tocchi un orario il campo si svuota per scrivere quello nuovo; se lo lasci vuoto resta quello di prima."]],
  ["v1.2.62","09/12/2026",["Settings › Rotate App › Support › Report a problem (new): your e-mail app opens with the app version and your phone already written, and you add what happened. Nothing is sent without you.","Roster not read: under the message there is a button to report it, with the lines read from the PDF but without your name and crew ID. The same goes for a CrewLink duty plan that cannot be read and for a crew list that is not recognised."],["Impostazioni › Rotate App › Supporto › Segnalaci un problema (nuovo): si apre la mail con la versione dell'app e il telefono già scritti, e tu aggiungi cosa è successo. Non parte niente senza di te.","Roster non letto: sotto il messaggio c'è il tasto per segnalarcelo, con le righe lette dal PDF ma senza il tuo nome e la matricola. Lo stesso vale per un duty plan da CrewLink che non si riesce a leggere e per una lista equipaggio non riconosciuta."]],
  ["v1.2.61","09/12/2026",["Loading screen in Italian: 30 phrases in Roman dialect, 10 of them new."],["Schermata di caricamento: 30 frasi in romanaccio, 20 al posto di frasi in italiano e 10 nuove. Ora in italiano sono 172."]],
  ["v1.2.60","09/12/2026",["Loading screen: 20 more phrases and a few touch-ups. There are now 162."],["Schermata di caricamento: altre 20 frasi e qualche ritocco. Ora sono 162."]],
