@@ -1774,8 +1774,8 @@ main.wzm{padding-bottom:0}
 
 <div id="brief" role="dialog" aria-modal="true" aria-label="Flight briefing" hidden></div>
 <script>
-const VER="v1.2.69";
-const BUILD="202612151800";
+const VER="v1.2.70";
+const BUILD="202612151930";
 let THEME="auto";try{THEME=localStorage.getItem("rot_theme")||"auto"}catch(e){}
 function themeApply(){const r=document.documentElement;if(THEME=="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",THEME);try{bgColors();bgDraw(performance.now())}catch(e){}}
 themeApply();
@@ -1825,6 +1825,9 @@ let _mS,_mO=null;function loadMetaRO(){let s=null;try{s=localStorage.getItem("tu
 function pfRole(m){m=m||loadMetaRO();return m.role||(m.bp&&m.bp.role)||""}
 /* v1.2.58: personale di cabina = assistente di volo, P1 (responsabile business) e P2 (responsabile economy e medio raggio) */
 const isCC=r=>r=="AV"||r=="P1"||r=="P2";
+/* v1.2.70: la cabina (AV, P1, P2) vola mix fleet su tutte le macchine, quindi nel Profilo non sceglie la flotta. Un valore salvato prima resta
+   (torna buono se il ruolo ridiventa da pilota), ma per la cabina non si usa da nessuna parte */
+const pfFleet=m=>{m=m||loadMetaRO();return isCC(pfRole(m))?"":m.fleet||""};
 /* v1.2.66: CrewLink, Duty plan, busta paga, contatti, avvicendamenti, ruoli P1/P2, equipaggi e LIDO sono cose di ITA Airways: si vedono solo con
    Compagnia = ITA Airways nel Profilo (classe noita su <html>). I profili di prima della v1.2.66 (senza coV) erano tutti di naviganti ITA: valgono come
    ITA se la compagnia è vuota o è ITA. Un profilo nuovo sceglie la compagnia nel Profilo o nella configurazione guidata ("" = non ancora scelta). */
@@ -2168,7 +2171,7 @@ async function buildPdf(){markLay();
   const mz=fitZ(MNc+" "+y0,B,27,xp-X0-14),w1=T(MNc,X0+6,hy+21.5,mz,B,WH);T(String(y0),X0+6+w1+2.6,hy+21.5,mz,F,PALE);
   if(mt.name)T(mt.name,X0+6,hy+28.3,8.5,B,WH);
   const sx=xp+6;TS("BASE",sx,hy+8.4,5.8,F,PALE,.4);T(mt.base||"—",sx,hy+18.6,22,B,[150,190,255]);
-  TS(tt("FLEET","FLOTTA"),sx,hy+23.6,5.8,F,PALE,.4);{const fl=mt.fleet=="A320 family"?tt("A320 family","Famiglia A320"):mt.fleet||"—";T(fl,sx,hy+28.4,fitZ(fl,B,9.5,16.4),B,WH)}
+  TS(tt("FLEET","FLOTTA"),sx,hy+23.6,5.8,F,PALE,.4);{const fl=isCC(pfRole(mt))?"Mix fleet":mt.fleet=="A320 family"?tt("A320 family","Famiglia A320"):mt.fleet||"—";T(fl,sx,hy+28.4,fitZ(fl,B,9.5,16.4),B,WH)}
   TS(tt("CREW ID","MATRICOLA"),sx+18,hy+23.6,5.8,F,PALE,.4);T(cut(mt.id||"—",B,9.5,X1-sx-21),sx+18,hy+28.4,9.5,B,WH);
   y=hy+hh+7}
  /* ---------- month ribbon ---------- */
@@ -2298,7 +2301,7 @@ function cgRender(keep){const x=$("#cgx");if(!x)return;markLay();
  const mt=loadMetaRO(),o=cgLoad(),t=new Date(),T0=new Date(t.getFullYear(),t.getMonth(),t.getDate()),tk=key(T0.getFullYear(),T0.getMonth(),T0.getDate());
  const CL=o.L.map(c=>Object.assign({},c,{d:cgClean(c.d)})).sort((a,b)=>cgNm(a.n).localeCompare(cgNm(b.n),LOC()));CL.forEach(c=>markLay(c.d,c.b||"FCO"));
  const SH=!!(cgMe()||{}).on,me0=cgMe()||{};
- const P=CGP=[{me:1,n:me0.n||mt.name||"",r:me0.r!=null?me0.r:cgRk(mt),f:mt.fleet||"",b:mt.base||"FCO",d:days}].concat(CL);
+ const P=CGP=[{me:1,n:me0.n||mt.name||"",r:me0.r!=null?me0.r:cgRk(mt),f:pfFleet(mt),b:mt.base||"FCO",d:days}].concat(CL);
  const st=new Date(T0.getFullYear(),T0.getMonth()-1,1),cap=new Date(T0.getFullYear(),T0.getMonth()+4,0);let en=new Date(T0.getFullYear(),T0.getMonth()+2,0);
  P.forEach(p=>{for(const k in p.d){const D=new Date(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8,10));if(D>en&&D<=cap)en=D}});
  const DT=[];for(const d=new Date(st);d<=en;d.setDate(d.getDate()+1))DT.push(new Date(d));
@@ -2365,7 +2368,7 @@ const cgRk=mt=>{const r=pfRole(mt);return r=="COMANDANTE"?"CPT":r=="PILOTA"?"FO"
 const cgApi=(p,o)=>fetch(BOX_DEF+"/cg/"+p,Object.assign({cache:"no-store"},o||{}));
 /* quello che vedono i colleghi: dal primo del mese scorso in avanti, senza equipaggio, hotel e telefoni */
 function cgSnap(){const mt=loadMetaRO(),me=cgMe()||{},t=new Date(),f=new Date(t.getFullYear(),t.getMonth()-1,1),from=key(f.getFullYear(),f.getMonth(),f.getDate()),d={};for(const k in days)if(k>=from)d[k]=days[k];
- return{v:1,n:String(me.n||cgNm(mt.name)).slice(0,40),r:me.r!=null?me.r:cgRk(mt),f:mt.fleet||"",b:mt.base||"FCO",d:cgClean(d)}}
+ return{v:1,n:String(me.n||cgNm(mt.name)).slice(0,40),r:me.r!=null?me.r:cgRk(mt),f:pfFleet(mt),b:mt.base||"FCO",d:cgClean(d)}}
 const cgHash=async s=>b64url(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)))).slice(0,22);
 let cgBusy=0,cgPT=0;
 function cgPushSoon(ms){const m=cgMe();if(!m||!m.on)return;clearTimeout(cgPT);cgPT=setTimeout(()=>cgPush().catch(()=>{}),ms==null?1500:ms)}
@@ -3151,12 +3154,11 @@ function rcRender(){if(isCC(pfRole()))return rcAvRender();const c=rcCalc(),has=c
   const m=loadMeta();m.rc=m.rc||{};(m.rc.man=m.rc.man||[]).push({d,t:rcTy,to,ld,n:$("#rcN").value.trim()});saveMeta(m);UTSUB.rc=null;rcRender();hbSync();window.scrollTo(0,0);toast(tt("Event added","Evento aggiunto"))};
 }
 /* ===== RECENCY degli assistenti di volo (v1.2.58): almeno 1 volo ogni 6 mesi su ogni tipo di aereo.
-   Il tipo viene dall'aereo del roster (A319, A320 e A321 sono la famiglia A320). I tipi sono quelli della flotta del Profilo più quelli volati
+   Il tipo viene dall'aereo del roster (A319, A320 e A321 sono la famiglia A320). I tipi sono tutti quelli di RCAV (la cabina vola mix fleet, v1.2.70) più quelli volati
    nell'ultimo anno, oppure quelli scelti in "Tipi di aereo" (m.rc.avT). I voli fuori roster stanno in m.rc.av = [{d, ty, n}] ===== */
 const RCAV=["A220","A320","A330","A350"];
 const rcAvT=a=>{a=String(a||"").toUpperCase().replace(/\s+/g,"");return!a?"":/^(BD-?500|BCS|22[13]|A22)/.test(a)?"A220":/^(A3(18|19|20|21)|A(19|20|21)N|3(1[89]|2))/.test(a)?"A320":/^A?33/.test(a)?"A330":/^A?35/.test(a)?"A350":a};
 const rcAvL=t=>t=="A320"?tt("A320 family","Famiglia A320"):t;
-const rcAvF=f=>({"A220":["A220"],"A320 family":["A320"],"A330":["A330"],"A330/A350":["A330","A350"],"A350":["A330","A350"]})[f]||[];
 /* n mesi di calendario; se il giorno non esiste (31 → febbraio) prende l'ultimo del mese */
 const rcAddM=(s,n)=>{const[y,m,d]=s.split("-").map(Number);return rcIso(new Date(y,m-1+n,Math.min(d,new Date(y,m+n,0).getDate())))};
 function rcAvCalc(){const mt=loadMetaRO(),R=mt.rc||{},T=rcIso(new Date()),lim=rcAddM(T,-6),now=Date.now(),ev=[];let fl=[];try{fl=lbFlights()}catch(e){}
@@ -3164,8 +3166,8 @@ function rcAvCalc(){const mt=loadMetaRO(),R=mt.rc||{},T=rcIso(new Date()),lim=rc
  (R.av||[]).forEach((m,i)=>{if(m&&/^\d{4}-\d\d-\d\d$/.test(m.d))ev.push({k:"a"+i,i,d:m.d,ty:"man",typ:String(m.ty||""),lab:m.n||""})});
  ev.sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0);
  const U=a=>[...new Set(a.filter(Boolean))],so=(a,b)=>{const i=RCAV.indexOf(a),j=RCAV.indexOf(b);return(i<0?99:i)-(j<0?99:j)||(a<b?-1:a>b?1:0)};
- /* tipi proposti: flotta del Profilo + tipi volati nell'ultimo anno (così un tipo scaduto resta in vista per altri 6 mesi) + voli aggiunti a mano */
- const y1=rcAddM(T,-12),cus=Array.isArray(R.avT),act=(cus?U(R.avT):U(rcAvF(mt.fleet).concat(ev.filter(e=>e.d>=y1||e.ty=="man").map(e=>e.typ)))).sort(so);
+ /* tipi proposti: tutti (la cabina vola mix fleet su tutte le macchine) + altri tipi volati nell'ultimo anno + voli aggiunti a mano */
+ const y1=rcAddM(T,-12),cus=Array.isArray(R.avT),act=(cus?U(R.avT):U(RCAV.concat(ev.filter(e=>e.d>=y1||e.ty=="man").map(e=>e.typ)))).sort(so);
  /* un solo tipo: i voli senza aereo nel roster sono di quel tipo */
  if(act.length==1)ev.forEach(e=>{if(!e.typ)e.typ=act[0]});
  const all=U(RCAV.concat(ev.map(e=>e.typ),act)).sort(so);
@@ -3198,7 +3200,7 @@ function rcAvRender(){const c=rcAvCalc(),X=$("#rcx"),T=c.T,df=s=>rcFmt(s,Math.ab
    +'<label class="row nl"><span class="bd">'+tt("Route / notes","Tratta / note")+'</span><input class="sv" id="rcN" placeholder="FCO-JFK" autocomplete="off"></label></div>'
    +'<button class="lbsv pfsv" id="rcA" type="button">'+tt("Add","Aggiungi")+'</button>'}
  else if(sp=="ty"){
-  h=utSubHd("Recency",tt("Aircraft types","Tipi di aereo"),tt("The types you fly. At first they come from the fleet in your Profile and from your flights of the last 12 months.","I tipi su cui voli. All'inizio vengono dalla flotta del Profilo e dai tuoi voli dell'ultimo anno."))
+  h=utSubHd("Recency",tt("Aircraft types","Tipi di aereo"),tt("The types you fly. At first they are all on, because cabin crew fly mixed fleet: turn off the ones you don't fly.","I tipi su cui voli. All'inizio sono tutti accesi, perché in cabina si vola mix fleet: spegni quelli su cui non voli."))
    +"<div class='grp'>"+c.all.map(t=>{const on=c.act.includes(t),e=c.ev.find(x=>x.typ==t&&x.d<=T);
     return'<div class="row nl rce"><span class="bd"><span class="t">'+esc(rcAvL(t))+'</span><span class="s">'+(e?tt("Last flight ","Ultimo volo ")+esc(df(e.d)):tt("No flights found","Nessun volo trovato"))+'</span></span><button class="tg-b" data-avt="'+esc(t)+'" aria-pressed="'+on+'" aria-label="'+esc(rcAvL(t))+'"><span class="tg'+(on?" tgon":"")+'"></span></button></div>'}).join("")+"</div>"
    +(c.cus?'<button class="rsrst" id="rcT0" type="button">'+tt("Back to the suggested types","Torna ai tipi proposti")+'</button>':"")}
@@ -5215,7 +5217,7 @@ function repScrub(L,res,mx){mx=mx||1400;const m=loadMetaRO(),ids=[res&&res.idn,m
 function repRoster(why,ls,res){return{h:tt("Roster not read","Roster non letto"),s:tt("Roster not read","Roster non letto"),d:why+(ls&&ls.length?" · "+ls.length+" "+tt("lines read","righe lette"):""),l:ls&&ls.length?repScrub(ls,res):null}}
 function repBody(x,inc){const m=loadMetaRO(),r=pfRole(m),L=[tt("Hi! I have a problem with Rotate.","Ciao! Ho un problema con Rotate."),"",tt("What happened:","Cosa è successo:"),"","",tt("What I expected:","Cosa mi aspettavo:"),"","",
   "— "+tt("Info for the developer","Info per lo sviluppatore")+" —","Rotate "+VER+" · build "+BUILD,repDev()+" · "+(isStandalone()?tt("app on the Home Screen","app nella schermata Home"):tt("in the browser","nel browser")),
-  tt("Screen ","Schermo ")+screen.width+"×"+screen.height+" · "+tt("language ","lingua ")+LANG,tt("Role: ","Ruolo: ")+(r?roleL(r,1):"—")+(typeof m.fleet=="string"&&m.fleet?" · "+m.fleet:""),
+  tt("Screen ","Schermo ")+screen.width+"×"+screen.height+" · "+tt("language ","lingua ")+LANG,tt("Role: ","Ruolo: ")+(r?roleL(r,1):"—")+(f=>f&&typeof f=="string"?" · "+f:"")(pfFleet(m)),
   new Date().toLocaleString(LOC(),{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"})];
  if(x){L.push("","— "+x.h+" —");if(x.d)L.push(x.d);if(inc&&x.l&&x.l.length)L.push(...x.l)}
  return L.join("\n")}
@@ -5473,6 +5475,11 @@ function pfLoad(){const m=loadMeta(),ro=pfRole(m);pfComm=!!m.comm;$("#pfRo").val
    l'incarico speciale solo per comandanti (istruttore, controllore, line trainer) e cabina (cabin crew instructor). Per la cabina una nota su logbook e Recency */
 function bpPfUi(inc){const r=$("#pfRo").value,cc=isCC(r),n=$("#pfRoFt"),ic=$("#bpIc"),iv=inc!=null?inc:ic.value;
  $("#bpRg").closest(".row").hidden=cc;$("#bpTb").closest(".row").hidden=!(!r||r=="PILOTA"||r=="AV");
+ /* v1.2.70: la flotta la scelgono solo i piloti. Nella configurazione guidata il ruolo cambia anche i testi del passo Profilo
+    e l'elenco di cosa manca, se era già comparso */
+ $("#pfF").closest(".row").hidden=cc;
+ {const wf=document.getElementById("wzPfFt");if(wf){const X=wzPfTx(cc),wl=document.querySelector("#wzx .wzhd .wzl");if(wl)wl.textContent=X[0];wf.textContent=X[1];
+  if(PG=="wz"&&WZ.miss){const R=wzPfMiss();WZ.miss=R.length?tt("Fill in: ","Completa: ")+R.map(x=>x[1]).join(", "):"";wzFoot()}}}
  const O=[["NO",tt("None","Nessuno")]].concat(r=="COMANDANTE"?[["ISTRUTTORE",tt("Instructor","Istruttore")],["CONTROLLORE",tt("Examiner","Controllore")],["LINE TRAINER","Line trainer"]]:cc?[["CABIN CREW INSTR.",tt("Instructor (CCI)","Istruttore (CCI)")]]:[]);
  ic.innerHTML=O.map(o=>'<option value="'+o[0]+'">'+esc(o[1])+'</option>').join("");ic.value=O.some(o=>o[0]==iv)?iv:"NO";$("#bpIcR").hidden=O.length<2;
  n.hidden=!(cc&&(!isCC(pfRole())||!lbOn()));n.textContent=tt("For cabin crew the Logbook is off: on the home screen you get Stats in its place and Recency checks 1 flight every 6 months on each aircraft type. You can turn the Logbook back on in Settings › Logbook.","Per il personale di cabina il Logbook è spento: nella home al suo posto trovi le Stats e la Recency controlla 1 volo ogni 6 mesi su ogni tipo di aereo. Puoi riaccendere il Logbook in Impostazioni › Logbook.");
@@ -5506,12 +5513,13 @@ $("#pfCm").onclick=()=>{pfComm=!pfComm;pfCmUi();if(pfComm)setTimeout(()=>$("#pfH
 pfLoad();
 
 function drUi(){const m=loadMeta(),n=(m.name||"").trim(),ini=n?n.split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase():"R";
- $("#drAv").textContent=ini;$("#drN").textContent=n||"Account";$("#drS").textContent=[m.id,m.fleet,m.base].filter(Boolean).join(" · ")||tt("Set up your profile","Imposta il tuo profilo");
+ $("#drAv").textContent=ini;$("#drN").textContent=n||"Account";$("#drS").textContent=[m.id,pfFleet(m),m.base].filter(Boolean).join(" · ")||tt("Set up your profile","Imposta il tuo profilo");
  $("#drV").textContent="Rotate "+VER;const sv=document.getElementById("setV");if(sv)sv.textContent="Rotate "+VER;
  const b=$("#drB");if(b)b.textContent=!GD.ok?"Google Drive":!gdOn()?tt("Not connected","Non collegato"):GD.pend?tt("Backup pending","Backup in sospeso"):GD.last?tt("Backed up ","Salvato ")+fmtAt(GD.last):tt("Connected","Collegato")}
 
 /* ===== Changelog ===== */
 const CHLOG=[
+ ["v1.2.70","15/12/2026",["Guided setup and Settings › Account: flight attendants, P1 and P2 no longer choose a fleet, because cabin crew fly mixed fleet on every aircraft. Only pilots choose it. In the monthly roster PDF the cabin fleet reads Mix fleet.","Cabin Recency: at first every aircraft type is on (A220, A320 family, A330, A350). In Recency › Aircraft types you can turn off the ones you don't fly."],["Configurazione guidata e Impostazioni › Account: assistenti di volo, P1 e P2 non scelgono più la flotta, perché in cabina si vola mix fleet su tutte le macchine. La scelgono solo i piloti. Nel PDF dei turni la flotta della cabina è Mix fleet.","Recency della cabina: all'inizio sono accesi tutti i tipi di aereo (A220, famiglia A320, A330, A350). In Recency › Tipi di aereo puoi spegnere quelli su cui non voli."]],
  ["v1.2.69","15/12/2026",["Logbook: you can now correct the times and airports of a flight by hand, for example after a delay or a diversion. Open the flight and tap Edit times and airports: departure, arrival, date and block off/on in UTC.","Total, night time, day and night takeoffs and landings, the PDF and Statistics are recalculated. Roster, home, FTL limits and payslip keep the duty plan data. A new duty plan import does not undo your changes; Restore duty plan data brings back the original ones."],["Logbook: ora puoi correggere a mano orari e aeroporti di un volo, per esempio dopo un ritardo o un dirottamento. Apri il volo e tocca Modifica orari e aeroporti: partenza, arrivo, data e block off/on in UTC.","Si ricalcolano totale, ore di notte, decolli e atterraggi di giorno e di notte, il PDF e le Statistiche. Roster, home, limiti FTL e busta paga restano come nel duty plan. Un nuovo import del duty plan non cancella le tue modifiche; Ripristina i dati del duty plan riporta quelli originali."]],
  ["v1.2.68","15/12/2026",["Logbook: the PIC name fills in by itself from the crew list of the flight (Show crew), with the captain (CP). If the list has more than one captain, tap the right one; without a crew list you write it by hand as before.","A name you write or choose yourself is never changed by Rotate. The copied name stays in the logbook, and so in its backups, also after the crew list is deleted 30 days after the flight."],["Logbook: il nome del PIC si compila da solo dalla lista equipaggio del volo (Mostra equipaggio), con il comandante (CP). Se nella lista ci sono più comandanti, tocchi quello giusto; senza lista equipaggio lo scrivi a mano come prima.","Un nome scritto o scelto da te non viene mai cambiato da Rotate. Il nome copiato resta nel logbook, e quindi nei backup, anche quando la lista equipaggio viene cancellata 30 giorni dopo il volo."]],
  ["v1.2.67","14/12/2026",["Contacts: ITA Airways internal numbers are now encrypted, so they can't be read from the app's public code. You unlock them once with the code your colleagues share.","Quick call and search appear after unlocking. The code stays on your phone only and is not included in backups."],["Contatti: i numeri interni di ITA Airways ora sono cifrati, così non si leggono dal codice pubblico dell'app. Si sbloccano una volta con il codice che si passano i colleghi.","La chiamata rapida e la ricerca compaiono dopo lo sblocco. Il codice resta solo sul telefono e non va nel backup."]],
@@ -6104,9 +6112,9 @@ function wzDone(){const S=wzS()||{v:1},first=!S.done;S.done=S.done||Date.now();S
  go(first||!f||f=="wz"?"home":f);if(first)toast(tt("Setup complete","Configurazione completata"),tt("You can change everything in Settings","Puoi cambiare tutto in Impostazioni"))}
 /* stato di ogni voce, per il riepilogo e per la riga in Impostazioni: ok, todo (da fare), skip (saltata), na (non disponibile qui) */
 function wzStat(){const m=loadMetaRO(),S=wzS()||{},K=S.skip||{},ok=m.lbOk||{},nl=LBK.filter(k=>ok[k]).length,ns=notifState(),c=boxCfg(),R=(st,v)=>({st,v});
- const fl=m.fleet=="A320 family"?tt("A320 family","Famiglia A320"):m.fleet,b=m.bp||{},br=m.role||b.role||"";
+ const fl=pfFleet(m)=="A320 family"?tt("A320 family","Famiglia A320"):pfFleet(m),b=m.bp||{},br=m.role||b.role||"";
  return{sv:gdOn()?R("ok","Google Drive · "+(GD.last&&!GD.pend&&!GD.busy?tt("saved ","salvato ")+fmtAt(GD.last):tt("automatic backup","backup automatico"))):S.save=="local"?R("ok",tt("This phone only","Solo su questo telefono")):R("todo",tt("Not chosen yet","Da scegliere")),
-  pf:m.pfAt&&m.name&&m.base&&m.fleet?R("ok",[m.name,fl,m.base].join(" · ")):R("todo",tt("To fill in","Da compilare")),
+  pf:m.pfAt&&m.name&&m.base&&(fl||isCC(br))?R("ok",[m.name,fl,m.base].filter(Boolean).join(" · ")):R("todo",tt("To fill in","Da compilare")),
   bp:m.bpAt||m.bp?R("ok",isCC(br)?roleL(br,1)+(b.anz===""||b.anz==null?"":" · "+b.anz+" "+tt("steps","scatti")):roleL(br=="COMANDANTE"?br:"PILOTA")+" · "+((b.rg||(/A330|A350/.test(m.fleet||"")?"LR":"MR"))=="LR"?tt("Long haul","Lungo raggio"):tt("Medium haul","Medio raggio"))):R(K.bp?"skip":"todo",K.bp?tt("Skipped","Saltata"):tt("To fill in","Da compilare")),
   lb:nl==3?R("ok",tt("3 of 3 sections saved","3 sezioni su 3 salvate")):R(K.lb?"skip":"todo",tt(nl+" of 3 sections saved",nl+" sezioni su 3 salvate")),
   cl:c&&!c.lost&&bkDone(c)?R("ok",tt("Linked, bookmark copied","Collegato, segnalibro copiato")):R(K.cl?"skip":"todo",!c?tt("Not linked","Non collegato"):c.lost?tt("To link again","Da ricollegare"):tt("Bookmark to copy","Segnalibro da copiare")),
@@ -6167,7 +6175,7 @@ function wzBody(st,S){
   +'<div class="seg wzlg" role="group" aria-label="'+tt("Language","Lingua")+'" data-notr><button type="button" data-wzl="it"'+(LANG=="it"?' class="on" aria-pressed="true"':' aria-pressed="false"')+'>Italiano</button><button type="button" data-wzl="en"'+(LANG=="en"?' class="on" aria-pressed="true"':' aria-pressed="false"')+'>English</button></div>'
   +'<div class="hd" data-notr>'+tt("What you'll set up","Cosa imposterai")+'</div><div class="grp wzls" data-notr>'
   +[["sv",tt("Where to save your data","Dove salvare i dati"),tt("Google Drive or this phone only","Google Drive o solo su questo telefono")],
-    (itaOn()?["pf",tt("Profile and payslip","Profilo e busta paga"),tt("Name, crew ID, role, fleet, base, contract","Nome, matricola, ruolo, flotta, base, contratto")]:["pf",tt("Profile","Profilo"),tt("Name, crew ID, airline, role, fleet, base","Nome, matricola, compagnia, ruolo, flotta, base")]),
+    (itaOn()?["pf",tt("Profile and payslip","Profilo e busta paga"),(isCC(pfRole())?tt("Name, crew ID, role, base, contract","Nome, matricola, ruolo, base, contratto"):tt("Name, crew ID, role, fleet, base, contract","Nome, matricola, ruolo, flotta, base, contratto"))]:["pf",tt("Profile","Profilo"),(isCC(pfRole())?tt("Name, crew ID, airline, role, base","Nome, matricola, compagnia, ruolo, base"):tt("Name, crew ID, airline, role, fleet, base","Nome, matricola, compagnia, ruolo, flotta, base"))]),
     ["lb","Logbook",tt("Previous totals, autoload, simulator","Totali precedenti, autoload, simulatore")],
     ["cl",tt("CrewLink and notifications","CrewLink e notifiche"),tt("Automatic duty plan and crew import","Import automatico di duty plan ed equipaggio")],
     ["ap",tt("Appearance and language","Aspetto e lingua"),tt("Light or dark theme","Tema chiaro o scuro")]].filter(r=>r[0]!="cl"||itaOn()).map(r=>'<div class="row nl">'+wzIc(r[0],1)+'<span class="bd"><span class="t">'+r[1]+'</span><span class="s">'+r[2]+'</span></span></div>').join("")+'</div>'
@@ -6196,9 +6204,9 @@ function wzBody(st,S){
   +'<p class="wzop-s">'+tt("No account. If you change phone or delete Rotate, the data is lost: export a backup file every now and then (Settings › Backup).","Niente account. Se cambi telefono o cancelli Rotate, i dati si perdono: esporta ogni tanto un backup su file (Impostazioni › Backup).")+'</p>'
   +(loc?'<p class="wzok">✓ '+tt("Selected","Scelto")+'</p>':on?"":'<button class="wzbtn sec" type="button" id="wzLoc">'+tt("Use this phone only","Usa solo questo telefono")+'</button>')+'</div>'
   +'<button class="wzlnk" type="button" id="wzFi" data-notr>'+tt("Have a backup file? Restore it","Hai un file di backup? Ripristinalo")+'</button>'}
- if(st=="pf")return wzHead("pf",tt("Your profile","Il tuo profilo"),tt("Name and crew ID go on the duty plan PDF. Fleet and base tell Rotate your returns to base, layovers and the aircraft in the logbook.","Nome e matricola vanno sul PDF del duty plan. Flotta e base servono a riconoscere rientri, layover e aerei del logbook."))
+ if(st=="pf"){const X=wzPfTx(isCC(pfRole()));return wzHead("pf",tt("Your profile","Il tuo profilo"),X[0])
   +(S.rs?'<p class="wzok wzrs" data-notr>✓ '+tt("Backup restored. Check the data and tap Continue.","Backup ripristinato. Controlla i dati e tocca Continua.")+'</p>':"")
-  +'<div id="wzSlot" class="wzslot"></div><p class="ft" data-notr>'+tt("Name, role, airline, fleet and base are required. Turn on Commuting if you live away from your base.","Nome, ruolo, compagnia, flotta e base sono obbligatori. Attiva Commuting se vivi lontano dalla base.")+'</p>';
+  +'<div id="wzSlot" class="wzslot"></div><p class="ft" id="wzPfFt" data-notr>'+X[1]+'</p>'}
  if(st=="bp")return wzHead("bp",tt("Payslip","Busta paga"),tt("Used by the payslip simulator, which estimates the month's net pay from your flights. You'll find the values on your latest payslip.","Servono al simulatore della busta paga, che stima il netto del mese dai tuoi voli. Trovi i valori sulla tua ultima busta paga."))+'<div id="wzSlot" class="wzslot"></div>';
  if(st=="lb")return wzHead("lb","Logbook",tt("Rotate fills in your EASA logbook from the roster flights. Fill in the three sections and tap Save in each one.","Rotate compila il logbook EASA dai voli del roster. Compila le tre sezioni e tocca Salva in ognuna."))+'<div id="wzSlot" class="wzslot"></div>';
  if(st=="cl")return wzHead("cl",tt("CrewLink and notifications","CrewLink e notifiche"),tt("With the link, Rotate downloads the duty plan and crew lists from CrewLink by itself and tells you when they're ready. You set it up only once.","Con il collegamento Rotate scarica da solo duty plan ed equipaggio da CrewLink e ti avvisa quando sono pronti. Si imposta una volta sola."))+'<div id="wzSlot" class="wzslot"></div>';
@@ -6248,11 +6256,16 @@ function wzFoot(){const F=$("#wzF");if(!F||PG!="wz")return;const S=wzS()||{},st=
  else h=B("wzEnd",S.done?tt("Done","Fine"):tt("Start using Rotate","Inizia a usare Rotate"));
  F.innerHTML=(note?'<p class="wzfn'+(bad?" bad":"")+'" role="status">'+esc(note)+'</p>':"")+h;
  const on=(id,f)=>{const x=document.getElementById(id);if(x)x.onclick=f};on("wzNx",wzStepOk);on("wzSk",wzSkip);on("wzEnd",wzDone)}
+/* v1.2.70: testi del passo Profilo (descrizione, nota in fondo). La flotta la sceglie solo chi pilota: la cabina vola mix fleet */
+function wzPfTx(cc){return cc?[tt("Name and crew ID go on the duty plan PDF. Your base tells Rotate your returns to base and layovers.","Nome e matricola vanno sul PDF del duty plan. La base serve a riconoscere rientri e layover."),
+  tt("Name, role, airline and base are required. Turn on Commuting if you live away from your base.","Nome, ruolo, compagnia e base sono obbligatori. Attiva Commuting se vivi lontano dalla base.")]
+ :[tt("Name and crew ID go on the duty plan PDF. Fleet and base tell Rotate your returns to base, layovers and the aircraft in the logbook.","Nome e matricola vanno sul PDF del duty plan. Flotta e base servono a riconoscere rientri, layover e aerei del logbook."),
+  tt("Name, role, airline, fleet and base are required. Turn on Commuting if you live away from your base.","Nome, ruolo, compagnia, flotta e base sono obbligatori. Attiva Commuting se vivi lontano dalla base.")]}
 function wzPfMiss(){const U=v=>v.trim().toUpperCase(),R=[];document.querySelectorAll("#pfG .wzbad").forEach(e=>e.classList.remove("wzbad"));
  if(!$("#pfN").value.trim())R.push(["#pfN",tt("name","nome")]);
  if(!$("#pfRo").value)R.push(["#pfRo",tt("role","ruolo")]);
  if(!$("#pfC").value)R.push(["#pfC",tt("airline","compagnia")]);
- if(!$("#pfF").value)R.push(["#pfF",tt("fleet","flotta")]);
+ if(!isCC($("#pfRo").value)&&!$("#pfF").value)R.push(["#pfF",tt("fleet","flotta")]);
  if(!/^[A-Z]{3}$/.test(U($("#pfB").value)))R.push(["#pfB",tt("base (3 letters, e.g. FCO)","base (3 lettere, es. FCO)")]);
  if(pfComm&&!/^[A-Z]{3}$/.test(U($("#pfH").value)))R.push(["#pfH",tt("airport nearest home","aeroporto vicino a casa")]);
  R.forEach(r=>{const w=$(r[0]).closest(".row");if(w)w.classList.add("wzbad")});
