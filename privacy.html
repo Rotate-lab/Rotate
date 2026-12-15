@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rotate – Privacy Policy</title>
+<style>body{font:16px/1.55 -apple-system,system-ui,sans-serif;max-width:680px;margin:0 auto;padding:24px 16px;color:#1c1c1e;background:#fff}h1{font-size:26px}h2{font-size:18px;margin-top:28px}hr{border:0;border-top:1px solid #ddd;margin:40px 0}nav a{margin-right:14px}ul{padding-left:22px}li{margin:6px 0}@media(prefers-color-scheme:dark){body{background:#000;color:#eee}a{color:#6cb6ff}hr{border-top-color:#333}}</style></head>
+<body>
+<nav><a href="#en">English</a><a href="#it">Italiano</a></nav>
+<section id="en" lang="en">
+<h1>Rotate – Privacy Policy</h1>
+<p>Last updated: 15 December 2026</p>
+<p>Rotate is a free web app for airline crew, pilots and cabin crew: duty plan, logbook, flight briefing and a few utilities. It is not an official app of any airline.</p>
+
+<h2>Important notes</h2>
+<p>These are the notes you accept the first time you open Rotate.</p>
+<ul>
+<li><b>Independent app.</b> Rotate doesn't belong to any airline and is not approved or endorsed by any of them. Names of airlines and services that appear in the app belong to their owners and only show what Rotate works with.</li>
+<li><b>Official communications prevail.</b> Times, duties, notifications and calculations in Rotate (rest, flight limits, payslip) depend on the data you import and may contain errors or be out of date. They are only an aid: always check your airline's official communications. To the extent permitted by law, we are not liable for errors in times, notifications or calculations.</li>
+<li><b>Your data stays on your phone.</b> Rotate keeps your data on your phone, not on its servers. Optional features that pass it through the Rotate server, such as the link to your airline's crew portal or duties shared with colleagues, encrypt it on your phone first: the server keeps it only for the time stated in the privacy policy and can't read it.</li>
+<li><b>Privacy and company data.</b> Rotate processes data in line with the GDPR, the EU data protection regulation. It doesn't sell or hand over your data or your airline's data to anyone. Use it in line with your airline's rules on company data and documents: you are responsible for that.</li>
+</ul>
+
+<h2>Data controller</h2>
+<p>The data controller is Riccardo Locatelli, who develops Rotate. Email: <a href="mailto:locaoneshot@gmail.com">locaoneshot@gmail.com</a>. Write to this address for any question about your data or to exercise your rights.</p>
+
+<h2>Data stored in the app</h2>
+<p>Your duty plans, logbook entries, simulator sessions and signatures, settings, name, crew ID and payslip settings are stored only in your browser, on your own device. PDF files you import (duty plan, OFP) are read on your device and are not uploaded anywhere. The developer does not receive, collect or see this data.</p>
+<p><b>Flight plan (OFP).</b> When you import the LIDO briefing PDF, Rotate reads it on your phone and keeps only what the briefing needs: flight data (times, fuel, weights, route, airports), NOTAM, weather and the chart images. Pages with crew names or passport details are not kept. The OFP stays only on the device, is never included in a backup and is deleted 2 days after the flight, or earlier when you tap Delete.</p>
+<p><b>Crew lists.</b> Rank and name of the crew of your flights stay only on your device, are never included in a backup and are deleted 30 days after the flight. If the logbook is on, only the name of the captain (pilot in command) is copied into the PIC name of that flight, as if you had written it: it stays in your logbook and in its backups.</p>
+
+<h2>Rotate servers (Cloudflare Workers)</h2>
+<p><b>Weather.</b> To show METAR and TAF, Rotate sends only the ICAO codes of the airports (for example LIRF) to the Rotate weather server, which asks aviationweather.gov. No personal data is sent.</p>
+<p><b>CrewLink link (optional).</b> If you turn it on, duty plan and crew lists travel from CrewLink to Rotate through a Rotate “mailbox” server. They are encrypted on your phone with a key that exists only on your phone (in the app and in your Rotate bookmark): the server and Cloudflare cannot read them. They are deleted as soon as Rotate imports them, and in any case after 24 hours. The encrypted request with the months to download stays at most 40 days. Your CrewLink password is never read, sent or stored. If you turn on notifications, the server keeps your device's push address to tell you when the data are ready; the notification contains no personal data. You can unlink at any time in Settings › CrewLink › Advanced › Unlink: the mailbox is deleted.</p>
+<p><b>Colleagues' duties (optional).</b> If you turn on sharing in Roster › Colleagues, Rotate publishes on the Rotate server your duties from the first day of the previous month onwards (flights, times, airports, standby, simulator, days off and leave) with the name and rank you choose. Crew, hotels and phone numbers are never included. The data are encrypted on your phone with a key that comes from your personal code: only the colleagues you give the code to can read them; the server and Cloudflare cannot. They are replaced at every update and deleted 60 days after the last one; with Stop sharing, New code or Delete all data they are deleted at once and the old code stops working. The duties of the colleagues you add stay only on your device. Your code and your colleagues' codes are included in your backup, so you find them on a new phone.</p>
+<p><b>Google Drive backup (optional).</b> If you connect Google Drive, the Rotate mailbox server also renews Google's access permission, so that the backup can run by itself: your phone sends it the permission, the server adds the Rotate app's Google key and gives the new permission back to your phone. It stores nothing and never sees the backup, which goes from your phone directly to Google.</p>
+<p><b>Technical logs.</b> To keep the service secure and to fix problems, Cloudflare keeps technical logs of the requests to the Rotate server for a few days (at most 7): for example the time, the type and address of the request and the outcome; they may include your IP address and country. They never contain your duties or the content of the mailbox, which is encrypted anyway.</p>
+
+<h2>Other services the app contacts</h2>
+<p><b>Website.</b> Rotate is hosted on GitHub Pages (GitHub, Inc.). To deliver the app, GitHub receives your IP address and keeps it in its logs for security, under its own privacy statement. Fonts and PDF libraries are inside the app: opening Rotate doesn't contact Google Fonts or other external libraries.</p>
+<p><b>FAA.</b> For flights to or from the United States, the briefing asks the FAA (nasstatus.faa.gov) directly for delays, ground stops and closures. Only the public status list is requested; the FAA may see your IP address. This happens only when you open the briefing of such a flight.</p>
+<p><b>SkyVector.</b> Only if you tap the SkyVector button in the route map: the route of the flight is sent to skyvector.com in the link.</p>
+<p><b>Links you tap</b> (CrewLink, LIDO, SharePoint, ADP, aviationweather.gov, Wikimedia Commons for the photo credits, PayPal and Revolut for donations) open those sites, under their own privacy policies. The destination photos are inside the app and do not contact Wikimedia.</p>
+
+<h2>Backups (optional)</h2>
+<p><b>Backup on file.</b> “Export backup” creates a file on your phone with duties, logbook and settings; you choose where to save it (for example Files or iCloud Drive). It does not contain crew lists or OFP.</p>
+<p><b>Google Drive.</b> If you choose “Connect Google Drive”, Rotate asks for one permission: access to its own hidden application-data folder in your Google Drive (<code>drive.appdata</code>). Rotate can read and write only that folder, never your other files. The backup file is created and stays in your own Drive; it does not contain crew lists or OFP. It is sent directly from your browser to Google; the developer cannot access it. So that the backup runs by itself, Rotate keeps on your phone Google's permission that renews itself (never in the backup) and the temporary access permission (at most one hour); the renewal goes through the Rotate server, as described above. When you disconnect, Google withdraws the permission. You can disconnect at any time and delete the backup from your Google Account settings (Security → Third-party apps and services).</p>
+
+<h2>Use of Google user data</h2>
+<p>Rotate's use of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements. Data is used only to save and restore your backup. It is not shared, sold or used for advertising.</p>
+
+<h2>Purposes and legal bases</h2>
+<ul>
+<li><b>Features you turn on</b> (link to the crew portal, colleagues' duties, notifications, Google Drive backup, weather and briefing): to provide the service you ask for (Art. 6(1)(b) GDPR). You can turn them off at any time.</li>
+<li><b>Technical data</b> (IP address and logs of GitHub and Cloudflare): to deliver the app and keep it secure, our legitimate interest (Art. 6(1)(f) GDPR).</li>
+<li><b>Messages you send us</b> (email and “Report a problem”): to answer you and fix the problem (Art. 6(1)(b) and (f) GDPR). “Report a problem” prepares an email with technical details (app version, device, language, role and fleet) and, only if you choose so, the lines of the document Rotate couldn't read; you send it yourself from your mail app.</li>
+<li><b>Donations</b> go through PayPal or Revolut under their own privacy policies; we only see what they show us (for example name and amount) and use it only for the donation.</li>
+</ul>
+<p>Rotate makes no automated decisions about you and does no profiling, advertising or statistics.</p>
+
+<h2>Recipients and transfers outside the EU</h2>
+<p>Data pass only through the providers needed for the features above: GitHub, Inc. (website), Cloudflare, Inc. (Rotate servers), Google (only if you connect Google Drive) and the services you open yourself through links. GitHub, Cloudflare and Google are based in the United States: transfers take place with the safeguards of the GDPR (EU-U.S. Data Privacy Framework or standard contractual clauses). The request to the FAA for flights to or from the United States is sent only when you open that briefing, because it is needed for the service you ask for (Art. 49(1)(b) GDPR).</p>
+
+<h2>How long data are kept</h2>
+<p>The time for each feature is written above: mailbox until the import and at most 24 hours (the encrypted download request at most 40 days); shared duties 60 days after the last update; push address while the link is active (Unlink deletes it); technical logs of the server at most 7 days. Emails and reports are kept only as long as needed to answer you and fix the problem. What is on your phone stays until you delete it.</p>
+
+<h2>Storage on your phone, no cookies</h2>
+<p>Rotate uses no cookies and no analytics or advertising tools. It uses your browser's storage (local storage and the app cache) only to work and to keep your data on your phone: this is strictly necessary for the service you ask for, so no consent is needed.</p>
+
+<h2>Deleting your data</h2>
+<p>Use “Delete all data” in Backup to erase everything stored on the device. Delete the backup from your Google Drive and any exported backup file if you created them.</p>
+
+<h2>Your rights</h2>
+<p>Under the GDPR you can ask for access to your data, rectification, erasure, restriction of processing and portability, and you can object to processing based on legitimate interest (Articles 15–22). Most of your data is only on your phone: you can see it, export it (Export backup) and delete it yourself. For data on the Rotate servers, or for any request, write to the data controller. You also have the right to lodge a complaint with the Italian Data Protection Authority (Garante per la protezione dei dati personali, <a href="https://www.garanteprivacy.it">garanteprivacy.it</a>) or with the authority of your EU country.</p>
+
+<h2>Changes</h2>
+<p>If this policy changes in an important way, Rotate tells you in the app.</p>
+
+<h2>Contact</h2>
+<p>For privacy: <a href="mailto:locaoneshot@gmail.com">locaoneshot@gmail.com</a>. For bugs and suggestions you can also open an issue at <a href="https://github.com/Rotate-lab/rotate/issues">github.com/Rotate-lab/rotate/issues</a> (it is public: don't write personal data there).</p>
+</section>
+
+<hr>
+
+<section id="it" lang="it">
+<h1>Rotate – Informativa sulla privacy</h1>
+<p>Ultimo aggiornamento: 15 dicembre 2026</p>
+<p>Rotate è una web app gratuita per equipaggi di linea, piloti e assistenti di volo: duty plan, logbook, briefing del volo e alcune utility. Non è un'app ufficiale di nessuna compagnia aerea.</p>
+
+<h2>Note importanti</h2>
+<p>Sono le note che accetti la prima volta che apri Rotate.</p>
+<ul>
+<li><b>App indipendente.</b> Rotate non appartiene a nessuna compagnia aerea e non è approvata né sostenuta da nessuna di loro. I nomi di compagnie e servizi che compaiono nell'app appartengono ai rispettivi titolari e indicano solo con cosa funziona Rotate.</li>
+<li><b>Fanno fede le comunicazioni ufficiali.</b> Orari, turni, notifiche e calcoli di Rotate (riposi, limiti di volo, busta paga) dipendono dai dati che importi e possono contenere errori o non essere aggiornati. Sono solo un aiuto: controlla sempre le comunicazioni ufficiali della tua compagnia. Nei limiti consentiti dalla legge, non rispondiamo di errori negli orari, nelle notifiche o nei calcoli.</li>
+<li><b>I tuoi dati restano sul telefono.</b> Rotate salva i tuoi dati sul telefono, non sui suoi server. Le funzioni facoltative che li fanno passare dal server di Rotate, come il collegamento al portale della compagnia o i turni condivisi con i colleghi, li cifrano prima sul telefono: il server li tiene solo per il tempo indicato nell'informativa e non può leggerli.</li>
+<li><b>Privacy e dati aziendali.</b> Rotate tratta i dati secondo il GDPR, il regolamento europeo sulla protezione dei dati. Non vende e non cede a nessuno i tuoi dati o quelli della tua compagnia. Usala nel rispetto delle regole della tua compagnia su dati e documenti aziendali: ne sei responsabile tu.</li>
+</ul>
+
+<h2>Titolare del trattamento</h2>
+<p>Il titolare del trattamento è Riccardo Locatelli, che sviluppa Rotate. Email: <a href="mailto:locaoneshot@gmail.com">locaoneshot@gmail.com</a>. Scrivi a questo indirizzo per qualsiasi domanda sui tuoi dati o per esercitare i tuoi diritti.</p>
+
+<h2>Dati salvati nell'app</h2>
+<p>Duty plan, voli del logbook, sessioni al simulatore e firme, impostazioni, nome, crew ID e dati della busta paga restano solo nel browser, sul tuo dispositivo. I PDF che importi (duty plan, OFP) vengono letti sul dispositivo e non vengono caricati da nessuna parte. Lo sviluppatore non riceve, non raccoglie e non vede questi dati.</p>
+<p><b>Piano di volo (OFP).</b> Quando importi il PDF del briefing LIDO, Rotate lo legge sul telefono e tiene solo quello che serve al briefing: dati del volo (orari, carburante, pesi, rotta, aeroporti), NOTAM, meteo e le immagini delle carte. Le pagine con nomi dell'equipaggio o dati del passaporto non vengono conservate. L'OFP resta solo sul dispositivo, non entra mai in un backup e viene cancellato 2 giorni dopo il volo, o prima se tocchi Elimina.</p>
+<p><b>Equipaggi.</b> Grado e nome dell'equipaggio dei tuoi voli restano solo sul dispositivo, non entrano mai in un backup e vengono cancellati 30 giorni dopo il volo. Se il logbook è attivo, solo il nome del comandante (pilota in comando) viene copiato nel campo Nome PIC di quel volo, come se lo avessi scritto tu: resta nel logbook e nei suoi backup.</p>
+
+<h2>Server di Rotate (Cloudflare Workers)</h2>
+<p><b>Meteo.</b> Per mostrare METAR e TAF, Rotate manda al server meteo di Rotate solo i codici ICAO degli aeroporti (per esempio LIRF); il server li chiede ad aviationweather.gov. Nessun dato personale viene inviato.</p>
+<p><b>Collegamento CrewLink (facoltativo).</b> Se lo attivi, duty plan ed equipaggi passano da CrewLink a Rotate attraverso una “cassetta postale” di Rotate. Sono cifrati sul telefono con una chiave che esiste solo sul telefono (nell'app e nel segnalibro Rotate): né il server né Cloudflare possono leggerli. Vengono cancellati appena Rotate li importa, e comunque dopo 24 ore. La richiesta cifrata con i mesi da scaricare resta al massimo 40 giorni. La password di CrewLink non viene mai letta, inviata o salvata. Se attivi le notifiche, il server conserva l'indirizzo push del dispositivo per avvisarti quando i dati sono pronti; la notifica non contiene dati personali. Puoi scollegarti quando vuoi da Impostazioni › CrewLink › Avanzate › Scollega: la cassetta viene cancellata.</p>
+<p><b>Turni dei colleghi (facoltativo).</b> Se attivi la condivisione in Roster › Colleghi, Rotate pubblica sul server di Rotate i tuoi turni dal primo giorno del mese precedente in avanti (voli, orari, aeroporti, standby, simulatore, giorni liberi e ferie) con il nome e il ruolo che scegli. Equipaggi, hotel e numeri di telefono non vengono mai inclusi. I dati sono cifrati sul telefono con una chiave che deriva dal tuo codice personale: possono leggerli solo i colleghi a cui dai il codice, non il server né Cloudflare. Vengono sostituiti a ogni aggiornamento e cancellati 60 giorni dopo l'ultimo; con Smetti di condividere, Nuovo codice o Cancella tutti i dati vengono cancellati subito e il vecchio codice smette di funzionare. I turni dei colleghi che aggiungi restano solo sul tuo dispositivo. Il tuo codice e quelli dei colleghi sono inclusi nel backup, così li ritrovi su un telefono nuovo.</p>
+<p><b>Backup su Google Drive (facoltativo).</b> Se colleghi Google Drive, il server “cassetta postale” di Rotate rinnova anche il permesso di accesso di Google, così il backup parte da solo: il telefono gli manda il permesso, il server aggiunge la chiave Google dell'app Rotate e restituisce al telefono il permesso nuovo. Non salva niente e non vede mai il backup, che va dal telefono direttamente a Google.</p>
+<p><b>Registri tecnici.</b> Per la sicurezza del servizio e per risolvere i problemi, Cloudflare tiene per pochi giorni (al massimo 7) i registri tecnici delle richieste al server di Rotate: per esempio ora, tipo e indirizzo della richiesta ed esito; possono includere il tuo indirizzo IP e il Paese. Non contengono mai i tuoi turni né il contenuto della cassetta, che comunque è cifrato.</p>
+
+<h2>Altri servizi che l'app contatta</h2>
+<p><b>Sito.</b> Rotate è ospitata su GitHub Pages (GitHub, Inc.). Per farti arrivare l'app, GitHub riceve il tuo indirizzo IP e lo conserva nei suoi registri per sicurezza, secondo la sua informativa. Caratteri e librerie PDF sono dentro l'app: aprendo Rotate non si contattano Google Fonts né altre librerie esterne.</p>
+<p><b>FAA.</b> Per i voli da o per gli Stati Uniti, il briefing chiede direttamente alla FAA (nasstatus.faa.gov) ritardi, ground stop e chiusure. Viene richiesto solo l'elenco pubblico; la FAA può vedere il tuo indirizzo IP. Succede solo quando apri il briefing di uno di questi voli.</p>
+<p><b>SkyVector.</b> Solo se tocchi il pulsante SkyVector nella mappa della rotta: la rotta del volo viene mandata a skyvector.com nel link.</p>
+<p><b>I link che tocchi</b> (CrewLink, LIDO, SharePoint, ADP, aviationweather.gov, Wikimedia Commons per i crediti delle foto, PayPal e Revolut per le donazioni) aprono quei siti, con le loro informative. Le foto delle destinazioni sono dentro l'app e non contattano Wikimedia.</p>
+
+<h2>Backup (facoltativi)</h2>
+<p><b>Backup su file.</b> “Esporta backup” crea sul telefono un file con turni, logbook e impostazioni; scegli tu dove salvarlo (per esempio File o iCloud Drive). Non contiene equipaggi né OFP.</p>
+<p><b>Google Drive.</b> Se scegli “Collega Google Drive”, Rotate chiede un solo permesso: l'accesso alla sua cartella nascosta dei dati dell'app nel tuo Google Drive (<code>drive.appdata</code>). Rotate può leggere e scrivere solo quella cartella, mai gli altri file. Il backup viene creato e resta nel tuo Drive; non contiene equipaggi né OFP. Va direttamente dal browser a Google; lo sviluppatore non può accedervi. Perché il backup parta da solo, Rotate tiene sul telefono il permesso di Google che si rinnova (mai nel backup) e quello temporaneo di accesso (al massimo un'ora); il rinnovo passa dal server di Rotate, come scritto sopra. Quando scolleghi, Google ritira il permesso. Puoi scollegarti quando vuoi e cancellare il backup dalle impostazioni dell'account Google (Sicurezza → App e servizi di terze parti).</p>
+
+<h2>Uso dei dati utente Google</h2>
+<p>L'uso da parte di Rotate delle informazioni ricevute dalle API di Google rispetta le Google API Services User Data Policy, inclusi i requisiti di Limited Use. I dati servono solo a salvare e ripristinare il backup. Non vengono condivisi, venduti o usati per pubblicità.</p>
+
+<h2>Finalità e basi giuridiche</h2>
+<ul>
+<li><b>Funzioni che attivi tu</b> (collegamento al portale della compagnia, turni dei colleghi, notifiche, backup su Google Drive, meteo e briefing): per darti il servizio che chiedi (art. 6.1.b GDPR). Puoi spegnerle quando vuoi.</li>
+<li><b>Dati tecnici</b> (indirizzo IP e registri di GitHub e Cloudflare): per farti arrivare l'app e tenerla sicura, nostro legittimo interesse (art. 6.1.f GDPR).</li>
+<li><b>Messaggi che ci mandi</b> (email e “Segnalaci un problema”): per risponderti e risolvere il problema (art. 6.1.b e 6.1.f GDPR). “Segnalaci un problema” prepara un'email con informazioni tecniche (versione dell'app, dispositivo, lingua, ruolo e flotta) e, solo se lo scegli, le righe del documento che Rotate non è riuscita a leggere; la invii tu dalla tua app di posta.</li>
+<li><b>Donazioni</b>: passano da PayPal o Revolut, con le loro informative; vediamo solo quello che ci mostrano (per esempio nome e importo) e lo usiamo solo per la donazione.</li>
+</ul>
+<p>Rotate non prende decisioni automatizzate su di te e non fa profilazione, pubblicità o statistiche.</p>
+
+<h2>Destinatari e trasferimenti fuori dall'UE</h2>
+<p>I dati passano solo dai fornitori che servono alle funzioni descritte sopra: GitHub, Inc. (sito), Cloudflare, Inc. (server di Rotate), Google (solo se colleghi Google Drive) e i servizi che apri tu dai link. GitHub, Cloudflare e Google hanno sede negli Stati Uniti: i trasferimenti avvengono con le garanzie previste dal GDPR (EU-U.S. Data Privacy Framework o clausole contrattuali standard). La richiesta alla FAA per i voli da o per gli Stati Uniti parte solo quando apri quel briefing, perché serve al servizio che chiedi (art. 49.1.b GDPR).</p>
+
+<h2>Per quanto tempo</h2>
+<p>I tempi di ogni funzione sono scritti sopra: cassetta fino all'importazione e al massimo 24 ore (la richiesta cifrata di cosa scaricare al massimo 40 giorni); turni condivisi 60 giorni dopo l'ultimo aggiornamento; indirizzo push finché il collegamento è attivo (Scollega lo cancella); registri tecnici del server al massimo 7 giorni. Le email e le segnalazioni le teniamo solo finché servono per risponderti e risolvere il problema. Quello che è sul telefono resta finché non lo cancelli tu.</p>
+
+<h2>Memoria del telefono, niente cookie</h2>
+<p>Rotate non usa cookie né strumenti di statistica o pubblicità. Usa la memoria del browser (archivio locale e cache dell'app) solo per funzionare e tenere i tuoi dati sul telefono: è strettamente necessario al servizio che chiedi, per questo non serve il consenso.</p>
+
+<h2>Cancellare i dati</h2>
+<p>Usa “Cancella tutti i dati” in Backup per cancellare tutto quello che è salvato sul dispositivo. Cancella anche il backup su Google Drive e gli eventuali file di backup esportati, se li hai creati.</p>
+
+<h2>I tuoi diritti</h2>
+<p>Con il GDPR puoi chiedere l'accesso ai tuoi dati, la rettifica, la cancellazione, la limitazione del trattamento e la portabilità, e puoi opporti ai trattamenti basati sul legittimo interesse (articoli 15–22). Quasi tutti i tuoi dati sono solo sul telefono: puoi vederli, esportarli (Esporta backup) e cancellarli da solo. Per i dati sui server di Rotate, o per qualsiasi richiesta, scrivi al titolare. Hai anche il diritto di proporre reclamo al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it">garanteprivacy.it</a>) o all'autorità del tuo Paese dell'UE.</p>
+
+<h2>Modifiche</h2>
+<p>Se questa informativa cambia in modo importante, Rotate te lo dice nell'app.</p>
+
+<h2>Contatti</h2>
+<p>Per la privacy: <a href="mailto:locaoneshot@gmail.com">locaoneshot@gmail.com</a>. Per errori e suggerimenti puoi anche aprire una issue su <a href="https://github.com/Rotate-lab/rotate/issues">github.com/Rotate-lab/rotate/issues</a> (è pubblica: non scriverci dati personali).</p>
+</section>
+</body></html>
