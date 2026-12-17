@@ -1,11 +1,11 @@
 // Rotate · service worker (offline)
 // - pagina: prima la rete (così gli aggiornamenti arrivano subito), senza rete la copia salvata
 // - librerie e caratteri (in lib/ e fonts/, serviti da Rotate stessa: nessuna CDN esterna): copia salvata, aggiornata in background
-// - foto delle destinazioni, mappa della rotta e globo: in una cache a parte che gli aggiornamenti non cancellano
+// - foto delle destinazioni, mappa della rotta, globo e cielo: in una cache a parte che gli aggiornamenti non cancellano
 // - meteo, Google Drive, portali: sempre e solo dalla rete (mai in cache)
-const CACHE = "rotate-v1.2.70"; // keep equal to VER in index.html
+const CACHE = "rotate-v1.2.71"; // keep equal to VER in index.html
 const IMG = "rotate-img-1";     // immagini e dati di mappa: restano tra una versione e l'altra
-const WARM = ["./img/map/terrain.webp?v=1", "./img/map/world.json?v=1", "./img/earth-night.webp?v=1"];
+const WARM = ["./img/map/terrain.webp?v=1", "./img/map/world.json?v=1", "./img/earth-night.webp?v=1", "./img/sky/stars.bin?v=1", "./img/sky/b.webp?v=1"];
 const CORE = ["./", "./manifest.json", "./icon-180.png", "./icon-192.png", "./icon-512.png"];
 const LIBS = [
   "./lib/pdf-lib.min.js",
@@ -21,7 +21,7 @@ self.addEventListener("install", e => {
     await c.addAll(CORE);
     // librerie e caratteri: se uno non arriva, l'installazione va avanti lo stesso
     await Promise.allSettled(LIBS.map(u => c.add(u)));
-    // mappa della rotta e globo pronti anche offline, scaricati una volta sola
+    // mappa della rotta, globo e cielo (stelle e stile predefinito) pronti anche offline, scaricati una volta sola
     const im = await caches.open(IMG);
     await Promise.allSettled(WARM.map(async u => { if (!(await im.match(u))) await im.add(u); }));
     self.skipWaiting();
@@ -64,7 +64,7 @@ self.addEventListener("fetch", e => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (req.mode === "navigate" && url.origin === location.origin) return e.respondWith(networkFirst(req));
-  // foto delle destinazioni, mappa e globo (salvati alla prima visualizzazione, non si perdono con gli aggiornamenti)
+  // foto delle destinazioni, mappa, globo e cielo (salvati alla prima visualizzazione, non si perdono con gli aggiornamenti)
   if (url.origin === location.origin && /\/img\//.test(url.pathname)) return e.respondWith(staleWhileRevalidate(req, e, IMG));
   // icone e manifest dell'app
   if (url.origin === location.origin && /\.(png|json|svg|ico|webp|jpg)$/.test(url.pathname)) return e.respondWith(staleWhileRevalidate(req, e));
