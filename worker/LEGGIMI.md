@@ -105,3 +105,63 @@ Il piano gratuito di Cloudflare (KV: circa 1.000 scritture e 100.000 letture al 
 | `POST /gd/revoke` con `{rt}` | — | scollega: Google ritira il permesso |
 
 Origini permesse: `https://rotate-lab.github.io` e `https://crewlink.ita-airways.com` (altre con la variabile `ORIGINS`). Gli indirizzi `/gd` (tranne `/gd/ok`) rispondono solo all'app.
+
+---
+
+# Visitatori unici (Worker `rotate-stats`)
+
+Un altro Worker, **separato** da `rotate-box` e da `rotate-wx`, conta quante persone usano Rotate. Il codice è in [`worker/rotate-stats.js`](rotate-stats.js).
+
+- L'app, al massimo una volta al giorno (giorno italiano), manda un codice casuale creato sul telefono e se Rotate è installata sulla schermata Home. Succede solo da `rotate-lab.github.io`, dopo le Note importanti e se l'utente non ha spento *Statistiche anonime* (Impostazioni › Rotate App › Privacy). Chi le spegne, o usa *Cancella tutti i dati*, fa cancellare dal Worker le righe del suo codice.
+- Il Worker non salva l'indirizzo IP né il codice, ma solo un'impronta (HMAC con la variabile segreta `PEPPER`). Le righe per visitatore si cancellano da sole: quelle dei giorni dopo 35 giorni, quelle dei mesi alla fine del mese successivo, prima e ultima visita entro 13 mesi dall'ultima. Restano solo i totali per giorno e per mese. I dettagli per gli utenti sono nell'informativa privacy, alla voce *Statistiche anonime*.
+- I dati stanno in un Durable Object con SQLite, incluso nel piano gratuito. Ci sono due archivi: quello dell'app e uno di prova (`?t=1`).
+
+## Configurazione (una volta)
+
+1. **Crea il Worker**: [dash.cloudflare.com](https://dash.cloudflare.com) › **Workers & Pages** › **Create** › **Create Worker** › nome `rotate-stats` › **Deploy** (va bene il codice di esempio).
+2. **Carica il codice con lo spazio dati.** Il Durable Object nasce insieme al codice (migrazione `v1` con `new_sqlite_classes`), quindi serve wrangler o l'API, non l'editor del dashboard.
+   - Con wrangler, da un computer, nella cartella `worker`, un file `wrangler.toml` così, poi `npx wrangler deploy`:
+     ```toml
+     name = "rotate-stats"
+     main = "rotate-stats.js"
+     compatibility_date = "2025-09-01"
+     workers_dev = true
+
+     [[durable_objects.bindings]]
+     name = "STATS"
+     class_name = "Stats"
+
+     [[migrations]]
+     tag = "v1"
+     new_sqlite_classes = ["Stats"]
+
+     [observability]
+     enabled = false
+     ```
+   - Con l'API: `PUT /accounts/{account}/workers/scripts/rotate-stats` (modulo ES), con lo stesso binding `STATS` › `Stats` e la stessa migrazione. Il token deve avere il permesso *Workers Scripts: Edit* anche su `rotate-stats`. Ai caricamenti successivi si aggiunge `keep_bindings: ["secret_text"]`, così le variabili segrete restano.
+3. **Variabili segrete** (Worker › **Settings** › **Variables and Secrets** › **Add** › tipo *Secret*, oppure `npx wrangler secret put …`):
+   - `STATS_KEY`: chiave della pagina privata dei numeri, almeno 16 caratteri casuali.
+   - `PEPPER`: almeno 32 caratteri casuali. **Non cambiarla mai**: le impronte cambierebbero e tutti risulterebbero visitatori nuovi. Nessuno ha bisogno di leggerla.
+4. **Verifica**: `https://rotate-stats.locaoneshot.workers.dev/health` deve mostrare `{"ok":true,"ready":true}`. Con `"ready":false` manca una variabile segreta o lo spazio dati.
+
+Se il Worker ha un indirizzo diverso, va cambiato `VIS_URL` in `index.html`.
+
+## Vedere i numeri
+
+Apri `https://rotate-stats.locaoneshot.workers.dev/s#k=` seguito dalla `STATS_KEY`. La chiave dopo `#` non viaggia nell'indirizzo: la pagina la manda solo nell'intestazione della richiesta e la ricorda su quel telefono. Mostra i visitatori unici di oggi, degli ultimi 7 e 30 giorni, del mese e dall'inizio, quanti con l'app installata e quanti nuovi, con il grafico di 30 giorni o 12 mesi e la tabella. Con `…/s?t=1#k=…` si vede l'archivio di prova.
+
+## Costi e limiti
+
+Il piano gratuito basta per migliaia di visitatori al giorno: ogni visita è una richiesta al Worker e qualche riga scritta. Per restare nei limiti il Worker conta al massimo 5.000 visitatori al giorno (`MAX_DAY`); oltre, le visite non vengono salvate.
+
+## Interfaccia (per sviluppatori)
+
+| Metodo e percorso | Accesso | Uso |
+|---|---|---|
+| `POST /v` con `{"id":"<32 esadecimali>","a":0\|1}` | origine permessa | conta la visita del giorno (`a`: app installata) › 204 |
+| `POST /forget` con `{"id"}` | origine permessa | cancella righe e conteggi ancora salvati di quel codice › 204 |
+| `GET /s` | — | pagina privata dei numeri |
+| `GET /s/data` | `Authorization: Bearer <STATS_KEY>` | numeri in JSON |
+| `GET /health` | — | `{"ok":true,"ready":true}` |
+
+Con `?t=1`, `/v`, `/forget` e `/s/data` usano l'archivio di prova. Origini permesse: `https://rotate-lab.github.io` (altre con la variabile `ORIGINS`, separate da virgola). Le altre origini ricevono 403.
