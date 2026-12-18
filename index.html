@@ -1779,7 +1779,7 @@ main.wzm{padding-bottom:0}
 <div id="brief" role="dialog" aria-modal="true" aria-label="Flight briefing" hidden></div>
 <script>
 const VER="v1.2.73";
-const BUILD="202612181700";
+const BUILD="202612181930";
 let THEME="auto";try{THEME=localStorage.getItem("rot_theme")||"auto"}catch(e){}
 function themeApply(){const r=document.documentElement;if(THEME=="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",THEME);try{bgColors();bgDraw(performance.now())}catch(e){}}
 themeApply();
@@ -2400,9 +2400,9 @@ async function cgAddCodes(t){const C=cgFind(t),me=cgMe(),o=cgLoad(),R={ok:[],dup
   try{const S=await cgUnseal(k.key,x),e=Object.assign({s:c,at:Date.now()},cgFrom(S,x));o2.L.push(e);R.ok.push(cgNm(e.n)||cgFmt(c))}catch(y){R.bad++}}
  cgSave(o2);return R}
 async function cgCopy(t,ok){try{await navigator.clipboard.writeText(t);toast(ok||tt("Copied","Copiato"),t.length<40?t:"")}catch(e){toast(tt("Copy it by hand","Copialo a mano"),t,1)}}
-/* messaggio per WhatsApp: solo il codice e come inserirlo, niente link */
-const cgMsg=s=>cgFmt(s)+"\n"+tt("In Rotate: Roster › Colleagues › Add, then paste the code.","In Rotate: Roster › Colleghi › Aggiungi, poi incolla il codice.");
-async function cgShare(s){const t=cgMsg(s);if(navigator.share)try{await navigator.share({text:t});return}catch(e){if(e&&e.name=="AbortError")return}cgCopy(t,tt("Message copied: paste it in WhatsApp","Messaggio copiato: incollalo su WhatsApp"))}
+/* messaggio per WhatsApp: solo il codice, così chi lo riceve lo copia e lo incolla così com'è */
+const cgMsg=s=>cgFmt(s);
+async function cgShare(s){const t=cgMsg(s);if(navigator.share)try{await navigator.share({text:t});return}catch(e){if(e&&e.name=="AbortError")return}cgCopy(t,tt("Code copied: paste it in WhatsApp","Codice copiato: incollalo su WhatsApp"))}
 const cgWhen=u=>{const d=new Date(u),t=new Date(),y=new Date(t.getFullYear(),t.getMonth(),t.getDate()-1),hm=d.toLocaleTimeString(LOC(),{hour:"2-digit",minute:"2-digit"});return d.toDateString()==t.toDateString()?tt("today at ","oggi alle ")+hm:d.toDateString()==y.toDateString()?tt("yesterday at ","ieri alle ")+hm:d.toLocaleDateString(LOC(),{day:"numeric",month:"long"})};
 function cgRefresh(){if(PG=="cg")cgRender(CGF?CGF():null)}
 /* la mia condivisione: attiva, invia il codice, nome e ruolo, nuovo codice, smetti */
@@ -2437,8 +2437,10 @@ function cgAdd(){const me=cgMe(),on=!!(me&&me.on);
   try{R=await cgAddCodes(t)}catch(e){B.disabled=false;msg(tt("Server not reachable: check the connection and try again.","Server non raggiungibile: controlla la connessione e riprova."),1);return}
   B.disabled=false;const W=[];if(R.nf)W.push(tt("Code not found. If your colleague has just turned on sharing, try again in a minute; otherwise ask them to send the code again.","Codice non trovato. Se il collega ha appena attivato la condivisione riprova tra un minuto, altrimenti chiedigli di rimandarti il codice."));if(R.bad)W.push(tt("Code not valid.","Codice non valido."));if(R.dup)W.push(tt("Already in your list.","Già nella tua lista."));if(R.mine)W.push(tt("This is your own code.","Questo è il tuo codice."));if(R.full)W.push(tt("The list is full ("+CG_MAX+" colleagues).","La lista è piena ("+CG_MAX+" colleghi)."));
   if(R.ok.length){toast(tt("Added","Aggiunto")+": "+R.ok.join(", "),W.join(" "),!!W.length);cgClose();cgRefresh();return}msg(W.join(" "),1)};
+ const only=t=>cgFind(t).map(cgFmt).join("\n");
  q("#cgGo").onclick=go2;q("#cgIn").onkeydown=e=>{if(e.key=="Enter"){e.preventDefault();go2()}};
- if(q("#cgPaste"))q("#cgPaste").onclick=async()=>{try{const t=await navigator.clipboard.readText();q("#cgIn").value=t.trim();if(cgFind(t).length)go2();else msg(tt("The copied text has no Rotate code.","Il testo copiato non contiene un codice Rotate."),1)}catch(e){q("#cgIn").focus();msg(tt("Touch and hold the box, then Paste.","Tieni premuto nel riquadro, poi Incolla."))}};
+ q("#cgIn").addEventListener("paste",e=>{const t=e.clipboardData&&e.clipboardData.getData("text"),c=t&&only(e.target.value+"\n"+t);if(c){e.preventDefault();e.target.value=c;msg("")}});
+ if(q("#cgPaste"))q("#cgPaste").onclick=async()=>{try{const t=await navigator.clipboard.readText(),c=only(t);q("#cgIn").value=c||t.trim();if(c)go2();else msg(tt("The copied text has no Rotate code.","Il testo copiato non contiene un codice Rotate."),1)}catch(e){q("#cgIn").focus();msg(tt("Touch and hold the box, then Paste.","Tieni premuto nel riquadro, poi Incolla."))}};
  q("#cgMy").onclick=()=>{if(on)cgShare(me.s);else cgMine()}}
 /* un collega: quando è stato aggiornato, togli dalla lista */
 function cgWho(p){const S=p.gone?tt("Their code no longer works: they stopped sharing or created a new code. Ask them for the new one.","Il suo codice non funziona più: ha smesso di condividere o ne ha creato uno nuovo. Chiedigli quello nuovo."):p.bad?tt("The duties could not be read: ask for the code again.","Non riesco a leggere i turni: chiedigli di nuovo il codice."):p.u?tt("Updated ","Aggiornato ")+cgWhen(p.u):"";
@@ -5613,7 +5615,7 @@ function drUi(){const m=loadMeta(),n=(m.name||"").trim(),ini=n?n.split(/\s+/).ma
 
 /* ===== Changelog ===== */
 const CHLOG=[
- ["v1.2.73","18/12/2026",["Colleagues: the message with your code now has only the code and how to add it in Rotate, without links."],["Colleghi: il messaggio con il tuo codice ora contiene solo il codice e come aggiungerlo in Rotate, senza link."]],
+ ["v1.2.73","18/12/2026",["Colleagues: «Send the code» now sends only the code, ready to copy and paste.","Colleagues: if you paste a whole message, Rotate keeps only the code."],["Colleghi: «Invia il codice» ora manda solo il codice, pronto da copiare e incollare.","Colleghi: se incolli un messaggio intero, Rotate tiene solo il codice."]],
  ["v1.2.72","18/12/2026",["Anonymous statistics: once a day Rotate sends a random code created on your phone, so we know how many people use it. No name, e-mail, duties or IP address are saved, and the code is not linked to you.","Settings › Rotate App › Privacy: you can turn the statistics off (the code is deleted from your phone and its visits from the server) and open the privacy policy, updated today."],["Statistiche anonime: una volta al giorno Rotate manda un codice casuale creato sul telefono, così sappiamo quante persone la usano. Non si salvano nome, e-mail, turni né indirizzo IP, e il codice non è collegato a te.","Impostazioni › Rotate App › Privacy: puoi spegnere le statistiche (il codice si cancella dal telefono e le sue visite dal server) e aprire l'informativa sulla privacy, aggiornata oggi."]],
  ["v1.2.71","17/12/2026",["Stats: a new sky behind the globe — the real stars (over 41,000, each with its colour) and the Milky Way, as they are right now beyond the Earth, sharp at the screen's resolution. The sky turns with the globe.","Three styles: Natural, Astrophoto and Deep space. Choose in Settings › Rotate App › Appearance, or tap ✦ on the globe to switch.","Settings: Image credits now also lists the sources of the Earth and of the sky."],["Statistiche: un nuovo cielo dietro il globo — le stelle vere (oltre 41.000, ognuna con il suo colore) e la Via Lattea, come sono in questo momento oltre la Terra, nitide alla risoluzione dello schermo. Il cielo gira con il globo.","Tre stili: Naturale, Astrofoto e Spazio profondo. Si sceglie in Impostazioni › Rotate App › Aspetto, oppure si cambia toccando ✦ sul globo.","Impostazioni: Crediti immagini ora elenca anche le fonti della Terra e del cielo."]],
  ["v1.2.70","15/12/2026",["Guided setup and Settings › Account: flight attendants, P1 and P2 no longer choose a fleet, because cabin crew fly mixed fleet on every aircraft. Only pilots choose it. In the monthly roster PDF the cabin fleet reads Mix fleet.","Cabin Recency: at first every aircraft type is on (A220, A320 family, A330, A350). In Recency › Aircraft types you can turn off the ones you don't fly."],["Configurazione guidata e Impostazioni › Account: assistenti di volo, P1 e P2 non scelgono più la flotta, perché in cabina si vola mix fleet su tutte le macchine. La scelgono solo i piloti. Nel PDF dei turni la flotta della cabina è Mix fleet.","Recency della cabina: all'inizio sono accesi tutti i tipi di aereo (A220, famiglia A320, A330, A350). In Recency › Tipi di aereo puoi spegnere quelli su cui non voli."]],
