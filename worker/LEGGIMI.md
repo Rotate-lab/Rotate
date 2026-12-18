@@ -150,6 +150,8 @@ Se il Worker ha un indirizzo diverso, va cambiato `VIS_URL` in `index.html`.
 
 Apri `https://rotate-stats.locaoneshot.workers.dev/s#k=` seguito dalla `STATS_KEY`. La chiave dopo `#` non viaggia nell'indirizzo: la pagina la manda solo nell'intestazione della richiesta e la ricorda su quel telefono. Mostra i visitatori unici di oggi, degli ultimi 7 e 30 giorni, del mese e dall'inizio, quanti con l'app installata e quanti nuovi, con il grafico di 30 giorni o 12 mesi e la tabella. Con `…/s?t=1#k=…` si vede l'archivio di prova.
 
+Su iPhone: apri il link in Safari › **Condividi** › **Aggiungi alla schermata Home**. Compare l'icona *Visitatori* e da lì la pagina si apre già con la chiave. Chi non ha la chiave vede solo il campo per scriverla. Se il link finisce in mano ad altri, basta cambiare `STATS_KEY` (i dati restano); `PEPPER` invece non va mai cambiata.
+
 ## Costi e limiti
 
 Il piano gratuito basta per migliaia di visitatori al giorno: ogni visita è una richiesta al Worker e qualche riga scritta. Per restare nei limiti il Worker conta al massimo 5.000 visitatori al giorno (`MAX_DAY`); oltre, le visite non vengono salvate.

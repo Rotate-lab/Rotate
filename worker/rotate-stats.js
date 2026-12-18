@@ -216,7 +216,7 @@ export class Stats extends DurableObject {
 /* pagina privata: niente dati dentro, li chiede a /s/data con la chiave scritta dopo # */
 function page() {
   const n = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(16))));
-  return new Response(PAGE.replaceAll("__N__", n), {
+  return new Response(PAGE.replaceAll("__N__", n).replaceAll("__I__", ICON), {
     headers: {
       ...SEC,
       "Content-Type": "text/html; charset=utf-8",
@@ -224,6 +224,9 @@ function page() {
     },
   });
 }
+
+/* icona della pagina (schermata Home: Condividi › Aggiungi alla schermata Home), PNG 180×180 */
+const ICON = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAMAAAAKE/YAAAAAkFBMVEU2lPo1kfc1kfY1kfU1kPQ0jvE0je8zjO4zjO30ayXrZyTnZiTiZygzi+wzi+szi+ozh+PkZSTaYiRuOB8xheAnXJcaM1EaM1AaM08WM1IaLUUTHCgYFhoTFhwRFh4RFR0RFRsIFycSFBoRFBsRFBoRFBkQFBoaExEQEhYPEhgPDhAPDg8PDg4PDQ4JERkCDBS68a08AAACvElEQVR42u3b4W7aMBQF4IwCa5wV6oRCNgJkbshIWcP7v92iSlCS2I0rpc5hOue3hT5dgXSvr/GyG4xHNNFEE0000UQTTTTRRBNNNNFEE0000c0otalFKXy0ystTLWWh0NGqVFEjyclcbA/DHIV+I2FUZgoYrU6RL2Qjwo9KYLQqEylk0IiUZjUAelMVumWu1CLMYSut8k0oNOgqiaHUAOgiCYWObP5+EE000UQTTfRtolUjN4BWqijrqbEh0aosk8ZQUl5jENFVtxyFojaUyPC6fQNEV+awOZYEvrji4KFVXpnbU4kQ77XGQ5umEj8ERmdF6GunEnkpNRzaBkQ00R3oQOoioNGBrw8wOk8iQxJYdJbtT4YUaQaKTg/rJ30Wv15SXPTc+6bJyFv+3eGiF9O5LuP4+DXoj3cltujJw307s9Hqa9AduxJIdNeuBBHduSsBRHfvSvDQFrsSPLTFrgQObbMreUNLJLRtr6xLAI7W5wcuujr1xxB1/uLjoffb+Kc+68MzKPqtg7vTdHB33vIMQkRXHdysnasODhLdBSKaaHdoN1NJv2hHU0mvaFdTSZ9oZ1NJj2i7qaTr4tAt2m4qkdprQzFUpW1ecOUb48VhPgTa7gVX/tuQncqGQFv+yB4Xuszjlx0u+nE8nbQz/Vzb6bzS09lDO/PxChrdB4hoookmGgDtqoPrEy27Vr946Nx0cfj+ZgoO/cHq95BmoOi02BpWv0/rsxoPfVh/9/S5rH4R0Yt77ep3Eh+R0a5ARBNNNNFEE0000UQTTTTRRBNNNNFEE0000UQTTTTRlmibx9quztii59541M649j7J2Rm75ed+Gy9Xuiwvf0BwesZyY3t8PeryevU5Ls/YPZBNd/o8D3Smn5fqA4ZoookmmmiiiSaaaKKJJppoookmmmiiiSaaaKKJ/p/R/wDJTm0Lh87hHQAAAABJRU5ErkJggg==";
 
 const PAGE = `<!doctype html>
 <html lang="it">
@@ -234,6 +237,9 @@ const PAGE = `<!doctype html>
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <title>Rotate · visitatori unici</title>
+<link rel="icon" type="image/png" href="__I__">
+<link rel="apple-touch-icon" href="__I__">
+<meta name="apple-mobile-web-app-title" content="Visitatori">
 <style nonce="__N__">
 .viz-root{color-scheme:light;--page:#f9f9f9;--surface:#ffffff;--text:#191919;--text2:#666666;--grid:#e7e7e7;--axis:#c2c2c2;--border:rgba(11,11,11,.10);--wash:rgba(11,11,11,.05);--s1:#257de0;--s2:#f47230;--focus:#257de0}
 @media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;--page:#0b0b0b;--surface:#191919;--text:#efefef;--text2:#9c9c9c;--grid:#303030;--axis:#474747;--border:rgba(255,255,255,.10);--wash:rgba(255,255,255,.06);--s1:#338ced;--s2:#e76624;--focus:#338ced}}
