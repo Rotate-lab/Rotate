@@ -174,7 +174,8 @@ Un altro Worker, **separato** dagli altri, dà alla pagina *Commuting* (Utilitie
 
 - L'app lo chiama solo se il commuting è acceso nel Profilo con un aeroporto di casa. Manda solo codici aeroporto, orari e numeri di volo: niente nome, matricola o codice del telefono.
 - Il Worker chiede i dati ad **AeroDataBox** (tramite RapidAPI) con la sua chiave: il fornitore vede il Worker, mai il telefono. Il Worker non salva l'indirizzo IP. Tiene una copia temporanea delle risposte, uguale per tutti, così la stessa finestra di orari si chiede al fornitore una volta sola: scade dopo 15 minuti per i voli di oggi e di domani, dopo 6 ore per quelli dei giorni dopo, e si cancella un giorno dopo la scadenza. Conta anche quante richieste fa al fornitore ogni giorno (solo numeri, ultimi 40 giorni).
-- Finché il Worker non è attivo, l'app funziona lo stesso: la riga in Home mostra l'ora da cui sei libero e la pagina dice *Il servizio dei voli non è ancora attivo*.
+- L'app chiede i voli solo quando si tocca **Aggiorna** nella pagina Commuting; fino al tocco dopo mostra l'ultima risposta, che resta sul telefono ed entra nel backup.
+- Finché il Worker non è attivo, l'app funziona lo stesso: la riga in Home mostra l'ora da cui sei libero e la pagina, quando tocchi Aggiorna, dice *Il servizio dei voli non è ancora attivo*.
 
 ## Configurazione (una volta)
 
