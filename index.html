@@ -1127,7 +1127,7 @@ details[open]>summary .brhint{display:none}
 .cmlt{color:var(--org);font-weight:700}.cmok{color:var(--grn);font-weight:600}.cmxx{color:var(--red);font-weight:700}
 .cmf .t{font-variant-numeric:tabular-nums}.cmf.on{background:var(--sel)}.cmf.cmg .t{opacity:.55}
 .cmc{display:inline-block;padding:2px 7px;margin-right:6px;border-radius:99px;color:#fff;font:700 11px/1.35 var(--fb);letter-spacing:.2px;vertical-align:1px}
-.cmbt{display:flex;gap:8px;margin:10px 0 0}.cmbt>a,.cmbt>button{flex:1;margin:0;min-height:40px;padding:0 12px;border-radius:12px;border:1.5px solid var(--tx2,#888);background:none;color:var(--tx);font:inherit;font-weight:600;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.cmbt{display:flex;gap:8px;margin:10px 0 0}.cmbt>a,.cmbt>button{flex:1;min-width:0;margin:0;min-height:40px;padding:0 10px;border-radius:12px;border:1.5px solid var(--tx2,#888);background:none;color:var(--tx);font:inherit;font-size:15px;font-weight:600;white-space:nowrap;display:flex;align-items:center;justify-content:center;text-decoration:none}@media (max-width:360px){.cmbt>a,.cmbt>button{font-size:13.5px;padding:0 6px}}
 .hpd{flex:none;width:34px;text-align:center}
 .hpd small{display:block;font:700 9.5px/1.2 var(--fb);letter-spacing:.08em;color:var(--tx2)}
 .hpd b{display:block;font:700 18px/1.05 var(--ff)}
@@ -4212,7 +4212,8 @@ const cmFn=f=>String(f||"").replace(/^([A-Z0-9]{2})(?=\d)/,"$1 "),
  cmTtl=t=>Math.abs(t-Date.now())<24*36e5?10*6e4:36e5,
  cmOld=(e,ttl)=>!e||Date.now()-e.at>(e.err?Math.min(ttl,10*6e4):ttl),
  cmUniq=L=>{const s=new Set();return L.filter(x=>{const k=x.fn+"|"+x.dep.s;if(s.has(k))return false;s.add(k);return true})},
- cmDL=ms=>new Date(ms).toLocaleDateString(LOC(),{weekday:"short",day:"numeric",month:"short"}).replace(/\./g,"");
+ cmDL=ms=>new Date(ms).toLocaleDateString(LOC(),{weekday:"short",day:"numeric",month:"short"}).replace(/\./g,""),
+ cmDA=(ms,ap)=>{try{return new Date(ms).toLocaleDateString(LOC(),{weekday:"short",day:"numeric",timeZone:hpTz(ap)}).replace(/\./g,"")}catch(e){return cmDL(ms)}};
 function cmDay(ms,ap){try{const P=new Intl.DateTimeFormat("en-US",{timeZone:hpTz(ap),year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date(ms)),g=t=>P.find(x=>x.type==t).value;return g("year")+"-"+g("month")+"-"+g("day")}catch(e){return""}}
 function cmCfg(m){m=m||loadMetaRO();const base=/^[A-Z]{3}$/.test(m.base||"")?m.base:"FCO",home=/^[A-Z]{3}$/.test(m.home||"")?m.home:"",ita=itaOn(m);
  return{comm:!!m.comm,on:!!m.comm&&!!home&&home!=base,base,home,ita,al:ita?"AZ":/^[A-Z0-9]{2}$/.test(m.cmAl||"")?m.cmAl:"",
@@ -4288,7 +4289,8 @@ function cmRow(x,i,dir,sel,best,P,c){const now=Date.now(),g=P.gone(x),k=x.fn+"|"
  const chip=x==best?'<span class="cmc" style="background:'+(dir=="r"?"var(--grn)":"var(--blue)")+'">'+esc(dir=="r"?tt("First useful","Primo utile"):tt("Last useful","Ultimo utile"))+'</span>':"";
  const late=dir=="o"&&!cmX(x)&&(x.arr.e||x.arr.s)>P.dl?' · <b class="cmlt">'+esc(tt("too late","arriva tardi"))+'</b>':"";
  const pre=dir=="o"&&x==best?" · "+esc(hpHM((P.o.t-(x.arr.e||x.arr.s))/6e4)+tt(" before report"," prima della pres.")):"";
- const aa=c.al?x.ac:[x.aln,x.ac].filter(Boolean).join(" · "),st=cmSt(x,P.gone),s=[aa?esc(aa):"",st].filter(Boolean).join(" · "),t=cmFn(x.fn)+" · "+hpTm(x.dep.s,x.from)+" → "+hpTm(x.arr.s,x.to);
+ const ref=cmDay(dir=="r"?P.co:P.o.t,c.base),dd=cmDay(x.dep.s,x.from)!=ref?"<b>"+esc(cmDA(x.dep.s,x.from))+"</b>":"";
+ const aa=c.al?x.ac:[x.aln,x.ac].filter(Boolean).join(" · "),st=cmSt(x,P.gone),s=[dd,aa?esc(aa):"",st].filter(Boolean).join(" · "),t=cmFn(x.fn)+" · "+hpTm(x.dep.s,x.from)+" → "+hpTm(x.arr.s,x.to);
  return'<button type="button" class="row nl cmf'+(on?" on":"")+(g||cmX(x)?" cmg":"")+'" data-cmk="'+esc(dir+"|"+k)+'" aria-pressed="'+on+'"><span class="bd"><span class="t">'+(cmX(x)?"<s>"+esc(t)+"</s>":esc(t))+'</span><span class="s">'+chip+s+pre+late+'</span></span></button>'}
 function cmList(dir,P,c){const L=P.S.f.slice(0,dir=="r"?5:4),best=dir=="r"?P.fu:P.lu;if(!CMS[dir]||!L.some(x=>x.fn+"|"+x.dep.s==CMS[dir]))CMS[dir]=best?best.fn+"|"+best.dep.s:"";
  let h;if(L.length)h=L.map((x,i)=>cmRow(x,i,dir,CMS[dir],best,P,c)).join("");
@@ -4322,11 +4324,11 @@ function cmRender(soft){const X=$("#cmx");if(!X)return;const c=cmCfg(),now=Date.
  const opt=(L,v)=>L.map(n=>"<option value='"+n+"'"+(n==v?" selected":"")+">"+n+" min</option>").join("");
  h+="<div class='hd'>"+esc(tt("Settings","Impostazioni"))+"</div><div class='grp'>"
   +"<button type='button' class='row nl' data-cmpf='1'><span class='bd'><span class='t'>"+esc(tt("Airport nearest home","Aeroporto di casa"))+"</span><span class='s'>"+esc(tt("Profile › Commuting","Profilo › Commuting"))+"</span></span><span class='v'>"+esc(c.home)+"</span><span class='utcv' aria-hidden='true'>›</span></button>"
-  +"<label class='row nl'><span class='bd'>"+esc(tt("Margin after end of duty","Margine dopo il fine servizio"))+"</span><select class='sv' id='cmA'>"+opt(CM_A,c.a)+"</select></label>"
-  +"<label class='row nl'><span class='bd'>"+esc(tt("At base before report","In base prima della presentazione"))+"</span><select class='sv' id='cmB'>"+opt(CM_B,c.b)+"</select></label>"
-  +(c.ita?"<div class='row nl'><span class='bd'><span class='t'>"+esc(tt("Airline","Compagnia"))+"</span><span class='s'>"+esc(tt("only your airline's flights","solo i voli della tua compagnia"))+"</span></span><span class='v'>ITA Airways · AZ</span></div>"
+  +"<label class='row nl'><span class='bd'><span class='t'>"+esc(tt("Margin","Margine"))+"</span><span class='s'>"+esc(tt("after the end of duty","dopo il fine servizio"))+"</span></span><select class='sv' id='cmA'>"+opt(CM_A,c.a)+"</select></label>"
+  +"<label class='row nl'><span class='bd'><span class='t'>"+esc(tt("At base","In base"))+"</span><span class='s'>"+esc(tt("before report","prima della presentazione"))+"</span></span><select class='sv' id='cmB'>"+opt(CM_B,c.b)+"</select></label>"
+  +(c.ita?"<div class='row nl'><span class='bd'><span class='t'>"+esc(tt("Airline","Compagnia"))+"</span><span class='s'>"+esc(tt("only ITA Airways flights","solo i voli ITA Airways"))+"</span></span><span class='v'>AZ</span></div>"
    :"<label class='row nl'><span class='bd'><span class='t'>"+esc(tt("Airline","Compagnia"))+"</span><span class='s'>"+esc(tt("IATA code, e.g. FR; empty = all","codice IATA, es. FR; vuoto = tutte"))+"</span></span><input class='sv ap' id='cmAl' maxlength='2' placeholder='"+esc(tt("all","tutte"))+"' autocapitalize='characters' autocomplete='off' value='"+esc(c.al)+"'></label>")
-  +"<label class='row nl'><span class='bd'><span class='t'>"+esc(tt("Free seats","Posti liberi"))+"</span><span class='s'>"+esc(tt("page to open (https)","pagina da aprire (https)"))+"</span></span><input class='sv' id='cmL' type='url' inputmode='url' autocomplete='off' placeholder='myidtravel.com' value='"+esc(m.cmL&&cmUrl(m.cmL)?m.cmL:"")+"'></label></div>";
+  +"<label class='row nl'><span class='bd'><span class='t'>"+esc(tt("Free seats","Posti liberi"))+"</span><span class='s'>"+esc(tt("page to open (https)","pagina da aprire (https)"))+"</span></span><input class='sv' id='cmL' type='url' inputmode='url' autocomplete='off' placeholder='myIDTravel' value='"+esc(m.cmL&&cmUrl(m.cmL)?m.cmL:"")+"'></label></div>";
  const at=Math.max(R?R.S.at:0,O?O.S.at:0,R&&R.own?R.own.at||0:0);
  h+="<p class='ft'>"+esc(tt("First useful flight: it leaves at least "+c.a+" minutes after the end of duty, which moves later if your flight lands late. To base: the last flight that lands at least "+c.b+" minutes before report. Only around rests of at least 20 hours. "+(c.al?"Only "+(c.ita?"ITA Airways":c.al)+" flights. ":"")+"Times and delays: AeroDataBox"+(at?", updated at "+hpTm(at,c.base):"")+"; they are indicative: always check with the airline. «Free seats» opens the page you chose and copies flight and date; your data stay there.","Primo volo utile: parte almeno "+c.a+" minuti dopo il fine servizio, che si sposta se il tuo volo atterra in ritardo. Andata: l'ultimo volo che arriva in base almeno "+c.b+" minuti prima della presentazione. Solo attorno ai riposi di almeno 20 ore. "+(c.al?"Solo voli "+(c.ita?"ITA Airways":c.al)+". ":"")+"Orari e ritardi: AeroDataBox"+(at?", aggiornati alle "+hpTm(at,c.base):"")+"; sono indicativi: verifica sempre con la compagnia. «Posti liberi» apre la pagina che hai scelto e copia volo e data; i tuoi dati restano lì."))+"</p>";
  X.innerHTML=h;cmWire(X);if(!soft)cmPoll()}
