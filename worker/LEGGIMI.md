@@ -167,3 +167,61 @@ Il piano gratuito basta per migliaia di visitatori al giorno: ogni visita è una
 | `GET /health` | — | `{"ok":true,"ready":true}` |
 
 Con `?t=1`, `/v`, `/forget` e `/s/data` usano l'archivio di prova. Origini permesse: `https://rotate-lab.github.io` (altre con la variabile `ORIGINS`, separate da virgola). Le altre origini ricevono 403.
+
+# Voli per il commuting (Worker `rotate-fly`)
+
+Un altro Worker, **separato** dagli altri, dà alla pagina *Commuting* (Utilities) e alla riga in Home gli orari dei voli tra la base e l'aeroporto di casa, e lo stato dell'ultimo volo del servizio (in orario, in ritardo, cancellato). Il codice è in [`worker/rotate-fly.js`](rotate-fly.js).
+
+- L'app lo chiama solo se il commuting è acceso nel Profilo con un aeroporto di casa. Manda solo codici aeroporto, orari e numeri di volo: niente nome, matricola o codice del telefono.
+- Il Worker chiede i dati ad **AeroDataBox** (tramite RapidAPI) con la sua chiave: il fornitore vede il Worker, mai il telefono. Il Worker non salva l'indirizzo IP. Tiene una copia temporanea delle risposte, uguale per tutti, così la stessa finestra di orari si chiede al fornitore una volta sola: scade dopo 15 minuti per i voli di oggi e di domani, dopo 6 ore per quelli dei giorni dopo, e si cancella un giorno dopo la scadenza. Conta anche quante richieste fa al fornitore ogni giorno (solo numeri, ultimi 40 giorni).
+- Finché il Worker non è attivo, l'app funziona lo stesso: la riga in Home mostra l'ora da cui sei libero e la pagina dice *Il servizio dei voli non è ancora attivo*.
+
+## Configurazione (una volta)
+
+1. **Chiave AeroDataBox**: crea un account su [rapidapi.com](https://rapidapi.com), apri la pagina di **AeroDataBox** › **Pricing** e scegli un piano (per provare va bene quello gratuito, *Basic*) › **Subscribe**. La chiave è la *X-RapidAPI-Key* che compare negli esempi della pagina. Prima di abbonarti guarda quante unità dà il piano al mese, quanto costano quelle in più e se ha *Hard Limit* (al limite si ferma invece di farti pagare). Leggi anche i termini d'uso del piano.
+2. **Crea il Worker**: [dash.cloudflare.com](https://dash.cloudflare.com) › **Workers & Pages** › **Create** › **Create Worker** › nome `rotate-fly` › **Deploy** (va bene il codice di esempio).
+3. **Carica il codice con lo spazio dati.** Come per `rotate-stats`, il Durable Object nasce insieme al codice (migrazione `v1` con `new_sqlite_classes`), quindi serve wrangler o l'API, non l'editor del dashboard.
+   - Con wrangler, da un computer, nella cartella `worker`, un file `wrangler.toml` così, poi `npx wrangler deploy`:
+     ```toml
+     name = "rotate-fly"
+     main = "rotate-fly.js"
+     compatibility_date = "2025-09-01"
+     workers_dev = true
+
+     [[durable_objects.bindings]]
+     name = "FLY"
+     class_name = "Fly"
+
+     [[migrations]]
+     tag = "v1"
+     new_sqlite_classes = ["Fly"]
+
+     [observability]
+     enabled = false
+     ```
+   - Con l'API: `PUT /accounts/{account}/workers/scripts/rotate-fly` (modulo ES), con lo stesso binding `FLY` › `Fly` e la stessa migrazione. Il token deve avere il permesso *Workers Scripts: Edit* anche su `rotate-fly`. Ai caricamenti successivi si aggiunge `keep_bindings: ["secret_text","plain_text"]`, così le variabili restano.
+4. **Variabili** (Worker › **Settings** › **Variables and Secrets** › **Add**):
+   - `FLY_KEY`, tipo *Secret*: la chiave del punto 1. Mettila direttamente nel dashboard: non serve mandarla a nessuno.
+   - `MAX_DAY`, tipo *Text*, facoltativa: quante richieste al giorno il Worker può fare al fornitore (vedi sotto). Senza, vale 80.
+5. **Verifica**: `https://rotate-fly.locaoneshot.workers.dev/health` deve mostrare `{"ok":true,"ready":true}`. Con `"ready":false` manca `FLY_KEY` o lo spazio dati.
+
+Se il Worker ha un indirizzo diverso, va cambiato `FLY` in `index.html`.
+
+## Costi e limiti
+
+Per Cloudflare basta il piano gratuito. Per AeroDataBox conta la quota del piano, in *unità*: ogni richiesta del Worker al fornitore (una finestra di 12 ore di partenze o arrivi, oppure lo stato di un volo) vale 2 unità. Le finestre partono all'ora intera e valgono per tutte le destinazioni: chi ha la stessa base e cerca voli a partire dalla stessa ora usa la stessa copia.
+
+`MAX_DAY` tiene il Worker sotto la quota: unità al mese ÷ 2 ÷ 31, arrotondato per difetto. Per esempio 400 unità al mese → `6`; 5.000 unità al mese → `80`, il valore predefinito. Raggiunto il limite del giorno, l'app riceve le copie già salvate (con l'ora in cui sono state prese) oppure il messaggio *Troppe richieste oggi*. Se il fornitore dà errore, la stessa richiesta non lo richiama per qualche minuto (da 2 minuti a un'ora, secondo l'errore), così un guasto non consuma la quota del giorno. Se cambi piano, cambia anche `MAX_DAY`.
+
+## Interfaccia (per sviluppatori)
+
+| Metodo e percorso | Accesso | Uso |
+|---|---|---|
+| `GET /dep?ap=FCO&dst=BRI&t=<ms>&tz=Europe/Rome&h=12` | origine permessa | partenze da `ap` verso `dst` nelle `h` ore (al massimo 12) dopo l'istante `t` |
+| `GET /arr?ap=FCO&org=BRI&t=<ms>&tz=Europe/Rome&h=12` | origine permessa | arrivi in `ap` da `org` nelle `h` ore prima dell'istante `t` |
+| `GET /flight?fn=AZ1607&d=2026-12-19[&from=FCO&to=BRI]` | origine permessa | stato di un volo (`d` = data locale di partenza) |
+| `GET /health` | — | `{"ok":true,"ready":true}` |
+
+Risposta: `{"f":[voli],"at":ms,"src":"AeroDataBox","stale":0|1,"beg":ms,"end":ms}`, con `volo = {fn,al,aln,from,to,dep:{ap,s,e,r,t,g},arr:{…},st,ac}` (`s` previsto, `e` stimato o effettivo, `r` decollo o atterraggio, tutti in ms UTC). `beg` ed `end` (solo `/dep` e `/arr`) dicono quale finestra è coperta, per chiedere quella dopo o quella prima. Errori: 400 `params` o `range`, 403 `origin`, 405 `method`, 422 `range` (il fornitore non ha ancora quella data), 502 `key` o `provider`, 503 `config` (manca `FLY_KEY`) o `quota`. Se il fornitore non risponde o il limite del giorno è raggiunto, il Worker dà l'ultima copia salvata con `stale:1`, quando c'è.
+
+Origini permesse: `https://rotate-lab.github.io` (altre con la variabile `ORIGINS`, separate da virgola). Le altre origini ricevono 403.

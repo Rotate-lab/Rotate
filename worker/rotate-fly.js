@@ -9,13 +9,14 @@
  *
  * Cosa resta salvato (Durable Object con SQLite):
  *   c   richiesta al fornitore + voli già semplificati + scadenza   via un giorno dopo la scadenza
- *       (scadenza: 4-10 minuti per i voli di oggi, 6 ore per quelli dei giorni dopo)
+ *       (scadenza: 15 minuti per i voli di oggi e di domani, 6 ore per quelli dei giorni dopo)
  *   n   giorno + numero di richieste fatte al fornitore             ultimi 40 giorni, solo numeri
  *
  * Configurazione (vedi LEGGIMI.md):
  *   - binding Durable Object con nome variabile FLY, classe Fly (migrazione "v1", new_sqlite_classes)
  *   - variabile segreta FLY_KEY: la chiave AeroDataBox (RapidAPI)
- *   - (facoltativo) MAX_DAY: richieste al fornitore al giorno (predefinito 150); oltre, l'app
+ *   - (facoltativo) MAX_DAY: richieste al fornitore al giorno (predefinito 80: ogni richiesta vale 2 unità,
+ *     80 al giorno stanno nelle 5.000 unità al mese del piano Pro); oltre, l'app
  *     riceve solo le copie già salvate, così la quota del piano non si supera mai
  *   - (facoltativo) FLY_HOST: host del fornitore (predefinito aerodatabox.p.rapidapi.com)
  *   - (facoltativo) ORIGINS: altre origini permesse, separate da virgola
@@ -33,7 +34,9 @@
 import { DurableObject } from "cloudflare:workers";
 
 const ORIGINS = ["https://rotate-lab.github.io"];
-const TZ = "Europe/Rome", SRC = "AeroDataBox", MAX_DAY = 150, H = 36e5;
+const TZ = "Europe/Rome", SRC = "AeroDataBox", MAX_DAY = 80, H = 36e5;
+/* dopo un errore del fornitore, per un po' la stessa richiesta non lo richiama: un guasto non consuma la quota del giorno */
+const BACK = { net: 2 * 6e4, provider: 2 * 6e4, key: 10 * 6e4, quota: 15 * 6e4, range: H };
 const IATA = /^[A-Z]{3}$/, DAY = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/, FN = /^([A-Z0-9]{2})(\d{1,4}[A-Z]?)$/;
 
 const SEC = { "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer", "X-Robots-Tag": "noindex, nofollow", "Cache-Control": "no-store" };
@@ -105,7 +108,7 @@ async function api(req, env, url, kind) {
     const dt = Date.parse(d + "T12:00:00Z");
     if (!(dt > now - 4 * 864e5 && dt < now + 370 * 864e5)) return J({ error: "range" }, 400, cors);
     const fn = m[1] + m[2], near = Math.abs(dt - now) < 2 * 864e5;
-    const r = await s.load("f|" + fn + "|" + d, "/flights/number/" + fn + "/" + d + "?withAircraftImage=false&withLocation=false", near ? 4 * 6e4 : 6 * H, max, kind, "");
+    const r = await s.load("f|" + fn + "|" + d, "/flights/number/" + fn + "/" + d + "?withAircraftImage=false&withLocation=false", near ? 15 * 6e4 : 6 * H, max, kind, "");
     if (r.err) return J({ error: r.err }, r.status, cors);
     let f = JSON.parse(r.v);
     const from = q.get("from") || "", to = q.get("to") || "";
@@ -121,7 +124,7 @@ async function api(req, env, url, kind) {
   let t0 = dep ? Math.floor(t / H) * H : Math.ceil(t / H) * H - 12 * H, [a, b, t1] = win(t0, tz);
   /* arrivi: se il cambio dell'ora accorcia la finestra a 11 ore, la sposto avanti di un'ora così arriva fino a t */
   if (!dep && t1 < t) { t0 += H; [a, b, t1] = win(t0, tz); }
-  const live = t0 < now + 24 * H && t1 > now - 6 * H, ttl = live ? 10 * 6e4 : t0 > now ? 6 * H : H;
+  const live = t0 < now + 24 * H && t1 > now - 6 * H, ttl = live ? 15 * 6e4 : t0 > now ? 6 * H : H;
   const path = "/flights/airports/iata/" + ap + "/" + a + "/" + b + "?withLeg=true&direction=" + (dep ? "Departure" : "Arrival") + "&withCancelled=true&withCodeshared=false&withCargo=false&withPrivate=false&withLocation=false";
   const r = await s.load(kind + "|" + ap + "|" + a + "|" + b, path, ttl, max, kind, ap);
   if (r.err) return J({ error: r.err }, r.status, cors);
@@ -138,11 +141,14 @@ export class Fly extends DurableObject {
     this.q.exec("CREATE TABLE IF NOT EXISTS c (k TEXT PRIMARY KEY, v TEXT NOT NULL, exp INTEGER NOT NULL, at INTEGER NOT NULL)");
     this.q.exec("CREATE TABLE IF NOT EXISTS n (d TEXT PRIMARY KEY, n INTEGER NOT NULL)");
     this.w = new Map();
+    this.f = new Map();
   }
   /* copia salvata ancora valida, oppure una sola richiesta al fornitore anche se arrivano in tanti insieme */
   async load(k, path, ttl, max, kind, ap) {
     const row = this.q.exec("SELECT v, exp, at FROM c WHERE k = ?", k).toArray()[0];
     if (row && row.exp > Date.now()) return { v: row.v, at: row.at };
+    const b = this.f.get(k);
+    if (b && b.u > Date.now()) return row ? { v: row.v, at: row.at, stale: 1 } : b.e;
     if (this.w.has(k)) return this.w.get(k);
     const p = this.pull(k, path, ttl, max, kind, ap, row).finally(() => this.w.delete(k));
     this.w.set(k, p);
@@ -150,25 +156,27 @@ export class Fly extends DurableObject {
   }
   async pull(k, path, ttl, max, kind, ap, row) {
     const now = Date.now(), d = romeDay(now), old = e => row ? { v: row.v, at: row.at, stale: 1 } : e;
+    const fail = e => { const t = BACK[e.err] || 0; if (t) { if (this.f.size > 500) this.f.clear(); this.f.set(k, { u: Date.now() + t, e }); } return old(e); };
     const used = (this.q.exec("SELECT n FROM n WHERE d = ?", d).toArray()[0] || {}).n || 0;
     if (used >= max) return old({ err: "quota", status: 503 });
     this.q.exec("INSERT INTO n (d, n) VALUES (?, 1) ON CONFLICT(d) DO UPDATE SET n = n + 1", d);
     const env = this.env, host = String(env.FLY_HOST || "aerodatabox.p.rapidapi.com"), base = String(env.FLY_BASE || "https://" + host);
     let r;
     try { r = await fetch(base + path, { headers: { "x-rapidapi-key": String(env.FLY_KEY || ""), "x-rapidapi-host": host, "Accept": "application/json" } }); }
-    catch (e) { return old({ err: "net", status: 502 }); }
+    catch (e) { return fail({ err: "net", status: 502 }); }
     let list;
     if (r.status === 204 || r.status === 404) list = [];
-    else if (r.status === 401 || r.status === 403) return old({ err: "key", status: 502 });
-    else if (r.status === 429) return old({ err: "quota", status: 503 });
-    else if (r.status === 400) return old({ err: "range", status: 422 });
-    else if (!r.ok) return old({ err: "provider", status: 502 });
+    else if (r.status === 401 || r.status === 403) return fail({ err: "key", status: 502 });
+    else if (r.status === 429) return fail({ err: "quota", status: 503 });
+    else if (r.status === 400) return fail({ err: "range", status: 422 });
+    else if (!r.ok) return fail({ err: "provider", status: 502 });
     else {
-      let j = null; try { j = JSON.parse(await r.text()); } catch (e) { return old({ err: "provider", status: 502 }); }
+      let j = null; try { j = JSON.parse(await r.text()); } catch (e) { return fail({ err: "provider", status: 502 }); }
       const items = kind === "flight" ? (Array.isArray(j) ? j : []) : ((j && (kind === "dep" ? j.departures : j.arrivals)) || []);
       list = (Array.isArray(items) ? items : []).map(x => norm(x, kind, ap)).filter(Boolean).slice(0, 1500);
     }
     const v = JSON.stringify(list);
+    this.f.delete(k);
     this.q.exec("INSERT INTO c (k, v, exp, at) VALUES (?, ?, ?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v, exp = excluded.exp, at = excluded.at", k, v, now + (list.length ? ttl : Math.min(ttl, 30 * 6e4)), now);
     this.q.exec("DELETE FROM c WHERE exp < ?", now - 864e5);
     this.q.exec("DELETE FROM n WHERE d < ?", addDays(d, -40));
