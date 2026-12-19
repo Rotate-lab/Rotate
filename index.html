@@ -1790,7 +1790,7 @@ main.wzm{padding-bottom:0}
 <div id="brief" role="dialog" aria-modal="true" aria-label="Flight briefing" hidden></div>
 <script>
 const VER="v1.2.77";
-const BUILD="202612192240";
+const BUILD="202612192246";
 let THEME="auto";try{THEME=localStorage.getItem("rot_theme")||"auto"}catch(e){}
 function themeApply(){const r=document.documentElement;if(THEME=="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",THEME);try{bgColors();bgDraw(performance.now())}catch(e){}}
 themeApply();
@@ -4445,8 +4445,8 @@ function cmScHelp(c){const n=c.qn,ex=c.ita?"AZ1733":(c.al||"FR")+"1234",d=cmDay(
  const S=[tt("In Shortcuts tap + and name it «"+n+"» (tap the title › Rename).","In Comandi Rapidi tocca + e chiamalo «"+n+"» (tocca il titolo › Rinomina)."),
   tt("Add «Split Text»: tap the text and choose «Shortcut Input»; leave the rest as it is.","Aggiungi «Suddividi testo»: tocca il testo e scegli «Input comando rapido»; il resto lascialo com'è."),
   tt("Add «Get Item from List»: leave it as it is (first item).","Aggiungi «Ottieni elemento da elenco»: lascialo com'è (primo elemento)."),
-  c.ita?tt("Add «Flight Status» from FlightSearch: in Flightnumber put «Item from List» (the result of step 3), in Flightdate «Shortcut Input».","Aggiungi «Flight Status» di FlightSearch: in Flightnumber metti «Elemento da elenco» (il risultato del passo 3), in Flightdate «Input comando rapido».")
-   :tt("Add the action of the app that shows the free seats: as flight number put «Item from List» (the result of step 3), as date «Shortcut Input».","Aggiungi l'azione dell'app che ti mostra i posti liberi: come numero del volo metti «Elemento da elenco» (il risultato del passo 3), come data «Input comando rapido».")];
+  c.ita?tt("Add «Flight Status» from FlightSearch: in Flightnumber put «Item from List» (the result of step 3), in Flightdate «Shortcut Input».","Aggiungi «Flight Status» di FlightSearch: in Flightnumber metti «Elemento dell'elenco» (il risultato del passo 3), in Flightdate «Input comando rapido».")
+   :tt("Add the action of the app that shows the free seats: as flight number put «Item from List» (the result of step 3), as date «Shortcut Input».","Aggiungi l'azione dell'app che ti mostra i posti liberi: come numero del volo metti «Elemento dell'elenco» (il risultato del passo 3), come data «Input comando rapido».")];
  return"<div class='ft cmqh'><b>"+esc(tt("How to create the shortcut, once:","Come si crea il comando, una volta sola:"))+"</b><ol>"+S.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ol>"
   +esc(tt("Rotate passes it the chosen flight: the number on the first line ("+ex+") and the date on the second ("+d+"). iPhone only; Rotate doesn't see what the shortcut shows.","Rotate gli passa il volo scelto: il numero nella prima riga ("+ex+") e la data nella seconda ("+d+"). Solo su iPhone; Rotate non vede cosa mostra il comando."))+"</div>"}
 function setcmRender(){const X=$("#setcmx");if(!X)return;cmiSeen();const c=cmCfg(),m=loadMetaRO();
