@@ -1531,6 +1531,7 @@ main.wzm{padding-bottom:0}
 .dcs>p{margin:0}
 .dcs .dcl{background:var(--bg);box-shadow:none}
 .dcs .repm{margin:14px 0 0}
+.cmis{max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain}.cmis h3:focus{outline:none}.cmis>p#cmiP{margin:0 0 18px}.cmis .donf{margin:14px 0 0}.cmis .donc{min-height:48px}
 .wznote p{margin:0;font-size:14px;line-height:1.45}
 .wzrs{text-align:center;margin:6px 0 4px}
 .wzsum{margin-top:18px}
@@ -1788,7 +1789,7 @@ main.wzm{padding-bottom:0}
 <div id="brief" role="dialog" aria-modal="true" aria-label="Flight briefing" hidden></div>
 <script>
 const VER="v1.2.74";
-const BUILD="202612191900";
+const BUILD="202612190745";
 let THEME="auto";try{THEME=localStorage.getItem("rot_theme")||"auto"}catch(e){}
 function themeApply(){const r=document.documentElement;if(THEME=="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",THEME);try{bgColors();bgDraw(performance.now())}catch(e){}}
 themeApply();
@@ -1812,7 +1813,7 @@ async function getDl(){let d=null;try{d=window.claude?await window.claude.use("d
 const LANG0=/^it\b/i.test(navigator.language||"")?"it":"en";let LANG=LANG0;try{const l=localStorage.getItem("rot_lang");if(l=="it"||l=="en")LANG=l}catch(e){}try{document.documentElement.lang=LANG}catch(e){}
 const LOC=()=>LANG=="it"?"it-IT":"en-US";
 const tt=(en,it)=>LANG=="it"?it:en;
-function toast(t,s,w,fn){if(window.SPL&&SPL.on){SPL.q.push([t,s,w,fn]);return}if(document.getElementById("dcBg")){(toast.dq=toast.dq||[]).push([t,s,w,fn]);return}let el=document.getElementById("toast");if(!el){el=document.createElement("div");el.id="toast";el.className="toast";el.setAttribute("role","status");el.onclick=()=>el.classList.remove("on");document.body.appendChild(el)}
+function toast(t,s,w,fn){if(window.SPL&&SPL.on){SPL.q.push([t,s,w,fn]);return}if(document.getElementById("dcBg")||document.getElementById("cmiBg")){(toast.dq=toast.dq||[]).push([t,s,w,fn]);return}let el=document.getElementById("toast");if(!el){el=document.createElement("div");el.id="toast";el.className="toast";el.setAttribute("role","status");el.onclick=()=>el.classList.remove("on");document.body.appendChild(el)}
  el.innerHTML=(w?'<i class="w">!</i>':"<i>✓</i>")+"<span><b></b><small></small></span>";el.querySelector("b").textContent=t;const sm=el.querySelector("small");sm.textContent=s||"";sm.hidden=!s;
  el.classList.remove("on");void el.offsetWidth;el.classList.add("on");clearTimeout(toast.t);el.onclick=()=>{el.classList.remove("on");if(fn)fn()};toast.t=setTimeout(()=>el.classList.remove("on"),fn?6500:3200)}
 /* messaggi arrivati durante la schermata di caricamento: uno dopo l'altro quando si chiude */
@@ -4379,7 +4380,7 @@ function cmWire(X){X.querySelectorAll("[data-cmup]").forEach(b=>b.onclick=()=>cm
 setInterval(()=>{if(PG=="ut"&&UTS=="cm"&&!document.hidden)try{cmRender(1)}catch(e){}},60000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&PG=="ut"&&UTS=="cm")try{cmRender(1)}catch(e){}});
 /* Impostazioni › Commuting: margini, volo per la base, compagnia e pagina dei posti liberi; la pagina Commuting nelle Utilities ha solo il collegamento qui */
-function setcmRender(){const X=$("#setcmx");if(!X)return;const c=cmCfg(),m=loadMetaRO();
+function setcmRender(){const X=$("#setcmx");if(!X)return;cmiSeen();const c=cmCfg(),m=loadMetaRO();
  const opt=(L,v)=>L.map(n=>"<option value='"+n+"'"+(n==v?" selected":"")+">"+n+" min</option>").join("");
  X.innerHTML="<p class='stsub'>"+esc(tt("Margins, flight to base and free seats","Margini, volo per la base e posti liberi"))+"</p><div class='grp'>"
   +"<button type='button' class='row nl' data-cmpf='1'><span class='bd'><span class='t'>"+esc(tt("Airport nearest home","Aeroporto di casa"))+"</span><span class='s'>"+esc(tt("Profile › Commuting","Profilo › Commuting"))+"</span></span><span class='v'>"+esc(c.home||"—")+"</span><span class='utcv' aria-hidden='true'>›</span></button>"
@@ -5508,7 +5509,7 @@ async function bkImport(f,say){let d=null;try{d=JSON.parse(await f.text())}catch
 $("#bki").onchange=async e=>{const f=e.target.files[0],o=$("#bkm");if(!f)return;
  await bkImport(f,k=>o.textContent=k=="bad"?"Invalid file.":k=="ok"?"Backup restored.":tt("Not restored: storage full","Non ripristinato: memoria piena"));e.target.value=""};
 let bkc=0;$("#bkd").onclick=()=>{if(!bkc){bkc=1;$("#bkds").textContent="Tap again to confirm";setTimeout(()=>{bkc=0;$("#bkds").textContent="Remove duties and logbook from this device"},4000);return}
- (async()=>{await syncWipe();await cgWipe();try{localStorage.removeItem("turni_v1");localStorage.removeItem("turni_meta_v1");localStorage.removeItem("turni_ts");localStorage.removeItem("turni_lbf_v1");localStorage.removeItem("rot_setup");localStorage.removeItem("rot_ack");localStorage.removeItem("rot_ctk");localStorage.removeItem("rot_cm")}catch(e){}
+ (async()=>{await syncWipe();await cgWipe();try{localStorage.removeItem("turni_v1");localStorage.removeItem("turni_meta_v1");localStorage.removeItem("turni_ts");localStorage.removeItem("turni_lbf_v1");localStorage.removeItem("rot_setup");localStorage.removeItem("rot_ack");localStorage.removeItem("rot_ctk");localStorage.removeItem("rot_cm");localStorage.removeItem("rot_cmi")}catch(e){}
   try{const vid=localStorage.getItem("rot_vid");if(vid)localStorage.setItem("rot_vx",vid);localStorage.removeItem("rot_vid");localStorage.removeItem("rot_vd")}catch(e){}
   try{const l=JSON.parse(localStorage.getItem("rot_gdl")||"{}");if(l.t){l.r="?";localStorage.setItem("rot_gdl",JSON.stringify(l))}}catch(e){}reloadApp()})()};
 const PGS={home:"Rotate",ut:"Utilities",roster:"Roster",log:"Logbook",stats:"Stats",rc:"Recency",rest:"In-flight rest",ftl:"FTL limits",bp:"Payslip",cg:"Colleagues",ct:"Contacts",av:"Pairings",cm:"Commuting",cl:"CrewLink",acc:"Account",set:"Settings",setapp:"Settings",dp:"Duty plan",setlb:"Settings",setcl:"Settings",setcm:"Settings",dati:"Backup",wz:"Setup"},dr=$("#dr"),bk=$("#bk"),mb=$("#mb");
@@ -6482,12 +6483,36 @@ function dcOpen(){if(document.getElementById("dcBg"))return;const d=document.cre
  const bg=[...document.body.children].filter(c=>!c.inert);bg.forEach(c=>c.inert=true);
  document.body.appendChild(d);requestAnimationFrame(()=>d.classList.add("on"));
  d.querySelector("#dcOk").onclick=()=>{dcSave();bg.forEach(c=>c.inert=false);d.classList.remove("on");
-  setTimeout(()=>{d.remove();const seen={};(toast.dq||[]).splice(0).filter(a=>{const k=a[0]+"|"+(a[1]||"");return seen[k]?0:seen[k]=1}).forEach((a,i)=>setTimeout(()=>toast(a[0],a[1],a[2],a[3]),250+i*3500))},260)};
+  setTimeout(()=>{d.remove();toastFlush();setTimeout(()=>{try{cmiBoot()}catch(e){}},400)},260)};
  try{d.querySelector("#dcT").focus({preventScroll:true})}catch(e){}}
 /* all'avvio, quando si chiude la schermata di caricamento. Non dentro Claude (come la configurazione guidata),
    non nei test automatici se non con ?dc, e non se il passo arriva tra poco nella configurazione guidata */
 function dcBoot(){if(dcOk()||window.claude||navigator.webdriver&&!/[?&]dc\b/.test(location.search))return;
  if(PG=="wz"){const S=wzS()||{};if(!S.done&&["hi","in","dc"].includes(S.st||"hi"))return}dcOpen()}
+/* i messaggi arrivati mentre era aperta una finestra (Note importanti, Commuting): uno dopo l'altro, senza doppioni */
+function toastFlush(){const seen={};(toast.dq||[]).splice(0).filter(a=>{const k=a[0]+"|"+(a[1]||"");return seen[k]?0:seen[k]=1}).forEach((a,i)=>setTimeout(()=>toast(a[0],a[1],a[2],a[3]),250+i*3500))}
+/* Commuting (v1.2.74): chi ha già acceso il commuting nel Profilo, alla prima apertura trova una finestra che porta a
+   Impostazioni › Commuting (margini, volo per la base, posti liberi). Una volta sola: rot_cmi, solo su questo telefono,
+   segnato anche quando si apre da sé Impostazioni › Commuting. Dopo le Note importanti, mai durante la configurazione
+   guidata; non dentro Claude e non nei test automatici se non con ?cmi. Si chiude con i due tasti, Esc o toccando fuori */
+function cmiSeen(){try{localStorage.setItem("rot_cmi","1")}catch(e){}}
+function cmiOpen(){if(document.getElementById("cmiBg"))return;const d=document.createElement("div");d.id="cmiBg";d.className="donbg";
+ d.innerHTML='<div class="dons cmis" role="dialog" aria-modal="true" aria-labelledby="cmiT" aria-describedby="cmiP"><div class="donh" style="background:'+hpCol.cm+'" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" style="color:#fff">'+hpIco.cm+'</svg></div>'
+  +'<h3 id="cmiT" tabindex="-1">'+esc(tt("New: Commuting","Novità: Commuting"))+'</h3>'
+  +'<p id="cmiP">'+esc(tt("Commuting is on in your profile: Rotate now suggests the first flight home after your duty and the flight to your base before it. Choose the margins and which flight to suggest for the base.","Hai il commuting acceso nel profilo: ora Rotate ti propone il primo volo per tornare a casa dopo il servizio e quello per andare in base prima. Scegli i margini e quale volo proporti per la base."))+'</p>'
+  +'<button class="repm" id="cmiGo" type="button">'+esc(tt("Set up commuting","Imposta il commuting"))+'</button>'
+  +'<button class="donc" id="cmiNo" type="button">'+esc(tt("Not now","Non ora"))+'</button>'
+  +'<p class="donf">'+esc(tt("Flights are in Utilities › Commuting; settings stay in Settings › Commuting.","I voli sono in Utilities › Commuting; le impostazioni restano in Impostazioni › Commuting."))+'</p></div>';
+ const bg=[...document.body.children].filter(c=>!c.inert);bg.forEach(c=>c.inert=true);
+ const kd=e=>{if(e.key=="Escape")close(0)},close=set=>{if(!d.isConnected||d.dataset.x)return;d.dataset.x=1;cmiSeen();document.removeEventListener("keydown",kd);bg.forEach(c=>c.inert=false);d.classList.remove("on");
+  if(set){setFrom=null;go("setcm")}setTimeout(()=>{d.remove();toastFlush()},260)};
+ document.addEventListener("keydown",kd);d.onclick=e=>{if(e.target==d)close(0)};
+ document.body.appendChild(d);requestAnimationFrame(()=>d.classList.add("on"));
+ d.querySelector("#cmiGo").onclick=()=>close(1);d.querySelector("#cmiNo").onclick=()=>close(0);
+ try{d.querySelector("#cmiT").focus({preventScroll:true})}catch(e){}}
+function cmiBoot(){if(window.claude||navigator.webdriver&&!/[?&]cmi\b/.test(location.search))return;
+ try{if(localStorage.getItem("rot_cmi"))return}catch(e){return}
+ if(!loadMetaRO().comm||!dcOk()||document.getElementById("dcBg")||document.getElementById("cmiBg")||PG=="wz")return;cmiOpen()}
 /* Statistiche anonime (v1.2.72). Una volta al giorno (giorno italiano) l'app manda al Worker rotate-stats un codice
    casuale creato qui (rot_vid: 32 cifre esadecimali, non legato a nome, mail, turni o codici di condivisione) e se è
    installata sulla schermata Home. Solo da rotate-lab.github.io e dopo le Note importanti. Impostazioni › Rotate App ›
@@ -6679,7 +6704,7 @@ async function bootDrive(){
  try{await gdFetch(f);sessionStorage.setItem("rot_spl_gd",f.modifiedTime);SPL.reload()}catch(e){}}
 if(window.SPL&&SPL.on){SPL.wait(bootUpd(),9000);SPL.wait(bootDrive(),7000)}
 wzBoot();
-if(window.SPL&&SPL.on)SPL.end.push(dcBoot);else dcBoot();
+const bootPop=()=>{dcBoot();cmiBoot()};if(window.SPL&&SPL.on)SPL.end.push(bootPop);else bootPop();
 </script>
 <script>
 // offline (PWA): only on the real website, not inside Claude's preview
