@@ -4524,7 +4524,7 @@ function cmWire(X){X.querySelectorAll("[data-cmup]").forEach(b=>b.onclick=()=>cm
 /* ogni minuto e al ritorno nell'app ridisegna (voli partiti, "N minuti fa") senza chiedere niente al server */
 setInterval(()=>{if(PG=="ut"&&UTS=="cm"&&!document.hidden)try{cmRender(1)}catch(e){}},60000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&PG=="ut"&&UTS=="cm")try{cmRender(1)}catch(e){}});
-/* Impostazioni › Commuting: rientro (regola fissa, solo spiegata), volo per la base (quale, giorno, fascia) e compagnia; la pagina Commuting nelle Utilities ha solo il collegamento qui */
+/* Impostazioni › Commuting: rientro (regola fissa, solo spiegata), volo per la base (quale e in che giorno) e compagnia; la pagina Commuting nelle Utilities ha solo il collegamento qui */
 /* le ore del menu «Giorno stesso»: dalle 6 alle 22, più quella salvata se è fuori */
 function cmSHs(v){const L=[];for(let h=6;h<=22;h++)L.push(h);if(v>=0&&!L.includes(v))L.push(v);return L.sort((a,b)=>a-b)}
 function setcmRender(){const X=$("#setcmx");if(!X)return;cmiSeen();const c=cmCfg();
