@@ -983,6 +983,12 @@ details[open]>summary .brhint{display:none}
 .ut3sg .ut3rs{box-shadow:inset 0 0 0 1px rgba(138,184,255,.35);background:rgba(138,184,255,.08);color:#8ab8ff}
 .ut3lb{position:relative;display:block;height:16px;margin-top:5px}
 .ut3lb span{position:absolute;top:0;text-align:center;font:700 11px var(--fb);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ut3lb small{margin-left:.25em;font-size:.82em;font-weight:600;opacity:.85}
+/* v1.2.80: quando lo spazio non basta (lo decide ut3Fit misurando): orari su due file sfalsate (st), senza «(+1)» (nd), nascosti (no: sono
+   comunque nella lista dei turni sotto); sigle più piccole nei turni stretti (sm); in alto senza "REST TIMELINE" (nr) e poi orari più piccoli (nr2) */
+.ut3lb.st{height:30px}.ut3lb.st span:nth-child(even){top:14px}.ut3lb.nd small{display:none}.ut3lb.no{display:none}
+.ut3sg.sm .ut3cr{font-size:10px;letter-spacing:-.02em}
+.ut3rest.nr .ut3rt{display:none}.ut3rest.nr2 .ut3ap b{font-size:26px}
 .ut3now{position:absolute;z-index:2;top:0;transform:translateX(-50%);padding:3px 10px;border-radius:99px;background:#0b1322;box-shadow:inset 0 0 0 1px rgba(138,184,255,.45);font:600 11px var(--fb);font-style:normal;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums}
 .ut3ac{position:absolute;z-index:1;top:21px;height:22px;overflow:visible;pointer-events:none}
 .ut3ac path{fill:none;stroke-width:3;stroke-linecap:round}
@@ -1159,36 +1165,31 @@ details[open]>summary .brhint{display:none}
 @keyframes hpri{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.hpin .hpr{animation:none}}
 /* ===== fine profilo ===== */
-/* ===== Utilities v1.2.43: menù laterale a sinistra, finestra a destra ===== */
-main.uts{display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:10px;align-items:start;padding-left:10px;padding-right:12px}
-main.uts>*{grid-column:2;grid-row:1;min-width:0}
-main.uts>#p-ut{grid-column:1;position:sticky;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:2}
+/* ===== Utilities v1.2.80: in alto una fila di tasti con la sola icona, centrata (al posto del menù laterale); sotto, la finestra scelta a tutta larghezza.
+   Gli stessi colori del resto dell'app: tasto come le schede (--card, --sh), icona grigia (--tx2), tasto scelto pieno come i filtri degli
+   avvicendamenti (--ac / --prit), linea come i separatori (--sep). La fila resta in alto scorrendo: quando il contenuto le passa sotto prende
+   lo stesso vetro sfumato della barra della Home (classe utpin, messa da utBar) ===== */
+main.uts>#p-ut{position:sticky;top:env(safe-area-inset-top,0px);z-index:4;margin:0 -16px 16px;padding:5px 16px 12px;border-bottom:1px solid var(--sep)}
+main.uts>#p-ut.utpin{background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6)}
+main.uts>#p-ut.utpin::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:env(safe-area-inset-top,0px);background:inherit;-webkit-backdrop-filter:inherit;backdrop-filter:inherit}
 #utx{display:block;margin:0}
-.utr{display:flex;flex-direction:column;gap:2px;padding:6px 4px;border-radius:22px;background:var(--card);box-shadow:var(--sh)}
-.utr button{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;min-height:62px;padding:7px 1px 6px;border:0;border-radius:16px;background:none;color:var(--tx2);font:600 10.5px/1.15 var(--fb);text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.utri{display:grid;place-items:center;width:40px;height:34px;border-radius:12px;transition:background .15s,color .15s}
-.utr button.on{color:var(--tx);font-weight:700}
-.utr button.on .utri{background:var(--ac);color:var(--prit)}
-.utr button:not(.on):active .utri{background:var(--sel)}
-.utr button:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}
+.utr{display:flex;justify-content:center;gap:clamp(5px,2vw,10px)}
+.utr button{flex:0 1 44px;min-width:0;aspect-ratio:1;display:grid;place-items:center;padding:0;border:0;border-radius:12px;background:var(--card);box-shadow:var(--sh);color:var(--tx2);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .15s,color .15s,transform .12s}
+.utr button{position:relative}.utr button::after{content:"";position:absolute;inset:-5px -2px}
+.utr svg{display:block;width:54%;height:auto;max-width:22px}
+.utr button.on{background:var(--ac);color:var(--prit);box-shadow:none}
+.utr button:not(.on):active{background:var(--sel);transform:scale(.94)}
+.utr button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.utr button{transition:none}.utr button:not(.on):active{transform:none}}
 div.ut3rest,div.ut3w{cursor:default}div.ut3rest:active,div.ut3w:active{transform:none}
 #rsTop{margin-top:4px}#rsTop:empty{display:none}
 #ctTop{margin:4px 0 14px}#ctTop:empty{display:none}
 .utcth span:first-child{font:700 11px/1.2 var(--fb);letter-spacing:.14em;color:var(--tx2)}
 #ftx{margin-top:4px}
 .grp.ftl .v{font-size:15px;white-space:nowrap}.grp.ftl .v b{font:700 17px var(--ff);color:var(--tx)}
-main.uts .ut3ap b{font-size:26px}main.uts .ut3ap small{white-space:nowrap}main.uts .ut3rt{gap:4px;font-size:9.5px;letter-spacing:.08em}main.uts .ut3rt i{width:8px}
-main.uts .utdial{width:112px}main.uts .utlamps{flex-wrap:wrap;gap:6px 12px}
-main.uts .rsr .tm{font-size:15px}main.uts .rsr .s{font-size:12.5px;white-space:nowrap}
 main.uts .utcth .utctn{color:var(--tx2);font-weight:600}
-.cts input{min-width:0}main.uts .bp3{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}main.uts .bp3 b{font-size:13.5px}
-@media (max-width:350px){main.uts .ut3sg .ut3cl,main.uts .ut3sg .ut3ds{font-size:9px}main.uts .utav{gap:4px}main.uts .utav b{font-size:11px;letter-spacing:-.01em}main.uts .bp3 b{font-size:12px}main.uts .stk8 b{font-size:17px}main.uts{grid-template-columns:50px minmax(0,1fr);column-gap:6px;padding-left:6px;padding-right:8px}.utr .utrl{display:none}.utr button{min-height:46px}.utri{width:36px}}
-/* ===== v1.2.44: menù più stretto, finestre che stanno nello schermo, pagine di dettaglio ===== */
-main.uts{grid-template-columns:52px minmax(0,1fr);column-gap:8px;padding-left:8px;padding-right:10px}
-.utr{padding:5px 3px;border-radius:20px}
-.utr button{min-height:54px;padding:6px 0 5px;gap:3px;font-size:9.5px;border-radius:14px}
-.utri{width:36px;height:30px;border-radius:10px}
-.utri svg{width:19px;height:19px}
+.cts input{min-width:0}main.uts .bp3{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* ===== v1.2.44: finestre che stanno nello schermo, pagine di dettaglio ===== */
 .utsh{margin:0 2px 12px}
 .utbk{display:flex;width:fit-content;min-height:44px;align-items:center;gap:1px;margin:-7px 0 -6px -6px;padding:2px 8px 0 0;border:0;background:none;color:var(--ac);font:600 15px var(--fb);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .utsh h2{margin:2px 0 0;font:700 23px/1.15 var(--ff);color:var(--tx)}
@@ -1222,6 +1223,9 @@ main.uts{grid-template-columns:52px minmax(0,1fr);column-gap:8px;padding-left:8p
 .row.rsr2{gap:10px;min-height:50px;padding:6px 10px 6px 12px}
 .rsr2 .rsn{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:700 12px var(--fb)}
 .rsr2 .t{display:block;font:700 16.5px var(--ff);font-variant-numeric:tabular-nums;white-space:nowrap}
+/* v1.2.80: se i due orari non stanno accanto al «n° turno» vanno a capo tra l'uno e l'altro, mai sotto il menù */
+.rsr2 .t{white-space:normal}.rsr2 .t>span{white-space:nowrap}
+@media (max-width:359px){.rsr2 .t{font-size:15px}}
 .rsr2 .s{font-size:12px;white-space:nowrap}
 .rsr2 .rso{flex:none;margin:0}
 .rsh.rsc.rsav{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -1283,9 +1287,10 @@ main.uts{grid-template-columns:52px minmax(0,1fr);column-gap:8px;padding-left:8p
 .ctc svg{display:block}
 .grp.ctl2 .row+.row::before{left:14px}
 .ctl2 .row.utlr{padding-left:14px}.ctl2 .utlr .t{white-space:normal;line-height:1.25}
-main.uts .cts{position:sticky;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:3;box-shadow:var(--sh),0 -10px 0 0 var(--bg)}
+/* la ricerca dei Contatti si ferma 8 px sotto la fila, dentro una fascia del colore di fondo larga quanto lo schermo: l'elenco sparisce sotto senza spuntare dagli angoli */
+main.uts .ctsw{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--utbh,0px));z-index:3;margin:-8px -16px 0;padding:8px 16px 0;background:var(--bg)}main.uts .ctsw>.cts{margin-top:0}
 main.uts #ctTop{margin-bottom:10px}
-@media (max-width:350px){main.uts{grid-template-columns:44px minmax(0,1fr);column-gap:6px;padding-left:6px;padding-right:8px}.utr button{min-height:44px}.utri{width:34px}.rsbt2{padding:0 10px;font-size:13px}.rsci input{font-size:18px}.rscn .rsst button{width:27px;height:27px}}
+@media (max-width:350px){.rsbt2{padding:0 10px;font-size:13px}.rsci input{font-size:18px}.rscn .rsst button{width:27px;height:27px}}
 /* ===== v1.2.46: Avvicendamenti (Utilities) ===== */
 .avh{display:block;width:100%;padding:0;border:0;text-align:left;font:inherit;color:inherit;background:var(--card);border-radius:20px;overflow:hidden;box-shadow:var(--sh);-webkit-tap-highlight-color:transparent}
 button.avh{cursor:pointer}button.avh:active{transform:scale(.99)}
@@ -1686,7 +1691,7 @@ main.wzm{padding-bottom:0}
 <section id="p-rc" hidden><div id="rcx"></div></section>
 <section id="p-rest" hidden><div id="rsTop"></div><div id="rsx"></div></section>
 <section id="p-bp" hidden><div id="bpx"></div></section>
-<section id="p-ct" hidden><div id="ctTop"></div><div class="cts"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="ctS" type="search" placeholder="Search" autocomplete="off"></div><div id="ctl"></div><p class="ft">Tap a number to call. List from the company contacts in CrewLink.</p></section>
+<section id="p-ct" hidden><div id="ctTop"></div><div class="ctsw"><div class="cts"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="ctS" type="search" placeholder="Search" autocomplete="off"></div></div><div id="ctl"></div><p class="ft">Tap a number to call. List from the company contacts in CrewLink.</p></section>
 <section id="p-av" hidden><div id="avx"></div><input type="file" id="avF" accept="application/pdf,.pdf" multiple hidden></section>
 <section id="p-cm" hidden><div id="cmx"></div></section>
 <section id="p-acc" hidden>
@@ -1789,8 +1794,8 @@ main.wzm{padding-bottom:0}
 
 <div id="brief" role="dialog" aria-modal="true" aria-label="Flight briefing" hidden></div>
 <script>
-const VER="v1.2.79";
-const BUILD="202612200055";
+const VER="v1.2.80";
+const BUILD="202612200856";
 let THEME="auto";try{THEME=localStorage.getItem("rot_theme")||"auto"}catch(e){}
 function themeApply(){const r=document.documentElement;if(THEME=="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",THEME);try{bgColors();bgDraw(performance.now())}catch(e){}}
 themeApply();
@@ -3321,8 +3326,8 @@ function rsH5(x){return x==null||isNaN(x)?"":rsT(x).slice(0,5)}
 /* turni, messaggi e tasti sotto gli orari; con noTop non ridisegna la scheda in alto (ci pensa rsAll) */
 function rsRes(noTop){const Y=$("#rsRes");if(!Y)return;const R=rsGet(),c=rsCalc(R),av=R.av;let h="";
  if(c.err)h+='<div class="rserr">'+esc(c.err)+'</div>';
- else if(av)h+='<div class="grp rsl2">'+c.crew.map(k=>'<div class="row nl rsr2"><span class="rsn" style="background:'+RSC[k.g%RSC.length]+';color:'+RSCT[k.g%RSC.length]+'">'+k.sh+'</span><span class="bd"><span class="t">'+rsT(k.s)+' – '+rsT(k.e)+'</span><span class="s">'+k.lab+'</span></span><span class="v rsdu"><b>'+rsD(k.d)+'</b> h</span></div>').join("")+'</div>';
- else h+='<div class="grp rsl2">'+c.crew.map(k=>'<div class="row nl rsr2"><span class="rsn" style="background:'+RSC[k.g%RSC.length]+';color:'+RSCT[k.g%RSC.length]+'">'+k.sh+'</span><span class="bd"><span class="t">'+rsT(k.s)+' – '+rsT(k.e)+'</span><span class="s">'+rsD(k.d)+' h · min '+(k.land?"2:00":"1:30")+'</span></span>'
+ else if(av)h+='<div class="grp rsl2">'+c.crew.map(k=>'<div class="row nl rsr2"><span class="rsn" style="background:'+RSC[k.g%RSC.length]+';color:'+RSCT[k.g%RSC.length]+'">'+k.sh+'</span><span class="bd"><span class="t"><span>'+rsT(k.s)+'</span> – <span>'+rsT(k.e)+'</span></span><span class="s">'+k.lab+'</span></span><span class="v rsdu"><b>'+rsD(k.d)+'</b> h</span></div>').join("")+'</div>';
+ else h+='<div class="grp rsl2">'+c.crew.map(k=>'<div class="row nl rsr2"><span class="rsn" style="background:'+RSC[k.g%RSC.length]+';color:'+RSCT[k.g%RSC.length]+'">'+k.sh+'</span><span class="bd"><span class="t"><span>'+rsT(k.s)+'</span> – <span>'+rsT(k.e)+'</span></span><span class="s">'+rsD(k.d)+' h · min '+(k.land?"2:00":"1:30")+'</span></span>'
    +'<select class="rso" data-sh="'+k.sh+'" aria-label="'+tt("Shift of ","Turno di ")+k.sh+'">'+c.crew.map((x,j)=>'<option value="'+j+'"'+(j==k.i?" selected":"")+'>'+(j+1)+(LANG=="it"?"° turno":(["st","nd","rd"][j]||"th")+" shift")+'</option>').join("")+'</select></div>').join("")+'</div>'
   +(c.cus?'<button class="rsrst" id="rsOr">'+tt("Back to the default order","Torna all'ordine predefinito")+'</button>':'')
   +(c.mode=="min"?'<p class="rsmode2">'+tt("Equal parts would be under 2 h: PF and PM get 2:00 h, the other pilots "+rsD(c.dO)+" h each.","Parti uguali sotto le 2 h: PF e PM hanno 2:00 h, gli altri piloti "+rsD(c.dO)+" h a testa.")+'</p>':'');
@@ -3620,13 +3625,13 @@ function ctLockH(){const LK='<svg viewBox="0 0 24 24" width="18" height="18" fil
 let ctQ="";
 /* Contatti (v1.2.44): un contatto per riga. Con un solo numero la riga chiama; con più numeri apre la pagina del contatto con tutti i numeri */
 function ctRender(){if(CTS_ST!=2){const P=$("#p-ct");if(!CTS_ST)ctLoad();UTSUB.ct=null;
-  [$("#ctTop"),P.querySelector(".cts"),P.querySelector(":scope>.ft")].forEach(e=>{if(e)e.hidden=true});$("#ctl").innerHTML=CTS_ST==1?"":ctLockH();return}
+  [$("#ctTop"),P.querySelector(".ctsw"),P.querySelector(".cts"),P.querySelector(":scope>.ft")].forEach(e=>{if(e)e.hidden=true});$("#ctl").innerHTML=CTS_ST==1?"":ctLockH();return}
  const q=ctQ.trim().toLowerCase(),L=CTS.filter(c=>!q||c[0].toLowerCase().includes(q)||c[1].some(n=>n.replace(/\s/g,"").includes(q.replace(/\s/g,""))));
  const PH='<span class="ctc" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></span>';
  const tel=(n,t,s)=>'<a class="row nl ctr2" href="tel:'+n.replace(/\s/g,"")+'"><span class="bd"><span class="t">'+t+'</span>'+(s?'<span class="s">'+s+'</span>':'')+'</span>'+PH+'</a>';
  const sp=UTSUB.ct,ci=sp&&/^c\d+$/.test(sp)?CTS[+sp.slice(1)]:null,P=$("#p-ct");
  if(sp&&!ci)UTSUB.ct=null;
- [$("#ctTop"),P.querySelector(".cts"),P.querySelector(":scope>.ft")].forEach(e=>{if(e)e.hidden=!!ci});
+ [$("#ctTop"),P.querySelector(".ctsw"),P.querySelector(".cts"),P.querySelector(":scope>.ft")].forEach(e=>{if(e)e.hidden=!!ci});
  if(ci){$("#ctl").innerHTML=utSubHd(tt("Contacts","Contatti"),ci[0],ci[1].length+" "+tt("numbers","numeri"))+'<div class="grp ctl2">'+ci[1].map(n=>tel(n,esc(n),"")).join("")+'</div>';return}
  const h=L.map(c=>c[1].length>1?utRow("c"+CTS.indexOf(c),"",null,esc(c[0]),c[1].length+" "+tt("numbers","numeri"),""):tel(c[1][0],esc(c[0]),esc(c[1][0]))).join("");
  $("#ctl").innerHTML=h?'<div class="grp ctl2">'+h+'</div>':'<p class="ft" style="text-align:center;margin-top:20px">'+tt("No contacts found","Nessun contatto trovato")+'</p>'}
@@ -4110,17 +4115,18 @@ function ut3At(t,AW){const x=AW*t,y=17-12*4*t*(1-t),a=Math.atan2(-12*(4-8*t),AW)
 /* all'apertura della pagina l'aereo scivola dall'inizio dell'arco fino al punto in cui sei (1,6 s, rallenta alla fine) */
 function ut3Fly(X){const g=X&&X.querySelector(".ut3ac g[data-fly]");if(!g)return;const u=+g.dataset.u,AW=+g.dataset.aw,t0=performance.now(),D=1600;
  const step=n=>{if(!g.isConnected)return;const k=Math.min(1,(n-t0)/D),e=1-Math.pow(1-k,3);g.setAttribute("transform",ut3At(u*e,AW));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
-/* ===== Utilities v1.2.43: menù laterale a sinistra, a destra la finestra scelta. Andando su Utilities è già aperta la prima (Riposi in volo).
-   Le finestre sono le pagine dei singoli strumenti (stesse sezioni, stesse funzioni): la pagina resta "ut", cambia solo la sezione mostrata accanto al menù. ===== */
+/* ===== Utilities (v1.2.80): in alto una fila di tasti con la sola icona, sotto la finestra scelta. Andando su Utilities è già aperta la prima (Riposi in volo).
+   Le finestre sono le pagine dei singoli strumenti (stesse sezioni, stesse funzioni): la pagina resta "ut", cambia solo la sezione mostrata sotto la fila.
+   Ordine: riposi, recency, FTL, commuting, avvicendamenti, contatti, stats, busta paga. Il nome resta per i lettori di schermo (aria-label) e come suggerimento (title) ===== */
 const UTI=[
  ["rest",()=>tt("Rest","Riposi"),'<path d="M19.5 14.6A7.8 7.8 0 1 1 9.4 4.5a6.2 6.2 0 0 0 10.1 10.1z"/>'],
- ["cm",()=>"Commuting",'<rect x="5.5" y="8" width="13" height="11" rx="2.4"/><path d="M9.5 8V4.2c0-.4.3-.7.7-.7h3.6c.4 0 .7.3.7.7V8M9.8 11.5v4M14.2 11.5v4M8.8 21.6h.01M15.2 21.6h.01"/>'],
  ["rc",()=>"Recency",'<path d="M4 16.5a8 8 0 1 1 16 0"/><path d="M12 16.5l3.6-4.6"/><circle cx="12" cy="16.5" r="1.2"/>'],
  ["ftl",()=>"FTL",'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'],
- ["bp",()=>tt("Payslip","Busta paga"),'<path d="M16.8 6.9A6.3 6.3 0 1 0 16.8 17.1"/><path d="M5 10.2h8.5M5 13.8h8.5"/>'],
- ["stats",()=>"Stats",'<path d="M6 19v-6M12 19V5M18 19v-9"/>'],
+ ["cm",()=>"Commuting",'<rect x="5.5" y="8" width="13" height="11" rx="2.4"/><path d="M9.5 8V4.2c0-.4.3-.7.7-.7h3.6c.4 0 .7.3.7.7V8M9.8 11.5v4M14.2 11.5v4M8.8 21.6h.01M15.2 21.6h.01"/>'],
+ ["av",()=>tt("Pairings","Avvicen\u00addamenti"),'<rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4M8 14h2.5M13.5 14H16M8 17h2.5"/>'],
  ["ct",()=>tt("Contacts","Contatti"),'<path d="M8.6 3.8 6.1 4a2 2 0 0 0-1.8 2.2 16 16 0 0 0 13.5 13.5 2 2 0 0 0 2.2-1.8l.2-2.5-4.2-1.7-1.8 1.8a11.5 11.5 0 0 1-5.7-5.7L10.3 8z"/>'],
- ["av",()=>tt("Pairings","Avvicen\u00addamenti"),'<rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4M8 14h2.5M13.5 14H16M8 17h2.5"/>']];
+ ["stats",()=>"Stats",'<path d="M6 19v-6M12 19V5M18 19v-9"/>'],
+ ["bp",()=>tt("Payslip","Busta paga"),'<path d="M16.8 6.9A6.3 6.3 0 1 0 16.8 17.1"/><path d="M5 10.2h8.5M5 13.8h8.5"/>']];
 let UTS="rest";
 /* Recency: per gli assistenti di volo sempre (1 volo ogni 6 mesi per tipo di aereo), per i piloti solo con il logbook acceso (servono PF e PM) */
 const utOn=k=>k=="rc"?isCC(pfRole())||lbOn():k=="bp"||k=="ct"||k=="av"?itaOn():k=="cm"?!!loadMetaRO().comm:true;
@@ -4141,13 +4147,20 @@ function hbSync(){const b=$("#hb");if(!b)return;const k=utSubK(),on=!!(k&&UTSUB[
 document.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;const k=utSubK();if(!k)return;
  if(t.closest("[data-utbk]")){utSubGo(k,null);return}const o=t.closest("[data-usub]");if(o)utSubGo(k,o.dataset.usub)});
 function utRender(){const X=$("#utx");if(!X)return;
- X.innerHTML='<nav class="utr" aria-label="Utilities">'+UTI.filter(x=>utOn(x[0])).map(([k,l,ic])=>'<button type="button" data-ut="'+k+'" aria-label="'+esc(l().replace(/\u00ad/g,""))+'"><span class="utri"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ic+'</svg></span><span class="utrl">'+l()+'</span></button>').join("")+'</nav>';
- X.querySelectorAll("[data-ut]").forEach(b=>b.onclick=()=>{if(b.dataset.ut!=UTS)utShow(b.dataset.ut)})}
-/* mostra la finestra k accanto al menù; "en" = appena entrati in Utilities (la pagina è già in cima) */
+ X.innerHTML='<nav class="utr" aria-label="Utilities">'+UTI.filter(x=>utOn(x[0])).map(([k,l,ic])=>{const n=esc(l().replace(/\u00ad/g,""));return'<button type="button" data-ut="'+k+'" aria-label="'+n+'" title="'+n+'"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ic+'</svg></button>'}).join("")+'</nav>';
+ X.querySelectorAll("[data-ut]").forEach(b=>b.onclick=()=>{const k=b.dataset.ut;if(k!=UTS){utShow(k);return}
+  /* tasto già scelto, come le schede dell'iPhone: chiude la pagina di dettaglio aperta (come Indietro), altrimenti torna in cima */
+  if(UTSUB[k]){utSubGo(k,null);return}if((window.scrollY||0)>0)window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})})}
+/* la fila resta in alto scorrendo: la sua altezza serve alla ricerca dei Contatti (si ferma subito sotto) e, quando il contenuto le passa
+   sotto, prende il vetro sfumato (classe utpin) */
+function utBar(){const n=$("#p-ut");if(!n||n.hidden)return;document.querySelector("main").style.setProperty("--utbh",n.offsetHeight+"px");
+ const t=parseFloat(getComputedStyle(n).top)||0;n.classList.toggle("utpin",(window.scrollY||0)>0&&n.getBoundingClientRect().top<=t+.5)}
+{let f=0;const q=()=>{if(PG!="ut"||f)return;f=requestAnimationFrame(()=>{f=0;utBar()})};window.addEventListener("scroll",q,{passive:true});window.addEventListener("resize",q)}
+/* mostra la finestra k sotto la fila; "en" = appena entrati in Utilities (la pagina è già in cima) */
 function utShow(k,en){if(!UTI.some(x=>x[0]==k)||!utOn(k))k="rest";UTS=k;utSubReset();hbSync();
  UTI.forEach(([x])=>{const s=$("#p-"+x);if(s)s.hidden=x!=k});
  $("#utx").querySelectorAll("[data-ut]").forEach(b=>{const on=b.dataset.ut==k;b.classList.toggle("on",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
- if(!en)window.scrollTo(0,0);
+ if(!en)window.scrollTo(0,0);utBar();
  try{if(k=="rest")rsAll();else if(k=="rc")rcRender();else if(k=="ftl")ftRender();else if(k=="bp")bpRender();else if(k=="stats")stRender();else if(k=="ct"){ctQ="";$("#ctS").value="";ctRender();utCallTop()}else if(k=="av")avRender();else if(k=="cm")cmRender()}catch(e){console.log(e)}}
 /* Riposi in volo: il calcolo parte dal prossimo volo lungo (come toccando la vecchia scheda) e in cima c'è la sua rest timeline */
 const utU=x=>{const d=new Date(x);return p2(d.getUTCHours())+":"+p2(d.getUTCMinutes())};
@@ -4167,7 +4180,7 @@ function utRestTop(still){const X=$("#rsTop");if(!X)return;const now=Date.now(),
   tl=seg("ut3cl",0,W0,"","<b>↑</b> "+(R.av?tt("Service","Servizio"):tt("Climb (TOC)","Salita (TOC)")))
    +c.crew.map((k,i)=>seg("ut3cr",xs[i],WC,";background:"+RSC[k.g%RSC.length]+";color:"+RSCT[k.g%RSCT.length],esc(k.sh))).join("")
    +seg("ut3ds",100-W2,W2,"",R.av?tt("Service/<br>Landing","Servizio/<br>Atterraggio"):tt("Descent/<br>Landing","Discesa/<br>Atterraggio"));
-  lb=c.crew.map((k,i)=>"<span style='left:"+xs[i].toFixed(2)+"%;width:"+WC.toFixed(2)+"%;color:"+lite(RSC[k.g%RSC.length])+"'>"+rsT(k.s)+"</span>").join("");
+  lb=c.crew.map((k,i)=>"<span style='left:"+xs[i].toFixed(2)+"%;width:"+WC.toFixed(2)+"%;color:"+lite(RSC[k.g%RSC.length])+"'>"+rsT(k.s).replace(" (+1)","<small>(+1)</small>")+"</span>").join("");
   /* in volo l'ora UTC sopra; l'aereo piccolo bianco sull'arco dei turni segna il punto in cui sei e ci scivola quando apri la pagina */
   const ax0=xs[0],ax1=xs[n-1]+WC,air=!!lf&&now>=lf.t0&&now<lf.t1;let u=0;
   if(air){const m=c.D+(now-lf.t0)/6e4,P=[[c.D,c.st,0,W0]].concat(c.crew.map((k,i)=>[k.s,k.e,xs[i],WC]),[[c.en,c.A,100-W2,W2]]);let x=0;
@@ -4187,7 +4200,20 @@ function utRestTop(still){const X=$("#rsTop");if(!X)return;const now=Date.now(),
   +"<span class='ut3f'><span>"+(c.err?"":tt("Rest window ","Finestra riposi ")+"<b>"+rsT(c.st)+" - "+rsT(c.en)+"</b>")+"</span><b>"+(R.av?tt("2 shifts","2 turni"):R.n+" "+tt("pilots","piloti"))+"</b></span></div>";
  const sf=$("#rsF");if(sf)sf.onchange=e=>{const v=e.target.value;if(v===""){rsSet({lab:"",ft:"",rf:null});rsAll(1);return}
   const f=FL[+v];if(!f)return;const e2=new Date(f.t0);rsSet({rf:{fn:f.fn,from:f.from,to:f.to,d:f.ds},dep:U(f.t0),arr:U(f.t1),lab:f.k,ft:f.fn+" "+f.from+"–"+f.to+" · "+e2.getUTCDate()+" "+e2.toLocaleDateString("en-GB",{month:"short",year:"numeric",timeZone:"UTC"})});rsAll(1)};
+ ut3Fit(X);if(document.fonts&&document.fonts.status!="loaded")document.fonts.ready.then(()=>ut3Fit(X));
  ut3Fly(X)}
+/* v1.2.80: la scheda dei riposi si adatta allo spazio che ha (telefono stretto, tanti piloti, orari a mano): misura e, solo se serve,
+   mette le classi descritte nel CSS. Si rifà quando cambia la larghezza (telefono girato) */
+function ut3Fit(X){const C=X&&X.querySelector(".ut3rest");if(!C||!C.offsetWidth)return;
+ const H=C.querySelector(".ut3r"),over=()=>H&&H.scrollWidth>H.clientWidth+1;C.classList.remove("nr","nr2");if(over()){C.classList.add("nr");if(over())C.classList.add("nr2")}
+ const sg=C.querySelector(".ut3sg");if(sg){sg.classList.remove("sm");if([...sg.querySelectorAll(".ut3cr")].some(i=>i.scrollWidth>i.clientWidth+1))sg.classList.add("sm")}
+ const pn=C.querySelector(".ut3now");if(pn){pn.style.marginLeft="";const a=pn.getBoundingClientRect(),b=C.getBoundingClientRect(),m=8;
+  if(a.left<b.left+m)pn.style.marginLeft=(b.left+m-a.left)+"px";else if(a.right>b.right-m)pn.style.marginLeft=(b.right-m-a.right)+"px"}
+ const L=C.querySelector(".ut3lb");if(!L)return;L.classList.remove("st","nd","no");
+ const hit=k=>{const r=[...L.children].map(e=>{const g=document.createRange();g.selectNodeContents(e);return g.getBoundingClientRect()});
+  for(let i=k;i<r.length;i++)if(r[i].left<r[i-k].right+4)return true;return false};
+ if(hit(1)){L.classList.add("st");if(hit(2)){L.classList.add("nd");if(hit(2))L.classList.add("no")}}}
+{let f=0;window.addEventListener("resize",()=>{if(f)return;f=requestAnimationFrame(()=>{f=0;if(PG=="ut"&&UTS=="rest")ut3Fit($("#rsTop"))})})}
 /* Limiti FTL (EASA ORO.FTL.210): 100 h in 28 giorni, 900 h nell'anno solare, 1000 h in 12 mesi; stessi voli delle Statistiche. Nessun collegamento ad altre pagine */
 function ftRender(){const X=$("#ftx");if(!X)return;const t=new Date(),now=Date.now();
  let rf=[],xf=[];try{rf=lbFlights().filter(f=>!f.sim&&f.t0<=now);xf=stFile(rf)}catch(e){}
@@ -4412,8 +4438,8 @@ function cmRender(soft){const X=$("#cmx");if(!X)return;const c=cmCfg(),now=Date.
  const{r,o}=cmCur(c,now),R=r?cmPlanR(c,r):null,O=o?cmPlanO(c,o):null;
  h+=cmCard(c,R,O);if(R||O)h+=cmUpBar(R,O);
  const sec=[];
- if(R)sec.push([R.r.t,"<div class='hd'>"+esc(tt("Back home · ","Rientro a casa · ")+cmDL(R.ref))+"</div>"+cmList("r",R,c)]);
- if(O)sec.push([O.o.t,"<div class='hd'>"+esc(tt("To base · ","Andata in base · ")+cmDL(O.o.t)+tt(" · report "," · pres. ")+hpTm(O.o.t,O.o.u.ap||c.base))+"</div>"+cmList("o",O,c)]);
+ if(R)sec.push([R.r.t,"<div class='hd'>"+esc(tt("Back home · ","Rientro a casa · "))+"<span style='white-space:nowrap'>"+esc(cmDL(R.ref))+"</span></div>"+cmList("r",R,c)]);
+ if(O)sec.push([O.o.t,"<div class='hd'>"+esc(tt("To base · ","Andata in base · "))+"<span style='white-space:nowrap'>"+esc(cmDL(O.o.t))+"</span> · <span style='white-space:nowrap'>"+esc(tt("report ","pres. ")+hpTm(O.o.t,O.o.u.ap||c.base))+"</span></div>"+cmList("o",O,c)]);
  h+=sec.sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join("");
  h+="<div class='grp' style='margin-top:22px'><button type='button' class='row nl' data-cmset='1'><span class='bd'><span class='t'>"+esc(tt("Commuting settings","Impostazioni del commuting"))+"</span><span class='s'>"+esc(tt("Flight to base, day and time of day","Volo per la base, giorno e fascia"))+"</span></span><span class='utcv' aria-hidden='true'>›</span></button></div>";
  h+="<p class='ft'>"+esc(tt("Back home: the first useful flight leaves at least 1 h 10 after your landing (30 minutes to get off and 40 at the desk), or after the end of duty if your last duty is not a flight; if your flight lands late, it moves with it. The flight just before is marked «Too late». To base: "+(c.s<0?"":"if you report from "+p2(c.s)+":00 on, the flights of the same day landing at least 30 minutes before report; if earlier, ")+"the "+(c.f=="m"?"morning flights (until noon)":"afternoon flights (from noon)")+" of the day before. Rotate suggests the "+["last","second-to-last","third-to-last"][c.r]+" one"+(c.r?", so "+(c.r==1?"the last one stays":"the last two stay")+" as a backup":"")+". Tap a flight to choose it: it stays highlighted; tap it again to clear it. Only around rests of at least 20 hours. "+(c.al?"Only "+(c.ita?"ITA Airways":c.al)+" flights. ":"")+"Times and delays: AeroDataBox. They update only when you tap Update, and the last ones stay saved, in the backup too. They are indicative: always check with the airline. «Flight status» opens FlightSearch on the chosen flight, or the suggested one (the app if you have it, otherwise its website); without flights it opens FlightSearch and shows on the button the route and day to search.","Rientro: il primo volo utile parte almeno 1 ora e 10 dopo l'atterraggio (30 minuti per scendere e 40 al banco), o dopo il fine servizio se l'ultimo servizio non è un volo; se il tuo volo atterra in ritardo, si sposta con lui. Il volo subito prima è segnato «Troppo tardi». Andata: "+(c.s<0?"":"se presenti dalle "+p2(c.s)+":00 in poi, i voli dello stesso giorno che atterrano almeno 30 minuti prima della presentazione; se presenti prima, ")+"i voli "+(c.f=="m"?"della mattina (fino alle 12)":"del pomeriggio (dalle 12)")+" del giorno prima. Rotate ti propone "+["l'ultimo","il penultimo","il terzultimo"][c.r]+(c.r?", così "+(c.r==1?"l'ultimo resta":"gli ultimi due restano")+" di riserva":"")+". Tocca un volo per sceglierlo: resta evidenziato; toccalo di nuovo per toglierlo. Solo attorno ai riposi di almeno 20 ore. "+(c.al?"Solo voli "+(c.ita?"ITA Airways":c.al)+". ":"")+"Orari e ritardi: AeroDataBox. Si aggiornano solo quando tocchi Aggiorna e gli ultimi restano salvati, anche nel backup. Sono indicativi: verifica sempre con la compagnia. «Stato del volo» apre FlightSearch sul volo scelto, o su quello proposto (l'app se ce l'hai, altrimenti il suo sito); senza voli apre FlightSearch e sul tasto trovi tratta e giorno da cercare."))+"</p>";
@@ -5891,6 +5917,7 @@ function drUi(){const m=loadMeta(),n=(m.name||"").trim(),ini=n?n.split(/\s+/).ma
 
 /* ===== Changelog ===== */
 const CHLOG=[
+ ["v1.2.80","20/12/2026",["Utilities: the tools are now a row of icons at the top, centred, and the chosen one opens below at full width. The row stays at the top while you scroll. New order: rest, recency, FTL, commuting, pairings, contacts, stats, payslip.","In-flight rest: the times under the turns no longer overlap with 4 to 6 pilots or on small screens, and the turn times wrap instead of running under the turn menu.","Contacts: while you scroll the list, the search stays just under the row of icons."],["Utilities: gli strumenti ora sono una fila di icone in alto, centrata, e quello scelto si apre sotto a tutta larghezza. La fila resta in alto mentre scorri. Nuovo ordine: riposi, recency, FTL, commuting, avvicendamenti, contatti, stats, busta paga.","Riposi in volo: gli orari sotto i turni non si sovrappongono più con 4–6 piloti o sugli schermi piccoli, e gli orari dei turni vanno a capo invece di finire sotto il menù del turno.","Contatti: mentre scorri l'elenco, la ricerca resta subito sotto la fila di icone."]],
  ["v1.2.79","20/12/2026",["Commuting: the «Free seats» button is now «Flight status» and opens FlightSearch directly on the chosen flight, or the suggested one: the app if you have it, otherwise its website. myIDTravel, the page of your choice and the shortcut are gone."],["Commuting: il tasto «Posti liberi» ora si chiama «Stato del volo» e apre FlightSearch direttamente sul volo scelto, o su quello proposto: l'app se ce l'hai, altrimenti il suo sito. Tolti myIDTravel, la pagina a scelta e il comando rapido."]],
  ["v1.2.78","20/12/2026",["Commuting, «Free seats»: on iPhone the button can open the FlightSearch app directly and copy the chosen flight, to search for it there. Choose it in Settings › Commuting."],["Commuting, «Posti liberi»: su iPhone il tasto può aprire direttamente l'app FlightSearch e copiarti il volo scelto, da cercare lì. Si sceglie in Impostazioni › Commuting."]],
  ["v1.2.77","19/12/2026",["Commuting, «Free seats»: on iPhone the button can run one of your shortcuts and pass it the chosen flight (number and date), for example to see its free seats in your airline's app right away. Choose it in Settings › Commuting, where you also find how to create the shortcut."],["Commuting, «Posti liberi»: su iPhone il tasto può far partire un tuo comando rapido e passargli il volo scelto (numero e data), per esempio per vedere subito i posti liberi nell'app della compagnia. Si sceglie in Impostazioni › Commuting, dove trovi anche come creare il comando."]],
