@@ -2961,7 +2961,7 @@ function lbMxOpen(k){const f=lbFlightsX().find(x=>x.k==k),f0=lbFlights().find(x=
   +"<div class='llf two mxd'><label class='lfi'><span>"+tt("Date (UTC)","Data (UTC)")+"</span><input id='mxD' type='date' value='"+new Date(f.t0).toISOString().slice(0,10)+"'></label><div class='lfi lfb'><span>"+tt("Flight time","Tempo di volo")+"</span><b id='mxB'>"+fm(f.blk)+"</b></div></div>"
   +"<div class='llf two'>"+inp("mxO","Block off (UTC)",lbHm(f.t0),tm)+inp("mxN","Block on (UTC)",lbHm(f.t1),tm)+"</div>"
   +"<p class='mxe' id='mxE' role='alert'></p>"
-  +"<p class='mxh'>"+tt("UTC times. Only the logbook, its PDF and Statistics change; a new import keeps your edit.","Orari UTC. Cambiano solo logbook, PDF e Statistiche; un nuovo import non la cancella.")+"</p>"
+  +"<p class='mxh'>"+tt("UTC times. The edit applies to the logbook, its PDF and Statistics; a new import keeps it.","Orari UTC. La modifica vale per logbook, PDF e Statistiche; un nuovo import non la cancella.")+"</p>"
   +"<div class='sgb'><button id='mxC' type='button'>"+tt("Cancel","Annulla")+"</button><button id='mxOk' type='button'>"+tt("Save","Salva")+"</button></div>"
   +(f.mx?"<button class='lsunl' id='mxR' type='button'>"+tt("Restore duty plan data","Ripristina i dati del duty plan")+"</button>":"")+"</div>";
  d.hidden=false;requestAnimationFrame(()=>d.classList.add("on"));
