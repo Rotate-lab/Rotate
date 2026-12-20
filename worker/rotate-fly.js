@@ -75,7 +75,12 @@ function norm(x, kind, ap) {
   if (!IATA.test(D.ap) || !IATA.test(A.ap)) return null;
   const al = x.airline || {}, fn = String(x.number || "").toUpperCase().replace(/\s+/g, "");
   if (!FN.test(fn)) return null;
-  return { fn, al: String(al.iata || fn.slice(0, 2)).slice(0, 3), aln: String(al.name || "").slice(0, 60), from: D.ap, to: A.ap, dep: D, arr: A, st: String(x.status || "").slice(0, 24), ac: String((x.aircraft && x.aircraft.model) || "").slice(0, 40) };
+  /* cs = numero in codeshare (lo stesso aereo venduto con il numero di un'altra compagnia, come AZ 1745 operato da Volotea):
+     la compagnia è quella del numero; il nome solo se è proprio quella */
+  const cs = x.codeshareStatus === "IsCodeshared", mk = fn.slice(0, 2), ai = String(al.iata || "").toUpperCase();
+  const o = { fn, al: cs ? mk : String(ai || mk).slice(0, 3), aln: !cs || ai === mk ? String(al.name || "").slice(0, 60) : "", from: D.ap, to: A.ap, dep: D, arr: A, st: String(x.status || "").slice(0, 24), ac: String((x.aircraft && x.aircraft.model) || "").slice(0, 40) };
+  if (cs) o.cs = 1;
+  return o;
 }
 
 export default {
@@ -125,8 +130,10 @@ async function api(req, env, url, kind) {
   /* arrivi: se il cambio dell'ora accorcia la finestra a 11 ore, la sposto avanti di un'ora così arriva fino a t */
   if (!dep && t1 < t) { t0 += H; [a, b, t1] = win(t0, tz); }
   const live = t0 < now + 24 * H && t1 > now - 6 * H, ttl = live ? 15 * 6e4 : t0 > now ? 6 * H : H;
-  const path = "/flights/airports/iata/" + ap + "/" + a + "/" + b + "?withLeg=true&direction=" + (dep ? "Departure" : "Arrival") + "&withCancelled=true&withCodeshared=false&withCargo=false&withPrivate=false&withLocation=false";
-  const r = await s.load(kind + "|" + ap + "|" + a + "|" + b, path, ttl, max, kind, ap);
+  const path = "/flights/airports/iata/" + ap + "/" + a + "/" + b + "?withLeg=true&direction=" + (dep ? "Departure" : "Arrival") + "&withCancelled=true&withCodeshared=true&withCargo=false&withPrivate=false&withLocation=false";
+  /* anche i numeri in codeshare (v1.2.83): un volo della propria compagnia operato da un'altra (es. AZ 1745 con Volotea) c'è
+     solo così; quale numero mostrare lo decide l'app. "cs|" nella chiave: le copie salvate prima, senza codeshare, non valgono più */
+  const r = await s.load(kind + "|cs|" + ap + "|" + a + "|" + b, path, ttl, max, kind, ap);
   if (r.err) return J({ error: r.err }, r.status, cors);
   const lo = dep ? t : Math.max(t0, t - h * H), hi = dep ? Math.min(t1, t + h * H) : t;
   const f = JSON.parse(r.v).filter(x => dep ? x.to === other && x.dep.s >= lo && x.dep.s <= hi : x.from === other && x.arr.s >= lo && x.arr.s <= hi);
@@ -173,7 +180,7 @@ export class Fly extends DurableObject {
     else {
       let j = null; try { j = JSON.parse(await r.text()); } catch (e) { return fail({ err: "provider", status: 502 }); }
       const items = kind === "flight" ? (Array.isArray(j) ? j : []) : ((j && (kind === "dep" ? j.departures : j.arrivals)) || []);
-      list = (Array.isArray(items) ? items : []).map(x => norm(x, kind, ap)).filter(Boolean).slice(0, 1500);
+      list = (Array.isArray(items) ? items : []).map(x => norm(x, kind, ap)).filter(Boolean).slice(0, 3000);
     }
     const v = JSON.stringify(list);
     this.f.delete(k);
