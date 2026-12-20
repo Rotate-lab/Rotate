@@ -1827,8 +1827,8 @@ main.wzm{padding-bottom:0}
 
 <div id="brief" role="dialog" aria-modal="true" aria-label="Flight briefing" hidden></div>
 <script>
-const VER="v1.2.81";
-const BUILD="202612201640";
+const VER="v1.2.82";
+const BUILD="202612202200";
 let THEME="auto";try{THEME=localStorage.getItem("rot_theme")||"auto"}catch(e){}
 function themeApply(){const r=document.documentElement;if(THEME=="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",THEME);try{bgColors();bgDraw(performance.now())}catch(e){}}
 themeApply();
@@ -4394,8 +4394,9 @@ function cmBand(c,t0){const p="/dep?ap="+c.home+"&dst="+c.base+"&t="+t0+"&tz="+e
  return{f:cmUniq(e.f.filter(x=>x&&x.dep&&x.arr&&(!c.al||x.al==c.al))).sort((a,b)=>a.dep.s-b.dep.s),err:e.err||"",at:(e.err?e.ts:e.at)||0,stale:e.stale?1:0,need}}
 /* Aggiorna: chiede di nuovo al server solo quello che serve al viaggio che si vede (cmLeg): lo stato del tuo ultimo volo e i
    voli per casa, oppure i voli per la base. Il viaggio dopo si aggiorna quando tocca a lui (v1.2.81: meno richieste).
-   Senza tocco l'app non chiede niente e mostra l'ultima risposta salvata. Alla fine ridisegna e segna il backup da fare */
-async function cmUpd(){const c=cmCfg();if(!c.on||cmBusy)return;cmBusy=1;CMF=Date.now();let err="",ok=0;
+   Senza tocco l'app chiede da sola solo dopo l'atterraggio (cmAuto, auto=1: niente avvisi d'errore, restano nella pagina);
+   per il resto mostra l'ultima risposta salvata. Alla fine ridisegna e segna il backup da fare; restituisce l'errore */
+async function cmUpd(auto){const c=cmCfg();if(!c.on||cmBusy)return"";cmBusy=1;CMF=Date.now();let err="",ok=0;
  /* ogni lista si ferma al primo errore, che resta salvato e si legge nella lista; lo stato del tuo volo non blocca le liste */
  const get=async(p,own)=>{const x=await cmGet(p);if(!x.err)ok++;else if(!own&&!err)err=x.err;return!x.err};
  try{if(PG=="ut"&&UTS=="cm")cmRender(1)}catch(e){}
@@ -4406,7 +4407,22 @@ async function cmUpd(){const c=cmCfg();if(!c.on||cmBusy)return;cmBusy=1;CMF=Date
  catch(e){console.log(e);if(!err)err="x"}finally{cmBusy=0;CMF=0}
  if(ok)try{gdDirty()}catch(e){}
  try{if(PG=="home")hpRender();else if(PG=="ut"&&UTS=="cm")cmRender(1)}catch(e){}
- if(err)toast(tt("Flights not updated","Voli non aggiornati"),cmErr(err),1);else toast(tt("Flights updated","Voli aggiornati"))}
+ if(err){if(!auto)toast(tt("Flights not updated","Voli non aggiornati"),cmErr(err),1)}
+ else if(auto)toast(tt("Flights home updated","Voli per casa aggiornati"),"",0,PG=="ut"&&UTS=="cm"?null:()=>cmOpen());
+ else toast(tt("Flights updated","Voli aggiornati"));
+ return err}
+/* da solo, una volta, dopo l'atterraggio (v1.2.82): quando apri Rotate o ci torni, con il rientro in vista, dall'ora del tuo
+   atterraggio (w: 45 minuti prima, per gli arrivi in anticipo) fa quello che fa Aggiorna, se i voli salvati sono di prima.
+   L'ora è quella che l'app sa già: del turno o, se il tuo volo è stato chiesto, la stimata (senza volo, il fine servizio).
+   Poi si aggiorna col tasto. Se così si scopre che il tuo volo è in ritardo, w si sposta e riprova dopo il nuovo orario.
+   Senza rete aspetta che torni (modalità aereo); se il server risponde con un errore non riprova (rot_cma = quel viaggio).
+   L'app chiusa non lavora: succede quando la apri */
+let cmAT=0,cmAR=0;
+function cmAuto(){clearTimeout(cmAR);try{const c=cmCfg(),now=Date.now();
+ if(!c.on||cmBusy||document.hidden||navigator.onLine===false||now-cmAT<2*6e4||cmLeg(c,now)!="r")return;
+ const{r}=cmCur(c,now),P=r?cmPlanR(c,r):null,w=P?P.ref-45*6e4:0;
+ if(!P||now<w||P.S.at>=w||localStorage.getItem("rot_cma")==String(r.t))return;
+ cmAT=now;cmUpd(1).then(e=>{if(e=="net")cmAR=setTimeout(cmAuto,2*6e4+500);else if(e)try{localStorage.setItem("rot_cma",String(r.t))}catch(x){}},()=>{})}catch(e){}}
 /* il prossimo viaggio tra il volo per casa dopo il servizio e quello per la base prima, finché il volo non è partito;
    il volo scelto se c'è, se no il proposto. L'ordine è quello dei servizi (fine servizio del rientro, presentazione
    dell'andata), non l'ora del volo: senza voli dell'andata caricati vale l'inizio della fascia, che può venire prima
@@ -4530,9 +4546,12 @@ function cmWire(X){X.querySelectorAll("[data-cmup]").forEach(b=>b.onclick=()=>cm
   try{window.open(w||CM_FS,"_blank","noopener")}catch(e){}
   if(w)toast(q,b.dataset.cms||"");else toast(tt("Search ","Cerca ")+q,"in FlightSearch")});
  X.querySelectorAll("[data-cmset]").forEach(b=>b.onclick=()=>{setFrom="cm";go("setcm")})}
-/* ogni minuto e al ritorno nell'app ridisegna (voli partiti, "N minuti fa") senza chiedere niente al server */
+/* ogni minuto e al ritorno nell'app ridisegna (voli partiti, "N minuti fa") senza chiedere niente al server; al ritorno,
+   dopo l'atterraggio, cmAuto chiede i voli per casa una volta */
 setInterval(()=>{if(PG=="ut"&&UTS=="cm"&&!document.hidden)try{cmRender(1)}catch(e){}},60000);
-document.addEventListener("visibilitychange",()=>{if(!document.hidden&&PG=="ut"&&UTS=="cm")try{cmRender(1)}catch(e){}});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)return;if(PG=="ut"&&UTS=="cm")try{cmRender(1)}catch(e){}setTimeout(cmAuto,1200)});
+/* aggiornamento da solo, una volta, dopo l'atterraggio: all'apertura, al ritorno nell'app o quando torna la rete (fine modalità aereo) */
+addEventListener("online",()=>setTimeout(cmAuto,1500));setTimeout(cmAuto,2500);
 /* Impostazioni › Commuting: rientro (regola fissa, solo spiegata), volo per la base (quale e in che giorno) e compagnia; la pagina Commuting nelle Utilities ha solo il collegamento qui */
 /* le ore del menu «Giorno stesso»: dalle 6 alle 22, più quella salvata se è fuori */
 function cmSHs(v){const L=[];for(let h=6;h<=22;h++)L.push(h);if(v>=0&&!L.includes(v))L.push(v);return L.sort((a,b)=>a-b)}
@@ -5992,6 +6011,7 @@ function drUi(){const m=loadMeta(),n=(m.name||"").trim(),ini=n?n.split(/\s+/).ma
 
 /* ===== Changelog ===== */
 const CHLOG=[
+ ["v1.2.82","20/12/2026",["Commuting: when you open Rotate after landing, the flights home update on their own, once; after that, with Update."],["Commuting: quando apri Rotate dopo l'atterraggio, i voli per casa si aggiornano da soli, una volta; dopo, con Aggiorna."]],
  ["v1.2.81","20/12/2026",["Commuting: new look. At the top, a card with your trip, a progress bar and Update; below, the flights in order, with «Flight status» next to the chosen one.","Commuting: only your next trip is shown, home or to base, and Update only fetches its flights.","Commuting: after a delayed landing, the saved flights home no longer disappear.","Commuting, back home: only the flights of the day you land; the next day's are gone.","Commuting: the day before, it always shows the afternoon flights (from 12:00); the morning/afternoon setting is gone.","Anonymous statistics always on: Rotate only counts how many people use it (privacy policy updated).","Shorter texts throughout the app: the long notes are gone, the useful ones are short."],["Commuting: nuova grafica. In alto la scheda del viaggio con la barra di avanzamento e Aggiorna; sotto i voli in ordine, con «Stato del volo» accanto a quello scelto.","Commuting: si vede solo il prossimo viaggio, verso casa o verso la base, e Aggiorna chiede solo i suoi voli.","Commuting: dopo un atterraggio in ritardo i voli per casa salvati non spariscono più.","Commuting, rientro: solo i voli del giorno in cui atterri; via quelli del giorno dopo.","Commuting: il giorno prima mostra sempre i voli del pomeriggio (dalle 12); l'impostazione mattina/pomeriggio non c'è più.","Statistiche anonime sempre attive: Rotate conta solo quante persone la usano (informativa aggiornata).","Testi più brevi in tutta l'app: via le note lunghe, quelle utili sono corte."]],
  ["v1.2.80","20/12/2026",["Utilities: the tools are now a row of icons at the top, centred, and the chosen one opens below at full width. The row stays at the top while you scroll; tap the chosen icon again to go back or to return to the top. New order: rest, recency, FTL, commuting, pairings, contacts, stats, payslip.","In-flight rest: the times under the turns no longer overlap with 4 to 6 pilots or on small screens, and the turn times wrap instead of running under the turn menu.","Contacts: while you scroll the list, the search stays just under the row of icons."],["Utilities: gli strumenti ora sono una fila di icone in alto, centrata, e quello scelto si apre sotto a tutta larghezza. La fila resta in alto mentre scorri; tocca di nuovo l'icona scelta per tornare indietro o in cima. Nuovo ordine: riposi, recency, FTL, commuting, avvicendamenti, contatti, stats, busta paga.","Riposi in volo: gli orari sotto i turni non si sovrappongono più con 4–6 piloti o sugli schermi piccoli, e gli orari dei turni vanno a capo invece di finire sotto il menù del turno.","Contatti: mentre scorri l'elenco, la ricerca resta subito sotto la fila di icone."]],
  ["v1.2.79","20/12/2026",["Commuting: the «Free seats» button is now «Flight status» and opens FlightSearch directly on the chosen flight, or the suggested one: the app if you have it, otherwise its website. myIDTravel, the page of your choice and the shortcut are gone."],["Commuting: il tasto «Posti liberi» ora si chiama «Stato del volo» e apre FlightSearch direttamente sul volo scelto, o su quello proposto: l'app se ce l'hai, altrimenti il suo sito. Tolti myIDTravel, la pagina a scelta e il comando rapido."]],
