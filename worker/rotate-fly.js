@@ -18,6 +18,9 @@
  *   - (facoltativo) MAX_DAY: richieste al fornitore al giorno (predefinito 80: ogni richiesta vale 2 unità,
  *     80 al giorno stanno nelle 5.000 unità al mese del piano Pro); oltre, l'app
  *     riceve solo le copie già salvate, così la quota del piano non si supera mai
+ *   - (facoltativo) MAX_MONTH: richieste al fornitore negli ultimi 31 giorni, oggi compreso (predefinito MAX_DAY × 31).
+ *     Con un piano piccolo è meglio di un MAX_DAY basso: nei giorni di commuting si aggiorna di più e il totale
+ *     resta nel piano qualunque sia il giorno in cui si rinnova (es. 400 unità al mese: MAX_MONTH 190, MAX_DAY 40)
  *   - (facoltativo) FLY_HOST: host del fornitore (predefinito aerodatabox.p.rapidapi.com)
  *   - (facoltativo) ORIGINS: altre origini permesse, separate da virgola
  *
@@ -105,7 +108,8 @@ async function api(req, env, url, kind) {
   if (req.method !== "GET") return J({ error: "method" }, 405, cors);
   if (!ok) return J({ error: "origin" }, 403, cors);
   if (!env.FLY || !env.FLY_KEY) return J({ error: "config" }, 503, cors);
-  const q = url.searchParams, now = Date.now(), s = env.FLY.get(env.FLY.idFromName("all")), max = Math.max(1, Math.round(+env.MAX_DAY || MAX_DAY));
+  const q = url.searchParams, now = Date.now(), s = env.FLY.get(env.FLY.idFromName("all")), md = Math.max(1, Math.round(+env.MAX_DAY || MAX_DAY)),
+    max = { d: md, m: Math.max(1, Math.round(+env.MAX_MONTH || md * 31)) };
 
   if (kind === "flight") {
     const m = String(q.get("fn") || "").toUpperCase().replace(/\s+/g, "").match(FN), d = q.get("d") || "";
@@ -164,8 +168,10 @@ export class Fly extends DurableObject {
   async pull(k, path, ttl, max, kind, ap, row) {
     const now = Date.now(), d = romeDay(now), old = e => row ? { v: row.v, at: row.at, stale: 1 } : e;
     const fail = e => { const t = BACK[e.err] || 0; if (t) { if (this.f.size > 500) this.f.clear(); this.f.set(k, { u: Date.now() + t, e }); } return old(e); };
+    /* limite del giorno e limite degli ultimi 31 giorni (oggi compreso): oltre l'uno o l'altro, solo le copie salvate */
     const used = (this.q.exec("SELECT n FROM n WHERE d = ?", d).toArray()[0] || {}).n || 0;
-    if (used >= max) return old({ err: "quota", status: 503 });
+    const used31 = (this.q.exec("SELECT COALESCE(SUM(n), 0) AS s FROM n WHERE d >= ?", addDays(d, -30)).toArray()[0] || {}).s || 0;
+    if (used >= max.d || used31 >= max.m) return old({ err: "quota", status: 503 });
     this.q.exec("INSERT INTO n (d, n) VALUES (?, 1) ON CONFLICT(d) DO UPDATE SET n = n + 1", d);
     const env = this.env, host = String(env.FLY_HOST || "aerodatabox.p.rapidapi.com"), base = String(env.FLY_BASE || "https://" + host);
     let r;

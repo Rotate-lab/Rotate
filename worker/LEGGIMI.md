@@ -204,6 +204,7 @@ Un altro Worker, **separato** dagli altri, dà alla pagina *Commuting* (Utilitie
 4. **Variabili** (Worker › **Settings** › **Variables and Secrets** › **Add**):
    - `FLY_KEY`, tipo *Secret*: la chiave del punto 1. Mettila direttamente nel dashboard: non serve mandarla a nessuno.
    - `MAX_DAY`, tipo *Text*, facoltativa: quante richieste al giorno il Worker può fare al fornitore (vedi sotto). Senza, vale 80.
+   - `MAX_MONTH`, tipo *Text*, facoltativa: quante richieste negli ultimi 31 giorni (vedi sotto). Senza, vale `MAX_DAY` × 31.
 5. **Verifica**: `https://rotate-fly.locaoneshot.workers.dev/health` deve mostrare `{"ok":true,"ready":true}`. Con `"ready":false` manca `FLY_KEY` o lo spazio dati.
 
 Se il Worker ha un indirizzo diverso, va cambiato `FLY` in `index.html`.
@@ -212,7 +213,14 @@ Se il Worker ha un indirizzo diverso, va cambiato `FLY` in `index.html`.
 
 Per Cloudflare basta il piano gratuito. Per AeroDataBox conta la quota del piano, in *unità*: ogni richiesta del Worker al fornitore (una finestra di 12 ore di partenze o arrivi, oppure lo stato di un volo) vale 2 unità. Le finestre partono all'ora intera e valgono per tutte le destinazioni: chi ha la stessa base e cerca voli a partire dalla stessa ora usa la stessa copia.
 
-`MAX_DAY` tiene il Worker sotto la quota: unità al mese ÷ 2 ÷ 31, arrotondato per difetto. Per esempio 400 unità al mese → `6`; 5.000 unità al mese → `80`, il valore predefinito. Raggiunto il limite del giorno, l'app riceve le copie già salvate (con l'ora in cui sono state prese) oppure il messaggio *Troppe richieste oggi*. Se il fornitore dà errore, la stessa richiesta non lo richiama per qualche minuto (da 2 minuti a un'ora, secondo l'errore), così un guasto non consuma la quota del giorno. Se cambi piano, cambia anche `MAX_DAY`.
+Due limiti tengono il Worker sotto la quota:
+
+- `MAX_MONTH`: richieste negli ultimi 31 giorni, oggi compreso. Mettilo a unità al mese ÷ 2, con un piccolo margine: per esempio 400 unità al mese → `190`. Siccome conta sempre gli ultimi 31 giorni, il totale resta nel piano qualunque sia il giorno in cui il piano si rinnova.
+- `MAX_DAY`: richieste in un giorno (ora italiana). Serve solo a non consumare tutto il mese in un giorno: per esempio `40`.
+
+Con un piano piccolo conviene così, invece di un `MAX_DAY` basso (unità al mese ÷ 2 ÷ 31, cioè `6` con 400 unità): le richieste non usate nei giorni senza commuting restano per i giorni in cui servono. Con 5.000 unità al mese bastano i valori predefiniti (`MAX_DAY` 80, `MAX_MONTH` 80 × 31).
+
+Raggiunto uno dei due limiti, l'app riceve le copie già salvate (con l'ora in cui sono state prese) oppure il messaggio *Troppe richieste oggi*. Se il fornitore dà errore, la stessa richiesta non lo richiama per qualche minuto (da 2 minuti a un'ora, secondo l'errore), così un guasto non consuma la quota. Se cambi piano, cambia anche `MAX_MONTH` e `MAX_DAY`.
 
 ## Interfaccia (per sviluppatori)
 
