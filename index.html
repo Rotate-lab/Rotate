@@ -1829,8 +1829,8 @@ main.wzm{padding-bottom:0}
 
 <div id="brief" role="dialog" aria-modal="true" aria-label="Flight briefing" hidden></div>
 <script>
-const VER="v1.2.84";
-const BUILD="202612210020";
+const VER="v1.2.85";
+const BUILD="202612211340";
 let THEME="auto";try{THEME=localStorage.getItem("rot_theme")||"auto"}catch(e){}
 function themeApply(){const r=document.documentElement;if(THEME=="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",THEME);try{bgColors();bgDraw(performance.now())}catch(e){}}
 themeApply();
@@ -4026,7 +4026,7 @@ function hpDuties(){const t=new Date(),k0=hpK(new Date(t.getFullYear(),t.getMont
   if(g){const ap=g.ap||base,s=sf(()=>hUtc(ap,k,g.s));let e2=sf(()=>hUtc(ap,k,g.e));if(s!=null&&e2!=null){while(e2<=s)e2+=864e5;out.push({kind:gKind(g.c),k,start:s,end:e2,ap,c:g.c})}}}
  if(cur)close(lastT(cur)+18e5);
  return out.sort((a,b)=>a.start-b.start)}
-/* i servizi dopo quello della carta d'imbarco: voli, simulatore, standby, a terra, e i giorni liberi raggruppati */
+/* i prossimi servizi, da quello della carta d'imbarco in poi: voli, simulatore, standby, a terra, e i giorni liberi raggruppati */
 const hpWin={sby:["Standby","Standby"],rsv:["Reserve","Riserva"],gd:["Ground duty","Servizio a terra"],trn:["Training","Addestramento"],med:["Medical","Visita medica"],sim:["Simulator","Simulatore"]},
  hpCol={ret:"linear-gradient(135deg,var(--blue) 30%,var(--grn))",fl:"var(--blue)",dh:"var(--lb)",sim:"var(--ind)",sby:"var(--org)",rsv:"var(--yel)",gd:"var(--pur)",trn:"var(--ind)",med:"var(--red)",off:"var(--grn)",leave:"var(--pink)",sick:"var(--pink)"},
  hpIco={fl:'<path fill="currentColor" transform="rotate(45 12 12)" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/>',
@@ -4054,7 +4054,8 @@ function hpRet(u,base){if(!u||u.kind!="fl"||!u.fl||!u.fl.length)return null;cons
  return{k:k2,t,ret:l,ap}}
 function hpItems(){const now=Date.now(),DU=hpDuties(),N=hpSf(()=>hNext()),base=loadMetaRO().base||"FCO",out=[];
  const isBP=u=>!!(N&&u.k==N.k&&!!N.fl==(u.kind=="fl")),bp=DU.find(isBP);let after=Math.max(now,bp?bp.end:now);
- DU.forEach((u,i)=>{if(isBP(u)||u.end<=now||u.start<after-6e4)return;const nx=DU[i+1];out.push({k:u.k,t:u.start,u,nx})});
+ /* anche il servizio della carta d'imbarco, così la lista è un'agenda completa (prima può esserci solo la riga del commuting) */
+ DU.forEach((u,i)=>{if(u.end<=now||(!isBP(u)&&u.start<after-6e4))return;const nx=DU[i+1];out.push({k:u.k,t:u.start,u,nx})});
  /* il giorno del rientro sotto il suo volo, anche sotto quello della carta d'imbarco, finché il servizio non è finito */
  DU.forEach(u=>{if(u.kind!="fl"||!(isBP(u)||out.some(o=>o.u==u)))return;const r=hpRet(u,base);if(r&&r.t>now)out.push(r)});
  /* giorni liberi (anche ferie e malattia) dopo il servizio della carta d'imbarco, raggruppati se consecutivi */
@@ -4067,6 +4068,8 @@ function hpItems(){const now=Date.now(),DU=hpDuties(),N=hpSf(()=>hNext()),base=l
  /* commuting: il volo per casa dopo il servizio o quello per la base prima, una riga sola e solo quando serve */
  const cmi=hpSf(()=>cmHome(now));if(cmi)out.push(cmi);
  return out.sort((a,b)=>a.t-b.t)}
+/* notti di layover contate come nella carta d'imbarco: i giorni in hotel del roster dopo il volo, più una se il giorno dopo si riparte da lì */
+function hpNts(k,ap){let n=0;while(n<9&&(days[hpAdd(k,n+1)]||{}).lay)n++;return((days[hpAdd(k,n+1)]||{}).ev||[]).some(e=>e.t=="fl"&&e.from==ap)?n+1:0}
 function hpRow(it,cont){const now=Date.now(),d=hpD0(it.k),wd=d.toLocaleDateString(LOC(),{weekday:"short"}).replace(".","").toUpperCase(),u=it.u,base=loadMetaRO().base||"FCO";let kind,ti,su,sh="",rl="",rv="",x2="";
  const rel=k=>{const n=Math.round((hpD0(k)-hpD0(hpK(new Date())))/864e5);return n<=0?tt("today","oggi"):n==1?tt("tomorrow","domani"):tt("in "+n+" days","tra "+n+" giorni")};
  if(it.cm){const z=it.cm,f=z.f,c=z.c;kind="cm";ti=z.d=="r"?tt("Flight home · ","Volo per casa · ")+hpCity(c.home):tt("Flight to base · ","Volo per la base · ")+hpCity(c.base);
@@ -4080,7 +4083,7 @@ function hpRow(it,cont){const now=Date.now(),d=hpD0(it.k),wd=d.toLocaleDateStrin
  else if(u&&u.kind=="fl"){const F=u.fl,a=F[0].from,z=F[F.length-1].to,dh=F.every(f=>f.dh);kind=dh?"dh":"fl";
   if(F.length==1||a!=z){ti=hpCity(a)+" → "+hpCity(z)}else{const o=[];F.forEach(f=>{if(f.to!=a&&f.to!=base&&!o.includes(f.to))o.push(f.to)});ti=o.length?o.slice(0,2).map(hpCity).join(" · ")+(o.length>2?" +"+(o.length-2):""):hpCity(a)}
   const pn=hpPlus(F[0].t0,a,F[F.length-1].t1,z);let lay="";
-  if(z!=base&&it.nx&&it.nx.kind=="fl"&&it.nx.fl[0].from==z){const n=Math.max(1,Math.round((it.nx.start-u.end)/864e5));lay=" · "+n+" "+(n==1?tt("night","notte"):tt("nights","notti"))}
+  if(z!=base&&it.nx&&it.nx.kind=="fl"&&it.nx.fl[0].from==z){const n=hpNts(F[F.length-1].k||u.k,z)||Math.max(1,Math.round((it.nx.start-u.end)/864e5));lay=" · "+n+" "+(n==1?tt("night","notte"):tt("nights","notti"))}
   su=(F.length==1?(dh?"DH ":"")+F[0].fn:F.length+" "+tt("sectors","tratte"))+" · "+hpTm(F[0].t0,a)+" → "+hpTm(F[F.length-1].t1,z);
   /* a schermo il +1 in alto; per VoiceOver "del giorno dopo" */
   sh=esc(su)+hND(pn)+esc(lay);su+=(pn==1?tt(" next day"," del giorno dopo"):pn?" "+(pn>0?"+":"−")+Math.abs(pn):"")+lay;
@@ -6025,6 +6028,7 @@ function drUi(){const m=loadMeta(),n=(m.name||"").trim(),ini=n?n.split(/\s+/).ma
 
 /* ===== Changelog ===== */
 const CHLOG=[
+ ["v1.2.85","21/12/2026",["Home: Next duties now include the next flight too (the one in the card at the top), so the outbound shows before the return."],["Home: nei Prossimi servizi c'è anche il prossimo volo (quello del riquadro in alto), così l'andata compare prima del ritorno."]],
  ["v1.2.84","21/12/2026",["Commuting: the buttons are now called «Flight Search» and «ADR link».","Commuting: no check mark on the chosen flight any more (it is already highlighted), and no aircraft type."],["Commuting: i tasti ora si chiamano «Flight Search» e «Link ADR».","Commuting: niente più spunta sul volo scelto (è già evidenziato) né tipo di aereo."]],
  ["v1.2.83","20/12/2026",["Commuting: the departure gate on the flight, when known.","Commuting: under Flight status, the ADR button opens the real-time flights of Fiumicino (or Ciampino) on adr.it.","Commuting: your airline's flights operated by another carrier (like AZ 1745 flown by Volotea) are no longer missing."],["Commuting: il gate di partenza sul volo, quando si conosce.","Commuting: sotto «Stato del volo» il tasto ADR apre i voli in tempo reale di Fiumicino (o Ciampino) su adr.it.","Commuting: non mancano più i voli della tua compagnia operati da un'altra (come AZ 1745 con Volotea)."]],
  ["v1.2.82","20/12/2026",["Commuting: when you open Rotate after landing, the flights home update on their own, once; after that, with Update."],["Commuting: quando apri Rotate dopo l'atterraggio, i voli per casa si aggiornano da soli, una volta; dopo, con Aggiorna."]],
