@@ -143,12 +143,15 @@ Un altro Worker, **separato** da `rotate-box` e da `rotate-wx`, conta quante per
    - `STATS_KEY`: chiave della pagina privata dei numeri, almeno 16 caratteri casuali.
    - `PEPPER`: almeno 32 caratteri casuali. **Non cambiarla mai**: le impronte cambierebbero e tutti risulterebbero visitatori nuovi. Nessuno ha bisogno di leggerla.
 4. **Verifica**: `https://rotate-stats.locaoneshot.workers.dev/health` deve mostrare `{"ok":true,"ready":true}`. Con `"ready":false` manca una variabile segreta o lo spazio dati.
+5. **Richieste AeroDataBox** (facoltativo, dopo aver caricato `rotate-fly`): binding di servizio `FLY` › servizio `rotate-fly`, entrypoint `Usage` (Worker › **Settings** › **Bindings** › **Add** › *Service binding*; in `wrangler.toml`: `[[services]]` con `binding = "FLY"`, `service = "rotate-fly"`, `entrypoint = "Usage"`; con l'API: `{"type":"service","name":"FLY","service":"rotate-fly","entrypoint":"Usage"}`). Senza, la pagina non mostra la parte *Commuting*.
 
 Se il Worker ha un indirizzo diverso, va cambiato `VIS_URL` in `index.html`.
 
 ## Vedere i numeri
 
 Apri `https://rotate-stats.locaoneshot.workers.dev/s#k=` seguito dalla `STATS_KEY`. La chiave dopo `#` non viaggia nell'indirizzo: la pagina la manda solo nell'intestazione della richiesta e la ricorda su quel telefono. Mostra i visitatori unici di oggi, degli ultimi 7 e 30 giorni, del mese e dall'inizio, quanti con l'app installata e quanti nuovi, con il grafico di 30 giorni o 12 mesi e la tabella. Con `…/s?t=1#k=…` si vede l'archivio di prova.
+
+Più in basso, *Commuting · AeroDataBox* (con il binding `FLY`): le richieste rimaste nel piano AeroDataBox, con unità, giorno del rinnovo e ora del dato, e quante richieste ha fatto `rotate-fly` oggi e negli ultimi 31 giorni rispetto a `MAX_DAY` e `MAX_MONTH`. Le richieste rimaste nel piano sono quelle che RapidAPI dichiara nella risposta all'ultima richiesta (intestazioni `x-ratelimit-*`), quindi compaiono dopo la prima richiesta e si aggiornano a ogni richiesta nuova; prima si vede il limite di Rotate (`MAX_MONTH` meno le richieste degli ultimi 31 giorni).
 
 Su iPhone: apri il link in Safari › **Condividi** › **Aggiungi alla schermata Home**. Compare l'icona *Visitatori* e da lì la pagina si apre già con la chiave. Chi non ha la chiave vede solo il campo per scriverla. Se il link finisce in mano ad altri, basta cambiare `STATS_KEY` (i dati restano); `PEPPER` invece non va mai cambiata.
 
@@ -163,7 +166,7 @@ Il piano gratuito basta per migliaia di visitatori al giorno: ogni visita è una
 | `POST /v` con `{"id":"<32 esadecimali>","a":0\|1}` | origine permessa | conta la visita del giorno (`a`: app installata) › 204 |
 | `POST /forget` con `{"id"}` | origine permessa | cancella righe e conteggi ancora salvati di quel codice › 204 |
 | `GET /s` | — | pagina privata dei numeri |
-| `GET /s/data` | `Authorization: Bearer <STATS_KEY>` | numeri in JSON |
+| `GET /s/data` | `Authorization: Bearer <STATS_KEY>` | numeri in JSON; con il binding `FLY` anche `fly` (richieste ad AeroDataBox, vedi `rotate-fly`) |
 | `GET /health` | — | `{"ok":true,"ready":true}` |
 
 Con `?t=1`, `/v`, `/forget` e `/s/data` usano l'archivio di prova. Origini permesse: `https://rotate-lab.github.io` (altre con la variabile `ORIGINS`, separate da virgola). Le altre origini ricevono 403.
@@ -234,3 +237,5 @@ Raggiunto uno dei due limiti, l'app riceve le copie già salvate (con l'ora in c
 Risposta: `{"f":[voli],"at":ms,"src":"AeroDataBox","stale":0|1,"beg":ms,"end":ms}`, con `volo = {fn,al,aln,from,to,dep:{ap,s,e,r,t,g},arr:{…},st,ac}` (`s` previsto, `e` stimato o effettivo, `r` decollo o atterraggio, tutti in ms UTC). `beg` ed `end` (solo `/dep` e `/arr`) dicono quale finestra è coperta, per chiedere quella dopo o quella prima. Errori: 400 `params` o `range`, 403 `origin`, 405 `method`, 422 `range` (il fornitore non ha ancora quella data), 502 `key` o `provider`, 503 `config` (manca `FLY_KEY`) o `quota`. Se il fornitore non risponde o il limite del giorno è raggiunto, il Worker dà l'ultima copia salvata con `stale:1`, quando c'è.
 
 Origini permesse: `https://rotate-lab.github.io` (altre con la variabile `ORIGINS`, separate da virgola). Le altre origini ricevono 403.
+
+Entrypoint `Usage` (solo per altri Worker dello stesso account, con un binding di servizio; non ha un indirizzo internet): `usage()` › `{today, days:[[giorno, richieste]…], rl:{h:{intestazioni x-ratelimit-* dell'ultima risposta}, at:ms}|null, max:{d:MAX_DAY, m:MAX_MONTH}, key:true|false, at:ms}`, con le richieste al fornitore degli ultimi 31 giorni (ora italiana). Lo usa la pagina privata di `rotate-stats`. Non dà mai la chiave, solo se c'è.

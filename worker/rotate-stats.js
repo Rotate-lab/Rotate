@@ -18,6 +18,8 @@
  *   - variabili segrete STATS_KEY (chiave della pagina privata) e PEPPER (da non cambiare:
  *     le impronte cambierebbero e tutti risulterebbero visitatori nuovi)
  *   - (facoltativo) variabile ORIGINS: altre origini permesse, separate da virgola
+ *   - (facoltativo) binding di servizio FLY verso il worker rotate-fly, entrypoint "Usage": nella pagina privata
+ *     anche le richieste ad AeroDataBox del Commuting (per giorno, limiti, quota rimasta del piano)
  *
  * Interfaccia:
  *   POST /v        corpo {"id":"<32 esadecimali>","a":0|1} dall'app (origine permessa)  › 204
@@ -25,7 +27,7 @@
  *                  e i suoi conteggi ancora salvati (giorni, mesi, nuovo)  › 204
  *   GET  /s        pagina privata dei numeri: la chiave va dopo # (…/s#k=CHIAVE), quindi non
  *                  arriva al server nell'indirizzo; la pagina la manda solo nell'intestazione
- *   GET  /s/data   Authorization: Bearer <STATS_KEY>  › numeri in JSON
+ *   GET  /s/data   Authorization: Bearer <STATS_KEY>  › numeri in JSON (con il binding FLY, anche "fly": richieste ad AeroDataBox)
  *   GET  /health   {"ok":true,"ready":true} (ready: archivio, PEPPER e STATS_KEY configurati)
  *   Con ?t=1, /v, /forget e /s/data usano un archivio di prova separato.
  */
@@ -122,10 +124,20 @@ async function data(req, env, url) {
   if (req.method !== "GET") return J({ error: "method" }, 405);
   if (!env.STATS_KEY || !env.STATS) return J({ error: "config" }, 503);
   if (!(await keyOk(env, req))) return J({ error: "key" }, 401);
-  const r = await stub(env, url).stats(testDay(env, url));
+  const [r, fly] = await Promise.all([stub(env, url).stats(testDay(env, url)), flyUsage(env)]);
   r.t = url.searchParams.get("t") === "1" ? 1 : 0;
   r.at = Date.now();
+  r.fly = fly;
   return J(r);
+}
+
+/* richieste ad AeroDataBox: le dà il worker rotate-fly (binding di servizio FLY, entrypoint "Usage"); senza binding, null */
+async function flyUsage(env) {
+  if (!env.FLY) return null;
+  let t = 0;
+  try { return await Promise.race([env.FLY.usage(), new Promise(ok => { t = setTimeout(() => ok({ err: "timeout" }), 5000); })]); }
+  catch (e) { return { err: "fly" }; }
+  finally { clearTimeout(t); }
 }
 
 export class Stats extends DurableObject {
@@ -300,6 +312,10 @@ tbody th{color:var(--text);font-weight:400}
 th:first-child,td:first-child{text-align:left}
 th{color:var(--text2);font-weight:500;font-size:13px}
 tr:last-child td{border-bottom:0}
+.sec{font-size:18px;line-height:1.2;font-weight:700;letter-spacing:-.005em;margin:28px 0 10px}
+@media (min-width:640px){.tiles.t2{grid-template-columns:1fr 1fr}}
+.meter{height:8px;border-radius:99px;background:var(--wash);overflow:hidden;margin-top:12px}
+.meter i{display:block;height:100%;border-radius:99px;background:var(--s1);min-width:2px}
 .notes{margin-top:22px;color:var(--text2);font-size:13px}
 .notes h2{color:var(--text);font-size:15px;margin:0 0 6px}
 .notes ul{margin:0;padding-left:18px}
@@ -335,11 +351,20 @@ input{flex:1;min-width:0;font:inherit;font-size:16px;color:var(--text);backgroun
 <div class="plot" id="pl"><svg id="sv" tabindex="0" role="img"></svg><p class="empty" id="em" hidden>Ancora nessuna visita. I numeri compaiono quando qualcuno apre la nuova versione di Rotate.</p><div class="tip" id="tp" role="status" aria-live="polite" hidden></div></div></div>
 <div class="tbl" id="tw" hidden><table><thead><tr><th scope="col" id="th0">Giorno</th><th scope="col">Totale</th><th scope="col">App installata</th><th scope="col">Browser</th><th scope="col">Nuovi</th></tr></thead><tbody id="tbd"></tbody></table></div>
 </figure>
+<section id="fly" aria-labelledby="flh" hidden>
+<h2 class="sec" id="flh">Commuting · AeroDataBox</h2>
+<div class="card hero"><p class="lbl" id="fl0">Richieste rimaste nel piano</p><p class="big" id="f0">0</p><p class="sub" id="f0s"></p><div class="meter" id="f0b" role="img"><i id="f0i"></i></div></div>
+<div class="tiles t2">
+<div class="card tile"><p class="lbl">Oggi</p><p class="val" id="fa">0</p><p class="sub" id="fas"></p></div>
+<div class="card tile"><p class="lbl">Ultimi 31 giorni</p><p class="val" id="fb">0</p><p class="sub" id="fbs"></p></div>
+</div>
+</section>
 <section class="notes"><h2>Come si conta</h2><ul>
 <li>Ogni telefono o browser che apre Rotate conta una volta al giorno, con un codice casuale che non identifica la persona. Rotate non salva indirizzi IP.</li>
 <li>Su iPhone l'app sulla schermata Home e Safari hanno memorie separate: chi apre Rotate in tutti e due conta due volte. Lo stesso per chi usa più dispositivi o cancella i dati dell'app.</li>
-<li>Chi disattiva Statistiche anonime nelle Impostazioni di Rotate non viene contato.</li>
+<li>Non conta chi aveva spento le Statistiche anonime prima della v1.2.81, quando c'era ancora l'interruttore.</li>
 <li>I giorni seguono l'ora italiana. "Browser" sono le visite da Safari o da un altro browser, senza l'app installata.</li>
+<li id="fln" hidden>Commuting: le richieste rimaste nel piano sono il numero che AeroDataBox manda con ogni risposta, quindi valgono dall'ultima richiesta fatta da Rotate. Ogni richiesta vale 2 unità.</li>
 </ul></section>
 <div class="foot"><span id="up"></span><button type="button" class="lnk" id="rf">Aggiorna</button></div>
 </div>
@@ -403,7 +428,48 @@ input{flex:1;min-width:0;font:inherit;font-size:16px;color:var(--text);backgroun
     $("vt").textContent = num(D.tot); $("st").textContent = D.first ? "dal " + dshort(D.first) + " " + D.first.slice(0, 4) : "";
     var at = new Date(D.at);
     $("up").textContent = "Aggiornato alle " + at.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome" }) + " (ora italiana)";
+    fly(D.fly);
     draw(); table();
+  }
+
+  /* Commuting: richieste ad AeroDataBox (dal worker rotate-fly) */
+  function hm(t) { return new Date(t).toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome" }); }
+  function dm(t) { return new Date(t).toLocaleDateString("it-IT", { day: "numeric", month: "short", timeZone: "Europe/Rome" }).replace(".", ""); }
+  function plan(rl) {
+    if (!rl || !rl.h) return null;
+    var g = {};
+    Object.keys(rl.h).forEach(function (k) { var m = /^x-ratelimit-(.+)-(limit|remaining|reset)$/.exec(k), v = +rl.h[k]; if (m && isFinite(v)) (g[m[1]] = g[m[1]] || {})[m[2]] = v; });
+    var ns = Object.keys(g).filter(function (n) { return g[n].limit > 0 && g[n].remaining >= 0; });
+    if (!ns.length) return null;
+    var n = ns.filter(function (x) { return /unit/.test(x); })[0] || (ns.indexOf("requests") >= 0 ? "requests" : ns[0]);
+    return { n: n, limit: g[n].limit, left: Math.min(g[n].remaining, g[n].limit), reset: g[n].reset };
+  }
+  function meter(f, lbl) { var b = $("f0b"); b.hidden = !(f >= 0); if (b.hidden) return; $("f0i").style.width = (Math.max(0, Math.min(1, f)) * 100).toFixed(1) + "%"; b.setAttribute("aria-label", lbl); }
+  function fly(F) {
+    $("fly").hidden = !F; $("fln").hidden = !F;
+    if (!F) return;
+    if (F.err || !F.max) {
+      $("fl0").textContent = "Richieste ad AeroDataBox"; $("f0").textContent = "—"; meter(-1);
+      $("f0s").textContent = "Non riesco a leggere i numeri del server dei voli: tocca Aggiorna tra poco.";
+      $("fa").textContent = $("fb").textContent = "—"; $("fas").textContent = $("fbs").textContent = ""; return;
+    }
+    var n31 = 0, n1 = 0;
+    (F.days || []).forEach(function (r) { n31 += r[1]; if (r[0] === F.today) n1 = r[1]; });
+    var capLeft = Math.max(0, F.max.m - n31), P = plan(F.rl), t;
+    if (P) {
+      var per = /unit/.test(P.n) ? 2 : 1, left = Math.floor(P.left / per);
+      $("fl0").textContent = "Richieste rimaste nel piano"; $("f0").textContent = num(left);
+      t = per === 2 ? num(P.left) + " unità su " + num(P.limit) : num(P.left) + " su " + num(P.limit);
+      if (P.reset >= 0) t += " · si rinnova il " + dm(F.rl.at + P.reset * 1000);
+      t += " · dato " + (dm(F.rl.at) === dm(D.at) ? "delle " + hm(F.rl.at) : "del " + dm(F.rl.at) + " alle " + hm(F.rl.at));
+      $("f0s").textContent = t; meter(P.left / P.limit, num(left) + " richieste rimaste nel piano, " + num(P.left) + " unità su " + num(P.limit));
+    } else {
+      $("fl0").textContent = "Richieste rimaste (limite di Rotate)"; $("f0").textContent = num(capLeft);
+      $("f0s").textContent = F.key ? "su " + num(F.max.m) + " in 31 giorni · il dato del piano arriva con la prossima richiesta ad AeroDataBox" : "Chiave AeroDataBox non impostata nel worker rotate-fly";
+      meter(capLeft / F.max.m, num(capLeft) + " richieste rimaste su " + num(F.max.m) + " in 31 giorni");
+    }
+    $("fa").textContent = num(n1); $("fas").textContent = "su " + num(F.max.d) + " al giorno";
+    $("fb").textContent = num(n31); $("fbs").textContent = "su " + num(F.max.m) + " · ne restano " + num(capLeft);
   }
 
   function rows() { return R === "d" ? D.days : D.months; }

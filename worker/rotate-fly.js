@@ -11,6 +11,7 @@
  *   c   richiesta al fornitore + voli già semplificati + scadenza   via un giorno dopo la scadenza
  *       (scadenza: 15 minuti per i voli di oggi e di domani, 6 ore per quelli dei giorni dopo)
  *   n   giorno + numero di richieste fatte al fornitore             ultimi 40 giorni, solo numeri
+ *   m   quota del piano dall'ultima risposta del fornitore          intestazioni x-ratelimit-* di RapidAPI, solo numeri
  *
  * Configurazione (vedi LEGGIMI.md):
  *   - binding Durable Object con nome variabile FLY, classe Fly (migrazione "v1", new_sqlite_classes)
@@ -33,8 +34,12 @@
  *   volo = {fn,al,aln,from,to,dep:{ap,s,e,r,t,g},arr:{ap,s,e,r,t,g},st,ac}
  *   s = orario previsto, e = stimato o effettivo (block), r = decollo/atterraggio; tutti in ms UTC.
  *   beg/end (solo /dep e /arr): la finestra coperta, per chiedere quella dopo (o prima).
+ *
+ * Per la pagina privata delle statistiche (worker rotate-stats, binding di servizio con entrypoint "Usage"):
+ *   usage()  richieste al fornitore per giorno (ultimi 31), limiti MAX_DAY/MAX_MONTH e quota del piano.
+ *   È una chiamata tra worker (RPC): non ha un indirizzo e da internet non si raggiunge.
  */
-import { DurableObject } from "cloudflare:workers";
+import { DurableObject, WorkerEntrypoint } from "cloudflare:workers";
 
 const ORIGINS = ["https://rotate-lab.github.io"];
 const TZ = "Europe/Rome", SRC = "AeroDataBox", MAX_DAY = 80, H = 36e5;
@@ -65,6 +70,8 @@ function win(t0, tz) {
 const fmtDay = new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" });
 function romeDay(t = Date.now()) { const p = {}; for (const x of fmtDay.formatToParts(new Date(t))) p[x.type] = x.value; return p.year + "-" + p.month + "-" + p.day; }
 const addDays = (d, n) => new Date(Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10), 12) + n * 864e5).toISOString().slice(0, 10);
+/* limiti: richieste al giorno e negli ultimi 31 giorni */
+function limits(env) { const d = Math.max(1, Math.round(+env.MAX_DAY || MAX_DAY)); return { d, m: Math.max(1, Math.round(+env.MAX_MONTH || d * 31)) }; }
 
 /* dal formato del fornitore a quello dell'app: solo quello che serve */
 const ms = o => { if (!o) return null; const s = o.utc || o.local; if (!s) return null; const v = Date.parse(String(s).trim().replace(" ", "T")); return isFinite(v) ? v : null; };
@@ -108,8 +115,7 @@ async function api(req, env, url, kind) {
   if (req.method !== "GET") return J({ error: "method" }, 405, cors);
   if (!ok) return J({ error: "origin" }, 403, cors);
   if (!env.FLY || !env.FLY_KEY) return J({ error: "config" }, 503, cors);
-  const q = url.searchParams, now = Date.now(), s = env.FLY.get(env.FLY.idFromName("all")), md = Math.max(1, Math.round(+env.MAX_DAY || MAX_DAY)),
-    max = { d: md, m: Math.max(1, Math.round(+env.MAX_MONTH || md * 31)) };
+  const q = url.searchParams, now = Date.now(), s = env.FLY.get(env.FLY.idFromName("all")), max = limits(env);
 
   if (kind === "flight") {
     const m = String(q.get("fn") || "").toUpperCase().replace(/\s+/g, "").match(FN), d = q.get("d") || "";
@@ -151,6 +157,7 @@ export class Fly extends DurableObject {
     this.q = ctx.storage.sql;
     this.q.exec("CREATE TABLE IF NOT EXISTS c (k TEXT PRIMARY KEY, v TEXT NOT NULL, exp INTEGER NOT NULL, at INTEGER NOT NULL)");
     this.q.exec("CREATE TABLE IF NOT EXISTS n (d TEXT PRIMARY KEY, n INTEGER NOT NULL)");
+    this.q.exec("CREATE TABLE IF NOT EXISTS m (k TEXT PRIMARY KEY, v TEXT NOT NULL, at INTEGER NOT NULL)");
     this.w = new Map();
     this.f = new Map();
   }
@@ -177,6 +184,7 @@ export class Fly extends DurableObject {
     let r;
     try { r = await fetch(base + path, { headers: { "x-rapidapi-key": String(env.FLY_KEY || ""), "x-rapidapi-host": host, "Accept": "application/json" } }); }
     catch (e) { return fail({ err: "net", status: 502 }); }
+    this.quota(r, now);
     let list;
     if (r.status === 204 || r.status === 404) list = [];
     else if (r.status === 401 || r.status === 403) return fail({ err: "key", status: 502 });
@@ -194,5 +202,30 @@ export class Fly extends DurableObject {
     this.q.exec("DELETE FROM c WHERE exp < ?", now - 864e5);
     this.q.exec("DELETE FROM n WHERE d < ?", addDays(d, -40));
     return { v, at: now };
+  }
+  /* quota del piano dichiarata da RapidAPI nelle intestazioni x-ratelimit-* (limite, rimaste, secondi al rinnovo): solo numeri */
+  quota(r, now) {
+    try {
+      const h = {}; let n = 0;
+      for (const [k, v] of r.headers) if (/^x-ratelimit-[a-z0-9-]{1,40}$/i.test(k) && n < 12) { h[k.toLowerCase()] = String(v).slice(0, 40); n++; }
+      if (n) this.q.exec("INSERT INTO m (k, v, at) VALUES ('rl', ?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v, at = excluded.at", JSON.stringify(h), now);
+    } catch (e) { }
+  }
+  /* per la pagina privata: richieste al fornitore degli ultimi 31 giorni (oggi compreso) e l'ultima quota del piano */
+  usage() {
+    const d = romeDay(), days = this.q.exec("SELECT d, n FROM n WHERE d >= ? ORDER BY d", addDays(d, -30)).toArray().map(x => [x.d, x.n]);
+    const row = this.q.exec("SELECT v, at FROM m WHERE k = 'rl'").toArray()[0];
+    let h = null; try { h = row ? JSON.parse(row.v) : null; } catch (e) { }
+    return { today: d, days, rl: h ? { h, at: row.at } : null };
+  }
+}
+
+/* entrypoint "Usage": lo chiama solo rotate-stats con il suo binding di servizio (non ha un indirizzo internet) */
+export class Usage extends WorkerEntrypoint {
+  async usage() {
+    const env = this.env;
+    if (!env.FLY) return { err: "config" };
+    const u = await env.FLY.get(env.FLY.idFromName("all")).usage();
+    return Object.assign(u, { max: limits(env), key: !!env.FLY_KEY, at: Date.now() });
   }
 }
