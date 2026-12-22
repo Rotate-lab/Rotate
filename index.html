@@ -1157,7 +1157,7 @@ details[open]>summary .brhint{display:none}
 .cmc{display:inline-block;padding:2px 7px;margin-right:6px;border-radius:99px;color:var(--cmct);font:700 11px/1.35 var(--fb);letter-spacing:.2px;vertical-align:1px}.cmc2{background:none;color:var(--tx2);box-shadow:inset 0 0 0 1.5px var(--tx2)}.cmc3{background:none;color:var(--cmo);box-shadow:inset 0 0 0 1.5px var(--cmo)}
 .cmbt{display:flex;gap:8px;margin:10px 0 0}
 .cmbt>button{flex:1;min-width:0;margin:0;min-height:48px;padding:5px 10px;border-radius:12px;border:1.5px solid var(--tx2,#888);background:none;color:var(--tx);font:inherit;font-size:15px;font-weight:600;white-space:nowrap;display:flex;flex-direction:column;gap:1px;align-items:center;justify-content:center}.cmbt .cmbs{max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;font-weight:500;color:var(--tx2)}@media (max-width:360px){.cmbt>button{font-size:13.5px;padding:5px 6px}}/* v1.2.81: il Commuting come nel disegno: nella scheda scura i passi del viaggio, sotto la barra che avanza da sola (un pezzo per tratto,
-   pieno fino ad adesso, con l'aereo se sei in volo o un punto) e in fondo Aggiorna; le colonne dei passi e i pezzi della barra stanno sulla
+   pieno fino ad adesso, con l'aereo se sei in volo o un punto) e in fondo l'ora dell'aggiornamento; le colonne dei passi e i pezzi della barra stanno sulla
    stessa griglia (subgrid), così ogni passo comincia sul suo pallino. Nella lista «Flight Search» (e «Link ADR» sotto) sta accanto al volo scelto (o al proposto),
    con il numero del volo sopra e gli orari sotto; i voli di un altro giorno stanno sotto il loro giorno */
 .cmj{display:grid;align-items:start;margin-top:11px}
@@ -4494,7 +4494,7 @@ function cmNext(c,now){const{r,o}=cmCur(c,now),H=36e5,L=[];
   if(t>0&&(f||(!g&&now<Math.min(P.t0+12*H,P.dl)-2*H)))L.push({k:hpK(new Date(t)),t,q:o.t,cm:{d:"o",c,P,f,s:!!s}})}
  return L.sort((a,b)=>a.q-b.q)[0]||null}
 /* il viaggio che si vede nella pagina Commuting: quello della riga in Home (cmNext); se la Home non ne ha, l'andata se c'è,
-   se no il rientro. Aggiorna chiede solo i voli di questo */
+   se no il rientro. L'app chiede solo i voli di questo */
 function cmLeg(c,now){const nx=cmNext(c,now);if(nx)return nx.cm.d;const{r,o}=cmCur(c,now);return o?"o":r?"r":""}
 function cmHome(now){const c=cmCfg();return c.on&&c.hm?cmNext(c,now):null}
 const cmPick=(d,t,L)=>{const k=cmSel(d,t);return k&&L.find(x=>x.fn+"|"+x.dep.s==k)||null};
