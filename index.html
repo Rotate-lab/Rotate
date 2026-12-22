@@ -1268,7 +1268,7 @@ main.uts .utcth .utctn{color:var(--tx2);font-weight:600}
 .rscn .rsst b{font-size:21px;min-width:14px}
 .grp.rsl2{margin-top:10px}
 .row.rsr2{gap:10px;min-height:50px;padding:6px 10px 6px 12px}
-.rsr2 .rsn{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:700 12px var(--fb)}
+.rsr2 .rsn{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:700 12px var(--fb)}.rsn.rsw{width:auto;min-width:32px;padding:0 10px;border-radius:16px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .rsr2 .t{display:block;font:700 16.5px var(--ff);font-variant-numeric:tabular-nums;white-space:nowrap}
 /* v1.2.80: se i due orari non stanno accanto al «n° turno» vanno a capo tra l'uno e l'altro, mai sotto il menù */
 .rsr2 .t{white-space:normal}.rsr2 .t>span{white-space:nowrap}
@@ -1843,8 +1843,8 @@ main.wzm{padding-bottom:0}
 
 <div id="brief" role="dialog" aria-modal="true" aria-label="Flight briefing" hidden></div>
 <script>
-const VER="v1.2.91";
-const BUILD="202612230005";
+const VER="v1.2.92";
+const BUILD="202612230100";
 let THEME="auto";try{THEME=localStorage.getItem("rot_theme")||"auto"}catch(e){}
 function themeApply(){const r=document.documentElement;if(THEME=="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",THEME);try{bgColors();bgDraw(performance.now())}catch(e){}}
 themeApply();
@@ -3343,7 +3343,7 @@ function rsCalc(R){const D=rsM(R.dep);let A=rsM(R.arr);if(D==null||A==null)retur
  /* assistenti di volo: la finestra va dalla fine del servizio all'inizio del servizio prima dell'atterraggio e si divide in due turni uguali */
  if(R.av){const st=D+R.sv1,en=A-R.sv2,tot=en-st,Z=R.rf||R.ft?"Z":"",h=x=>rsT(x).replace(/^(\d\d:\d\d)/,"$1"+Z);
   if(tot<=0)return{err:tt("No time left for rest: the service ends at "+h(st)+" and the pre-landing service starts at "+h(en)+". Change the service times.","Non resta tempo per i riposi: il servizio finisce alle "+h(st)+" e quello prima dell'atterraggio inizia alle "+h(en)+". Cambia gli orari del servizio."),av:1};
-  const mid=Math.round(st+tot/2),crew=[[tt("1st shift","1° turno"),st,mid],[tt("2nd shift","2° turno"),mid,en]].map(([lab,s,e],i)=>({lab,sh:"AV"+(i+1),i,g:i,s,e,d:e-s}));
+  const mid=Math.round(st+tot/2),crew=[[tt("1st shift","1° turno"),st,mid],[tt("2nd shift","2° turno"),mid,en]].map(([lab,s,e],i)=>({lab,sh:"Team "+(i+1),i,g:i,s,e,d:e-s}));
   return{D,A,st,en,tot,per:tot/2,mode:"av",av:1,crew,slots:crew.map(x=>({g:x.g,s:x.s,e:x.e,m:[x.i]})),g:2}}
  const st=D+R.so,en=A-R.eo,tot=en-st;if(tot<=0)return{err:tt("Times not valid: no time left for rest","Orari non validi: non resta tempo per i riposi")};
  const n=R.n,k=n-2,eq=tot/n;let dL,dO,mode;
@@ -3359,7 +3359,7 @@ function rsCalc(R){const D=rsM(R.dep);let A=rsM(R.arr);if(D==null||A==null)retur
 function rsAll(still){rsRender();if(!UTSUB.rest)try{utRestTop(still)}catch(e){console.log(e)}}
 function rsRender(){const R=rsGet(),c=rsCalc(R),X=$("#rsx"),sp=UTSUB.rest,top=$("#rsTop"),av=R.av;if(top)top.hidden=!!sp;
  if(sp=="rules"){const RL=av?[[tt("Rest window","Finestra riposi"),tt("From the end of the service to the start of the pre-landing service.","Dalla fine del servizio all'inizio del servizio prima dell'atterraggio.")],
-   [tt("Two shifts","Due turni"),tt("Two equal halves: AV1 rests in the first, AV2 in the second.","Due metà uguali: AV1 riposa nella prima, AV2 nella seconda.")],
+   [tt("Two shifts","Due turni"),tt("Two equal halves: Team 1 rests in the first, Team 2 in the second.","Due metà uguali: Team 1 riposa nella prima, Team 2 nella seconda.")],
    [tt("Service times","Orari del servizio"),tt("At first the service ends "+rsD(RSV1)+" h after takeoff and the pre-landing service starts "+rsD(RSV2)+" h before landing. Change them in the box above the shifts: Rotate keeps them for your next flights.","All'inizio il servizio finisce "+rsD(RSV1)+" h dopo il decollo e quello prima dell'atterraggio inizia "+rsD(RSV2)+" h prima. Li cambi nel riquadro sopra i turni: Rotate li tiene per i voli successivi.")],
    [tt("Times","Orari"),tt("(+1) means the next day. Use takeoff and landing in the same time zone (e.g. UTC).","(+1) indica il giorno dopo. Usa decollo e atterraggio nello stesso fuso (es. UTC).")]]
   :[[tt("Rest window","Finestra riposi"),tt("From takeoff +40 min to landing −60 min.","Dal decollo +40 min all'atterraggio −60 min.")],
@@ -3401,7 +3401,7 @@ function rsH5(x){return x==null||isNaN(x)?"":rsT(x).slice(0,5)}
 /* turni, messaggi e tasti sotto gli orari; con noTop non ridisegna la scheda in alto (ci pensa rsAll) */
 function rsRes(noTop){const Y=$("#rsRes");if(!Y)return;const R=rsGet(),c=rsCalc(R),av=R.av;let h="";
  if(c.err)h+='<div class="rserr">'+esc(c.err)+'</div>';
- else if(av)h+='<div class="grp rsl2">'+c.crew.map(k=>'<div class="row nl rsr2"><span class="rsn" style="background:'+RSC[k.g%RSC.length]+';color:'+RSCT[k.g%RSC.length]+'">'+k.sh+'</span><span class="bd"><span class="t"><span>'+rsT(k.s)+'</span> – <span>'+rsT(k.e)+'</span></span><span class="s">'+k.lab+'</span></span><span class="v rsdu"><b>'+rsD(k.d)+'</b> h</span></div>').join("")+'</div>';
+ else if(av)h+='<div class="grp rsl2">'+c.crew.map(k=>'<div class="row nl rsr2"><span class="rsn rsw" style="background:'+RSC[k.g%RSC.length]+';color:'+RSCT[k.g%RSC.length]+'">'+k.sh+'</span><span class="bd"><span class="t"><span>'+rsT(k.s)+'</span> – <span>'+rsT(k.e)+'</span></span><span class="s">'+k.lab+'</span></span><span class="v rsdu"><b>'+rsD(k.d)+'</b> h</span></div>').join("")+'</div>';
  else h+='<div class="grp rsl2">'+c.crew.map(k=>'<div class="row nl rsr2"><span class="rsn" style="background:'+RSC[k.g%RSC.length]+';color:'+RSCT[k.g%RSC.length]+'">'+k.sh+'</span><span class="bd"><span class="t"><span>'+rsT(k.s)+'</span> – <span>'+rsT(k.e)+'</span></span><span class="s">'+rsD(k.d)+' h · min '+(k.land?"2:00":"1:30")+'</span></span>'
    +'<select class="rso" data-sh="'+k.sh+'" aria-label="'+tt("Shift of ","Turno di ")+k.sh+'">'+c.crew.map((x,j)=>'<option value="'+j+'"'+(j==k.i?" selected":"")+'>'+(j+1)+(LANG=="it"?"° turno":(["st","nd","rd"][j]||"th")+" shift")+'</option>').join("")+'</select></div>').join("")+'</div>'
   +(c.cus?'<button class="rsrst" id="rsOr">'+tt("Back to the default order","Torna all'ordine predefinito")+'</button>':'')
@@ -3511,7 +3511,7 @@ async function rsPdf(R,c){const{PDFDocument,StandardFonts,rgb,degrees}=PDFLib,do
  y+=15+8;
  /* ---------- how it is calculated ---------- */
  const hp=x=>hm(x)+(nx(x)?" (+1)":""),rules=R.av?[tt("Rest window: from the end of the service ("+hp(c.st)+") to the start of the pre-landing service ("+hp(c.en)+").","Finestra riposi: dalla fine del servizio ("+hp(c.st)+") all'inizio del servizio prima dell'atterraggio ("+hp(c.en)+")."),
-  tt("Two equal shifts of "+rsD(c.per)+" h: AV1 rests in the first half, AV2 in the second.","Due turni uguali di "+rsD(c.per)+" h: AV1 riposa nella prima metà, AV2 nella seconda.")]:[tt("Rest window: from takeoff +"+R.so+" min to landing -"+R.eo+" min. One shift per pilot, one after the other.","Finestra riposi: dal decollo +"+R.so+" min all'atterraggio -"+R.eo+" min. Un turno per pilota, uno dopo l'altro."),
+  tt("Two equal shifts of "+rsD(c.per)+" h: Team 1 rests in the first half, Team 2 in the second.","Due turni uguali di "+rsD(c.per)+" h: Team 1 riposa nella prima metà, Team 2 nella seconda.")]:[tt("Rest window: from takeoff +"+R.so+" min to landing -"+R.eo+" min. One shift per pilot, one after the other.","Finestra riposi: dal decollo +"+R.so+" min all'atterraggio -"+R.eo+" min. Un turno per pilota, uno dopo l'altro."),
   c.mode=="eq"?tt("Equal parts: "+rsD(c.per)+" h for each pilot. Minimum consecutive rest: 2 h for PF and PM, 1:30 h for every other pilot.","Parti uguali: "+rsD(c.per)+" h per ogni pilota. Riposo minimo consecutivo: 2 h per PF e PM, 1:30 h per ogni altro pilota."):tt("Equal parts under 2 h: PF and PM get 2 h each, the others share the rest (at least 1:30 h each).","Parti uguali sotto le 2 h: PF e PM 2 h a testa, gli altri si dividono il resto (almeno 1:30 h a testa)."),
   c.cus?tt("Shift order chosen by the crew.","Ordine dei turni scelto dall'equipaggio."):tt("Order: other pilots first, then PM, then PF.","Ordine: prima gli altri piloti, poi PM e infine PF.")];
  const rl=rules.flatMap(r=>wrap(r,F,7.6,TW-12)),rhh=9+rl.length*3.9;
@@ -6092,6 +6092,7 @@ function drUi(){const m=loadMeta(),n=(m.name||"").trim(),ini=n?n.split(/\s+/).ma
 
 /* ===== Changelog ===== */
 const CHLOG=[
+ ["v1.2.92","23/12/2026",["In-flight rest for cabin crew (AV, P1, P2): Team 1 and Team 2 instead of AV1 and AV2."],["Riposi in volo per la cabina (AV, P1, P2): Team 1 e Team 2 al posto di AV1 e AV2."]],
  ["v1.2.91","23/12/2026",["Commuting without the Update button: the flights arrive by themselves from Rotate's server, which every night downloads the base's timetable for 7 days; up to 14 days, likely times from the week before. On the day of the trip delays and cancellations, updated every hour.","The backup keeps only the flight you chose, no longer the list of flights.","iPhone: removed the strip under the status bar, which could stay light with the dark theme."],["Commuting senza tasto Aggiorna: i voli arrivano da soli dal server di Rotate, che ogni notte scarica gli orari della base per 7 giorni; fino a 14 giorni orari probabili, dalla settimana prima. Il giorno del viaggio ritardi e cancellazioni, aggiornati ogni ora.","Nel backup resta solo il volo scelto, non più la lista dei voli.","iPhone: tolta la striscia sotto la barra di stato, che con il tema scuro poteva restare chiara."]],
  ["v1.2.90","22/12/2026",["Flight attendants, P1 and P2: on the boarding pass Briefing becomes Weather, with the Windy map and forecast for the destination airport and a button for the turbulence on Turbli, without the OFP and the pilot parts.","Crew lists stay saved with your duties and are now included in the backup (Google Drive and file). They are no longer deleted 30 days after the flight."],["Assistenti di volo, P1 e P2: sulla carta d'imbarco Briefing diventa Meteo, con la mappa e le previsioni di Windy per l'aeroporto di arrivo e un tasto per la turbolenza su Turbli, senza OFP e parti da pilota.","Le liste equipaggi restano salvate con i turni e ora entrano nel backup (Google Drive e file). Non vengono più cancellate 30 giorni dopo il volo."]],
  ["v1.2.89","22/12/2026",["Payslip: it now opens only in Chrome, no longer in Safari as well. If Chrome isn't installed, a bar at the bottom offers Open in Safari."],["Busta paga: ora si apre solo in Chrome, non più anche in Safari. Se Chrome non è installato, una barra in basso propone «Apri in Safari»."]],
