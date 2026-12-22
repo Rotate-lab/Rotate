@@ -175,10 +175,17 @@ Con `?t=1`, `/v`, `/forget` e `/s/data` usano l'archivio di prova. Origini perme
 
 Un altro Worker, **separato** dagli altri, dà alla pagina *Commuting* (Utilities) e alla riga in Home gli orari dei voli tra la base e l'aeroporto di casa, e lo stato dell'ultimo volo del servizio (in orario, in ritardo, cancellato). Il codice è in [`worker/rotate-fly.js`](rotate-fly.js).
 
-- L'app lo chiama solo se il commuting è acceso nel Profilo con un aeroporto di casa. Manda solo codici aeroporto, orari e numeri di volo: niente nome, matricola o codice del telefono.
-- Il Worker chiede i dati ad **AeroDataBox** (tramite RapidAPI) con la sua chiave: il fornitore vede il Worker, mai il telefono. Il Worker non salva l'indirizzo IP. Tiene una copia temporanea delle risposte, uguale per tutti, così la stessa finestra di orari si chiede al fornitore una volta sola: scade dopo 15 minuti per i voli di oggi e di domani, dopo 6 ore per quelli dei giorni dopo, e si cancella un giorno dopo la scadenza. Conta anche quante richieste fa al fornitore ogni giorno (solo numeri, ultimi 40 giorni).
-- L'app chiede i voli solo quando si tocca **Aggiorna** nella pagina Commuting; fino al tocco dopo mostra l'ultima risposta, che resta sul telefono ed entra nel backup.
-- Finché il Worker non è attivo, l'app funziona lo stesso: la riga in Home mostra l'ora da cui sei libero e la pagina, quando tocchi Aggiorna, dice *Il servizio dei voli non è ancora attivo*.
+- L'app lo chiama solo se il commuting è acceso nel Profilo con un aeroporto di casa. Manda solo codici aeroporto, la data, il fuso della base e, per l'atterraggio, numero di volo, aeroporto di partenza e orario: niente nome, matricola o codice del telefono.
+- Il Worker chiede i dati ad **AeroDataBox** (tramite RapidAPI) con la sua chiave: il fornitore vede il Worker, mai il telefono. Il Worker non salva l'indirizzo IP.
+- Dalla v1.2.91 il Worker tiene il **tabellone della base**: partenze e arrivi di tutta la giornata, la stessa copia per tutti, e a ogni app manda solo i voli della sua tratta. Il fornitore dà al massimo 12 ore per richiesta, quindi una giornata sono 2 richieste (00-12 e 12-24, ora della base).
+  - **Ogni notte** (alle 2 UTC) scarica il giorno tra 6 giorni delle basi usate negli ultimi 14 giorni (al massimo `MAX_BASES`, le più usate): oggi e i 6 giorni dopo sono sempre pronti. Se manca qualcosa (base nuova, notte saltata) lo prende la notte dopo o alla prima richiesta.
+  - **Dal 7° al 13° giorno**: orari probabili, presi dallo stesso giorno della settimana prima; diventano veri quando il giorno entra nei 7. Più avanti l'app non chiede niente.
+  - **Il giorno del viaggio**: alla prima richiesta la copia si riscarica con ritardi e cancellazioni; poi la metà di giornata in corso si riscarica al massimo ogni ora (`REFRESH`), solo se qualcuno guarda.
+  - Il **tuo volo** (l'atterraggio in base) si prende dallo stesso tabellone, senza richieste in più.
+  - Le copie durano **al massimo 7 giorni** (condizioni di AeroDataBox), poi si cancellano. Il Worker conta anche le richieste fatte al fornitore ogni giorno (solo numeri, ultimi 40 giorni) e tiene la lista delle basi usate (codice aeroporto, fuso, ultima richiesta; via dopo 60 giorni).
+  - Sul piano gratuito di Cloudflare ogni chiamata ha poco tempo di calcolo: la risposta di un aeroporto grande (oltre 1 MB) si salva in pezzi e si legge un pezzo per chiamata. Di notte il lavoro lo fa il Durable Object a passi (una sveglia, *alarm*, per passo).
+- L'app chiede i voli da sola (niente tasto Aggiorna) e mostra l'ora dell'ultimo aggiornamento. Le app fino alla v1.2.90 usano ancora `/dep`, `/arr` e `/flight` finché non si aggiornano.
+- Finché il Worker non è attivo, l'app funziona lo stesso: la riga in Home mostra l'ora da cui sei libero e la pagina dice *Il servizio dei voli non è ancora attivo*.
 
 ## Configurazione (una volta)
 
@@ -200,42 +207,51 @@ Un altro Worker, **separato** dagli altri, dà alla pagina *Commuting* (Utilitie
      tag = "v1"
      new_sqlite_classes = ["Fly"]
 
+     [triggers]
+     crons = ["0 2 * * *"]
+
      [observability]
      enabled = false
      ```
-   - Con l'API: `PUT /accounts/{account}/workers/scripts/rotate-fly` (modulo ES), con lo stesso binding `FLY` › `Fly` e la stessa migrazione. Il token deve avere il permesso *Workers Scripts: Edit* anche su `rotate-fly`. Ai caricamenti successivi si aggiunge `keep_bindings: ["secret_text","plain_text"]`, così le variabili restano.
+   - Con l'API: `PUT /accounts/{account}/workers/scripts/rotate-fly` (modulo ES), con lo stesso binding `FLY` › `Fly` e la stessa migrazione. Il token deve avere il permesso *Workers Scripts: Edit* anche su `rotate-fly`. Ai caricamenti successivi si aggiunge `keep_bindings: ["secret_text","plain_text"]`, così le variabili restano. Il download della notte: `PUT /accounts/{account}/workers/scripts/rotate-fly/schedules` con `[{"cron":"0 2 * * *"}]` (nel dashboard: Worker › **Settings** › **Trigger events** › **Cron Triggers**).
 4. **Variabili** (Worker › **Settings** › **Variables and Secrets** › **Add**):
    - `FLY_KEY`, tipo *Secret*: la chiave del punto 1. Mettila direttamente nel dashboard: non serve mandarla a nessuno.
    - `MAX_DAY`, tipo *Text*, facoltativa: quante richieste al giorno il Worker può fare al fornitore (vedi sotto). Senza, vale 80.
    - `MAX_MONTH`, tipo *Text*, facoltativa: quante richieste negli ultimi 31 giorni (vedi sotto). Senza, vale `MAX_DAY` × 31.
+   - `RESERVE`, `REFRESH`, `MAX_BASES`, tipo *Text*, facoltative: vedi sotto (senza, valgono 30, 60 e 3).
 5. **Verifica**: `https://rotate-fly.locaoneshot.workers.dev/health` deve mostrare `{"ok":true,"ready":true}`. Con `"ready":false` manca `FLY_KEY` o lo spazio dati.
 
 Se il Worker ha un indirizzo diverso, va cambiato `FLY` in `index.html`.
 
 ## Costi e limiti
 
-Per Cloudflare basta il piano gratuito. Per AeroDataBox conta la quota del piano, in *unità*: ogni richiesta del Worker al fornitore (una finestra di 12 ore di partenze o arrivi, oppure lo stato di un volo) vale 2 unità. Le finestre partono all'ora intera e valgono per tutte le destinazioni: chi ha la stessa base e cerca voli a partire dalla stessa ora usa la stessa copia.
+Per Cloudflare basta il piano gratuito. Per AeroDataBox conta la quota del piano, in *unità*: ogni richiesta del Worker al fornitore (12 ore di partenze e arrivi di una base, oppure lo stato di un volo per le app vecchie) vale 2 unità.
 
-Due limiti tengono il Worker sotto la quota:
+Quante richieste servono, con una base (per esempio FCO):
+
+- la notte: 2 al giorno (il giorno tra 6 giorni), cioè circa 62 al mese; la prima notte di una base nuova fino a 16 (`MAX_BASES` basi al massimo, ognuna +2 al giorno solo se qualcuno la usa);
+- il giorno del viaggio: fino a 2 alla prima apertura (ritardi e cancellazioni), poi al massimo 1 all'ora mentre qualcuno guarda, la stessa per tutti;
+- gli orari probabili (7°-13° giorno) e il tuo volo: nessuna richiesta in più.
+
+Questi limiti tengono il Worker sotto la quota:
 
 - `MAX_MONTH`: richieste negli ultimi 31 giorni, oggi compreso. Mettilo a unità al mese ÷ 2, con un piccolo margine: per esempio 400 unità al mese → `190`. Siccome conta sempre gli ultimi 31 giorni, il totale resta nel piano qualunque sia il giorno in cui il piano si rinnova.
 - `MAX_DAY`: richieste in un giorno (ora italiana). Serve solo a non consumare tutto il mese in un giorno: per esempio `40`.
+- `RESERVE`: richieste dei 31 giorni tenute per la notte e per le copie che mancano (predefinito 30, al massimo un terzo di `MAX_MONTH`). Gli aggiornamenti dei ritardi si fermano prima: a `MAX_MONTH` − `RESERVE` nei 31 giorni e 4 richieste prima di `MAX_DAY` nel giorno.
+- `REFRESH`: minuti tra due aggiornamenti della stessa metà di giornata (predefinito 60). `MAX_BASES`: basi scaricate ogni notte (predefinito 3).
 
-Con un piano piccolo conviene così, invece di un `MAX_DAY` basso (unità al mese ÷ 2 ÷ 31, cioè `6` con 400 unità): le richieste non usate nei giorni senza commuting restano per i giorni in cui servono. Con 5.000 unità al mese bastano i valori predefiniti (`MAX_DAY` 80, `MAX_MONTH` 80 × 31).
-
-Raggiunto uno dei due limiti, l'app riceve le copie già salvate (con l'ora in cui sono state prese) oppure il messaggio *Troppe richieste oggi*. Se il fornitore dà errore, la stessa richiesta non lo richiama per qualche minuto (da 2 minuti a un'ora, secondo l'errore), così un guasto non consuma la quota. Se cambi piano, cambia anche `MAX_MONTH` e `MAX_DAY`.
+Raggiunto un limite, l'app riceve l'ultima copia salvata con la sua ora, oppure il messaggio *Troppe richieste oggi*: la quota del piano non si supera mai. Se il fornitore dà errore, la stessa richiesta non lo richiama per qualche minuto (da 2 minuti a un'ora, secondo l'errore), così un guasto non consuma la quota. Se cambi piano, cambia anche `MAX_MONTH` e `MAX_DAY`.
 
 ## Interfaccia (per sviluppatori)
 
 | Metodo e percorso | Accesso | Uso |
 |---|---|---|
-| `GET /dep?ap=FCO&dst=BRI&t=<ms>&tz=Europe/Rome&h=12` | origine permessa | partenze da `ap` verso `dst` nelle `h` ore (al massimo 12) dopo l'istante `t` |
-| `GET /arr?ap=FCO&org=BRI&t=<ms>&tz=Europe/Rome&h=12` | origine permessa | arrivi in `ap` da `org` nelle `h` ore prima dell'istante `t` |
-| `GET /flight?fn=AZ1607&d=2026-12-19[&from=FCO&to=BRI]` | origine permessa | stato di un volo (`d` = data locale di partenza) |
+| `GET /day?b=FCO&o=BRI&d=2026-12-24&tz=Europe/Rome[&h=0\|1][&fn=AZ609&ff=JFK&ft=<ms>]` | origine permessa | voli tra la base `b` e l'aeroporto `o`, nei due sensi, del giorno `d` (ora della base); `h` = solo una metà (0 = 00-12, 1 = 12-24); `fn`/`ff`/`ft` = il tuo volo che atterra in `b` da `ff` (`ft` = atterraggio previsto, in ms) |
+| `GET /dep`, `/arr`, `/flight` | origine permessa | come prima, per le app fino alla v1.2.90 |
 | `GET /health` | — | `{"ok":true,"ready":true}` |
 
-Risposta: `{"f":[voli],"at":ms,"src":"AeroDataBox","stale":0|1,"beg":ms,"end":ms}`, con `volo = {fn,al,aln,from,to,dep:{ap,s,e,r,t,g},arr:{…},st,ac}` (`s` previsto, `e` stimato o effettivo, `r` decollo o atterraggio, tutti in ms UTC). `beg` ed `end` (solo `/dep` e `/arr`) dicono quale finestra è coperta, per chiedere quella dopo o quella prima. Errori: 400 `params` o `range`, 403 `origin`, 405 `method`, 422 `range` (il fornitore non ha ancora quella data), 502 `key` o `provider`, 503 `config` (manca `FLY_KEY`) o `quota`. Se il fornitore non risponde o il limite del giorno è raggiunto, il Worker dà l'ultima copia salvata con `stale:1`, quando c'è.
+Risposta di `/day`: `{"f":[voli],"own":volo|null,"at":ms,"p":0|1,"stale":0|1,"src":"AeroDataBox","d":"2026-12-24","h":[[inizio,fine,ora della copia]…]}`, con `volo = {fn,al,aln,from,to,dep:{ap,s,e,r,t,g},arr:{…},st}` (`s` previsto, `e` stimato o effettivo, `r` decollo o atterraggio, tutti in ms UTC; `cs:1` se è un numero in codeshare). `at` è l'ora della copia più vecchia usata, `p:1` vuol dire orari probabili (dalla settimana prima), `stale:1` che l'aggiornamento non è riuscito e i voli sono quelli della copia (con `err`). Errori: 400 `params` o `range` (più di 13 giorni dopo oggi o prima di ieri), 403 `origin`, 405 `method`, 422 `range` (il fornitore non ha ancora quella data), 502 `key` o `provider`, 503 `config` (manca `FLY_KEY`) o `quota`.
 
 Origini permesse: `https://rotate-lab.github.io` (altre con la variabile `ORIGINS`, separate da virgola). Le altre origini ricevono 403.
 
-Entrypoint `Usage` (solo per altri Worker dello stesso account, con un binding di servizio; non ha un indirizzo internet): `usage()` › `{today, days:[[giorno, richieste]…], rl:{h:{intestazioni x-ratelimit-* dell'ultima risposta}, at:ms}|null, max:{d:MAX_DAY, m:MAX_MONTH}, key:true|false, at:ms}`, con le richieste al fornitore degli ultimi 31 giorni (ora italiana). Lo usa la pagina privata di `rotate-stats`. Non dà mai la chiave, solo se c'è.
+Entrypoint `Usage` (solo per altri Worker dello stesso account, con un binding di servizio; non ha un indirizzo internet): `usage()` › `{today, days:[[giorno, richieste]…], rl:{h:{intestazioni x-ratelimit-* dell'ultima risposta}, at:ms}|null, max:{d:MAX_DAY, m:MAX_MONTH}, key:true|false, at:ms, bases:[[aeroporto, ultima richiesta, metà salvate, ora dell'ultima copia]…]}`, con le richieste al fornitore degli ultimi 31 giorni (ora italiana). Lo usa la pagina privata di `rotate-stats`. Non dà mai la chiave, solo se c'è.
