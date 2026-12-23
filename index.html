@@ -1196,6 +1196,7 @@ details[open]>summary .brhint{display:none}
 .hpy{flex:none;text-align:right}
 .hpy small{display:block;font:600 9.5px/1.2 var(--fb);color:var(--tx2);letter-spacing:.06em;text-transform:uppercase}
 .hpy b{display:block;font:700 14px/1.15 var(--ff);font-variant-numeric:tabular-nums}
+.hpy .hpg{max-width:72px;margin-left:auto;font-size:10px;letter-spacing:0;text-transform:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* +1 dell'arrivo il giorno dopo, piccolo in alto come un esponente (Home, carta d'imbarco, Roster, briefing): non cambia l'altezza della riga */
 .ndx{font-size:.7em;font-weight:700;line-height:0;vertical-align:baseline;position:relative;top:-.5em;margin-left:.1em;letter-spacing:0}
 .hpe{margin:8px 2px 12px;font:500 13px/1.4 var(--fb);color:var(--tx2)}
@@ -1843,8 +1844,8 @@ main.wzm{padding-bottom:0}
 
 <div id="brief" role="dialog" aria-modal="true" aria-label="Flight briefing" hidden></div>
 <script>
-const VER="v1.2.92";
-const BUILD="202612230100";
+const VER="v1.2.93";
+const BUILD="202612231030";
 let THEME="auto";try{THEME=localStorage.getItem("rot_theme")||"auto"}catch(e){}
 function themeApply(){const r=document.documentElement;if(THEME=="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",THEME);try{bgColors();bgDraw(performance.now())}catch(e){}}
 themeApply();
@@ -4125,11 +4126,11 @@ function hpItems(){const now=Date.now(),DU=hpDuties(),N=hpSf(()=>hNext()),base=l
  return out.sort((a,b)=>a.t-b.t)}
 /* notti di layover contate come nella carta d'imbarco: i giorni in hotel del roster dopo il volo, più una se il giorno dopo si riparte da lì */
 function hpNts(k,ap){let n=0;while(n<9&&(days[hpAdd(k,n+1)]||{}).lay)n++;return((days[hpAdd(k,n+1)]||{}).ev||[]).some(e=>e.t=="fl"&&e.from==ap)?n+1:0}
-function hpRow(it,cont){const now=Date.now(),d=hpD0(it.k),wd=d.toLocaleDateString(LOC(),{weekday:"short"}).replace(".","").toUpperCase(),u=it.u,base=loadMetaRO().base||"FCO";let kind,ti,su,sh="",rl="",rv="",x2="";
+function hpRow(it,cont){const now=Date.now(),d=hpD0(it.k),wd=d.toLocaleDateString(LOC(),{weekday:"short"}).replace(".","").toUpperCase(),u=it.u,base=loadMetaRO().base||"FCO";let kind,ti,su,sh="",rl="",rv="",x2="",rg="";
  const rel=k=>{const n=Math.round((hpD0(k)-hpD0(hpK(new Date())))/864e5);return n<=0?tt("today","oggi"):n==1?tt("tomorrow","domani"):tt("in "+n+" days","tra "+n+" giorni")};
  if(it.cm){const z=it.cm,f=z.f,c=z.c;kind="cm";ti=z.d=="r"?tt("Flight home · ","Volo per casa · ")+hpCity(c.home):tt("Flight to base · ","Volo per la base · ")+hpCity(c.base);
-  if(f){const lt=cmDly(f),gt=cmGate(f,0);su=cmFn(f.fn)+(gt?" · "+gt:"")+" · "+tt("arrives ","arrivo ")+hpTm(f.arr.e||f.arr.s,f.to);if(lt>=10){sh=esc(su)+' <span class="cmlt">+'+lt+'</span>';su+=" +"+lt}
-   if(z.d=="o"&&!z.s&&z.P.ri<c.r){x2=cmFew(z.P.ri);sh=sh||esc(su);su+=" · "+x2}rl=tt("Departs","Parte");rv=hpTm(f.dep.s,f.from)}
+  if(f){const lt=cmDly(f),gt=cmGate(f,0);su=cmFn(f.fn)+" · "+tt("arrives ","arrivo ")+hpTm(f.arr.e||f.arr.s,f.to);if(lt>=10){sh=esc(su)+' <span class="cmlt">+'+lt+'</span>';su+=" +"+lt}
+   if(z.d=="o"&&!z.s&&z.P.ri<c.r){x2=cmFew(z.P.ri);sh=sh||esc(su);su+=" · "+x2}rl=tt("Departs","Parte");rv=hpTm(f.dep.s,f.from);rg=gt}
   else su=z.d=="r"?(!z.P.S.miss&&!z.P.S.err&&!z.P.S.far?tt("no more flights","nessun altro volo"):tt("departures from ","partenze dalle ")+hpTm(z.P.ready,c.base)):z.P.sd?tt("flights on the day","voli in giornata")+" · "+tt("at base by ","in base entro le ")+hpTm(z.P.dl,c.base):tt("afternoon flights","voli del pomeriggio")}
  else if(it.ret){const l=it.ret,ow=hpSf(()=>cmCfg().on?cmOwn(l):null),lt=ow&&!cmX(ow.x)?ow.late:0;kind="ret";ti=tt("Back in ","Rientro a ")+hpCity(it.ap);
   su=(l.dh?"DH ":"")+l.fn+" · "+(Math.abs(lt)>=5?tt("lands ","atterra ")+hpTm(ow.e,l.to):tt("lands ","atterraggio ")+hpTm(l.t1,l.to));
@@ -4147,9 +4148,9 @@ function hpRow(it,cont){const now=Date.now(),d=hpD0(it.k),wd=d.toLocaleDateStrin
  else{kind=it.kind;const L=it.kind=="leave"?tt("Vacation","Ferie"):it.kind=="sick"?tt("Sick leave","Malattia"):it.kind=="mat"?tt("Maternity leave","Maternità"):it.n>1?it.n+" "+tt("days off","giorni liberi"):tt("Day off","Giorno libero");
   ti=L;su=rel(it.k)+(it.n>1?" · "+tt("until ","fino a ")+hpD0(it.last).toLocaleDateString(LOC(),{weekday:"short",day:"numeric"}).replace(".",""):"")}
  if(u&&now<u.start&&!rl)rl="";
- return'<button type="button" class="hpr" data-k="'+it.k+'"'+(it.cm?' data-cm="1"':'')+' aria-label="'+esc(d.toLocaleDateString(LOC(),{weekday:"long",day:"numeric",month:"long"})+": "+ti+", "+su+(rv?", "+rl+" "+rv:""))+'">'
+ return'<button type="button" class="hpr" data-k="'+it.k+'"'+(it.cm?' data-cm="1"':'')+' aria-label="'+esc(d.toLocaleDateString(LOC(),{weekday:"long",day:"numeric",month:"long"})+": "+ti+", "+su+(rv?", "+rl+" "+rv:"")+(rg?", "+rg:""))+'">'
   +'<span class="hpd">'+(cont?'<small></small><b></b>':'<small>'+esc(wd)+'</small><b>'+d.getDate()+'</b>')+'</span><span class="hpi2" style="background:'+(hpCol[kind]||"var(--ac)")+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+(hpIco[kind]||hpIco.gd)+'</svg></span>'
-  +'<span class="hpx2"><b>'+esc(ti)+'</b><small>'+(sh||esc(su))+'</small>'+(x2?'<small class="cmlt">'+esc(x2)+'</small>':'')+'</span>'+(rv?'<span class="hpy"><small>'+esc(rl)+'</small><b>'+esc(rv)+'</b></span>':'')+'</button>'}
+  +'<span class="hpx2"><b>'+esc(ti)+'</b><small>'+(sh||esc(su))+'</small>'+(x2?'<small class="cmlt">'+esc(x2)+'</small>':'')+'</span>'+(rv?'<span class="hpy"><small>'+esc(rl)+'</small><b>'+esc(rv)+'</b>'+(rg?'<small class="hpg">'+esc(rg)+'</small>':'')+'</span>':'')+'</button>'}
 /* ore di volo del mese, striscia sottile sotto la settimana: volate (blu pieno) su programmate nel roster (blu chiaro); il volo in corso conta per la parte già volata */
 function hpHours(){const t=new Date(),now=Date.now(),a=Date.UTC(t.getFullYear(),t.getMonth(),1),b=Date.UTC(t.getFullYear(),t.getMonth()+1,1);
  let F=[];try{F=lbFlights().filter(f=>!f.sim&&f.t0>=a&&f.t0<b)}catch(e){}
@@ -6092,6 +6093,7 @@ function drUi(){const m=loadMeta(),n=(m.name||"").trim(),ini=n?n.split(/\s+/).ma
 
 /* ===== Changelog ===== */
 const CHLOG=[
+ ["v1.2.93","23/12/2026",["Home: on the commuting row the gate goes under the departure time, so the arrival time is no longer cut off on smaller screens."],["Home: nella riga del commuting il gate va sotto l'orario di partenza, così l'orario di arrivo non viene più tagliato sugli schermi piccoli."]],
  ["v1.2.92","23/12/2026",["In-flight rest for cabin crew (AV, P1, P2): Team 1 and Team 2 instead of AV1 and AV2."],["Riposi in volo per la cabina (AV, P1, P2): Team 1 e Team 2 al posto di AV1 e AV2."]],
  ["v1.2.91","23/12/2026",["Commuting without the Update button: the flights arrive by themselves from Rotate's server, which every night downloads the base's timetable for 7 days; up to 14 days, likely times from the week before. On the day of the trip delays and cancellations, updated every hour.","The backup keeps only the flight you chose, no longer the list of flights.","iPhone: removed the strip under the status bar, which could stay light with the dark theme."],["Commuting senza tasto Aggiorna: i voli arrivano da soli dal server di Rotate, che ogni notte scarica gli orari della base per 7 giorni; fino a 14 giorni orari probabili, dalla settimana prima. Il giorno del viaggio ritardi e cancellazioni, aggiornati ogni ora.","Nel backup resta solo il volo scelto, non più la lista dei voli.","iPhone: tolta la striscia sotto la barra di stato, che con il tema scuro poteva restare chiara."]],
  ["v1.2.90","22/12/2026",["Flight attendants, P1 and P2: on the boarding pass Briefing becomes Weather, with the Windy map and forecast for the destination airport and a button for the turbulence on Turbli, without the OFP and the pilot parts.","Crew lists stay saved with your duties and are now included in the backup (Google Drive and file). They are no longer deleted 30 days after the flight."],["Assistenti di volo, P1 e P2: sulla carta d'imbarco Briefing diventa Meteo, con la mappa e le previsioni di Windy per l'aeroporto di arrivo e un tasto per la turbolenza su Turbli, senza OFP e parti da pilota.","Le liste equipaggi restano salvate con i turni e ora entrano nel backup (Google Drive e file). Non vengono più cancellate 30 giorni dopo il volo."]],
