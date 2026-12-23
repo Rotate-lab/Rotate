@@ -64,6 +64,7 @@ Finché manca un passo (notifiche, collegamento, segnalibro o script), la rotell
 - **Roster › rotella**: duty plan del mese visualizzato + equipaggio dei suoi voli.
 - **Duty plan › Individuale › Scarica e importa**: periodo scelto + equipaggio dei suoi voli.
 - **Roster › giorno › Mostra equipaggio**: equipaggio di quel volo.
+- **Duty plan › Apri duty plan (PDF)**, solo con Userscripts: lo script scarica sul telefono il PDF del periodo scelto (`#rotate-pdf=…`), anche dopo il login di CrewLink. Il PDF non passa dal Worker.
 
 Rotate apre CrewLink: tocca il segnalibro **Rotate** e aspetta (al centro dello schermo compare l'avanzamento). Mentre lavora la pagina di CrewLink diventa scura con l'avanzamento. Sulla pagina verde **Finito** apri la notifica, oppure riapri Rotate dalla schermata Home: i dati sono già importati.
 Se il server non riconosce più il segnalibro (per esempio dopo aver ricreato lo spazio dati), compare una pagina arancione: in Rotate tocca **Impostazioni › CrewLink › Ricollega** e ricopia il segnalibro.

@@ -5,6 +5,8 @@
  * - duty plan e liste equipaggio si leggono da CrewLink, nella sessione del pilota (stessi passi dei pulsanti);
  * - il risultato, cifrato con la chiave del telefono, va alla cassetta postale di Rotate con un normale invio di modulo,
  *   che porta alla pagina "Fatto". Rotate lo ritira e lo importa da solo.
+ * - con Userscripts c'è anche «Apri duty plan (PDF)» di Rotate: #rotate-pdf=01Dec26.31Dec26 nell'indirizzo. Il PDF del periodo
+ *   si scarica sul telefono con un nome chiaro (anche dopo il login: la richiesta resta da parte); niente va a Rotate.
  */
 (() => {
   "use strict";
@@ -135,9 +137,14 @@
         el("margin-top:2.4vw;font-size:max(14px,3.6vw);opacity:.7;text-align:right", Math.round(Math.max(0, Math.min(1, p)) * 100) + "%");
       }
       (Array.isArray(s) ? s : [s]).filter(Boolean).forEach((x, i) => el("margin-top:" + (i ? "2.4vw" : "5vw") + ";font-size:max(16px," + (i ? "4.2vw" : "5.2vw") + ");line-height:1.35;opacity:" + (i ? ".75" : ".95"), x));
-      if (btn) { const k = D.createElement("button"); k.textContent = btn[0]; k.style.cssText = "margin-top:8vw;font:inherit;font-size:max(17px,5vw);font-weight:800;padding:4vw 6vw;border:0;border-radius:3vw;background:#fff;color:#111"; k.onclick = btn[1]; b.appendChild(k); }
+      (btn ? (Array.isArray(btn[0]) ? btn : [btn]) : []).forEach((x, i) => {
+        const k = D.createElement("button"); k.type = "button"; k.textContent = x[0]; k.onclick = x[1];
+        k.style.cssText = "display:block;width:100%;margin-top:" + (i ? "3vw" : "8vw") + ";font:inherit;font-size:max(17px,5vw);font-weight:800;padding:4vw 6vw;border-radius:3vw;"
+          + (i ? "background:none;color:#fff;border:2px solid rgba(255,255,255,.55)" : "border:0;background:#fff;color:#111");
+        b.appendChild(k);
+      });
     },
-    done(ok, t, s) { this.msg(t, s, null, ok ? "#0a6b34" : "#8f1d14", [T("Back to CrewLink", "Torna a CrewLink"), () => location.reload()]); },
+    done(ok, t, s, btn) { this.msg(t, s, null, ok ? "#0a6b34" : "#8f1d14", btn || [T("Back to CrewLink", "Torna a CrewLink"), () => location.reload()]); },
   };
 
   /* invio di modulo verso la cassetta postale: porta alla pagina "Fatto" (o, senza richiesta, a recuperarla) */
@@ -151,7 +158,47 @@
     f.submit();
   };
 
+  /* «Apri duty plan (PDF)» di Rotate: il PDF del periodo, scaricato con un nome chiaro (Safari chiede Scarica o Visualizza) */
+  const MR = "(?:" + M.join("|") + ")", PR = new RegExp("^\\d{2}" + MR + "\\d{2}\\.\\d{2}" + MR + "\\d{2}$");
+  const dOf = s => new Date(2000 + +s.slice(5, 7), MO[s.slice(2, 5)] - 1, +s.slice(0, 2));
+  /* la richiesta messa da parte vale 20 minuti: il tempo di fare il login */
+  const PK = "rotate-pdf", pkSet = pr => { try { sessionStorage.setItem(PK, pr + "|" + Date.now()); } catch (e) {} };
+  const pkGet = () => { try { const [pr, at] = (sessionStorage.getItem(PK) || "").split("|"); if (PR.test(pr) && Date.now() - +at < 12e5) return pr; sessionStorage.removeItem(PK); } catch (e) {} return ""; };
+  /* la pagina principale di CrewLink è un frameset: prima di guardare se chiede il login si aspetta che i frame siano caricati */
+  const loaded = () => document.readyState === "complete" ? Promise.resolve() : new Promise(r => { addEventListener("load", r, { once: true }); setTimeout(r, 8000); });
+  async function pdfRun(pr) {
+    const [b, e] = pr.split("."), d0 = dOf(b), d1 = dOf(e);
+    const whole = d0.getDate() === 1 && d1.getFullYear() === d0.getFullYear() && d1.getMonth() === d0.getMonth() && new Date(d1.getFullYear(), d1.getMonth() + 1, 0).getDate() === d1.getDate();
+    let lbl = whole ? d0.toLocaleDateString(IT ? "it-IT" : "en-GB", { month: "long", year: "numeric" }) : b + " – " + e;
+    lbl = lbl.charAt(0).toUpperCase() + lbl.slice(1);
+    const name = "Duty plan " + (whole ? lbl : b + "-" + e) + ".pdf";
+    const drop = () => { try { sessionStorage.removeItem(PK); } catch (x) {} try { if (/rotate-pdf=/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search); } catch (x) {} };
+    step = "duty plan";
+    ui.msg(T("Downloading the duty plan", "Scarico il duty plan"), [lbl, T("Keep Safari open until it is done", "Non chiudere Safari finché non ha finito")], 0.4);
+    let buf;
+    try { buf = await retry(() => dutyPlan({ b, e })); }
+    catch (x) {
+      /* sessione scaduta: la richiesta resta, dopo il login il PDF riparte da solo */
+      if (x && x.message === "login") { pkSet(pr); ui.done(0, T("Log in to CrewLink", "Fai il login a CrewLink"), [T("After the login the PDF downloads by itself.", "Dopo il login il PDF si scarica da solo.")], [[T("Go to the login", "Vai al login"), () => { location.href = HOME; }], [T("Cancel", "Annulla"), () => { drop(); location.href = HOME; }]]); return; }
+      drop();
+      ui.done(0, T("PDF not downloaded", "PDF non scaricato"), [lbl, (x && x.message) || String(x)], [[T("Try again", "Riprova"), () => { pkSet(pr); pdfRun(pr).catch(() => {}); }], [T("Back to CrewLink", "Torna a CrewLink"), () => { location.href = HOME; }]]);
+      return;
+    }
+    drop();
+    const url = URL.createObjectURL(new Blob([buf], { type: "application/pdf" }));
+    const save = () => { const D = o && o.isConnected ? o.ownerDocument : document, a = D.createElement("a"); a.href = url; a.download = name; a.style.display = "none"; (D.body || D.documentElement).appendChild(a); a.click(); setTimeout(() => a.remove(), 1500); };
+    ui.msg(T("Duty plan ready", "Duty plan pronto"), [lbl, T("If Safari asks, tap Download: it goes into Files › Downloads.", "Se Safari lo chiede, tocca Scarica: va in File › Download.")], null, "#0a6b34",
+      [[T("Download the PDF", "Scarica il PDF"), save], [T("Open the PDF", "Apri il PDF"), () => { location.href = url; }], [T("Back to CrewLink", "Torna a CrewLink"), () => { location.href = HOME; }]]);
+    save();
+  }
+
   async function run() {
+    /* 0. il PDF di «Apri duty plan (PDF)» (solo Userscripts): nell'indirizzo, o messo da parte prima del login */
+    if (AUTO) {
+      let pr = (location.hash.match(/rotate-pdf=([^&]+)/) || [])[1] || "";
+      if (PR.test(pr)) pkSet(pr); else pr = pkGet();
+      if (pr) { await loaded(); if (loginPage()) return; return pdfRun(pr); }
+    }
     /* 1. la richiesta di Rotate: nell'indirizzo, o messa da parte prima del login (Userscripts) */
     let raw = (location.hash.match(/rotate-req=([^&]+)/) || [])[1] || "";
     if (raw) { try { sessionStorage.setItem("rotate-req", raw); } catch (e) {} }
