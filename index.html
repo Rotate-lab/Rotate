@@ -516,7 +516,7 @@ html.nocm [data-cmon]{display:none!important}html.noita:not(.nocm) .stabs{grid-t
 .ofvf{display:flex;justify-content:center;gap:20px;padding:8px 12px 2px}
 .ofvh{font-size:12px;color:rgba(255,255,255,.6);text-align:center;margin:4px 12px calc(var(--sab) + 8px)}
 .ntd .brdh b{font-size:16px}
-.ntb{padding-top:2px}
+.ntgb{padding-top:2px}
 .ntp{font-size:12px;color:var(--tx2);margin:4px 0}
 .ntl{border-top:1px solid var(--sep);margin-top:4px}
 .brd .ntl>summary{display:flex;align-items:center;gap:8px;min-height:40px;margin:0;font-size:14px;color:var(--tx);list-style:none}
@@ -535,10 +535,10 @@ html.nocm [data-cmon]{display:none!important}html.noita:not(.nocm) .stabs{grid-t
 .ntih em{font-style:normal;font-weight:700;color:var(--tx)}
 .ntih i{font-style:normal;font-weight:700;color:#b05f00}
 .nti pre{margin:4px 0 0;font:12px/1.42 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word;color:var(--tx)}
-.nti mark{background:rgba(255,69,58,.2);color:inherit;border-radius:3px;padding:0 1px}
+.nti mark{background:rgba(255,69,58,.2);color:var(--tx);border-radius:3px;padding:0 1px}
 .nti mark.r{background:rgba(255,159,10,.32)}
 .brz.amb{background:rgba(255,159,10,.16);color:#b05f00}
-[data-theme="dark"] .brof,[data-theme="dark"] .sgs.amb,[data-theme="dark"] .ntl>summary em,[data-theme="dark"] .ntih i,[data-theme="dark"] .brz.amb{color:#ffb340}
+[data-theme="dark"] .brof,[data-theme="dark"] .sgs.amb,[data-theme="dark"] .ntl>summary em,[data-theme="dark"] .brz.amb{color:#ffb340}
 [data-theme="dark"] .sgs.hot{color:#ff6961}
 [data-theme="dark"] .ofxs span.tp,[data-theme="dark"] .ofxr span.tp{color:#d59cf5}
 details[open]>summary .brchev{transform:rotate(180deg)}
@@ -634,7 +634,7 @@ details[open]>summary .brhint{display:none}
 .ntrw>span{font-size:12px;color:var(--tx2);font-weight:700}
 .ntrw>div{display:flex;flex-wrap:wrap;gap:6px}
 .ntrw button{border:0;border-radius:9px;padding:0 11px;background:var(--sel);color:var(--tx);font:700 13px var(--ff);cursor:pointer;min-height:34px;-webkit-tap-highlight-color:transparent}
-.ntrw button.on{background:var(--ac);color:#fff}
+.ntrw button.on{background:var(--ac);color:var(--prit)}
 .ntrw button i{font:800 8.5px var(--fb);font-style:normal;margin-left:4px;opacity:.85;vertical-align:1px}
 .ntsh{margin:10px 0 2px;font:800 11px var(--fb);letter-spacing:.08em;text-transform:uppercase;color:#b05f00}
 .nti{cursor:pointer}
@@ -649,7 +649,7 @@ details[open]>summary .brhint{display:none}
 /* v1.2.33: colori di testo leggibili in entrambi i temi */
 :root{--orgt:#9A5B00;--redt:#C23B3B}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--orgt:#F0B35A;--redt:#F07575}
-:root:not([data-theme="light"]) .brof,:root:not([data-theme="light"]) .sgs.amb,:root:not([data-theme="light"]) .ntl>summary em,:root:not([data-theme="light"]) .ntih i,:root:not([data-theme="light"]) .brz.amb{color:#ffb340}
+:root:not([data-theme="light"]) .brof,:root:not([data-theme="light"]) .sgs.amb,:root:not([data-theme="light"]) .ntl>summary em,:root:not([data-theme="light"]) .brz.amb{color:#ffb340}
 :root:not([data-theme="light"]) .sgs.hot{color:#ff6961}
 :root:not([data-theme="light"]) .ofxs span.tp,:root:not([data-theme="light"]) .ofxr span.tp{color:#d59cf5}
 :root:not([data-theme="light"]) .ofms,:root:not([data-theme="light"]) .ntw em,:root:not([data-theme="light"]) .ntwhy i.r,:root:not([data-theme="light"]) .wxg.warn>summary .wxr{color:#ffb340}
@@ -1844,8 +1844,8 @@ main.wzm{padding-bottom:0}
 
 <div id="brief" role="dialog" aria-modal="true" aria-label="Flight briefing" hidden></div>
 <script>
-const VER="v1.2.93";
-const BUILD="202612231030";
+const VER="v1.2.94";
+const BUILD="202612231100";
 let THEME="auto";try{THEME=localStorage.getItem("rot_theme")||"auto"}catch(e){}
 function themeApply(){const r=document.documentElement;if(THEME=="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",THEME);try{bgColors();bgDraw(performance.now())}catch(e){}}
 themeApply();
@@ -5302,7 +5302,7 @@ function ofpNtHtml(N,O,AP){if(!N||!N.S||!N.S.length)return O.v<2?"":'<p class="b
  const GG=ntGroups(N);let tot=0,evt=0;const R=NTG.map(q=>{const SS=(GG[q[0]]||[]).map(si=>N.S[si]),L=SS.flatMap(S=>S.L.map(l=>({S,l})));if(!L.length)return null;let n=0,e=0;L.forEach(x=>{n+=x.l.I.length;e+=ntCount(x.S,x.l,O,AP)});tot+=n;evt+=e;return{g:q[0],SS,L,n,e}}).filter(Boolean);
  return'<details class="brd brdd ntm'+(evt?" warn":"")+'" data-k="nt"'+(BROPEN.nt?" open":"")+'><summary class="brds"><div class="brdr"><span class="brrole">NOTAM</span><span class="brin">'+tot+' NOTAM'+(N.v0?' · '+ntSpan(N.v0,N.v1):'')+'</span></div><div class="wxo">'+R.map(r=>'<span><em>'+esc(ntCode(r.g,r.SS))+'</em>'+ntNum(r.e)+'</span>').join("")+BRCHEV+'</div><span class="brhint">'+tt("The ones to read in the window first, by runway: tap to open","Prima quelli da leggere nella finestra, per pista: tocca per aprire")+'</span></summary><div class="brdb">'
   +'<p class="brn">'+tt("Orange: NOTAM to read in the window. Choose the runway in use: its NOTAM come first.","Arancione: NOTAM da leggere nella finestra. Scegli la pista in uso: i suoi NOTAM vengono prima.")+'</p>'
-  +R.map(r=>'<details class="wxg ntg" data-k="nt-'+r.g+'" data-g="'+r.g+'"'+(BROPEN["nt-"+r.g]?" open":"")+'><summary><span class="wxr">'+esc(ntCode(r.g,r.SS))+'</span><span class="wxl"><span>'+(r.g=="rt"?'<small>'+r.L.length+' '+tt("airports and areas","aeroporti e aree")+'</small>':'<b>'+esc(r.L.slice(0,4).map(x=>x.l.c).join(" · "))+(r.L.length>4?" +"+(r.L.length-4):"")+'</b>')+ntNum(r.e)+'<small>/ '+r.n+'</small></span></span>'+BRCHEV+'</summary><div class="wxb ntb"></div></details>').join("")
+  +R.map(r=>'<details class="wxg ntg" data-k="nt-'+r.g+'" data-g="'+r.g+'"'+(BROPEN["nt-"+r.g]?" open":"")+'><summary><span class="wxr">'+esc(ntCode(r.g,r.SS))+'</span><span class="wxl"><span>'+(r.g=="rt"?'<small>'+r.L.length+' '+tt("airports and areas","aeroporti e aree")+'</small>':'<b>'+esc(r.L.slice(0,4).map(x=>x.l.c).join(" · "))+(r.L.length>4?" +"+(r.L.length-4):"")+'</b>')+ntNum(r.e)+'<small>/ '+r.n+'</small></span></span>'+BRCHEV+'</summary><div class="wxb ntgb"></div></details>').join("")
   +'<p class="brn">'+tt("Each title is a summary; the original LIDO text is below.","Il titolo è un riassunto, sotto c'è il testo originale LIDO.")+'</p></div></details>'}
 function ntLocRow(S,l,O,AP){const e=ntCount(S,l,O,AP),role=/^FUEL/.test(S.nm)?"ERA":/^ETOPS/.test(S.nm)?"ETOPS":/TAKE-?OFF/.test(S.nm)?"T/O ALTN":"",k="ntl-"+S._i+"-"+S.L.indexOf(l);
  return'<details class="ntl" data-k="'+k+'" data-s="'+S._i+'" data-l="'+S.L.indexOf(l)+'"'+(BROPEN[k]?" open":"")+'><summary><b>'+esc(l.c)+'</b><span>'+esc(l.ia&&CITY[l.ia]?cityN(l.ia):tcase(l.nm))+(role?' · '+role:'')+'</span>'+ntNum(e)+'<small>/ '+l.I.length+'</small>'+BRCHEV+'</summary><div></div></details>'}
@@ -5317,7 +5317,7 @@ function ofpNtBind(nb,N,O,AP){if(!N||!N.S)return;const top=nb.querySelector("det
  const fillLoc=d=>{const c=d.querySelector(":scope>div");if(!d.open||!c||c.innerHTML)return;const S=N.S[+d.dataset.s];if(!S)return;
   if(d.classList.contains("ntsec")){c.innerHTML=S.L.map(l=>ntLocRow(S,l,O,AP)).join("");bindLocs(c);return}c.innerHTML=ntLocBody(S,S.L[+d.dataset.l],O,AP);wire(c)};
  const bindLocs=root=>root.querySelectorAll("details.ntl").forEach(d=>{if(d.dataset.b)return;d.dataset.b=1;if(d.open)fillLoc(d);d.addEventListener("toggle",()=>{BROPEN[d.dataset.k]=d.open;fillLoc(d)})});
- nb.querySelectorAll("details.ntg").forEach(d=>{const fill=()=>{const b=d.querySelector(".ntb");if(!d.open||!b||b.dataset.ok)return;b.dataset.ok=1;b.innerHTML=ntGroupBody(N,d.dataset.g,O,AP);bindLocs(b);wire(b)};if(d.open)fill();d.addEventListener("toggle",()=>{BROPEN[d.dataset.k]=d.open;fill()})})}
+ nb.querySelectorAll("details.ntg").forEach(d=>{const fill=()=>{const b=d.querySelector(".ntgb");if(!d.open||!b||b.dataset.ok)return;b.dataset.ok=1;b.innerHTML=ntGroupBody(N,d.dataset.g,O,AP);bindLocs(b);wire(b)};if(d.open)fill();d.addEventListener("toggle",()=>{BROPEN[d.dataset.k]=d.open;fill()})})}
 /* live data (METAR now, TAF periods inside the window, NAS status): if the network or the source blocks it, only the links stay */
 const brC={};
 async function brGet(u,txt){const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw 0;return txt?await r.text():await r.json()}finally{clearTimeout(t)}}
@@ -6093,6 +6093,7 @@ function drUi(){const m=loadMeta(),n=(m.name||"").trim(),ini=n?n.split(/\s+/).ma
 
 /* ===== Changelog ===== */
 const CHLOG=[
+ ["v1.2.94","23/12/2026",["Briefing: the airport NOTAMs no longer sit on a dark patch with white, unreadable text; in the dark theme the chosen runway is easier to read."],["Briefing: i NOTAM degli aeroporti non stanno più su una macchia scura con il testo bianco illeggibile; nel tema scuro la pista scelta si legge meglio."]],
  ["v1.2.93","23/12/2026",["Home: on the commuting row the gate goes under the departure time, so the arrival time is no longer cut off on smaller screens."],["Home: nella riga del commuting il gate va sotto l'orario di partenza, così l'orario di arrivo non viene più tagliato sugli schermi piccoli."]],
  ["v1.2.92","23/12/2026",["In-flight rest for cabin crew (AV, P1, P2): Team 1 and Team 2 instead of AV1 and AV2."],["Riposi in volo per la cabina (AV, P1, P2): Team 1 e Team 2 al posto di AV1 e AV2."]],
  ["v1.2.91","23/12/2026",["Commuting without the Update button: the flights arrive by themselves from Rotate's server, which every night downloads the base's timetable for 7 days; up to 14 days, likely times from the week before. On the day of the trip delays and cancellations, updated every hour.","The backup keeps only the flight you chose, no longer the list of flights.","iPhone: removed the strip under the status bar, which could stay light with the dark theme."],["Commuting senza tasto Aggiorna: i voli arrivano da soli dal server di Rotate, che ogni notte scarica gli orari della base per 7 giorni; fino a 14 giorni orari probabili, dalla settimana prima. Il giorno del viaggio ritardi e cancellazioni, aggiornati ogni ora.","Nel backup resta solo il volo scelto, non più la lista dei voli.","iPhone: tolta la striscia sotto la barra di stato, che con il tema scuro poteva restare chiara."]],
