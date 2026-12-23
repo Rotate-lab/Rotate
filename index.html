@@ -1935,8 +1935,8 @@ main.wzm{padding-bottom:0}
 
 <div id="brief" role="dialog" aria-modal="true" aria-label="Flight briefing" hidden></div>
 <script>
-const VER="v1.2.96";
-const BUILD="202612232130";
+const VER="v1.2.97";
+const BUILD="202612232200";
 let THEME="auto";try{THEME=localStorage.getItem("rot_theme")||"auto"}catch(e){}
 function themeApply(){const r=document.documentElement;if(THEME=="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",THEME);try{bgColors();bgDraw(performance.now())}catch(e){}}
 themeApply();
@@ -6251,6 +6251,7 @@ function drUi(){const m=loadMeta(),n=(m.name||"").trim(),ini=n?n.split(/\s+/).ma
 
 /* ===== Changelog ===== */
 const CHLOG=[
+["v1.2.97","23/12/2026",["Settings › CrewLink: Userscripts first, as recommended; the bookmark is the alternative.","With Userscripts the waiting bar and the notices no longer ask you to tap the bookmark."],["Impostazioni › CrewLink: prima Userscripts, consigliato; il segnalibro è l'alternativa.","Con Userscripts la barra di attesa e gli avvisi non chiedono più di toccare il segnalibro."]],
 ["v1.2.96","23/12/2026",["Settings › CrewLink › Userscripts: simpler guide in 3 steps (App Store, Safari extension, save the script) and how to start the download from Rotate."],["Impostazioni › CrewLink › Userscripts: guida più semplice in 3 passi (App Store, estensione di Safari, salva lo script) e come avviare il download da Rotate."]],
  ["v1.2.95","23/12/2026",["Briefing with the OFP: now in pages you swipe sideways (Flight, Departure, En route, Arrival, Alternates), each with its own weather and NOTAM."],["Briefing con l'OFP: ora a pagine da scorrere di lato (Volo, Partenza, In rotta, Arrivo, Alternati), ognuna con il suo meteo e i suoi NOTAM."]],
  ["v1.2.94","23/12/2026",["Briefing: the airport NOTAMs no longer sit on a dark patch with white, unreadable text; in the dark theme the chosen runway is easier to read."],["Briefing: i NOTAM degli aeroporti non stanno più su una macchia scura con il testo bianco illeggibile; nel tema scuro la pista scelta si legge meglio."]],
@@ -6516,7 +6517,8 @@ async function clbApply(P){
  if(!ok)return fs.length&&!crf&&!crw?{ok:0,n:fs.length,dd:0,ch:[],bad:1}:{crew:crw,miss};
  const ch=[];Object.keys(days).sort().forEach(k=>{if(before[k]!=null&&before[k]!==clbSig(days[k]))ch.push(k)});
  return{ok,n:fs.length,dd,ch,crew:crw,miss}}
-function clbDone(r){if(clbOld)setTimeout(()=>toast(tt("Your Rotate bookmark is out of date","Il segnalibro Rotate è vecchio"),tt("Copy it again: Settings › CrewLink › Copy bookmark","Ricopialo: Impostazioni › CrewLink › Copia segnalibro")),3800);
+function clbDone(r){if(clbOld){const c=boxCfg(),us=clbOld=="box"&&!!c&&c.us>0&&c.us<CLB_V&&!(c.bk===undefined||c.bk>0&&c.bk<CLB_V);
+  setTimeout(()=>us?toast(tt("Your Userscripts script is out of date","Lo script di Userscripts è vecchio"),tt("Save it again: Settings › CrewLink › Save script","Salvalo di nuovo: Impostazioni › CrewLink › Salva script")):toast(tt("Your Rotate bookmark is out of date","Il segnalibro Rotate è vecchio"),tt("Copy it again: Settings › CrewLink › Copy bookmark","Ricopialo: Impostazioni › CrewLink › Copia segnalibro")),3800)}
  if(r&&r.diag){clbDiag(r.diag);return}
  const nc=r&&r.crew||0,ms=(r&&r.miss?" · "+r.miss+" "+tt("crew lists not found","liste equipaggio non trovate"):"")+(r&&r.next?" · "+tt("crew of "+r.next+" new flights at the next bookmark","equipaggio di "+r.next+" nuovi voli al prossimo segnalibro"):"");
  if(!r||(!r.ok&&!nc)){if(r&&r.bad){toast(tt("Duty plan not read","Duty plan non letto"),tt("Tap here to report it to us","Tocca qui per segnalarcelo"),1,()=>repOpen(REPX||repRoster(tt("Duty plan from CrewLink not read","Duty plan da CrewLink non letto"))));return}if(r&&r.crew===0)toast(tt("No matching flight in your roster","Nessun volo corrispondente nel roster"),tt("Reload the duty plan first","Prima ricarica il duty plan")+ms);else toast(tt("Nothing from CrewLink","Niente da CrewLink"),tt("Run the Rotate bookmark on CrewLink first","Prima usa il segnalibro Rotate su CrewLink"));return}
@@ -6688,7 +6690,7 @@ function boxGo(key,rqf,what){const c=boxCfg();if(!c)return false;if(c.lost){toas
 function boxPendingGet(){try{const w=JSON.parse(localStorage.getItem("rot_boxw")||"null");return w&&Date.now()-w.at<30*6e4?w:null}catch(e){return null}}
 function boxPending(rid,what){try{if(rid)localStorage.setItem("rot_boxw",JSON.stringify({rid,at:Date.now(),what:what||""}));else localStorage.removeItem("rot_boxw")}catch(e){}boxBar();if(rid){clearTimeout(BOXT);BOXT=setTimeout(boxPoll,4000)}}
 function boxBar(){const w=boxPendingGet();let b=document.getElementById("boxBar");if(!w){if(b)b.remove();return}
- if(!b){b=document.createElement("div");b.id="boxBar";b.className="clbb";b.setAttribute("role","status");b.innerHTML='<span>'+tt("Waiting for CrewLink · tap the Rotate bookmark there","In attesa di CrewLink · lì tocca il segnalibro Rotate")+'</span><button type="button" id="boxX" aria-label="'+tt("Cancel","Annulla")+'">×</button>';document.body.appendChild(b);$("#boxX").onclick=()=>boxPending(null)}}
+ if(!b){b=document.createElement("div");b.id="boxBar";b.className="clbb";b.setAttribute("role","status");const c=boxCfg();b.innerHTML='<span>'+(c&&c.us>0?tt("Waiting for CrewLink · it starts by itself after the login","In attesa di CrewLink · dopo il login parte da solo"):tt("Waiting for CrewLink · tap the Rotate bookmark there","In attesa di CrewLink · lì tocca il segnalibro Rotate"))+'</span><button type="button" id="boxX" aria-label="'+tt("Cancel","Annulla")+'">×</button>';document.body.appendChild(b);$("#boxX").onclick=()=>boxPending(null)}}
 /* ritiro: all'avvio, quando Rotate torna in primo piano e ogni 5 s mentre si aspetta */
 var BOXBUSY=false,BOXT=null;
 const clIso=d=>"20"+d.slice(5)+"-"+p2(MESI[d.slice(2,5)]+1)+"-"+d.slice(0,2);
@@ -6706,7 +6708,7 @@ async function boxPull(){const c=boxCfg();if(!c||BOXBUSY||!navigator.onLine)retu
   if(bv){const c2=boxCfg();if(c2&&c2.i==c.i&&!(c2.bk>0||c2.us>0)){c2.bk=bv;boxSave(c2)}}
   /* voli nuovi arrivati con il duty plan: la richiesta del loro equipaggio resta pronta per il prossimo giro su CrewLink */
   if(nxt.length&&res){try{const p=await boxPrep("next",()=>({fl:nxt}));const r2=await fetch(p.url,{method:"POST",headers:{"Content-Type":"text/plain"},body:p.body});if(r2.ok)res.next=nxt.length}catch(e){}}
-  if(res){clbOld=old;clbDone(res)}else boxPending(null)}
+  if(res){clbOld=old?"box":false;clbDone(res)}else boxPending(null)}
  catch(e){}finally{BOXBUSY=false}}
 function boxPoll(){clearTimeout(BOXT);boxBar();if(!boxCfg()||document.hidden||!itaOn())return;boxPull();if(boxPendingGet())BOXT=setTimeout(boxPoll,5000)}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)boxPoll()});
@@ -6742,7 +6744,7 @@ var GATE=null;
 function boxNeedSetup(g){const m=boxMissing();if(!m.length)return false;GATE=Object.assign({from:PG},g);setFrom=PG;go("setcl");
  toast(tt("First finish the CrewLink setup","Prima completa la configurazione CrewLink"),m.length==1?tt("1 step left, highlighted","Manca 1 passo, evidenziato"):tt(m.length+" steps left, highlighted","Mancano "+m.length+" passi, evidenziati"),1);
  setTimeout(()=>boxFlash(m,1),80);return true}
-function boxFlash(m,scroll){const id={notif:"ntGo",link:"bxGo",relink:"bxRe",bookmark:"bxCp"},els=m.map(k=>document.getElementById(id[k])||(k=="notif"?document.querySelector('#setclx .bxck[data-ck=notif]'):null)).filter(Boolean);if(!els.length)return;
+function boxFlash(m,scroll){const id={notif:"ntGo",link:"bxGo",relink:"bxRe",bookmark:["bxUs","bxCp"]},els=m.flatMap(k=>{const e=[].concat(id[k]||[]).map(x=>document.getElementById(x)).filter(Boolean);return e.length?e:k=="notif"?[document.querySelector('#setclx .bxck[data-ck=notif]')]:[]}).filter(Boolean);if(!els.length)return;
  if(scroll)try{els[0].scrollIntoView({block:"center",behavior:"smooth"})}catch(e){els[0].scrollIntoView()}
  els.forEach(e=>{e.classList.remove("bxflash");void e.offsetWidth;e.classList.add("bxflash")})}
 /* dopo Copia o Salva script: si aggiorna l'elenco, ma non se è aperto il riquadro per copiare a mano */
@@ -6795,23 +6797,39 @@ function setclRender(){const X=$("#setclx");if(!X)return;const c=boxCfg(),lost=c
    +'<p class="bxlead">'+(!mi.length?tt("Tap Continue at the bottom of the screen.","Tocca Continua in fondo allo schermo."):tt("Do the highlighted steps below. Tap a line to go to its step.","Fai i passi evidenziati qui sotto. Tocca una riga per andare al suo passo."))+'</p><div class="bxckl">'
    +row("notif",ns=="on"?"ok":mi.includes("notif")?"todo":"skip",tt("App notifications","Notifiche dell'app"),ns=="on"?tt("On","Attive"):mi.includes("notif")?tt("To turn on","Da attivare"):ns=="blocked"?tt("Blocked","Bloccate"):ns=="na"?tt("Not available here","Non disponibili qui"):tt("Off","Non attive"))
    +row(lk||"link",lk?"todo":"ok",tt("Link to the server","Collegamento al server"),!c?tt("To do","Da fare"):lost?tt("To redo","Da rifare"):tt("Done","Fatto"))
-   +row(lk||"bookmark",bk?"ok":"todo",tt("Rotate bookmark","Segnalibro Rotate"),bk?(c.us>0&&!(c.bk>0)?tt("Script saved","Script salvato"):tt("Copied","Copiato")):tt("To copy","Da copiare"))
+   +row(lk||"bookmark",bk?"ok":"todo",tt("Script or bookmark","Script o segnalibro"),bk?(c.us>0?tt("Script saved","Script salvato"):tt("Bookmark copied","Segnalibro copiato")):tt("To do","Da fare"))
    +'</div></div>'}
  /* 1. notifiche: si impostano in Rotate App, qui resta solo il collegamento */
  if(!mi.includes("notif"))h+='<div class="grp ntlk"><button class="row" type="button" id="ntGo"><span class="ic" style="background:linear-gradient(180deg,#ff6b5e,#e5484d)">'+NT_IC+'</span><span class="bd"><span class="t">'+tt("App notifications","Notifiche dell'app")+'</span><span class="s">'+tt("Settings › Rotate App","Impostazioni › Rotate App")+'</span></span><span class="v">'+ntLabel(ns)+' ›</span></button></div>';
- /* 2. collegamento */
+ /* 2. collegamento al server: serve sia a Userscripts sia al segnalibro (passo 1) */
+ const ok=!!c&&!lost,usd=ok&&c.us>0,bkc=ok&&(c.bk===undefined||c.bk>0),
+  need='<p class="ft">'+(lost?tt("Link Rotate again first (step 1).","Prima ricollega Rotate (passo 1)."):tt("Link Rotate to its server first (step 1).","Prima collega Rotate al suo server (passo 1)."))+'</p>';
  h+='<div class="hd">'+tt("CrewLink link (Cloudflare)","Collegamento CrewLink (Cloudflare)")+'</div><div class="grp bxcard">'
   +'<div class="bxhd"><b>'+tt("Automatic import","Import automatico")+'</b>'+(!c?badge("off",tt("Not set up","Non configurato")):lost?badge("warn",tt("To link again","Da ricollegare")):badge("on",tt("Active","Attivo")))+'</div>'
   +'<p class="bxlead">'+tt("Duty plan and crew arrive by themselves, encrypted; your CrewLink password never goes through Rotate.","Duty plan ed equipaggio arrivano da soli, cifrati; la password di CrewLink non passa mai da Rotate.")+'</p>';
- if(!c){
-  h+=step(1,tt("Link Rotate to its server","Collega Rotate al suo server"),tt("The address is already filled in.","L'indirizzo è già scritto."),'<label class="bxsv"><span>Server</span><input id="bxSv" type="url" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" value="'+esc(BOX_DEF)+'"></label><button class="dpb" type="button" id="bxGo">'+tt("Link","Collega")+'</button>')
-   +step(2,tt("Copy the bookmark","Copia il segnalibro"),tt("Available after step 1.","Disponibile dopo il passo 1."))
-   +step(3,tt("Put it in Safari","Mettilo in Safari"),tt("Available after step 1.","Disponibile dopo il passo 1."));
- }else if(lost){
-  h+='<p class="bxlead"><b>'+tt("The server no longer knows this link","Il server non riconosce più questo collegamento")+'</b> '+tt("Link again and copy the bookmark again (steps 2 and 3).","Ricollega e copia di nuovo il segnalibro (passi 2 e 3).")+'</p><button class="dpb" type="button" id="bxRe">'+tt("Link again","Ricollega")+'</button>';
- }else{
-  h+=step(1,tt("Linked","Collegato"),esc(c.b.replace(/^https:\/\//,"")),"",1)
-   +step(2,tt("Copy the bookmark","Copia il segnalibro"),tt("Copy it again when Rotate says it is out of date.","Ricopialo quando Rotate ti dice che è vecchio."),'<button class="dpb'+(bk?" alt":"")+'" type="button" id="bxCp">'+(bk?tt("Copy it again","Copia di nuovo"):tt("Copy bookmark","Copia segnalibro"))+'</button>',bk)
+ if(!c)h+=step(1,tt("Link Rotate to its server","Collega Rotate al suo server"),tt("The address is already filled in.","L'indirizzo è già scritto."),'<label class="bxsv"><span>Server</span><input id="bxSv" type="url" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" value="'+esc(BOX_DEF)+'"></label><button class="dpb" type="button" id="bxGo">'+tt("Link","Collega")+'</button>');
+ else if(lost)h+='<p class="bxlead"><b>'+tt("The server no longer knows this link","Il server non riconosce più questo collegamento")+'</b> '+tt("Link again, then save the script again (or copy the bookmark again).","Ricollega, poi salva di nuovo lo script (o ricopia il segnalibro).")+'</p><button class="dpb" type="button" id="bxRe">'+tt("Link again","Ricollega")+'</button>';
+ else h+=step(1,tt("Linked","Collegato"),esc(c.b.replace(/^https:\/\//,"")),"",1);
+ h+='<details class="bxdet"><summary>'+tt("Advanced","Avanzate")+'</summary>'+(c?'<p class="ft">'+tt("Server: ","Server: ")+esc(c.b)+'</p><button class="clbsl" type="button" id="bxUn" style="color:var(--red)">'+tt("Unlink","Scollega")+'</button>':"")
+  +'<p class="ft">'+tt("Without server (with Paste): bookmarks that copy the data, to paste in Rotate.","Senza server (con Incolla): segnalibri che copiano i dati da incollare in Rotate.")+'</p><button class="dpb alt" type="button" id="clbCp">'+tt("Copy Rotate Roster","Copia Rotate Roster")+'</button><button class="dpb alt" type="button" id="clbCp2">'+tt("Copy Rotate Crew","Copia Rotate Crew")+'</button><button class="dpb alt" type="button" id="clbPs">'+tt("Paste from CrewLink","Incolla da CrewLink")+'</button><textarea id="clbCode" rows="3" readonly hidden aria-label="Bookmark code"></textarea></details></div>';
+ /* 3. Userscripts (consigliato): il download parte da solo dopo il login */
+ h+='<div class="hd">'+tt("Userscripts (recommended)","Userscripts (consigliato)")+'</div><div class="grp bxcard">'
+  +'<div class="bxhd"><b>'+tt("Automatic download","Download automatico")+'</b></div>'
+  +'<p class="bxlead">'+tt("With the free Userscripts app the download starts by itself after the CrewLink login.","Con l'app gratuita Userscripts il download parte da solo dopo il login a CrewLink.")+'</p>'
+  +step(2,tt("Download Userscripts","Scarica Userscripts"),tt("Free from the App Store: install it and open it once.","Gratis dall'App Store: installala e aprila una volta."),'<a class="dpb alt" href="https://apps.apple.com/app/id1463298887" target="_blank" rel="noopener">'+tt("Open App Store","Apri l'App Store")+'</a>')
+  +step(3,tt("Turn on the extension","Attiva l'estensione"),tt("<b>iPhone Settings › Apps › Safari › Extensions › Userscripts</b>: turn on <b>Allow Extension</b> and set <b>Other Websites</b> to <b>Allow</b>.","<b>Impostazioni iPhone › App › Safari › Estensioni › Userscripts</b>: attiva <b>Consenti estensione</b> e metti <b>Altri siti web</b> su <b>Consenti</b>."))
+  +step(4,tt("Save the Rotate script","Salva lo script di Rotate"),tt("Tap the button › <b>Save to Files</b> › <b>On My iPhone › Userscripts</b> › Save.","Tocca il pulsante › <b>Salva in File</b> › <b>Sul mio iPhone › Userscripts</b> › Salva."),ok?'<button class="dpb'+(usd||bkc?" alt":"")+'" type="button" id="bxUs">'+(usd?tt("Save it again","Salva di nuovo"):tt("Save script","Salva script"))+'</button>':need,usd)
+  +'<div class="bxuse"><b>'+tt("How to use it","Come si usa")+'</b><ol>'
+  +'<li>'+tt("In Rotate tap <b>Roster › wheel</b>, or <b>Show crew</b> under a flight.","In Rotate tocca <b>Roster › rotella</b> oppure <b>Mostra equipaggio</b> sotto un volo.")+'</li>'
+  +'<li>'+tt("CrewLink opens in Safari: log in. The download starts by itself.","Si apre CrewLink in Safari: fai il login. Il download parte da solo.")+'</li></ol>'
+  +'<p class="ft">'+tt("If you open CrewLink yourself, the script stays still. If you link again, save the script again.","Se apri CrewLink da solo, lo script resta fermo. Se ricolleghi, salva di nuovo lo script.")+'</p></div>'
+  +'</div>';
+ /* 4. segnalibro (alternativa): per chi non vuole installare Userscripts */
+ h+='<div class="hd">'+tt("Bookmark (alternative)","Segnalibro (alternativa)")+'</div><div class="grp bxcard">'
+  +'<div class="bxhd"><b>'+tt("No extra app","Senza app in più")+'</b></div>'
+  +'<p class="bxlead">'+tt("After the CrewLink login you tap the Rotate bookmark in Safari.","Dopo il login a CrewLink tocchi il segnalibro Rotate in Safari.")+'</p>';
+ if(!ok)h+=step(2,tt("Copy the bookmark","Copia il segnalibro"),"",need)+step(3,tt("Put it in Safari","Mettilo in Safari"),tt("Available after step 2.","Disponibile dopo il passo 2."));
+ else h+=step(2,tt("Copy the bookmark","Copia il segnalibro"),tt("Copy it again when Rotate says it is out of date.","Ricopialo quando Rotate ti dice che è vecchio."),'<button class="dpb alt" type="button" id="bxCp">'+(bkc?tt("Copy it again","Copia di nuovo"):tt("Copy bookmark","Copia segnalibro"))+'</button>',bkc)
    +step(3,tt("Put it in Safari","Mettilo in Safari"),
      '<b>'+tt("First time","La prima volta")+'</b><br>'+tt("1. On any page in Safari tap ⋯ › Add Bookmark › Save.","1. In Safari, su una pagina qualsiasi, tocca ⋯ › Aggiungi segnalibro › Salva.")+'<br>'+tt("2. Open Bookmarks › Edit and tap the new bookmark.","2. Apri Segnalibri › Modifica e tocca il nuovo segnalibro.")+'<br>'+tt("3. Name: <b>Rotate</b>. Address: delete everything and paste.","3. Nome: <b>Rotate</b>. Indirizzo: cancella tutto e incolla.")
      +'<br><br><b>'+tt("Already have it","Ce l'hai già")+'</b><br>'+tt("Bookmarks › Edit › Rotate › Address: delete everything and paste.","Segnalibri › Modifica › Rotate › Indirizzo: cancella tutto e incolla."))
@@ -6821,28 +6839,14 @@ function setclRender(){const X=$("#setclx");if(!X)return;const c=boxCfg(),lost=c
    +'<li>'+tt("The page turns dark with the progress: wait without closing Safari.","La pagina diventa scura con l'avanzamento: aspetta senza chiudere Safari.")+'</li>'
    +'<li>'+tt("On the green <b>Finished</b> page open the notification or Rotate: everything is imported.","Sulla pagina verde <b>Finito</b> apri la notifica o Rotate: è già tutto importato.")+'</li></ol>'
    +'<p class="ft">'+tt("After the login tap the bookmark: CrewLink reloads, then tap it again.","Dopo il login tocca il segnalibro: CrewLink si ricarica, poi toccalo di nuovo.")+'</p></div>';
- }
- h+='<details class="bxdet"><summary>'+tt("Advanced","Avanzate")+'</summary>'+(c?'<p class="ft">'+tt("Server: ","Server: ")+esc(c.b)+'</p><button class="clbsl" type="button" id="bxUn" style="color:var(--red)">'+tt("Unlink","Scollega")+'</button>':"")
-  +'<p class="ft">'+tt("Without server (with Paste): bookmarks that copy the data, to paste in Rotate.","Senza server (con Incolla): segnalibri che copiano i dati da incollare in Rotate.")+'</p><button class="dpb alt" type="button" id="clbCp">'+tt("Copy Rotate Roster","Copia Rotate Roster")+'</button><button class="dpb alt" type="button" id="clbCp2">'+tt("Copy Rotate Crew","Copia Rotate Crew")+'</button><button class="dpb alt" type="button" id="clbPs">'+tt("Paste from CrewLink","Incolla da CrewLink")+'</button><textarea id="clbCode" rows="3" readonly hidden aria-label="Bookmark code"></textarea></details></div>';
- /* 3. Userscripts */
- h+='<div class="hd">'+tt("Userscripts (optional)","Userscripts (facoltativo)")+'</div><div class="grp bxcard">'
-  +'<div class="bxhd"><b>'+tt("Without touching the bookmark","Senza toccare il segnalibro")+'</b></div>'
-  +'<p class="bxlead">'+tt("With the free Userscripts app the download starts by itself after the CrewLink login.","Con l'app gratuita Userscripts il download parte da solo dopo il login a CrewLink.")+'</p>'
-  +step(1,tt("Download Userscripts","Scarica Userscripts"),tt("Free from the App Store: install it and open it once.","Gratis dall'App Store: installala e aprila una volta."),'<a class="dpb alt" href="https://apps.apple.com/app/id1463298887" target="_blank" rel="noopener">'+tt("Open App Store","Apri l'App Store")+'</a>')
-  +step(2,tt("Turn on the extension","Attiva l'estensione"),tt("<b>iPhone Settings › Apps › Safari › Extensions › Userscripts</b>: turn on <b>Allow Extension</b> and set <b>Other Websites</b> to <b>Allow</b>.","<b>Impostazioni iPhone › App › Safari › Estensioni › Userscripts</b>: attiva <b>Consenti estensione</b> e metti <b>Altri siti web</b> su <b>Consenti</b>."))
-  +step(3,tt("Save the Rotate script","Salva lo script di Rotate"),tt("Tap the button › <b>Save to Files</b> › <b>On My iPhone › Userscripts</b> › Save.","Tocca il pulsante › <b>Salva in File</b> › <b>Sul mio iPhone › Userscripts</b> › Salva."),c&&!lost?'<button class="dpb alt" type="button" id="bxUs">'+tt("Save script","Salva script")+'</button>':'<p class="ft">'+tt("Set up the link above first.","Prima configura il collegamento qui sopra.")+'</p>')
-  +'<div class="bxuse"><b>'+tt("How to use it","Come si usa")+'</b><ol>'
-  +'<li>'+tt("In Rotate tap <b>Roster › wheel</b>, or <b>Show crew</b> under a flight.","In Rotate tocca <b>Roster › rotella</b> oppure <b>Mostra equipaggio</b> sotto un volo.")+'</li>'
-  +'<li>'+tt("CrewLink opens in Safari: log in. The download starts by itself.","Si apre CrewLink in Safari: fai il login. Il download parte da solo.")+'</li></ol>'
-  +'<p class="ft">'+tt("If you open CrewLink yourself, the script stays still. If you link again, save the script again.","Se apri CrewLink da solo, lo script resta fermo. Se ricolleghi, salva di nuovo lo script.")+'</p></div>'
-  +'</div><textarea id="bxTx" rows="3" readonly hidden aria-label="Code"></textarea>';
+ h+='</div><textarea id="bxTx" rows="3" readonly hidden aria-label="Code"></textarea>';
  const gok=!!(GATE&&!mi.length);
  if(gok)h+='<div class="bxgo" role="status"><span><b>'+tt("All set ✓","Tutto pronto ✓")+'</b><br>'+(GATE.cp=="bk"?tt("Bookmark in Safari yet (step 3)?","Segnalibro già in Safari (passo 3)?"):GATE.cp=="us"?tt("Script in the Userscripts folder yet?","Script già nella cartella di Userscripts?"):esc(GATE.lbl||""))+'</span><button type="button" id="bxCont">'+tt("Continue","Continua")+'</button></div>';
  X.innerHTML=h;X.classList.toggle("bxpad",gok);
  const on=(id,f)=>{const x=document.getElementById(id);if(x)x.onclick=f};
  on("ntGo",ntGoTo);
- on("bxGo",async()=>{const b=$("#bxGo");b.disabled=true;try{await boxLink($("#bxSv").value);toast(tt("Linked","Collegato"),tt("Now copy the bookmark (step 2)","Ora copia il segnalibro (passo 2)"));setclRender();boxUi();boxFlash(["bookmark"])}catch(e){b.disabled=false;toast(tt("Could not link","Collegamento non riuscito"),tt("Is the Cloudflare Worker set up? ","Il Worker Cloudflare è configurato? ")+String(e&&e.message||e),1)}});
- on("bxRe",async()=>{const b=$("#bxRe");b.disabled=true;try{await boxLink(c.b);toast(tt("Linked again","Ricollegato"),tt("Now copy the bookmark again (step 2)","Ora copia di nuovo il segnalibro (passo 2)"));setclRender();boxUi();boxFlash(["bookmark"])}catch(e){b.disabled=false;toast(tt("Could not link","Collegamento non riuscito"),String(e&&e.message||e),1)}});
+ on("bxGo",async()=>{const b=$("#bxGo");b.disabled=true;try{await boxLink($("#bxSv").value);toast(tt("Linked","Collegato"),tt("Now save the script (step 4) or copy the bookmark","Ora salva lo script (passo 4) o copia il segnalibro"));setclRender();boxUi();boxFlash(["bookmark"])}catch(e){b.disabled=false;toast(tt("Could not link","Collegamento non riuscito"),tt("Is the Cloudflare Worker set up? ","Il Worker Cloudflare è configurato? ")+String(e&&e.message||e),1)}});
+ on("bxRe",async()=>{const b=$("#bxRe");b.disabled=true;try{await boxLink(c.b);toast(tt("Linked again","Ricollegato"),tt("Now save the script again (step 4) or copy the bookmark","Ora salva di nuovo lo script (passo 4) o ricopia il segnalibro"));setclRender();boxUi();boxFlash(["bookmark"])}catch(e){b.disabled=false;toast(tt("Could not link","Collegamento non riuscito"),String(e&&e.message||e),1)}});
  if(c&&!lost)clbSrc().catch(()=>{});
  on("bxCp",()=>{copyLater(()=>boxBookmark(c),tt("Bookmark copied","Segnalibro copiato"),tt("Now step 3: put it in Safari","Ora il passo 3: mettilo in Safari"));const c2=boxCfg();if(c2&&c2.i==c.i&&!(c2.bk>=CLB_V)){c2.bk=CLB_V;boxSave(c2)}if(GATE)GATE.cp="bk";setclSoon()});
  on("bxUs",()=>saveUserscript(c))
@@ -6891,7 +6895,7 @@ function wzStat(){const m=loadMetaRO(),S=wzS()||{},K=S.skip||{},ok=m.lbOk||{},nl
   pf:m.pfAt&&m.name&&m.base&&(fl||isCC(br))?R("ok",[m.name,fl,m.base].filter(Boolean).join(" · ")):R("todo",tt("To fill in","Da compilare")),
   bp:m.bpAt||m.bp?R("ok",isCC(br)?roleL(br,1)+(b.anz===""||b.anz==null?"":" · "+b.anz+" "+tt("steps","scatti")):roleL(br=="COMANDANTE"?br:"PILOTA")+" · "+((b.rg||(/A330|A350/.test(m.fleet||"")?"LR":"MR"))=="LR"?tt("Long haul","Lungo raggio"):tt("Medium haul","Medio raggio"))):R(K.bp?"skip":"todo",K.bp?tt("Skipped","Saltata"):tt("To fill in","Da compilare")),
   lb:nl==3?R("ok",tt("3 of 3 sections saved","3 sezioni su 3 salvate")):R(K.lb?"skip":"todo",tt(nl+" of 3 sections saved",nl+" sezioni su 3 salvate")),
-  cl:c&&!c.lost&&bkDone(c)?R("ok",tt("Linked, bookmark copied","Collegato, segnalibro copiato")):R(K.cl?"skip":"todo",!c?tt("Not linked","Non collegato"):c.lost?tt("To link again","Da ricollegare"):tt("Bookmark to copy","Segnalibro da copiare")),
+  cl:c&&!c.lost&&bkDone(c)?R("ok",c.us>0?tt("Linked, script saved","Collegato, script salvato"):tt("Linked, bookmark copied","Collegato, segnalibro copiato")):R(K.cl?"skip":"todo",!c?tt("Not linked","Non collegato"):c.lost?tt("To link again","Da ricollegare"):tt("Script or bookmark to set up","Script o segnalibro da fare")),
   nt:ns=="on"?R("ok",tt("On","Attive")):ns=="na"?R("na",tt("Only from the Home Screen icon","Solo dall'icona sulla Home")):ns=="blocked"?R("todo",tt("Blocked","Bloccate")):R(K.cl?"skip":"todo",tt("Off","Non attive")),
   ap:R("ok",(THEME=="auto"?tt("Automatic","Automatico"):THEME=="dark"?tt("Dark","Scuro"):tt("Light","Chiaro"))+" · "+(LANG=="it"?"Italiano":"English"))}}
 const WZI={in:["linear-gradient(180deg,#8e9bb0,#5f6b80)",'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/>'],
