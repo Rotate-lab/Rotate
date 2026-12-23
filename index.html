@@ -554,6 +554,97 @@ details[open]>summary .brhint{display:none}
 .oflv u{text-decoration:none;color:var(--tx2);font-weight:700}
 .ofms{font-size:12px;color:#b05f00;margin:8px 0 0}
 .ofms:empty{display:none}
+/* v1.2.95: briefing con l'OFP a pagine da scorrere di lato (Volo, Partenza, In rotta, Arrivo, Alternati) */
+.brp.obz{overflow:hidden;display:flex;flex-direction:column;padding-bottom:0}
+.obz>.brh,.obz>.brs,.obz>.ofpv{flex:none}
+.obz>.brh{margin-bottom:10px}
+.obst{flex:none;position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:0 -8px 8px;--i:0}
+.obst:before,.obst:after{content:"";position:absolute;top:7px;height:2px;border-radius:2px;left:10%}
+.obst:before{right:10%;background:var(--sep)}
+.obst:after{width:calc(var(--i) * 20%);background:var(--ac);transition:width .2s}
+.obst button{position:relative;z-index:1;border:0;background:none;padding:0 0 6px;margin:0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;font:600 12.5px var(--fb);color:var(--tx2);white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.obst i{display:block;width:12px;height:12px;margin:2px 0;border-radius:50%;background:var(--bg);border:2.5px solid var(--ac);box-sizing:border-box}
+.obst button.alt i{border-color:var(--pur)}
+.obst button.done i{background:var(--ac)}
+.obst button.on{color:var(--tx);font-weight:700}
+.obst button.on i{width:16px;height:16px;margin:0;background:var(--ac);box-shadow:0 0 0 4px rgba(31,91,214,.18)}
+.obst button.alt.on i{background:var(--pur);border-color:var(--pur);box-shadow:0 0 0 4px rgba(142,91,216,.2)}
+.obst u{display:inline-block;width:6px;height:6px;border-radius:50%;background:#ff9f0a;margin-left:4px;vertical-align:3px}
+.obsw{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;margin:0 -16px;scrollbar-width:none}
+.obsw::-webkit-scrollbar{display:none}
+.obpg{flex:0 0 100%;min-width:0;box-sizing:border-box;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;scroll-snap-align:start;scroll-snap-stop:always;padding:2px 16px calc(var(--sab) + 24px);-webkit-overflow-scrolling:touch}
+.obpg>.brg:first-child{margin-top:0}
+.obh{background:var(--hero);color:#fff;border-radius:22px;padding:14px 16px;box-shadow:0 10px 28px rgba(11,37,69,.18);margin:0 0 8px}
+.obh .obt0{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font:600 11px var(--fb);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.62)}
+.obh .obt0 b{color:#fff;font-weight:700}
+.obh .obr{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;margin:18px 0 6px}
+.obh .oba b{display:block;font:700 32px/1 var(--ff);letter-spacing:.01em}
+.obh .oba small{display:block;font:600 12px var(--fb);color:rgba(255,255,255,.7);margin-top:6px;white-space:nowrap}
+.obh .oba.obe{text-align:right}
+.obh .obl{position:relative;height:2px;background:rgba(255,255,255,.32);border-radius:2px;margin:0 4px;top:-8px}
+.obh .obl:before,.obh .obl:after{content:"";position:absolute;top:-3px;width:8px;height:8px;border-radius:50%;background:#fff}
+.obh .obl:before{left:-4px}.obh .obl:after{right:-4px}
+.obh .obl span{position:absolute;left:50%;top:-9px;transform:translateX(-50%) rotate(90deg);color:#fff;background:var(--hero);padding:0 3px;line-height:0}
+.obh .obl i{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);font:700 14px var(--ff);font-style:normal;white-space:nowrap}
+.obh .obl em{position:absolute;left:50%;top:12px;transform:translateX(-50%);font:600 11px var(--fb);font-style:normal;white-space:nowrap;color:rgba(255,255,255,.62)}
+.obh .obt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.14)}
+.obh .obt.obt2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.obh .obt small{display:block;font:600 10px var(--fb);letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.obh .obt b{display:block;font:700 15px var(--ff);font-variant-numeric:tabular-nums;margin-top:2px}
+.obh .obsd{margin:8px 0 0;font-size:12px;color:rgba(255,255,255,.62)}
+.obh .obsd b{color:#fff}
+.obh .obc{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.obh .obc span{font:600 12px var(--fb);padding:4px 9px;border-radius:99px;background:rgba(255,255,255,.1);color:rgba(255,255,255,.75)}
+.obh .obc span b{color:#fff}
+.obhd{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.obhd>small{font:700 11px var(--fb);letter-spacing:.08em;text-transform:uppercase;color:var(--tx2)}
+.obhd>span{font-size:12.5px;color:var(--tx2);white-space:nowrap}
+.obhd>span b{display:inline;font:700 20px var(--ff);color:var(--tx);margin-left:5px}
+.obhd>span b.obs{font-size:15px}
+.obhd>.obr2{display:inline-flex;align-items:center;gap:6px}
+.obhd .obr2 small{font:600 11.5px var(--fb);color:var(--tx2)}
+.obhd .obr2 u{width:15px;height:15px;border-radius:50%;background:#ff9f0a;color:#fff;font:800 10px/15px var(--fb);text-align:center;text-decoration:none;display:inline-block;flex:none}
+.obwx>.obhd,.obnt>.obhd,.obet>.obhd{margin-bottom:6px}
+.obwx .brwin{margin-bottom:6px}
+.obbar{display:flex;gap:2px;height:14px;border-radius:7px;overflow:hidden;margin:10px 0 11px}
+.obbar i{display:block;min-width:5px}
+.oblg{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}
+.oblg div{display:grid;grid-template-columns:10px 1fr auto;align-items:center;column-gap:7px;font-size:13px;line-height:1.2}
+.oblg i{width:10px;height:10px;border-radius:3px}
+.oblg b{font:700 13.5px var(--ff);font-variant-numeric:tabular-nums}
+.oblg em{grid-column:2/4;font-style:normal;color:var(--tx2);font-size:11.5px}
+.obfo{display:flex;justify-content:space-between;gap:8px;margin-top:10px;padding-top:9px;border-top:1px solid var(--sep);font-size:12.5px;color:var(--tx2)}
+.obfo b{color:var(--tx);font:700 13.5px var(--ff)}
+.obdv{height:1px;background:var(--sep);margin:12px 0 10px}
+.obw{margin-top:10px}
+.obw .oblb{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-size:12.5px;color:var(--tx2);white-space:nowrap}
+.obw .oblb b{font:700 16px var(--ff);color:var(--tx);margin-left:6px}
+.obgg{position:relative;height:8px;border-radius:4px;background:var(--sel);margin:6px 0 4px;overflow:hidden}
+.obgg i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--ac)}
+.obw .oblb2{display:flex;justify-content:space-between;font-size:11.5px;color:var(--tx2)}
+.obw .oblb2 b{color:var(--grn);font-weight:700}
+.obw2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.obw2>*{min-width:0}
+.obph{background:var(--card);border-radius:16px;box-shadow:var(--sh);padding:12px 14px;margin-bottom:8px}
+.obph>small{display:flex;justify-content:space-between;font:700 11px var(--fb);letter-spacing:.08em;text-transform:uppercase;color:var(--tx2)}
+.obph .oba{display:flex;align-items:baseline;gap:8px;min-width:0;font:700 30px/1.15 var(--ff);margin-top:4px;white-space:nowrap}
+.obph .oba span{min-width:0;font:500 14px var(--fb);color:var(--tx2);overflow:hidden;text-overflow:ellipsis}
+.obg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:10px;padding-top:10px;border-top:1px solid var(--sep)}
+.obg3.obg4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.obg3 small{display:block;font:600 10px var(--fb);letter-spacing:.06em;text-transform:uppercase;color:var(--tx2)}
+.obg3 b{display:block;font:700 15px var(--ff);font-variant-numeric:tabular-nums;margin-top:2px;white-space:nowrap}
+.obph .oflv{margin:10px 0 2px}
+.obal{display:grid;grid-template-columns:auto 1fr auto;gap:7px 10px;align-items:center;font-size:12.5px;margin-top:10px;padding-top:8px;border-top:1px solid var(--sep)}
+.obal b{font:700 14px var(--ff)}
+.obal span{color:var(--tx2)}
+.obft>.ofd:first-child{border-top:0;margin-top:0}
+.obfr{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 8px;margin-top:8px;border-top:1px solid var(--sep)}
+.obfr:first-child{margin-top:0;border-top:0}
+.obfr>span{font-size:12px;color:var(--tx2)}
+.obfr .ofpx{gap:14px;margin:0}
+@media (max-width:350px){.obw2{grid-template-columns:1fr}.obst button{font-size:11px}.obh .oba b{font-size:28px}.obph .oba{font-size:27px}}
+:root[data-theme="dark"] .obst button.on i{box-shadow:0 0 0 4px rgba(127,168,255,.22)}
+:root[data-theme="dark"] .obst button.alt.on i{box-shadow:0 0 0 4px rgba(179,148,240,.24)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .obst button.on i{box-shadow:0 0 0 4px rgba(127,168,255,.22)}:root:not([data-theme="light"]) .obst button.alt.on i{box-shadow:0 0 0 4px rgba(179,148,240,.24)}}
 .mel .brdh b{font-size:16px}
 .meli{border-radius:10px;background:var(--sel);padding:8px 10px;margin:6px 0}
 .melh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
@@ -1844,8 +1935,8 @@ main.wzm{padding-bottom:0}
 
 <div id="brief" role="dialog" aria-modal="true" aria-label="Flight briefing" hidden></div>
 <script>
-const VER="v1.2.94";
-const BUILD="202612231100";
+const VER="v1.2.95";
+const BUILD="202612231700";
 let THEME="auto";try{THEME=localStorage.getItem("rot_theme")||"auto"}catch(e){}
 function themeApply(){const r=document.documentElement;if(THEME=="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",THEME);try{bgColors();bgDraw(performance.now())}catch(e){}}
 themeApply();
@@ -4707,9 +4798,9 @@ function briefCC(b,fl,f){const A=AIR[f.to],d=new Date(brDay+"T12:00:00");if(f.pl
   +'<a class="brl wxtb" href="https://turbli.com/" target="_blank" rel="noopener noreferrer"><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8c3-3 5 3 9 0s6 3 9 0M3 15c3-3 5 3 9 0s6 3 9 0"/></svg></i><span><b>'+tt("Turbulence on your flight","Turbolenza sul volo")+'</b><small>'+tt("Turbli · search ","Turbli · cerca ")+esc(f.from+" → "+f.to)+'</small></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a>'
   +'<p class="brf">'+tt("Forecast by Windy.com (ECMWF model).","Previsioni di Windy.com (modello ECMWF).")+'</p></div>';
  $("#brX").onclick=briefClose;b.querySelectorAll(".brs button").forEach(x=>x.onclick=()=>{brSel=+x.dataset.i;briefRender()})}
-function briefOpen(k){const N=hNext();if(!N||!N.fl)return;brDay=k||N.k;brSel=0;briefRender();const b=$("#brief");b.hidden=false;requestAnimationFrame(()=>{b.classList.add("on");const x=$("#brX");if(x)x.focus()})}
+function briefOpen(k){const N=hNext();if(!N||!N.fl)return;brDay=k||N.k;brSel=0;BRPG=0;briefRender();const b=$("#brief");b.hidden=false;requestAnimationFrame(()=>{b.classList.add("on");const x=$("#brX");if(x)x.focus()})}
 document.addEventListener("keydown",e=>{if(e.key=="Escape"&&!$("#brief").hidden)briefClose()});
-var BRO={},BRTOK=0;
+var BRO={},BRTOK=0,BRPG=0;
 function briefRender(){const b=$("#brief"),D=days[brDay]||{ev:[]},fl=(D.ev||[]).filter(e=>e.t=="fl"),f=fl[brSel]||fl[0];if(!f){briefClose();return}
  if(isCC(pfRole())){briefCC(b,fl,f);return}
  if(!briefRender.pg){briefRender.pg=1;setTimeout(ofpXPurge,1500)}
@@ -4720,30 +4811,37 @@ function briefRender(){const b=$("#brief"),D=days[brDay]||{ev:[]},fl=(D.ev||[]).
  const AWC="https://aviationweather.gov/",row=(t,s,u,ic)=>'<a class="brl" href="'+u+'" target="_blank" rel="noopener noreferrer"><i>'+ic+'</i><span><b>'+esc(t)+'</b><small>'+esc(s)+'</small></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a>';
  const I=p=>'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
  const icW=I('<path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9.5 4.3 4.3 0 0 1 17.5 18z"/>'),icT=I('<path d="M3 8c3-3 5 3 9 0s6 3 9 0M3 15c3-3 5 3 9 0s6 3 9 0"/>'),icN=I('<path d="M12 3 2 20h20zM12 10v4M12 17.5v.01"/>'),icL=I('<path d="M5 4h10l4 4v12H5zM9 12h6M9 16h6"/>');
- const miss=O?[]:[f.from,f.to].filter(a=>!brIcao(a)),tl=OT?tt("OFP","OFP")+" · ":"";
- b.innerHTML='<div class="brp"><div class="brh"><button type="button" id="brX" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div><small>'+tt("FLIGHT BRIEFING","BRIEFING DEL VOLO")+'</small><b>'+esc(f.fn)+' · '+esc(f.from)+' → '+esc(f.to)+'</b></div></div>'
- +(fl.length>1?'<div class="brs">'+fl.map((x,i)=>'<button type="button" data-i="'+i+'"'+(i==brSel?' class="on"':'')+'>'+esc(x.from+"–"+x.to)+'</button>').join("")+'</div>':'')
- +(O?'':'<div class="brw"><div><small>'+tt("Takeoff","Decollo")+'</small><b>'+brZ(d0)+'</b><em>'+(OT?tl+(pv?esc(O.fi||""):"T/O"):esc(f.dep)+' '+tt("local","locali"))+'</em></div><div><small>'+tt("Landing","Atterraggio")+'</small><b>'+brZ(a0)+'</b><em>'+(OT?tl+(pv?esc(O.ti||""):"LDG"):esc(f.arr)+(f.plus?hND(1):"")+' '+tt("local","locali"))+'</em></div></div>')
- +(O?'':'<p class="brn">'+(O?tt("Highlighted: TAF and METAR lines in the OFP windows (±1 h).","Evidenziate le righe di TAF e METAR nelle finestre dell'OFP (±1 h)."):tt("Highlighted: TAF and METAR lines within ±1 h of takeoff and landing.","Evidenziate le righe di TAF e METAR a ±1 h da decollo e atterraggio."))+'</p>')
- +(miss.length?'<div class="brm">'+miss.map(a=>'<label>'+esc(a)+' ICAO <input data-ap="'+esc(a)+'" maxlength="4" autocapitalize="characters" placeholder="----"></label>').join("")+'</div>':'')
- +ofpSec(O,pv,sch)+'<div class="brg"><h4>'+(O?tt("Weather and NOTAM · from the OFP","Meteo e NOTAM · dall'OFP"):tt("Weather","Meteo"))+'</h4>'
- +'<div id="brLive"></div>'+(O?'<div id="ofpN"></div>':'')+'</div>'+(O?'<div id="ofpR"></div>':'')
- +'<div class="brg"><h4>'+tt("Turbulence","Turbolenza")+'</h4>'
+ const miss=O?[]:[f.from,f.to].filter(a=>!brIcao(a));
+ const hdr='<div class="brh"><button type="button" id="brX" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div><small>'+tt("FLIGHT BRIEFING","BRIEFING DEL VOLO")+'</small><b>'+esc(f.fn)+' · '+esc(f.from)+' → '+esc(f.to)+'</b></div></div>'
+ +(fl.length>1?'<div class="brs">'+fl.map((x,i)=>'<button type="button" data-i="'+i+'"'+(i==brSel?' class="on"':'')+'>'+esc(x.from+"–"+x.to)+'</button>').join("")+'</div>':'');
+ const gT='<div class="brg"><h4>'+tt("Turbulence","Turbolenza")+'</h4>'
  +row(tt("Turbulence forecast (GFA)","Previsione turbolenza (GFA)"),tt("Interactive map, by altitude and time","Mappa interattiva, per quota e orario"),AWC+"gfa/",icT)
  +row(tt("Significant weather charts (SIGWX)","Carte tempo significativo (SIGWX)"),tt("Turbulence, CB and jet streams along the route","Turbolenza, CB e correnti a getto lungo la rotta"),AWC+"sigwx/",icT)
- +row(tt("Pilot reports (PIREP)","Segnalazioni piloti (PIREP)"),tt("Turbulence actually reported","Turbolenza realmente segnalata"),AWC+"data/pirep/",icT)
- +'</div><div class="brg"><h4>NOTAM</h4>'
+ +row(tt("Pilot reports (PIREP)","Segnalazioni piloti (PIREP)"),tt("Turbulence actually reported","Turbolenza realmente segnalata"),AWC+"data/pirep/",icT)+'</div>';
+ const gN=h=>'<div class="brg"><h4>'+h+'</h4>'
  +(ids.length?row(tt("NOTAM for the two airports","NOTAM dei due aeroporti"),ids.join(" · ")+" · "+tt("FAA search","ricerca FAA"),"https://www.notams.faa.gov/dinsQueryWeb/queryRetrievalMapAction.do?reportType=Raw&retrieveLocId="+ids.join("+")+"&actionType=notamRetrievalByICAOs",icN):"")
  +row("National Airspace System Status",tt("US delays, ground stops and closures (FAA)","Ritardi, ground stop e chiusure USA (FAA)"),"https://nasstatus.faa.gov/",icN)
  +'<div id="brNas"></div>'
- +(itaOn()?row(tt("Company briefing (LIDO)","Briefing compagnia (LIDO)"),tt("Official NOTAM and flight documents","NOTAM e documenti di volo ufficiali"),"https://ity.lido.aero/lido/lsc/application-center-ui/login?redirectURL=https:%2F%2Fity.lido.aero%2Flido%2Flsc%2Fapplication-center-ui%2FstartCenter",icL):"")
- +'</div><p class="brf">'+tt("Support only: the official briefing is LIDO / the OFP.","Solo di supporto: il briefing ufficiale è LIDO / OFP.")+'</p></div>';
- $("#brX").onclick=briefClose;ofpBind(b,f,O,pv);b.querySelectorAll(".brs button").forEach(x=>x.onclick=()=>{brSel=+x.dataset.i;briefRender()});
- b.querySelectorAll(".brm input").forEach(x=>x.onchange=()=>{const v=x.value.trim().toUpperCase();if(/^[A-Z]{4}$/.test(v)){const m=loadMeta();m.icao=m.icao||{};m.icao[x.dataset.ap]=v;saveMeta(m);briefRender()}});
- if(!O){const H=36e5;brLive(f,[{ap:ia,iata:f.from,k:"dep",dep:1,t:d0,w0:d0-H,w1:d0+H},{ap:ib,iata:f.to,k:"arr",t:a0,w0:a0-H,w1:a0+H}].filter(r=>r.ap),null);return}
- ofpXLoad(O).then(X=>{if(tok!=BRTOK||!document.body.contains(b.querySelector("#brLive")))return;const R=ofpAps(O,X,sch);brLive(f,R,X,{note:'<p class="brn">'+(R.rs?tt("OFP plan pages missing: windows from the roster times (±1 h).","Mancano le pagine del piano dell'OFP: finestre dagli orari del roster (±1 h)."):tt("Highlighted: TAF and METAR lines in the OFP windows (±1 h).","Evidenziate le righe di TAF e METAR nelle finestre dell'OFP (±1 h)."))+'</p>'});
+ +(itaOn()?row(tt("Company briefing (LIDO)","Briefing compagnia (LIDO)"),tt("Official NOTAM and flight documents","NOTAM e documenti di volo ufficiali"),"https://ity.lido.aero/lido/lsc/application-center-ui/login?redirectURL=https:%2F%2Fity.lido.aero%2Flido%2Flsc%2Fapplication-center-ui%2FstartCenter",icL):"")+'</div>';
+ const brf='<p class="brf">'+tt("Support only: the official briefing is LIDO / the OFP.","Solo di supporto: il briefing ufficiale è LIDO / OFP.")+'</p>';
+ const bind=()=>{$("#brX").onclick=briefClose;ofpBind(b,f,O,pv);b.querySelectorAll(".brs button").forEach(x=>x.onclick=()=>{brSel=+x.dataset.i;BRPG=0;briefRender()})};
+ if(!O){b.innerHTML='<div class="brp">'+hdr
+  +'<div class="brw"><div><small>'+tt("Takeoff","Decollo")+'</small><b>'+brZ(d0)+'</b><em>'+esc(f.dep)+' '+tt("local","locali")+'</em></div><div><small>'+tt("Landing","Atterraggio")+'</small><b>'+brZ(a0)+'</b><em>'+esc(f.arr)+(f.plus?hND(1):"")+' '+tt("local","locali")+'</em></div></div>'
+  +'<p class="brn">'+tt("Highlighted: TAF and METAR lines within ±1 h of takeoff and landing.","Evidenziate le righe di TAF e METAR a ±1 h da decollo e atterraggio.")+'</p>'
+  +(miss.length?'<div class="brm">'+miss.map(a=>'<label>'+esc(a)+' ICAO <input data-ap="'+esc(a)+'" maxlength="4" autocapitalize="characters" placeholder="----"></label>').join("")+'</div>':'')
+  +ofpSec()+'<div class="brg"><h4>'+tt("Weather","Meteo")+'</h4><div id="brLive"></div></div>'+gT+gN("NOTAM")+brf+'</div>';
+  bind();b.querySelectorAll(".brm input").forEach(x=>x.onchange=()=>{const v=x.value.trim().toUpperCase();if(/^[A-Z]{4}$/.test(v)){const m=loadMeta();m.icao=m.icao||{};m.icao[x.dataset.ap]=v;saveMeta(m);briefRender()}});
+  const H=36e5;brLive(f,[{ap:ia,iata:f.from,k:"dep",dep:1,t:d0,w0:d0-H,w1:d0+H},{ap:ib,iata:f.to,k:"arr",t:a0,w0:a0-H,w1:a0+H}].filter(r=>r.ap),null);return}
+ /* con l'OFP: pagine da scorrere di lato, ognuna con il suo meteo e i suoi NOTAM */
+ b.innerHTML='<div class="brp obz">'+hdr+(pv?'<div class="ofpv">'+tt("Preview: OFP of another flight","Anteprima: OFP di un altro volo")+' · '+esc(O.fn)+' · '+esc(O.from+"–"+O.to)+' · '+ofpDl(O)+'</div>':'')+obPages(O,pv,sch,{gT,gN,brf})+'</div>';
+ bind();obBind(b);brOpenBind(b.querySelector(".obpg"));
+ ofpXLoad(O).then(X=>{if(tok!=BRTOK||!document.body.contains(b.querySelector("#ofpR")))return;const R=ofpAps(O,X,sch),N=X&&X.nt,GG=N&&N.S&&N.S.length?ntGroups(N):{},pc=obPc(O);
   const ms=$("#ofpMs");if(ms){const m=ofpMiss(O,X);ms.textContent=m.length?tt("Not found in this PDF: ","Non trovati in questo PDF: ")+m.join(", "):""}
-  const rb=$("#ofpR"),nb=$("#ofpN");if(rb){rb.innerHTML=ofpRouteSec(O,X);ofpRouteBind(rb,O,X,R)}if(nb){nb.innerHTML=ofpNtHtml(X&&X.nt,O,R);ofpNtBind(nb,X&&X.nt,O,R)}})}
+  const enW=R.filter(r=>r.ap&&wxKind(r)=="en"),cd=enW.some(r=>/ERA/.test(r.lab))?(enW.some(r=>/ETOPS/.test(r.lab))?"ETOPS · ERA":"ERA"):GG.en?ntCode("en",GG.en.map(si=>N.S[si])):"ETOPS";
+  const rb=$("#ofpR");rb.innerHTML=ofpRouteSec(O,X,(enW.length||GG.en?'<div class="brd obet"><div class="obhd"><small>'+esc(cd)+'</small><span class="obr2">'+(O.etops?O.etops+" min":"")+'</span></div><div id="brWx-en"></div><div id="brNt-en"></div></div>':'')+'<div id="brNt-rt"></div>');ofpRouteBind(rb,O,X,R);
+  brLivePg(R,X,{pc,note:R.rs?'<p class="brn">'+tt("OFP plan pages missing: windows from the roster times (±1 h).","Mancano le pagine del piano dell'OFP: finestre dagli orari del roster (±1 h).")+'</p>':''});
+  obNt(N,O,R,pc);
+  if(!R.some(r=>r.ap&&wxKind(r)=="alt")&&!GG.alt&&!obA0(O)&&!O.altn){const x=$("#brNt-alt");if(x)x.innerHTML='<p class="brn">'+tt("No alternates in this OFP.","Nessun alternato in questo OFP.")+'</p>'}})}
 
 /* ===== OFP (LIDO): il PDF del briefing si legge solo su questo telefono. Si tengono i dati del piano di volo, NOTAM, meteo e carte
    del briefing (non il PDF, non i nomi), fuori dal backup, e si cancellano 2 giorni dopo il volo ===== */
@@ -4986,42 +5084,80 @@ const ofpDur=ms=>{if(ms==null||!(ms>=0))return"—";const m=Math.round(ms/6e4);r
 /* cosa non si è riusciti a leggere da questo PDF (per capire subito se un OFP diverso è letto bene) */
 function ofpMiss(O,X){const m=[];if(!O||O.v<3)return m;if(!O.tko||!O.ldg)m.push(tt("times","orari"));if(!(O.fuel&&O.fuel.trip))m.push(tt("fuel","carburante"));if(!O.route)m.push(tt("route","rotta"));if(!/^\d{2}[LRC]?$/.test(O.rd||"")||!/^\d{2}[LRC]?$/.test(O.ra||""))m.push(tt("runways","piste"));if(!(O.lv&&O.lv.length))m.push(tt("ATS plan levels","livelli del piano ATS"));
  if(!(O.wp&&O.wp.length))m.push("navigation log");if(!(O.alts&&O.alts.length)&&!O.altn)m.push(tt("alternates","alternati"));if(O.mel==null)m.push("MEL");if(O.v>=2&&X){if(!X.nt)m.push("NOTAM");if(!X.wx)m.push(tt("briefing weather","meteo del briefing"))}if(O.nc===0)m.push(tt("briefing charts","carte del briefing"));return m}
-function ofpSec(O,pv,sch,X){const imp='<input type="file" id="ofpF" accept="application/pdf,.pdf" hidden>',H4='<h4>'+tt("Flight plan (OFP)","Piano di volo (OFP)")+'</h4>';
- if(!O)return'<div class="brg">'+H4+'<div class="brd ofpe"><p>'+tt("Import this flight's LIDO briefing PDF: weather, NOTAM, MEL and charts. Only on this iPhone, deleted 2 days after the flight.","Importa il PDF del briefing LIDO del volo: meteo, NOTAM, MEL e carte. Solo su questo iPhone, cancellato 2 giorni dopo il volo.")+'</p><button class="dpb" type="button" id="ofpB">'+tt("Import OFP (PDF)","Importa OFP (PDF)")+'</button>'+imp+'</div></div>';
- const F=O.fuel||{},T=ofpTimes(O),blkf=F.tof&&F.taxi?F.tof.kg+F.taxi.kg:null,W=O.wp||[],kv=(k,v,s)=>'<div><small>'+k+'</small><b>'+v+'</b>'+(s&&s!="—"?'<em>'+s+'</em>':'')+'</div>',dc=x=>String(x).replace(".",LANG=="it"?",":".");
- const ft=T.tko&&T.ldg?T.ldg-T.tko:null,bt=T.off&&T.on?T.on-T.off:null,sd=sch&&T.off&&T.on&&(Math.abs(sch.d0-T.off)>12e4||Math.abs(sch.a0-T.on)>12e4),miss=ofpMiss(O,X);
- const hT=O.off||O.tko||O.ldg||O.on,hW=O.tow||O.lw||O.zfw||O.load||F.trip||F.tof||F.fin,hD=hW||O.route||W.length||(O.alts||[]).length||O.gnd!=null;
- const lv=(O.lv||[]).map(x=>{const s=ofpSpd(x.v);return'<span'+(s.m?' class="m"':'')+'>'+(x.n?'<i>'+esc(x.n)+'</i>':'')+'<b>'+esc(s.lv)+'</b>'+(s.sp?' · '+esc(s.sp):'')+'</span>'}).join('<u aria-hidden="true">›</u>');
- return'<div class="brg">'+H4+'<div class="brd ofp">'
-  +(pv?'<div class="ofpv">'+tt("Preview: OFP of another flight","Anteprima: OFP di un altro volo")+' · '+esc(O.fn)+' · '+esc(O.from+"–"+O.to)+' · '+ofpDl(O)+'</div>':'')
-  +'<div class="ofph"><b>OFP '+esc(O.ofp||"—")+'</b><span>'+(O.at?tt("Imported ","Importato ")+fmtAt(O.at):'')+'</span></div>'
-  +'<div class="ofk ofk3">'+(!hT&&!hD?(O.ac?kv(tt("Aircraft","Aereo"),esc(O.ac)):"")+kv(tt("Registration","Marche"),esc(ofpReg(O.reg)||"—"))+kv(tt("Departure","Partenza"),esc(O.fi||"—"),esc(O.from||""))+kv(tt("Destination","Destinazione"),esc(O.ti||"—"),esc(O.to||""))
-  :kv(tt("Aircraft","Aereo"),esc(O.ac||"—"))+kv(tt("Registration","Marche"),esc(ofpReg(O.reg)||"—"))+kv(tt("Callsign","Nominativo"),esc(O.cs||"—"))
-  +kv("ETOPS",O.etops?O.etops+" min":"—")+kv("NAT",O.nat?esc(O.nat):"—")+kv("Cost index",O.ci!=null?O.ci:"—")
-  +kv(tt("Takeoff runway","Pista decollo"),esc(O.rd||"—"),esc(O.fi||""))+kv(tt("Landing runway","Pista arrivo"),esc(O.ra||"—"),esc(O.ti||""))+kv(tt("Alternate","Alternato"),esc(O.altn||"—")))+'</div>'
-  +(hT?'<small class="brdt">'+tt("Times · OFP","Orari · OFP")+'</small><div class="ofk">'+kv(tt("Off-block","Sblocco"),ofpZ(O.off))+kv("T/O",ofpZ(O.tko))+kv("LDG",ofpZ(O.ldg))+kv(tt("On-block","Blocco"),ofpZ(O.on))+'</div>'
-  +'<div class="ofdu"><span>'+tt("Flight time ","Tempo di volo ")+'<b>'+ofpDur(ft)+'</b></span><span>'+tt("Block time ","Tempo di blocco ")+'<b>'+ofpDur(bt)+'</b></span>'+(sd?'<span>'+tt("Scheduled ","Schedulato ")+'<b>'+brZ(sch.d0)+' – '+brZ(sch.a0)+'</b></span>':'')+'</div>'
-  :sch&&sch.d0&&sch.a0?'<small class="brdt">'+tt("Times · roster","Orari · roster")+'</small><div class="ofdu"><span>'+tt("Scheduled ","Schedulato ")+'<b>'+brZ(sch.d0)+' – '+brZ(sch.a0)+'</b></span></div>':'')
-  +(lv?'<small class="brdt">'+tt("Levels and speed · ATS plan","Livelli e velocità · piano ATS")+'</small><div class="oflv">'+lv+'</div>':'')
-  +(hW?'<small class="brdt">'+tt("Weights and fuel","Pesi e carburante")+'</small><div class="ofk">'+kv("TOW",ofpKg(O.tow),O.mtow?"max "+ofpKg(O.mtow):"")+kv("LW",ofpKg(O.lw),O.mlw?"max "+ofpKg(O.mlw):"")+kv("ZFW",ofpKg(O.zfw))+kv(tt("Load","Carico"),ofpKg(O.load))
-  +kv("Trip",ofpKg(F.trip&&F.trip.kg),ofpT(F.trip&&F.trip.t))+kv("Block fuel",ofpKg(blkf))+kv("T/O fuel",ofpKg(F.tof&&F.tof.kg))+kv("Final res",ofpKg(F.fin&&F.fin.kg),ofpT(F.fin&&F.fin.t))+'</div>':'')
-  +(hD?'<details class="ofw ofd"><summary>'+tt("OFP details","Dettagli OFP")+'</summary>'
-  +ofpProfile(O)
-  +'<small class="brdt">'+tt("Fuel","Carburante")+'</small><div class="ofk">'+kv("Trip",ofpKg(F.trip&&F.trip.kg),ofpT(F.trip&&F.trip.t))+kv("Cont"+(F.cont&&F.cont.pc?" "+esc(F.cont.pc):""),ofpKg(F.cont&&F.cont.kg),esc([ofpT(F.cont&&F.cont.t),F.cont&&F.cont.ap].filter(Boolean).join(" · ")))+kv("Altn",ofpKg(F.altn&&F.altn.kg),esc([ofpT(F.altn&&F.altn.t),F.altn&&F.altn.ap].filter(Boolean).join(" · ")))+kv("Final res",ofpKg(F.fin&&F.fin.kg),ofpT(F.fin&&F.fin.t))
-  +(F.extra?kv("Extra",ofpKg(F.extra.kg),ofpT(F.extra.t)):"")+kv("T/O fuel",ofpKg(F.tof&&F.tof.kg),ofpT(F.tof&&F.tof.t))+kv("Taxi",ofpKg(F.taxi&&F.taxi.kg))+kv("Block fuel",ofpKg(blkf))+'</div>'
+function ofpSec(){return'<div class="brg"><h4>'+tt("Flight plan (OFP)","Piano di volo (OFP)")+'</h4><div class="brd ofpe"><p>'+tt("Import this flight's LIDO briefing PDF: weather, NOTAM, MEL and charts. Only on this iPhone, deleted 2 days after the flight.","Importa il PDF del briefing LIDO del volo: meteo, NOTAM, MEL e carte. Solo su questo iPhone, cancellato 2 giorni dopo il volo.")+'</p><button class="dpb" type="button" id="ofpB">'+tt("Import OFP (PDF)","Importa OFP (PDF)")+'</button><input type="file" id="ofpF" accept="application/pdf,.pdf" hidden></div></div>'}
+/* v1.2.95: con l'OFP il briefing è a pagine da scorrere di lato. Le funzioni sono le stesse di prima (meteo, NOTAM per pista, mappa, carte, MEL,
+   aggiorna/elimina): cambia solo come sono disposte */
+const OBST=[["Flight","Volo"],["Departure","Partenza"],["En route","In rotta"],["Arrival","Arrivo"],["Alternates","Alternati"]];
+const OBPL='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>';
+function obA0(O){const A=O.alts||[];return A.find(a=>a.ap==O.altn)||A[0]||null}
+function obPc(O){const a=obA0(O);return{dep:O.fi,arr:O.ti,alt:a?a.ap:O.altn}}
+function obIc(ic){if(!ic)return"";for(const k in ICAO)if(ICAO[k]==ic)return CITY[k]?cityN(k):"";return""}
+function obAt(a){return/^\d{4}$/.test(a&&a.t||"")?ofpT(a.t.slice(0,2)+"."+a.t.slice(2)):""}
+function obPh(lab,rt,big,sub,G,x){G=(G||[]).filter(g=>g[1]!=null&&g[1]!=="");return'<div class="obph"><small><span>'+lab+'</span>'+(rt?'<span>'+rt+'</span>':'')+'</small><div class="oba">'+big+(sub?'<span>'+sub+'</span>':'')+'</div>'
+ +(G.length?'<div class="obg3'+(G.length>3?' obg4':'')+'">'+G.map(g=>'<div><small>'+g[0]+'</small><b>'+g[1]+'</b></div>').join("")+'</div>':'')+(x||'')+'</div>'}
+function obHero(O,sch){const T=ofpTimes(O),ft=T.tko&&T.ldg?T.ldg-T.tko:null,bt=T.off&&T.on?T.on-T.off:null,hT=O.off||O.tko||O.ldg||O.on,sd=sch&&T.off&&T.on&&(Math.abs(sch.d0-T.off)>12e4||Math.abs(sch.a0-T.on)>12e4);
+ const ap=(c,i,r,e)=>'<div class="oba'+(e?' obe':'')+'"><b>'+esc(c||i||"—")+'</b><small>'+([c&&i?esc(i):"",r?tt("rwy ","pista ")+esc(r):""].filter(Boolean).join(" · ")||"&nbsp;")+'</small></div>';
+ const ch=[O.cs?esc(O.cs):"",O.ci!=null?'CI <b>'+esc(O.ci)+'</b>':"",O.etops?'ETOPS <b>'+O.etops+'</b>':"",O.nat?'NAT <b>'+esc(O.nat)+'</b>':"",O.altn?'ALTN <b>'+esc(O.altn)+'</b>':""].filter(Boolean);
+ return'<div class="obh"><div class="obt0"><span>OFP <b>'+esc(O.ofp||"—")+'</b></span><span>'+esc([O.ac,ofpReg(O.reg)].filter(Boolean).join(" · "))+'</span></div>'
+  +'<div class="obr">'+ap(O.fi,O.from,O.rd)+'<div class="obl">'+(ft!=null?'<i>'+ofpDur(ft)+'</i>':'')+'<span>'+OBPL+'</span>'+(bt!=null?'<em>'+tt("block ","blocco ")+ofpDur(bt)+'</em>':'')+'</div>'+ap(O.ti,O.to,O.ra,1)+'</div>'
+  +(hT?'<div class="obt">'+[[tt("Off-block","Sblocco"),O.off],["T/O",O.tko],["LDG",O.ldg],[tt("On-block","Blocco"),O.on]].map(([k,v])=>'<div><small>'+k+'</small><b>'+ofpZ(v)+'</b></div>').join("")+'</div>'
+   +(sd?'<p class="obsd">'+tt("Scheduled ","Schedulato ")+'<b>'+brZ(sch.d0)+' – '+brZ(sch.a0)+'</b></p>':'')
+   :sch&&sch.d0&&sch.a0?'<div class="obt obt2"><div><small>'+tt("Departure · roster","Partenza · roster")+'</small><b>'+brZ(sch.d0)+'</b></div><div><small>'+tt("Arrival · roster","Arrivo · roster")+'</small><b>'+brZ(sch.a0)+'</b></div></div>':'')
+  +(ch.length?'<div class="obc">'+ch.map(x=>'<span>'+x+'</span>').join("")+'</div>':'')+'</div>'}
+/* carburante a barra (trip, contingency, alternato, final reserve, extra, taxi) e pesi rispetto ai massimi */
+function obFuel(O){const F=O.fuel||{},hF=F.trip||F.tof||F.fin,hW=O.tow||O.lw||O.zfw||O.load;if(!hF&&!hW)return"";
+ const kg=x=>x&&x.kg||0,sum=["trip","cont","altn","fin","extra"].reduce((a,k)=>a+kg(F[k]),0),rest=F.tof?F.tof.kg-sum:0,blk=F.tof&&F.taxi?F.tof.kg+F.taxi.kg:null,oth="repeating-linear-gradient(135deg,var(--tx2) 0 2px,transparent 2px 5px)";
+ const seg=[["Trip",F.trip,"var(--ac)"],["Cont"+(F.cont&&F.cont.pc?" "+F.cont.pc:""),F.cont,"var(--mint)"],["Altn",F.altn,"var(--pur)"],["Final res",F.fin,"var(--org)"],["Extra",F.extra,"var(--grn)"],[tt("Other","Altro"),!F.extra&&rest>100?{kg:rest}:null,oth],["Taxi",F.taxi,"var(--tx2)"]].filter(x=>x[1]&&x[1].kg>0);
+ const nx=F.extra?!F.extra.kg:F.tof&&Math.abs(rest)<=100,em=x=>[x.t?ofpT(x.t):"",x.ap||""].filter(Boolean).join(" · ");
+ const fu=hF?'<div class="obhd"><small>'+tt("Fuel","Carburante")+'</small><span>Block fuel<b>'+ofpKg(blk)+'</b></span></div>'
+  +'<div class="obbar">'+seg.map(x=>'<i style="flex:'+x[1].kg+' 0 0;background:'+x[2]+'"></i>').join("")+'</div>'
+  +'<div class="oblg">'+seg.map(x=>'<div><i style="background:'+x[2]+'"></i><span>'+esc(x[0])+'</span><b>'+ofpKg(x[1].kg)+'</b>'+(x[0]!="Taxi"&&em(x[1])?'<em>'+esc(em(x[1]))+'</em>':'')+'</div>').join("")
+  +(nx?'<div><i style="box-shadow:inset 0 0 0 1.5px var(--grn)"></i><span>Extra</span><b>'+ofpKg(0)+'</b></div>':'')+'</div>'
+  +'<div class="obfo"><span>T/O fuel <b>'+ofpKg(F.tof&&F.tof.kg)+'</b></span>'+(F.tof&&F.tof.t?'<span>'+tt("endurance ","autonomia ")+'<b>'+ofpT(F.tof.t)+'</b></span>':'')+'</div>':'';
+ const ga=(k,v,mx)=>{if(v==null)return"";const p=mx?v/mx*100:0,m=mx?mx-v:0,r=m<0?' style="color:var(--red)"':'';return'<div class="obw"><div class="oblb"><span>'+k+'<b>'+ofpKg(v)+'</b></span>'+(mx?'<span>max '+ofpKg(mx)+'</span>':'')+'</div>'
+  +(mx?'<div class="obgg"><i style="width:'+Math.min(100,p).toFixed(1)+'%'+(m<0?';background:var(--red)':'')+'"></i></div><div class="oblb2"><span>'+Math.round(p)+'%</span><span>'+tt("margin ","margine ")+'<b'+r+'>'+ofpKg(m)+'</b></span></div>':'')+'</div>'};
+ const wh=[O.zfw!=null?'ZFW<b class="obs">'+ofpKg(O.zfw)+'</b>':"",O.load!=null?tt("Load","Carico")+'<b class="obs">'+ofpKg(O.load)+'</b>':""].filter(Boolean).join(" · ");
+ const we=hW?'<div class="obhd"><small>'+tt("Weights","Pesi")+'</small><span>'+wh+'</span></div><div class="obw2">'+ga("TOW",O.tow,O.mtow)+ga("LW",O.lw,O.mlw)+'</div>':'';
+ return'<div class="brd obfu">'+fu+(fu&&we?'<div class="obdv"></div>':'')+we+'</div>'}
+/* dettagli dell'OFP (profilo, rotta, distanze, alternati, punti di rotta): il carburante è già nella sua scheda */
+function ofpDet(O){const W=O.wp||[],A=O.alts||[],kv=(k,v,s)=>'<div><small>'+k+'</small><b>'+v+'</b>'+(s&&s!="—"?'<em>'+s+'</em>':'')+'</div>',dc=x=>String(x).replace(".",LANG=="it"?",":".");
+ if(!(O.route||W.length||A.length||O.gnd!=null||(O.era||[]).length||(O.eta||[]).length))return"";
+ return'<details class="ofw ofd"><summary>'+tt("OFP details","Dettagli OFP")+'</summary>'+ofpProfile(O)
   +'<small class="brdt">'+tt("Route","Rotta")+'</small><p class="ofr">'+esc(O.route||"—")+'</p>'
   +'<div class="ofk">'+kv(tt("Ground dist","Dist. suolo"),O.gnd!=null?O.gnd+" NM":"—")+kv(tt("Air dist","Dist. aria"),O.air!=null?O.air+" NM":"—")+kv(tt("Avg wind","Vento medio"),ofpPM(O.wc," kt"))+kv("ISA",ofpPM(O.isa,"°"))+'</div>'
-  +((O.alts||[]).length?'<small class="brdt">'+tt("Destination alternates","Alternati di destinazione")+'</small><p class="ofa">'+O.alts.map(a=>esc(a.ap+"/"+a.rwy)+' · '+a.dist+' NM · FL'+String(a.fl).padStart(3,"0")+' · '+ofpT(a.t.slice(0,2)+"."+a.t.slice(2))+' · '+ofpKg(a.kg)+(a.info?' · INFO':'')).join("<br>")+'</p>':'')
+  +(A.length?'<small class="brdt">'+tt("Destination alternates","Alternati di destinazione")+'</small><p class="ofa">'+A.map(a=>esc(a.ap+"/"+a.rwy)+' · '+a.dist+' NM · FL'+String(a.fl).padStart(3,"0")+' · '+(obAt(a)||"—")+' · '+ofpKg(a.kg)+(a.info?' · INFO':'')).join("<br>")+'</p>':'')
   +((O.eta||[]).length||(O.era||[]).length?'<small class="brdt">'+tt("En-route alternates","Alternati in rotta")+'</small><p class="ofa">'+(O.era||[]).map(x=>'ERA '+esc(x.ap)+' '+x.a+'–'+x.b+'Z').concat((O.eta||[]).map(x=>(O.etops?"ETOPS ":"")+esc(x.ap)+' '+x.a+'–'+x.b+'Z')).join("<br>")+'</p>':'')
   +(O.sat?'<p class="ofa">'+tt("Min en-route SAT ","SAT minima in rotta ")+esc(O.sat)+'°C</p>':'')
   +(W.length?'<details class="ofw"><summary>'+tt("Waypoints","Punti di rotta")+' ('+W.length+')</summary><div class="ofwl"><div class="ofwr ofwh"><span>'+tt("Point","Punto")+'</span><span>ETO</span><span>LVL</span><span>'+tt("Fuel","Carb.")+'</span></div>'
    +W.map(w=>'<div class="ofwr"><span>'+esc(w.n)+'</span><span>'+(w.eto?w.eto.slice(0,2)+":"+w.eto.slice(2):"—")+'</span><span>'+esc(ofpLvl(O,w.d))+'</span><span>'+(w.f!=null?dc(w.f.toFixed(1)):"—")+'</span></div>').join("")+'</div></details>':'')
-  +'</details>':'')
-  +'<p class="ofms" id="ofpMs">'+(miss.length?tt("Not found in this PDF: ","Non trovati in questo PDF: ")+esc(miss.join(", ")):'')+'</p>'
-  +'<div class="ofpx"><button class="clbsl" type="button" id="ofpB">'+(pv?tt("Import OFP","Importa OFP"):tt("Update OFP","Aggiorna OFP"))+'</button>'+(pv?'<button class="clbsl" type="button" id="ofpC">'+tt("Close preview","Chiudi anteprima")+'</button>':'<button class="clbsl" type="button" id="ofpD" style="color:var(--red)">'+tt("Delete","Elimina")+'</button>')+'</div>'+imp
+  +'</details>'}
+/* fondo della pagina Volo: dettagli, data di importazione, Aggiorna/Elimina (o Importa/Chiudi per l'anteprima) */
+function obFoot(O,pv){const miss=ofpMiss(O);
+ return'<div class="brd ofp obft">'+ofpDet(O)
+  +'<div class="obfr"><span>'+(O.at?tt("Imported ","Importato ")+fmtAt(O.at):'')+'</span><div class="ofpx"><button class="clbsl" type="button" id="ofpB">'+(pv?tt("Import OFP","Importa OFP"):tt("Update OFP","Aggiorna OFP"))+'</button>'+(pv?'<button class="clbsl" type="button" id="ofpC">'+tt("Close preview","Chiudi anteprima")+'</button>':'<button class="clbsl" type="button" id="ofpD" style="color:var(--red)">'+tt("Delete","Elimina")+'</button>')+'</div></div>'
+  +'<p class="ofms" id="ofpMs">'+(miss.length?tt("Not found in this PDF: ","Non trovati in questo PDF: ")+esc(miss.join(", ")):'')+'</p><input type="file" id="ofpF" accept="application/pdf,.pdf" hidden>'
   +'<p class="brn">'+(pv?tt("Only the OFP of this flight is kept: the preview is gone when you close it.","Si tiene solo l'OFP di questo volo: l'anteprima sparisce quando la chiudi."):tt("Only on this iPhone, deleted 2 days after the flight. OFP and LIDO are the official documents.","Solo su questo iPhone, cancellato 2 giorni dopo il volo. Fanno fede OFP e LIDO."))+'</p>'
-  +(O.v<3?'<p class="brnc">'+tt("Imported with an older Rotate: tap Update OFP to get everything.","Importato con una versione vecchia di Rotate: tocca Aggiorna OFP per avere tutto.")+'</p>':'')
-  +'</div>'+ofpMelHtml(O)+'</div>'}
+  +(O.v<3?'<p class="brnc">'+tt("Imported with an older Rotate: tap Update OFP to get everything.","Importato con una versione vecchia di Rotate: tocca Aggiorna OFP per avere tutto.")+'</p>':'')+'</div>'}
+function obPages(O,pv,sch,g){const L=OBST.map(p=>tt(p[0],p[1])),T=ofpTimes(O),hT=O.off||O.tko||O.ldg||O.on,ft=T.tko&&T.ldg?T.ldg-T.tko:null,rw=tt("Runway","Pista"),sc=tt("Scheduled","Schedulato");
+ const air=O.air!=null?(+O.air).toLocaleString(LOC())+" NM":"",a0=obA0(O),ar=(O.alts||[]).filter(a=>a!==a0);
+ const lv=(O.lv||[]).map(x=>{const s=ofpSpd(x.v);return'<span'+(s.m?' class="m"':'')+'>'+(x.n?'<i>'+esc(x.n)+'</i>':'')+'<b>'+esc(s.lv)+'</b>'+(s.sp?' · '+esc(s.sp):'')+'</span>'}).join('<u aria-hidden="true">›</u>');
+ const en=[["CI",O.ci!=null?esc(O.ci):null],[tt("Avg wind","Vento medio"),O.wc?ofpPM(O.wc," kt"):null],["ISA",O.isa?ofpPM(O.isa,"°"):null]];
+ const P=[obHero(O,sch)+obFuel(O)+ofpMelHtml(O)+obFoot(O,pv)+g.gN(tt("Links","Link"))+g.brf,
+  obPh(L[1],"",esc(O.fi||O.from||"—"),esc(cityN(O.from)),hT?[[tt("Off-block","Sblocco"),ofpZ(O.off)],["T/O",ofpZ(O.tko)],[rw,esc(O.rd||"—")]]:[[sc,sch&&sch.d0?brZ(sch.d0):null],[rw,O.rd?esc(O.rd):null]])+'<div id="brWx-dep"></div><div id="brNt-dep"></div>',
+  (ft!=null||air||lv||en.some(x=>x[1]!=null)?obPh(L[2],"",ft!=null?ofpDur(ft):air||"—",ft!=null&&air?air+" "+tt("air","aria"):"",en,lv?'<div class="oflv">'+lv+'</div>':''):'')+'<div id="ofpR"></div>'+g.gT,
+  obPh(L[3],"",esc(O.ti||O.to||"—"),esc(cityN(O.to)),hT?[["LDG",ofpZ(O.ldg)],[tt("On-block","Blocco"),ofpZ(O.on)],[rw,esc(O.ra||"—")]]:[[sc,sch&&sch.a0?brZ(sch.a0):null],[rw,O.ra?esc(O.ra):null]])+'<div id="brWx-arr"></div><div id="brNt-arr"></div>',
+  (a0?obPh(L[4],"ALTN",esc(a0.ap),esc(obIc(a0.ap)),[[rw,a0.rwy?esc(a0.rwy):null],[tt("Distance","Distanza"),a0.dist!=null?a0.dist+" NM":null],[tt("Time","Tempo"),obAt(a0)||null],[tt("Fuel","Carburante"),a0.kg!=null?ofpKg(a0.kg):null]],
+    ar.length?'<div class="obal">'+ar.map(a=>'<b>'+esc(a.ap)+'</b><span>'+esc([a.rwy,a.dist!=null?a.dist+" NM":"",a.fl?"FL"+String(a.fl).padStart(3,"0"):"",obAt(a),a.info?"INFO":""].filter(Boolean).join(" · "))+'</span><span>'+(a.kg!=null?ofpKg(a.kg):"")+'</span>').join("")+'</div>':'')
+   :O.altn?obPh(L[4],"ALTN",esc(O.altn),esc(obIc(O.altn))):'')+'<div id="brWx-alt"></div><div id="brNt-alt"></div>'];
+ const i0=Math.max(0,Math.min(BRPG,4));
+ return'<div class="obst" style="--i:'+i0+'">'+L.map((t,i)=>'<button type="button" data-i="'+i+'" class="'+[i==4?"alt":"",i==i0?"on":"",i<i0?"done":""].filter(Boolean).join(" ")+'"'+(i==i0?' aria-current="step"':'')+'><i></i><span>'+t+'</span></button>').join("")+'</div>'
+  +'<div class="obsw">'+P.map((h,i)=>'<section class="obpg" data-p="'+i+'" aria-label="'+esc(L[i])+'">'+h+'</section>').join("")+'</div>'}
+/* barra delle fasi: tocca per andare alla pagina; scorrendo di lato la barra segue */
+function obBind(b){const sw=b.querySelector(".obsw"),st=b.querySelector(".obst");if(!sw||!st)return;const B=[...st.children];let cur=-1,tgt=null,tm=0;
+ const set=i=>{i=Math.max(0,Math.min(B.length-1,i));if(i==cur)return;cur=i;BRPG=i;B.forEach((x,j)=>{x.classList.toggle("on",j==i);x.classList.toggle("done",j<i);if(j==i)x.setAttribute("aria-current","step");else x.removeAttribute("aria-current")});st.style.setProperty("--i",i)};
+ B.forEach((x,i)=>x.onclick=()=>{set(i);tgt=i;clearTimeout(tm);tm=setTimeout(()=>tgt=null,800);sw.scrollTo({left:i*sw.clientWidth,behavior:"smooth"})});
+ sw.addEventListener("scroll",()=>{if(!sw.clientWidth)return;const k=Math.round(sw.scrollLeft/sw.clientWidth);if(tgt!=null){if(k!=tgt)return;tgt=null}set(k)},{passive:true});
+ const go=()=>{if(sw.clientWidth&&Math.round(sw.scrollLeft/sw.clientWidth)!=BRPG)sw.scrollLeft=BRPG*sw.clientWidth};set(BRPG);go();requestAnimationFrame(go)}
 /* MEL: voci differite dell'aereo dalla pagina AIRCRAFT DEFERRED DEFECTS dell'OFP */
 const ATA={21:["Air conditioning","Condizionamento"],22:["Auto flight","Pilota automatico"],23:["Communications","Comunicazioni"],24:["Electrical power","Impianto elettrico"],25:["Equipment and furnishings","Equipaggiamenti e arredi"],26:["Fire protection","Protezione antincendio"],27:["Flight controls","Comandi di volo"],28:["Fuel","Carburante"],29:["Hydraulic power","Impianto idraulico"],30:["Ice and rain protection","Protezione ghiaccio e pioggia"],31:["Indicating and recording","Indicazioni e registrazione"],32:["Landing gear","Carrello"],33:["Lights","Luci"],34:["Navigation","Navigazione"],35:["Oxygen","Ossigeno"],36:["Pneumatic","Pneumatico"],38:["Water and waste","Acqua e scarichi"],44:["Cabin systems","Sistemi di cabina"],45:["Central maintenance","Manutenzione centralizzata"],46:["Information systems","Sistemi informativi"],47:["Inert gas","Gas inerte"],49:["APU","APU"],52:["Doors","Porte"],56:["Windows","Finestrini"],71:["Power plant","Motopropulsore"],72:["Engine","Motore"],73:["Engine fuel and control","Carburante e controllo motore"],74:["Ignition","Accensione"],75:["Engine air","Aria motore"],76:["Engine controls","Comandi motore"],77:["Engine indicating","Indicazioni motore"],78:["Exhaust and reverser","Scarico e reverse"],79:["Oil","Olio"],80:["Starting","Avviamento"]};
 function ofpMelHtml(O){if(!O||O.v<3&&O.mel==null)return"";const M=O.mel||[],n=M.length,chev='<svg class="brchev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
@@ -5178,17 +5314,15 @@ function ofpMapView(O,AP,S,onClose){const G=ofpMapG(O,AP);if(G.RT.length<2)retur
  st.onwheel=e=>{e.preventDefault();const r=st.getBoundingClientRect();zoomAt(e.clientX-r.left,e.clientY-r.top,V.s*(e.deltaY<0?1.25:1/1.25))};v.addEventListener("gesturestart",e=>e.preventDefault());
  const rs=()=>draw(),key=e=>{if(e.key=="Escape")close()},close=()=>{v.hidden=true;v.innerHTML="";document.body.style.overflow="";window.removeEventListener("resize",rs);document.removeEventListener("keydown",key);if(onClose)onClose()};
  window.addEventListener("resize",rs);document.addEventListener("keydown",key);v.querySelector("#ofmX").onclick=close;draw();if(!GM.ok)gmLoad(draw);v.querySelector("#ofmX").focus()}
-function ofpRouteSec(O,X){const S=((X&&X.wx&&X.wx.sg)||[]).map(s=>sgParse(s,(X.wx.at)||Date.now())),sky=ofpSky(O),prof=ofpWxProf(O);OFPSG=S;
+function ofpRouteSec(O,X,mid){const S=((X&&X.wx&&X.wx.sg)||[]).map(s=>sgParse(s,(X.wx.at)||Date.now())),sky=ofpSky(O),prof=ofpWxProf(O);OFPSG=S;
  const ty=[...new Set(S.filter(s=>s.p).map(s=>s.t))],ch=(X&&X.ch)||[],ic=p=>'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
- let h='<div class="brg"><h4>'+tt("En-route weather · from the OFP","Meteo in rotta · dall'OFP")+'</h4>'+prof
+ let h=prof+(mid||'')
   +'<div class="brd ofmw"><div class="ofmbox"><div class="ofm" id="ofpM" role="img" aria-label="'+tt("Route map with ETOPS airports, alternates and SIGMET areas","Mappa della rotta con aeroporti ETOPS, alternati e aree SIGMET")+'"></div><button type="button" class="ofmx" aria-label="'+tt("Open the map full screen","Apri la mappa a tutto schermo")+'"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></div><div class="ofml"><span><i style="--k:#1a73e8"></i>'+tt("Route","Rotta")+'</span><span><i style="--k:#188038;border-radius:50%"></i>ERA/ETOPS</span><span><i style="--k:#9334e6;border-radius:50%"></i>'+tt("Alternates","Alternati")+'</span>'+((O.etp||[]).length?'<span><i style="--k:#f9ab00"></i>EEP/ETP/EXP</span>':'')+ty.map(t=>{const x=SGT.find(q=>q[1]==t);return'<span><i style="--k:'+(x?x[2]:"#d4a000")+'"></i>'+t+'</span>'}).join("")+'</div>'
   +(S.length?'<small class="brdt">SIGMET / AIRMET '+tt("in the briefing","del briefing")+(X.wx.at?' · '+brZ(X.wx.at):'')+'</small>'+S.map((s,i)=>{const hz=sgHit(s,O),now=Date.now(),exp=s.b&&s.b<now;
    const st=!s.p?['off',tt("Area described in words: check it against the route","Area descritta a parole: confrontala con la rotta")]:!hz?['off',tt("Does not touch the route","Non tocca la rotta")]:hz.inT===false?['amb',tt("On the route","Sulla rotta")+' ('+esc(hz.a)+'–'+esc(hz.b)+') · '+(hz.t0>s.b?tt("ends at ","scade alle ")+brZ(s.b):tt("starts at ","inizia alle ")+brZ(s.a))+' · '+tt("you pass at ","passi alle ")+brZ(hz.t0)]:['hot',tt("On the route","Sulla rotta")+' '+esc(hz.a)+'–'+esc(hz.b)+(hz.t0?' · '+brZ(hz.t0):'')+(hz.inL===false?' · '+tt("not at your level","non al tuo livello"):hz.inL?' · '+tt("at your level","al tuo livello"):'')];
    s.st=st;return'<div class="sgi" data-i="'+i+'" style="--k:'+s.c+'"><div class="sgh"><b>'+esc(s.t)+'</b><span>'+esc(s.fir)+'</span>'+(s.a?'<span>'+brDZ(s.a)+' – '+brZ(s.b)+(exp?' · '+tt("expired","scaduto"):'')+'</span>':'')+(s.lv?'<span>'+esc(s.lv)+'</span>':'')+'</div><div class="sgs '+st[0]+'">'+st[1]+'</div><details><summary>'+tt("Text","Testo")+'</summary><code>'+esc(s.x)+'</code></details></div>'}).join(""):'<p class="brn">'+tt("No SIGMET or AIRMET in the briefing.","Nessun SIGMET o AIRMET nel briefing.")+'</p>')
   +'</div>'
-  +'<div class="brd"><div class="ofgh"><b>'+tt("Briefing charts","Carte del briefing")+'</b><span>'+(ch.length?ch.length+' · ':'')+tt("SIGWX, wind and temperature · tap to zoom","SIGWX, vento e temperatura · tocca per ingrandire")+'</span></div><div id="ofpG">'+ofpGalHtml(O,X)+'</div></div>'
-  
-  +'</div>';return h}
+  +'<div class="brd"><div class="ofgh"><b>'+tt("Briefing charts","Carte del briefing")+'</b><span>'+(ch.length?ch.length+' · ':'')+tt("SIGWX, wind and temperature · tap to zoom","SIGWX, vento e temperatura · tocca per ingrandire")+'</span></div><div id="ofpG">'+ofpGalHtml(O,X)+'</div></div>';return h}
 var OFPSG=[];
 function ofpRouteBind(rb,O,X,R){const sv=rb.querySelector(".ofx");if(sv&&OFPWX){let im=0;OFPWX.forEach((g,i)=>{if(g.ws>OFPWX[im].ws)im=i});ofpWxSel(im);
   const pick=e=>{const r=sv.getBoundingClientRect(),x=(e.clientX-r.left)*340/r.width;let b=0,bd=1e9;OFPWX.forEach((g,i)=>{const d=Math.abs(g.x-x);if(d<bd){bd=d;b=i}});ofpWxSel(b)};
@@ -5298,25 +5432,31 @@ const NTG=[["dep","DEP",S=>ntRole(S)=="dep"],["arr","DEST",S=>ntRole(S)=="arr"],
 function ntGroups(N){const G={};N.S.forEach((S,si)=>{S._i=si;const g=NTG.find(q=>q[2](S))[0];(G[g]=G[g]||[]).push(si)});return G}
 const ntCode=(g,SS)=>g=="rt"?tt("EN-ROUTE","IN ROTTA"):g=="en"&&SS.some(S=>/^FUEL/.test(S.nm))?(SS.some(S=>/^ETOPS/.test(S.nm))?"ETOPS · ERA":"ERA"):NTG.find(q=>q[0]==g)[1];
 const ntNum=e=>'<i class="wxc" style="--k:'+(e?"#ff9f0a":"#30d158")+'">'+e+'</i>';
-function ofpNtHtml(N,O,AP){if(!N||!N.S||!N.S.length)return O.v<2?"":'<p class="brn">'+tt("No NOTAM bulletin found in this PDF.","Nessun bollettino NOTAM in questo PDF.")+'</p>';
- const GG=ntGroups(N);let tot=0,evt=0;const R=NTG.map(q=>{const SS=(GG[q[0]]||[]).map(si=>N.S[si]),L=SS.flatMap(S=>S.L.map(l=>({S,l})));if(!L.length)return null;let n=0,e=0;L.forEach(x=>{n+=x.l.I.length;e+=ntCount(x.S,x.l,O,AP)});tot+=n;evt+=e;return{g:q[0],SS,L,n,e}}).filter(Boolean);
- return'<details class="brd brdd ntm'+(evt?" warn":"")+'" data-k="nt"'+(BROPEN.nt?" open":"")+'><summary class="brds"><div class="brdr"><span class="brrole">NOTAM</span><span class="brin">'+tot+' NOTAM'+(N.v0?' · '+ntSpan(N.v0,N.v1):'')+'</span></div><div class="wxo">'+R.map(r=>'<span><em>'+esc(ntCode(r.g,r.SS))+'</em>'+ntNum(r.e)+'</span>').join("")+BRCHEV+'</div><span class="brhint">'+tt("The ones to read in the window first, by runway: tap to open","Prima quelli da leggere nella finestra, per pista: tocca per aprire")+'</span></summary><div class="brdb">'
-  +'<p class="brn">'+tt("Orange: NOTAM to read in the window. Choose the runway in use: its NOTAM come first.","Arancione: NOTAM da leggere nella finestra. Scegli la pista in uso: i suoi NOTAM vengono prima.")+'</p>'
-  +R.map(r=>'<details class="wxg ntg" data-k="nt-'+r.g+'" data-g="'+r.g+'"'+(BROPEN["nt-"+r.g]?" open":"")+'><summary><span class="wxr">'+esc(ntCode(r.g,r.SS))+'</span><span class="wxl"><span>'+(r.g=="rt"?'<small>'+r.L.length+' '+tt("airports and areas","aeroporti e aree")+'</small>':'<b>'+esc(r.L.slice(0,4).map(x=>x.l.c).join(" · "))+(r.L.length>4?" +"+(r.L.length-4):"")+'</b>')+ntNum(r.e)+'<small>/ '+r.n+'</small></span></span>'+BRCHEV+'</summary><div class="wxb ntgb"></div></details>').join("")
-  +'<p class="brn">'+tt("Each title is a summary; the original LIDO text is below.","Il titolo è un riassunto, sotto c'è il testo originale LIDO.")+'</p></div></details>'}
+function ntgRow(r,lab){return'<details class="wxg ntg" data-k="nt-'+r.g+'" data-g="'+r.g+'"'+(BROPEN["nt-"+r.g]?" open":"")+'><summary><span class="wxr">'+esc(lab||ntCode(r.g,r.SS))+'</span><span class="wxl"><span>'+(r.g=="rt"?'<small>'+r.L.length+' '+tt("airports and areas","aeroporti e aree")+'</small>':'<b>'+esc(r.L.slice(0,4).map(x=>x.l.c).join(" · "))+(r.L.length>4?" +"+(r.L.length-4):"")+'</b>')+ntNum(r.e)+'<small>/ '+r.n+'</small></span></span>'+BRCHEV+'</summary><div class="wxb ntgb"></div></details>'}
+/* v1.2.95: NOTAM nelle pagine: partenza, arrivo e alternati nella loro pagina, ETOPS/ERA e in rotta nella pagina In rotta.
+   Cambiando la pista si ridisegnano tutte le schede (i conteggi da leggere cambiano), senza perdere il punto in cui eri */
+function obNt(N,O,AP,pc){const el=g=>$("#brNt-"+g);
+ if(!N||!N.S||!N.S.length){if(O.v>=2)["dep","arr"].forEach(g=>{const x=el(g);if(x)x.innerHTML='<div class="brd obnt"><div class="obhd"><small>NOTAM</small></div><p class="brn">'+tt("No NOTAM bulletin found in this PDF.","Nessun bollettino NOTAM in questo PDF.")+'</p></div>'});return}
+ const draw=()=>{const P=[...document.querySelectorAll("#brief .obpg")],sc=P.map(p=>p.scrollTop),GG=ntGroups(N);let first=1;
+  NTG.forEach(([g])=>{const x=el(g);if(!x)return;const SS=(GG[g]||[]).map(si=>N.S[si]),L=SS.flatMap(S=>S.L.map(l=>({S,l})));if(!L.length)return;let n=0,e=0;L.forEach(y=>{n+=y.l.I.length;e+=ntCount(y.S,y.l,O,AP)});
+   x.innerHTML=g=="en"?ntgRow({g,SS,L,n,e},"NOTAM"):'<div class="brd obnt"><div class="obhd"><small>'+(g=="rt"?tt("En-route NOTAM","NOTAM in rotta"):"NOTAM")+'</small><span class="obr2">'+ntNum(e)+'<small>/ '+n+'</small></span></div><div class="ntpb">'+ntGroupBody(N,g,O,AP,pc[g])+'</div>'
+    +(first?'<p class="brn">'+tt("Each title is a summary; the original LIDO text is below.","Il titolo è un riassunto, sotto c'è il testo originale LIDO.")+'</p>':'')+'</div>';
+   if(g!="en")first=0;ofpNtBind(x,N,O,AP,draw)});
+  P.forEach((p,i)=>p.scrollTop=sc[i])};
+ draw()}
 function ntLocRow(S,l,O,AP){const e=ntCount(S,l,O,AP),role=/^FUEL/.test(S.nm)?"ERA":/^ETOPS/.test(S.nm)?"ETOPS":/TAKE-?OFF/.test(S.nm)?"T/O ALTN":"",k="ntl-"+S._i+"-"+S.L.indexOf(l);
  return'<details class="ntl" data-k="'+k+'" data-s="'+S._i+'" data-l="'+S.L.indexOf(l)+'"'+(BROPEN[k]?" open":"")+'><summary><b>'+esc(l.c)+'</b><span>'+esc(l.ia&&CITY[l.ia]?cityN(l.ia):tcase(l.nm))+(role?' · '+role:'')+'</span>'+ntNum(e)+'<small>/ '+l.I.length+'</small>'+BRCHEV+'</summary><div></div></details>'}
-function ntGroupBody(N,g,O,AP){const GG=ntGroups(N),SS=(GG[g]||[]).map(si=>N.S[si]),L=SS.flatMap(S=>S.L.map(l=>({S,l})));
- if(L.length==1){const x=L[0];return'<div class="wxn"><b>'+esc(x.l.c)+' · '+esc(x.l.ia&&CITY[x.l.ia]?cityN(x.l.ia):tcase(x.l.nm))+'</b><span>'+x.l.I.length+' NOTAM</span></div><div class="ntone" data-s="'+x.S._i+'" data-l="0">'+ntLocBody(x.S,x.l,O,AP)+'</div>'}
+function ntGroupBody(N,g,O,AP,pc){const GG=ntGroups(N),SS=(GG[g]||[]).map(si=>N.S[si]),L=SS.flatMap(S=>S.L.map(l=>({S,l})));
+ if(L.length==1){const x=L[0];return(x.l.c==pc?'':'<div class="wxn"><b>'+esc(x.l.c)+' · '+esc(x.l.ia&&CITY[x.l.ia]?cityN(x.l.ia):tcase(x.l.nm))+'</b><span>'+x.l.I.length+' NOTAM</span></div>')+'<div class="ntone" data-s="'+x.S._i+'" data-l="0">'+ntLocBody(x.S,x.l,O,AP)+'</div>'}
  if(g=="rt")return SS.map(S=>{let e=0,n=0;S.L.forEach(l=>{n+=l.I.length;e+=ntCount(S,l,O,AP)});const k="ntl-"+S._i;return'<details class="ntl ntsec" data-k="'+k+'" data-s="'+S._i+'"'+(BROPEN[k]?" open":"")+'><summary><b>'+esc(ntSec(S.nm))+'</b><span>'+S.L.length+'</span>'+ntNum(e)+'<small>/ '+n+'</small>'+BRCHEV+'</summary><div></div></details>'}).join("");
  return L.map(x=>ntLocRow(x.S,x.l,O,AP)).join("")}
-function ofpNtBind(nb,N,O,AP){if(!N||!N.S)return;const top=nb.querySelector("details.ntm");if(top)top.addEventListener("toggle",()=>{BROPEN.nt=top.open});
- const refresh=()=>{const y=nb.closest(".brp"),sc=y?y.scrollTop:0;nb.innerHTML=ofpNtHtml(N,O,AP);ofpNtBind(nb,N,O,AP);if(y)y.scrollTop=sc};
- const wire=root=>{root.querySelectorAll(".ntrw").forEach(w=>w.querySelectorAll("button").forEach(b=>b.onclick=()=>{NTRWS[w.dataset.key]=b.dataset.r;refresh()}));
+function ofpNtBind(nb,N,O,AP,re){if(!N||!N.S)return;
+ const wire=root=>{root.querySelectorAll(".ntrw").forEach(w=>w.querySelectorAll("button").forEach(b=>b.onclick=()=>{NTRWS[w.dataset.key]=b.dataset.r;re()}));
   root.querySelectorAll(".nti").forEach(it=>it.onclick=e=>{if(e.target.closest("button,a"))return;it.classList.toggle("full")})};
  const fillLoc=d=>{const c=d.querySelector(":scope>div");if(!d.open||!c||c.innerHTML)return;const S=N.S[+d.dataset.s];if(!S)return;
   if(d.classList.contains("ntsec")){c.innerHTML=S.L.map(l=>ntLocRow(S,l,O,AP)).join("");bindLocs(c);return}c.innerHTML=ntLocBody(S,S.L[+d.dataset.l],O,AP);wire(c)};
  const bindLocs=root=>root.querySelectorAll("details.ntl").forEach(d=>{if(d.dataset.b)return;d.dataset.b=1;if(d.open)fillLoc(d);d.addEventListener("toggle",()=>{BROPEN[d.dataset.k]=d.open;fillLoc(d)})});
+ nb.querySelectorAll(".ntpb").forEach(b=>{bindLocs(b);wire(b)});
  nb.querySelectorAll("details.ntg").forEach(d=>{const fill=()=>{const b=d.querySelector(".ntgb");if(!d.open||!b||b.dataset.ok)return;b.dataset.ok=1;b.innerHTML=ntGroupBody(N,d.dataset.g,O,AP);bindLocs(b);wire(b)};if(d.open)fill();d.addEventListener("toggle",()=>{BROPEN[d.dataset.k]=d.open;fill()})})}
 /* live data (METAR now, TAF periods inside the window, NAS status): if the network or the source blocks it, only the links stay */
 const brC={};
@@ -5368,12 +5508,17 @@ function brLiveHtml(res){return res.map(r=>{const a=brAp(r),k=r.k||(r.dep?"dep":
 /* METAR + TAF dell'OFP in un sottomenu: partenza, destinazione, alternati, poi ETOPS/ERA; per ogni gruppo la categoria peggiore nella finestra */
 const WXG=[["dep","DEP",["Departure","Partenza"]],["arr","DEST",["Destination","Destinazione"]],["alt","ALTN",["Alternates","Alternati"]],["en","ETOPS",["En-route alternates","Alternati in rotta"]]];
 const wxKind=r=>r.k=="dep"?"dep":r.k=="arr"?"arr":/^(alt|toa)/.test(r.k)?"alt":"en",wxChip=c=>'<i class="wxc" style="--k:'+(c==null?"#8e8e93":BRK[c][1])+'">'+(c==null?"—":BRK[c][0])+'</i>';
-function brWxMenu(res,note){const C=res.map(r=>Object.assign(brAp(r),{r})),it=c=>'<span><b>'+esc(c.r.ap)+'</b>'+wxChip(c.cw)+(c.hz.length?'<u title="'+esc(c.hz.join(", "))+'">!</u>':'')+'</span>';
- const grp=WXG.map(([g,code,lab])=>{const L=C.filter(c=>wxKind(c.r)==g);if(!L.length)return"";const k="wx-"+g,cd=g=="en"&&L.some(c=>/ERA/.test(c.r.lab))?(L.some(c=>/ETOPS/.test(c.r.lab))?"ETOPS · ERA":"ERA"):code;
-  const body=L.length==1?'<div class="wxn"><b>'+esc(L[0].r.nm||cityN(L[0].r.iata)||L[0].r.ap)+'</b><span>'+esc(L[0].r.lab)+' · '+L[0].when+'</span></div>'+L[0].win+L[0].hzh+L[0].tm
-   :L.map(c=>{const kk="wx-"+c.r.k;return'<details class="wxa'+(c.hz.length?" warn":"")+'" data-k="'+esc(kk)+'"'+(BROPEN[kk]?" open":"")+'><summary><b>'+esc(c.r.ap)+'</b><span>'+esc(c.r.nm||cityN(c.r.iata))+'<small>'+esc((c.r.k=="toa"?"T/O · ":/INFO/.test(c.r.lab)?"INFO · ":/^alt/.test(c.r.k)?"":c.r.lab+" · ")+brZ(c.r.w0).slice(0,5)+"–"+brZ(c.r.w1))+'</small></span>'+wxChip(c.cw)+(c.hz.length?'<u>!</u>':'')+BRCHEV+'</summary><div class="wxab">'+c.hzh+c.tm+'</div></details>'}).join("");
-  return'<details class="wxg'+(L.some(c=>c.hz.length)?" warn":"")+'" data-k="'+k+'"'+(BROPEN[k]?" open":"")+'><summary><span class="wxr">'+cd+'</span><span class="wxl">'+L.map(it).join("")+'</span>'+BRCHEV+'</summary><div class="wxb"><p class="wxt">'+tt(lab[0],lab[1])+'</p>'+body+'</div></details>'}).join("");
- return'<details class="brd brdd wxm'+(C.some(c=>c.hz.length)?" warn":"")+'" data-k="wx"'+(BROPEN.wx?" open":"")+'><summary class="brds"><div class="brdr"><span class="brrole">METAR + TAF</span><span class="brin">'+C.length+' '+tt("airports","aeroporti")+'</span></div><div class="wxo">'+C.map(it).join("")+BRCHEV+'</div><span class="brhint">'+tt("Departure, destination, alternates and ETOPS: tap to open","Partenza, destinazione, alternati ed ETOPS: tocca per aprire")+'</span></summary><div class="brdb">'+(note||"")+grp+'</div></details>'}
+function wxaRow(c){const kk="wx-"+c.r.k;return'<details class="wxa'+(c.hz.length?" warn":"")+'" data-k="'+esc(kk)+'"'+(BROPEN[kk]?" open":"")+'><summary><b>'+esc(c.r.ap)+'</b><span>'+esc(c.r.nm||cityN(c.r.iata))+'<small>'+esc((c.r.k=="toa"?"T/O · ":/INFO/.test(c.r.lab)?"INFO · ":/^alt/.test(c.r.k)?"":c.r.lab+" · ")+brZ(c.r.w0).slice(0,5)+"–"+brZ(c.r.w1))+'</small></span>'+wxChip(c.cw)+(c.hz.length?'<u>!</u>':'')+BRCHEV+'</summary><div class="wxab">'+c.hzh+c.tm+'</div></details>'}
+/* v1.2.95: METAR + TAF divisi per pagina (partenza, arrivo, alternati; ETOPS/ERA nella pagina In rotta). Il nome dell'aeroporto
+   non si ripete se è già scritto in alto nella pagina. H.w dice dove c'è da guardare (fenomeni, IFR o LIFR) per il pallino nella barra */
+function brWxPg(res,o,nt){const C=res.map(r=>Object.assign(brAp(r),{r})),H={w:{}};let first=1;
+ WXG.forEach(([g])=>{const L=C.filter(c=>wxKind(c.r)==g);if(!L.length)return;H.w[g]=L.some(c=>c.hz.length||c.cw!=null&&c.cw>=2);
+  const c=L[0],one=L.length==1&&g!="en",same=one&&c.r.ap==(o.pc||{})[g];
+  const body=one?(same?'':'<div class="wxn"><b>'+esc([c.r.ap,c.r.nm||cityN(c.r.iata)].filter(Boolean).join(" · "))+'</b><span>'+esc(c.r.lab)+' · '+c.when+'</span></div>')+c.win+c.hzh+c.tm:L.map(wxaRow).join("");
+  const nts=(first?(o.note||""):"")+(L.some(x=>x.r.src)?nt:"");first=0;
+  H[g]=g=="en"?body+nts:'<div class="brd obwx"><div class="obhd"><small>METAR + TAF</small><span class="obr2">'+(one?wxChip(c.cw)+(c.hz.length?'<u>!</u>':''):L.length+' '+tt("airports","aeroporti"))+'</span></div>'+body+nts+'</div>'});
+ return H}
+function obDots(w){const st=$("#brief .obst");if(!st)return;[["dep",1],["en",2],["arr",3],["alt",4]].forEach(([g,i])=>{const s=st.children[i]&&st.children[i].querySelector("span");if(!s)return;const u=s.querySelector("u");if(w[g]&&!u)s.insertAdjacentHTML("beforeend",'<u aria-hidden="true"></u>');if(!w[g]&&u)u.remove()})}
 /* schede meteo a tendina: chiuse all'apertura, restano come le lasci finché l'app è aperta */
 const BROPEN={};
 const brDZ=ms=>p2(new Date(ms).getUTCDate())+"/"+brZ(ms);
@@ -5381,18 +5526,31 @@ function brAgo(ms){const m=Math.round((Date.now()-ms)/6e4);return m<60?m+" min "
 // Rotate weather server (Cloudflare Worker); empty = direct AWC calls (blocked by CORS in browsers)
 const WXS="https://rotate-wx.locaoneshot.workers.dev";
 /* meteo in diretta per gli aeroporti della lista (a gruppi di 4); se non arriva, o per un volo già passato, METAR e TAF del briefing dell'OFP */
-async function brLive(f,R,X,menu){const box=$("#brLive");if(!box)return;const W=X&&X.wx,now=Date.now(),need=R.filter(r=>r.ap&&!(W&&W.ap[r.ap]&&r.w1<now-3*36e5)),ids=[...new Set(need.map(r=>r.ap))],all=[...new Set(R.map(r=>r.ap).filter(Boolean))];if(!all.length)return;
- box.innerHTML='<p class="brn">'+tt("Loading live data…","Carico i dati in diretta…")+'</p>';
+async function brWxGet(R,X){const W=X&&X.wx,now=Date.now(),need=R.filter(r=>r.ap&&!(W&&W.ap[r.ap]&&r.w1<now-3*36e5)),ids=[...new Set(need.map(r=>r.ap))];
  let me=[],ta=[],ok=0;const B="https://aviationweather.gov/api/data/",ch=[];for(let i=0;i<ids.length;i+=4)ch.push(ids.slice(i,i+4).join(","));
  await Promise.all(ch.map(async k=>{try{let m,t;if(WXS){const j=await brGet(WXS+"/wx?ids="+k);m=j.metar;t=j.taf}else[m,t]=await Promise.all([brGet(B+"metar?ids="+k+"&format=json&hours=3"),brGet(B+"taf?ids="+k+"&format=json")]);me=me.concat(m||[]);ta=ta.concat(t||[]);ok++}catch(e){}}));
  const res=R.filter(r=>r.ap).map(r=>{let metars=me.filter(x=>x.icaoId==r.ap).sort((a,b)=>b.obsTime-a.obsTime),taf=ta.find(x=>x.icaoId==r.ap),src="";const a=W&&W.ap[r.ap];
   if(a){const ref=W.at||r.t;try{if(!metars.length&&a.m.length){metars=a.m.map(m=>wxMet(r.ap,m,ref)).sort((p,q)=>q.obsTime-p.obsTime);src+="m"}if(!taf&&a.f){taf=wxTaf(r.ap,a.f,ref);src+="t"}}catch(e){}}
   return Object.assign({},r,{metars,taf,src})});
- if(!document.body.contains(box))return;
- if(!res.some(r=>r.metars.length||r.taf))box.innerHTML='<p class="brn">'+tt("Live weather is not available right now. ","Meteo in diretta non disponibile adesso. ")+'<a href="https://aviationweather.gov/data/metar/?ids='+all.join(",")+'&hours=3&taf=1" target="_blank" rel="noopener noreferrer">'+tt("Open METAR + TAF on aviationweather.gov","Apri METAR + TAF su aviationweather.gov")+'</a></p>';
- else{const nofp=res.some(r=>r.src);const nt=(nofp?'<p class="brn">'+(ids.length&&ok<ch.length?tt("Live weather did not arrive for some airports: ","Il meteo in diretta non è arrivato per alcuni aeroporti: "):"")+tt("where marked OFP, METAR and TAF are those of the briefing","dove c'è OFP, METAR e TAF sono quelli del briefing")+(W.at?" ("+brDZ(W.at)+")":"")+'.</p>':'');box.innerHTML=menu?brWxMenu(res,(menu.note||"")+nt):nt+brLiveHtml(res);
-  box.querySelectorAll("details[data-k]").forEach(d=>d.addEventListener("toggle",()=>{BROPEN[d.dataset.k]=d.open}))}
- const nb=$("#brNas");if(!nb)return;const us=[...new Set(R.filter(r=>/^K[A-Z]{3}$/.test(r.ap||"")&&r.w1>now-3*36e5).map(r=>r.iata||r.ap.slice(1)))];if(!us.length)return;
+ const nt=res.some(r=>r.src)?'<p class="brn">'+tt("OFP = METAR and TAF from the briefing","OFP = METAR e TAF del briefing")+(W.at?" ("+brDZ(W.at)+")":"")+(ids.length&&ok<ch.length?": "+tt("live weather did not arrive.","il meteo in diretta non è arrivato."):".")+'</p>':'';
+ return{res,nt,none:!res.some(r=>r.metars.length||r.taf)}}
+function brWxNo(all){return'<p class="brn">'+tt("Live weather is not available right now. ","Meteo in diretta non disponibile adesso. ")+'<a href="https://aviationweather.gov/data/metar/?ids='+all.join(",")+'&hours=3&taf=1" target="_blank" rel="noopener noreferrer">'+tt("Open METAR + TAF on aviationweather.gov","Apri METAR + TAF su aviationweather.gov")+'</a></p>'}
+function brOpenBind(el){if(el)el.querySelectorAll("details[data-k]").forEach(d=>d.addEventListener("toggle",()=>{BROPEN[d.dataset.k]=d.open}))}
+/* senza OFP: partenza e arrivo dal roster in una pagina sola */
+async function brLive(f,R,X){const box=$("#brLive");if(!box)return;const all=[...new Set(R.map(r=>r.ap).filter(Boolean))];if(!all.length)return;
+ box.innerHTML='<p class="brn">'+tt("Loading live data…","Carico i dati in diretta…")+'</p>';
+ const w=await brWxGet(R,X);if(!document.body.contains(box))return;
+ if(w.none)box.innerHTML=brWxNo(all);else{box.innerHTML=w.nt+brLiveHtml(w.res);brOpenBind(box)}
+ brNas(R)}
+/* con l'OFP: ogni gruppo nella sua pagina */
+async function brLivePg(R,X,o){const K=[...new Set(R.filter(r=>r.ap).map(wxKind))],all=[...new Set(R.map(r=>r.ap).filter(Boolean))],C=K.map(g=>[g,$("#brWx-"+g)]).filter(c=>c[1]);if(!all.length||!C.length)return;
+ const box=(g,h)=>g=="en"?h:'<div class="brd obwx"><div class="obhd"><small>METAR + TAF</small></div>'+h+'</div>';
+ C.forEach(([g,x])=>x.innerHTML=box(g,'<p class="brn">'+tt("Loading live data…","Carico i dati in diretta…")+'</p>'));
+ const w=await brWxGet(R,X),L=C.filter(c=>document.body.contains(c[1]));if(!L.length)return;
+ if(w.none)L.forEach(([g,x])=>x.innerHTML=box(g,brWxNo(all)));
+ else{const H=brWxPg(w.res,o,w.nt);L.forEach(([g,x])=>{x.innerHTML=H[g]||"";brOpenBind(x)});obDots(H.w)}
+ brNas(R)}
+async function brNas(R){const nb=$("#brNas");if(!nb)return;const now=Date.now(),us=[...new Set(R.filter(r=>/^K[A-Z]{3}$/.test(r.ap||"")&&r.w1>now-3*36e5).map(r=>r.iata||r.ap.slice(1)))];if(!us.length)return;
  try{const x=await brGet("https://nasstatus.faa.gov/api/airport-status-information",true),d=new DOMParser().parseFromString(x,"text/xml");let o="";
   us.forEach(iata=>{const hits=[];d.querySelectorAll("ARPT").forEach(a=>{if(a.textContent.trim()!=iata)return;const par=a.parentElement,dt=par.closest("Delay_type"),nm=dt&&dt.querySelector("Name"),rows=[...par.children].filter(c=>c.tagName!="ARPT"&&c.textContent.trim()).map(c=>c.tagName.replace(/_/g," ")+": "+c.textContent.trim());hits.push((nm?nm.textContent.trim()+" — ":"")+rows.join(" · "))});
    o+='<div class="brdp nas"><b>'+esc(iata)+'</b><span>'+(hits.length?esc(hits.join(" | ")):tt("no delays or ground stops reported","nessun ritardo o ground stop segnalato"))+'</span></div>'});
@@ -6093,6 +6251,7 @@ function drUi(){const m=loadMeta(),n=(m.name||"").trim(),ini=n?n.split(/\s+/).ma
 
 /* ===== Changelog ===== */
 const CHLOG=[
+ ["v1.2.95","23/12/2026",["Briefing with the OFP: now in pages you swipe sideways (Flight, Departure, En route, Arrival, Alternates), each with its own weather and NOTAM."],["Briefing con l'OFP: ora a pagine da scorrere di lato (Volo, Partenza, In rotta, Arrivo, Alternati), ognuna con il suo meteo e i suoi NOTAM."]],
  ["v1.2.94","23/12/2026",["Briefing: the airport NOTAMs no longer sit on a dark patch with white, unreadable text; in the dark theme the chosen runway is easier to read."],["Briefing: i NOTAM degli aeroporti non stanno più su una macchia scura con il testo bianco illeggibile; nel tema scuro la pista scelta si legge meglio."]],
  ["v1.2.93","23/12/2026",["Home: on the commuting row the gate goes under the departure time, so the arrival time is no longer cut off on smaller screens."],["Home: nella riga del commuting il gate va sotto l'orario di partenza, così l'orario di arrivo non viene più tagliato sugli schermi piccoli."]],
  ["v1.2.92","23/12/2026",["In-flight rest for cabin crew (AV, P1, P2): Team 1 and Team 2 instead of AV1 and AV2."],["Riposi in volo per la cabina (AV, P1, P2): Team 1 e Team 2 al posto di AV1 e AV2."]],
