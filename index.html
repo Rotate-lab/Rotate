@@ -786,8 +786,8 @@ details[open]>summary .brhint{display:none}
 .lcd{flex:none;width:40px;border-radius:10px;overflow:hidden;background:var(--card);box-shadow:inset 0 0 0 1px var(--sep);display:flex;flex-direction:column;align-items:center;line-height:1}
 .lcd span{width:100%;text-align:center;background:var(--hero);color:#fff;font:700 9.5px var(--fb);letter-spacing:.08em;padding:3px 0 2px}
 .lcd b{font:700 17px var(--ff);padding:4px 0 5px}
-#p-log{--lbjb:#0B2545;--lbjg:#AEBBCD;--lbjn:#0B2545;--lbjc:#E9EDF3;--lbji:#0B2545}
-:root[data-theme="dark"] #p-log{--lbjb:#7FA8FF;--lbjg:#4A5870;--lbjn:#1b3266;--lbjc:#323C4E;--lbji:#EAF0F8}
+#p-log{--lbj0:#0B2545;--lbj1:#AEBBCD;--lbj2:#5E7089;--lbj3:#C5CEDA;--lbj4:#8191A8;--lbjn:#0B2545;--lbjc:#E9EDF3;--lbji:#0B2545}
+:root[data-theme="dark"] #p-log{--lbj0:#7FA8FF;--lbj1:#4A5870;--lbj2:#7D8CA3;--lbj3:#3A465C;--lbj4:#A3B0C3;--lbjn:#1b3266;--lbjc:#323C4E;--lbji:#EAF0F8}
 .lbj{margin-top:6px;padding:16px}
 .lbj>small{display:block;font-size:13px;font-weight:600;color:var(--tx2)}
 .lbj>b{display:block;font:700 48px/1.05 var(--ff);letter-spacing:-.02em;color:var(--tx);font-variant-numeric:tabular-nums;margin-top:2px}
@@ -796,9 +796,11 @@ details[open]>summary .brhint{display:none}
 .lbjbar i:first-child{border-radius:6px 3px 3px 6px}
 .lbjbar i:last-child{border-radius:3px 6px 6px 3px}
 .lbjbar i:only-child{border-radius:6px}
-.lbj .a{background:var(--lbjb)}
-.lbj .b{background:var(--lbjg)}
-.lbj .c{background:color-mix(in srgb,var(--lbjg) 45%,var(--card))}
+.lbj .lbs0{background:var(--lbj0)}
+.lbj .lbs1{background:var(--lbj1)}
+.lbj .lbs2{background:var(--lbj2)}
+.lbj .lbs3{background:var(--lbj3)}
+.lbj .lbs4{background:var(--lbj4)}
 .lbjlg{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13px;color:var(--tx2)}
 .lbjlg span{display:inline-flex;align-items:center;white-space:nowrap}
 .lbjlg i{flex:none;width:9px;height:9px;border-radius:2px;margin-right:6px}
@@ -1973,8 +1975,8 @@ main.wzm{padding-bottom:0}
 
 <div id="brief" role="dialog" aria-modal="true" aria-label="Flight briefing" hidden></div>
 <script>
-const VER="v1.2.99";
-const BUILD="202612241230";
+const VER="v1.2.100";
+const BUILD="202612241623";
 let THEME="auto";try{THEME=localStorage.getItem("rot_theme")||"auto"}catch(e){}
 function themeApply(){const r=document.documentElement;if(THEME=="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",THEME);try{bgColors();bgDraw(performance.now())}catch(e){}}
 themeApply();
@@ -3170,7 +3172,7 @@ function lbJRow(r){const lab=r.done?tt("Complete","Completo"):tt("To complete","
 function lbHub(c){const S=c.S,P=k=>pm(S[k])||0,sm=k=>c.fl.reduce((a,r)=>a+(r[k]||0),0),nu=x=>parseInt(String(x||"").replace(/[.,\s]/g,""),10)||0,ct=k=>c.fl.filter(r=>r[k]=="D"||r[k]=="N").length;
  const tot=P("tot")+sm("tt"),n=c.todo.length,N=c.rows.length,pg=Math.ceil(N/18),fn={PIC:"pic",COP:"cop",DUAL:"dual",INS:"ins"}[c.A.fn]||"cop";
  const SG={pic:["PIC",P("pic")+sm("pf")],cop:[tt("Co-pilot","Copilota"),P("cop")+sm("cop")],dual:[tt("Dual","Doppio comando"),P("dual")+sm("dual")],ins:[tt("Instructor","Istruttore"),P("ins")+sm("ins")]};
- const sg=[fn,...["pic","cop","dual","ins"].filter(k=>k!=fn)].map(k=>SG[k]).filter(x=>x[1]>0),rest=tot-sg.reduce((a,x)=>a+x[1],0),cl=i=>i?i==1?"b":"c":"a";
+ const sg=[fn,...["pic","cop","dual","ins"].filter(k=>k!=fn)].map(k=>SG[k]).filter(x=>x[1]>0),rest=tot-sg.reduce((a,x)=>a+x[1],0),cl=i=>"lbs"+Math.min(i,4);
  if(rest>0)sg.push([tt("Other","Altre"),rest]);
  let h="<div class='grp lbj'><small>"+tt("Total time of flight","Totale ore di volo")+"</small><b>"+lbHM(tot)+"</b>";
  h+=tot>0?"<div class='lbjbar' aria-hidden='true'>"+sg.map((x,i)=>"<i class='"+cl(i)+"' style='flex:"+x[1]+"'></i>").join("")+"</div>"
@@ -6292,6 +6294,7 @@ function drUi(){const m=loadMeta(),n=(m.name||"").trim(),ini=n?n.split(/\s+/).ma
 
 /* ===== Changelog ===== */
 const CHLOG=[
+["v1.2.100","24/12/2026",["Logbook: the third piece of the hours bar (e.g. dual) now shows correctly."],["Logbook: il terzo pezzo della barra delle ore (es. doppio comando) ora si vede bene."]],
 ["v1.2.99","24/12/2026",["New Logbook look: total time by function, night, takeoffs and landings; quick buttons; latest flights.","Same style for the flight list and Generate logbook."],["Logbook con grafica nuova: totale ore per funzione, notte, decolli e atterraggi; tasti rapidi; ultimi voli.","Stesso stile per la lista dei voli e per Genera logbook."]],
 ["v1.2.98","23/12/2026",["New CrewLink page: three buttons (Main, Check-in with your next report time, Notifications), then Duties and Portals.","Duty plan › Open duty plan (PDF): with Userscripts the PDF downloads to your phone by itself, also after the CrewLink login. Save the script again first (Settings › CrewLink)."],["Nuova pagina CrewLink: tre tasti (Principale, Firma con l'orario della prossima presentazione, Notifiche), poi Turni e Portali.","Duty plan › Apri duty plan (PDF): con Userscripts il PDF si scarica da solo sul telefono, anche dopo il login di CrewLink. Prima salva di nuovo lo script (Impostazioni › CrewLink)."]],
 ["v1.2.97","23/12/2026",["Settings › CrewLink: Userscripts first, as recommended; the bookmark is the alternative.","With Userscripts the waiting bar and the notices no longer ask you to tap the bookmark."],["Impostazioni › CrewLink: prima Userscripts, consigliato; il segnalibro è l'alternativa.","Con Userscripts la barra di attesa e gli avvisi non chiedono più di toccare il segnalibro."]],
