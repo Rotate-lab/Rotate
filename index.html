@@ -780,43 +780,73 @@ details[open]>summary .brhint{display:none}
 .lbhs span:first-child{padding-left:0;border-left:0}
 .lbhs b{font:700 17px var(--ff);white-space:nowrap}
 .lbhs i{font-style:normal;font-size:11.5px;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lbh .nxp{margin-top:6px}
-.lbhf{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 16px 14px;font-size:13px;color:var(--tx2)}
-.lbhf span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lbhf b{color:var(--tx);font-weight:700}
 .lst{flex:none;font-style:normal;font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap}
 .lst.ok{background:color-mix(in srgb,var(--grn) 15%,transparent);color:var(--grnt)}
 .lst.w{background:color-mix(in srgb,var(--org) 17%,transparent);color:var(--orgt)}
-.lbac{margin-top:12px}
-.lbac .hc b.o{color:var(--orgt)}
-.lbac .hc b.g{color:var(--grnt)}
 .lcd{flex:none;width:40px;border-radius:10px;overflow:hidden;background:var(--card);box-shadow:inset 0 0 0 1px var(--sep);display:flex;flex-direction:column;align-items:center;line-height:1}
 .lcd span{width:100%;text-align:center;background:var(--hero);color:#fff;font:700 9.5px var(--fb);letter-spacing:.08em;padding:3px 0 2px}
 .lcd b{font:700 17px var(--ff);padding:4px 0 5px}
-.lbrl .lbr{gap:12px;min-height:58px}
-.lbrl .row+.row::before{left:68px}
-.lbrl .lbr .t{font:700 15.5px var(--ff);letter-spacing:.02em}
-.lbrl .lbr .s{font-size:12.5px;color:var(--tx2)}
-.lbrv{margin-left:auto;display:flex;align-items:center;gap:8px;font:700 16px var(--ff);flex:none}
-.lbrv i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font:800 11px var(--fb)}
-.lbrv i.ok{background:color-mix(in srgb,var(--grn) 16%,transparent);color:var(--grnt)}
-.lbrv i.w{background:color-mix(in srgb,var(--org) 18%,transparent);color:var(--orgt)}
-.lbrall .t{color:var(--ac);font-weight:600}
-.lbrall .v{color:var(--tx2);font-size:14px}
-.lbcfg{margin-top:14px}
-.lbcfg .ic{background:color-mix(in srgb,var(--ac) 13%,var(--card));color:var(--ac);border-radius:10px}
+#p-log{--lbjb:#0B2545;--lbjg:#AEBBCD;--lbjn:#0B2545;--lbjc:#E9EDF3;--lbji:#0B2545}
+:root[data-theme="dark"] #p-log{--lbjb:#7FA8FF;--lbjg:#4A5870;--lbjn:#1b3266;--lbjc:#323C4E;--lbji:#EAF0F8}
+.lbj{margin-top:6px;padding:16px}
+.lbj>small{display:block;font-size:13px;font-weight:600;color:var(--tx2)}
+.lbj>b{display:block;font:700 48px/1.05 var(--ff);letter-spacing:-.02em;color:var(--tx);font-variant-numeric:tabular-nums;margin-top:2px}
+.lbjbar{display:flex;gap:2px;height:12px;margin-top:16px}
+.lbjbar i{min-width:4px;border-radius:3px}
+.lbjbar i:first-child{border-radius:6px 3px 3px 6px}
+.lbjbar i:last-child{border-radius:3px 6px 6px 3px}
+.lbjbar i:only-child{border-radius:6px}
+.lbj .a{background:var(--lbjb)}
+.lbj .b{background:var(--lbjg)}
+.lbj .c{background:color-mix(in srgb,var(--lbjg) 45%,var(--card))}
+.lbjlg{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13px;color:var(--tx2)}
+.lbjlg span{display:inline-flex;align-items:center;white-space:nowrap}
+.lbjlg i{flex:none;width:9px;height:9px;border-radius:2px;margin-right:6px}
+.lbjlg b{color:var(--tx);font:600 13.5px var(--ff);margin-left:5px;font-variant-numeric:tabular-nums}
+.lbjm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px;padding-top:12px;border-top:1px solid var(--sep)}
+.lbjm div{min-width:0}
+.lbjm b{display:block;font:700 17px var(--ff);color:var(--tx);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lbjm span{display:block;font-size:12px;color:var(--tx2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lbje{margin:10px 0 0;font-size:14px;color:var(--tx2)}
+.lbja{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px;border-radius:18px;background:var(--lbjn);box-shadow:0 1px 2px rgba(11,37,69,.12),0 8px 18px rgba(11,37,69,.16)}
+:root[data-theme="dark"] .lbja{box-shadow:0 8px 18px rgba(0,0,0,.35)}
+.lbja button{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;padding:14px 4px 13px;border:0;background:none;color:#fff;font:600 13px var(--fb);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lbja button:first-child{border-radius:18px 0 0 18px}
+.lbja button:last-child{border-radius:0 18px 18px 0}
+.lbja button+button{border-left:1px solid rgba(255,255,255,.14)}
+.lbja button:active{background:rgba(255,255,255,.08)}
+.lbja button>span:not(.ico){max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lbja .ico{position:relative;display:grid;place-items:center;height:20px}
+.lbja em{position:absolute;top:-8px;left:12px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--org);color:#fff;font:700 11.5px/20px var(--fb);font-style:normal;text-align:center}
+.lbja small{font-size:11.5px;font-weight:500;opacity:.72;margin-top:-3px;white-space:nowrap}
+.lbjd{flex:none;width:40px;text-align:center;line-height:1;color:var(--tx)}
+.lbjd b{display:block;font:700 20px var(--ff)}
+.lbjd span{display:block;font:700 10.5px var(--fb);letter-spacing:.06em;color:var(--tx2);margin-top:4px}
+.lbjl .lbjr{gap:12px}
+.lbjl .lbjr .bd{min-width:0}
+.lbjl .lbjr .t{font:600 16px var(--fb)}
+.lbjl .lbjr .s{font-size:13px;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lbjv{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none;font:600 16px var(--ff);color:var(--tx);font-variant-numeric:tabular-nums}
+.lbjv i{width:8px;height:8px;border-radius:50%;background:var(--grn)}
+.lbjv i.w{background:var(--org)}
+.lbjall .t{color:var(--ac);font-weight:600}
+.lbjall .v{color:var(--tx2);font-size:14px}
+.lbcfg{margin-top:12px}
+.lbcfg .ic{background:var(--lbjc);color:var(--lbji);border-radius:10px}
+.llq .lbjd{grid-row:span 2}
+.lbjp{margin-top:0}
+@media(max-width:350px){.lbj>b{font-size:42px}.lbja button{font-size:12px}.lbjl .lbjr .s{font-size:12px}}
 .lbhint{text-align:center;margin-top:2px}
 .lbk2{display:flex;flex-direction:column;gap:10px}
 #lbx .ll{display:block;border-left:0;background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:12px 14px}
 #lbx .ll+.ll{border-top:0}
 .llq{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;row-gap:4px;align-items:center}
-.llq .lcd{grid-row:span 2}
 .llq[data-lx]{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .llq[data-lx]:focus-visible{outline:2px solid var(--ac);outline-offset:4px;border-radius:12px}
 #lbx .llr{display:flex;align-items:flex-start;gap:8px;min-width:0}
 #lbx .lap b{font:700 19px var(--ff);letter-spacing:.02em}
 #lbx .lap small{font-size:12px}
-#lbx .lar{color:var(--ac);display:grid;place-items:center;height:24px}
+#lbx .lar{color:var(--tx2);display:grid;place-items:center;height:24px}
 #lbx .lbt{margin-left:auto;font:700 18px var(--ff);line-height:24px}
 #lbx .llx{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--tx2);margin:0;min-width:0}
 #lbx .llx>span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -859,17 +889,11 @@ details[open]>summary .brhint{display:none}
 .dons .mxh{margin:10px 0 12px;font-size:12px;line-height:1.4}
 .sgb #mxOk{background:var(--ac);color:var(--prit,#fff)}
 .mxs .llf.mxd{grid-template-columns:1.35fr 1fr}
-#lbx .ll.sim .lap b{color:var(--ac)}
+#lbx .ll.sim .lap b{color:var(--tx)}
 .lbdone{background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:22px 16px;margin-top:12px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
 .lbdone b{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--grn) 16%,transparent);color:var(--grnt);font:800 20px var(--fb)}
 .lbdone span{font:700 17px var(--ff);margin-top:6px}
 .lbdone small{font-size:13px;color:var(--tx2)}
-.lbk4{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border-radius:18px;box-shadow:var(--sh);overflow:hidden}
-.lbk4 div{padding:12px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}
-.lbk4 div:nth-child(odd){border-right:1px solid var(--sep)}
-.lbk4 div:nth-child(-n+2){border-bottom:1px solid var(--sep)}
-.lbk4 b{font:700 22px var(--ff);white-space:nowrap}
-.lbk4 span{font-size:12px;color:var(--tx2)}
 .lbwarn{margin-top:14px}
 .lbwarn .ic{background:color-mix(in srgb,var(--org) 18%,var(--card));color:var(--orgt);font-weight:800;border-radius:10px}
 #lbx .lbgo2{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--pri);color:var(--prit);border-radius:14px;font:700 17px var(--fb);padding:16px;margin-top:18px}
@@ -1949,8 +1973,8 @@ main.wzm{padding-bottom:0}
 
 <div id="brief" role="dialog" aria-modal="true" aria-label="Flight briefing" hidden></div>
 <script>
-const VER="v1.2.98";
-const BUILD="202612232340";
+const VER="v1.2.99";
+const BUILD="202612241230";
 let THEME="auto";try{THEME=localStorage.getItem("rot_theme")||"auto"}catch(e){}
 function themeApply(){const r=document.documentElement;if(THEME=="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",THEME);try{bgColors();bgDraw(performance.now())}catch(e){}}
 themeApply();
@@ -2884,7 +2908,7 @@ document.addEventListener("input",e=>{const t=e.target;if(!t.dataset||!t.dataset
 document.addEventListener("focusout",e=>{const t=e.target;if(t.dataset&&t.dataset.sx){clearTimeout(lbSxT);lbSxSave(t,false)}},true);
 function lbSimLine(r,c){const SE=(r.man?lbSimGet(r.k):c.L[r.k])||{},lk=!!r.sig,ro=lk?" readonly":"",dis=lk?" disabled":"";
  const st=lk?"<em class='lst ok'>✍︎ "+tt("Signed","Firmata")+"</em>":r.done?"<em class='lst ok'>✓ "+tt("Complete","Completa")+"</em>":"<em class='lst w'>"+tt("To complete","Da completare")+"</em>";
- return"<div class='ll sim open"+(r.done?" ok":"")+(lk?" signed":"")+"' data-sk='"+lbEsc(r.k)+"'><div class='llq'>"+lbDc2(r.t0)
+ return"<div class='ll sim open"+(r.done?" ok":"")+(lk?" signed":"")+"' data-sk='"+lbEsc(r.k)+"'><div class='llq'>"+lbDcJ(r.t0)
  +"<div class='llr'><span class='lap'><b>SIM</b><small>"+lbEsc(r.st||"—")+"</small></span><span class='lbt'>"+(r.sdur?fm(r.sdur):"—")+"</span></div>"
  +"<div class='llx'><span>"+tt("Simulator session","Sessione al simulatore")+"</span>"+st+"</div></div><div class='llm'>"
  +(r.man?"<div class='llf two'><label class='lfi'><span>"+tt("Date","Data")+"</span><input type='date' data-sx='d' value='"+lbEsc(SE.d||"")+"'"+dis+"></label><button class='lsdel' data-sdel='1'"+dis+">"+tt("Delete session","Elimina sessione")+"</button></div>":"")
@@ -3064,7 +3088,7 @@ function lbLine(r,c){
  const st=r.done?"<em class='lst ok'>✓ "+tt("Complete","Completo")+"</em>":mi?"<em class='lst w'>"+mi+" "+tt("to fill in","da inserire")+"</em>":"<em class='lst w'>⏱ "+tt("Times to confirm","Orari da confermare")+"</em>";
  const wd=fmtD(new Date(f.t0),{weekday:"short",timeZone:"UTC"}).replace(".","");
  return"<div class='ll"+(r.done?" ok":"")+(open?" open":"")+"' data-k='"+lbEsc(f.k)+"'>"
- +"<div class='llq'"+(r.done?" data-lx='"+lbEsc(f.k)+"' role='button' tabindex='0' aria-expanded='"+open+"'":"")+">"+lbDc2(f.t0)
+ +"<div class='llq'"+(r.done?" data-lx='"+lbEsc(f.k)+"' role='button' tabindex='0' aria-expanded='"+open+"'":"")+">"+lbDcJ(f.t0)
  +"<div class='llr'><span class='lap'><b>"+lbEsc(f.from)+"</b><small>"+r.dt+"</small></span><span class='lar'>"+LBIC.pl+"</span><span class='lap'><b>"+lbEsc(f.to)+"</b><small>"+r.at+" UTC</small></span><span class='lbt'>"+fm(r.tt)+"</span></div>"
  +"<div class='llx'><span>"+(r.fx?"<b class='lfx'>✓ "+tt("Old logbook","Vecchio logbook")+"</b> · ":"")+(r.mx?"<b class='lmxb' role='img' aria-label='"+tt("Changed by hand","Modificato a mano")+"'>✎</b> ":"")+lbEsc(wd)+" · "+lbEsc(f.fn)+" · "+(A.mix&&open?"<select data-f='ac'>"+lbFleet(A).map(t=>"<option"+(t==r.ac?" selected":"")+">"+lbEsc(t)+"</option>").join("")+"</select>":lbEsc(r.ac))+"</span>"+st+"</div></div>"
  +(open?"<div class='llm'>"
@@ -3139,25 +3163,28 @@ const LBIC={pen:'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" str
  set:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>',
  pl:'<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" transform="rotate(90 12 12)" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>'};
 function lbDc2(t0){const d=new Date(t0),o={timeZone:"UTC"};return"<span class='lcd' aria-hidden='true'><span>"+fmtD(d,Object.assign({month:"short"},o)).replace(".","").toUpperCase()+"</span><b>"+d.getUTCDate()+"</b></span>"}
-function lbRecRow(r){const ok=r.done?"<i class='ok' title='"+tt("Complete","Completo")+"'>✓</i>":"<i class='w' title='"+tt("To complete","Da completare")+"'>!</i>";
- if(r.sim)return"<button class='row lbr' type='button' data-lk='"+lbEsc(r.k)+"'>"+lbDc2(r.t0)+"<span class='bd'><span class='t'>"+tt("Simulator","Simulatore")+"</span><span class='s'>"+lbEsc(r.st||"FSTD")+"</span></span><span class='lbrv'><b>"+(r.sdur?fm(r.sdur):"—")+"</b>"+ok+"</span></button>";
- const f=r.f;return"<button class='row lbr' type='button' data-lk='"+lbEsc(f.k)+"'>"+lbDc2(r.t0)+"<span class='bd'><span class='t'>"+lbEsc(f.from)+" → "+lbEsc(f.to)+"</span><span class='s'>"+lbEsc(f.fn)+" · "+lbEsc(r.ac)+(r.role?" · "+r.role:"")+"</span></span><span class='lbrv'><b>"+fm(r.tt)+"</b>"+ok+"</span></button>"}
-function lbHub(c){const tT=c.fl.reduce((a,r)=>a+r.tt,0),nt=c.fl.reduce((a,r)=>a+r.night,0),pv=pm(c.S.tot)||0,n=c.todo.length,N=c.rows.length,nm=String(c.S.name||loadMetaRO().name||"").trim(),pg=Math.ceil(N/18);
- const last=c.rows.filter(r=>!r.sim).slice(-1)[0],d0=c.S.start?new Date(c.S.start+"T00:00:00Z").toLocaleDateString(LOC(),{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"}):"";
- let h="<div class='lbh'><div class='lbhh'><span>LOGBOOK</span><b>"+lbEsc(nm?nm.toUpperCase():"EASA · FCL.050")+"</b></div>"
-  +"<div class='lbhb'><small>"+tt("Total flight time","Ore di volo totali")+"</small><b class='lbhv'>"+lbHM(pv+tT)+"</b>"
-  +"<div class='lbhs'><span><b>"+c.fl.length+"</b><i>"+tt(c.fl.length==1?"flight":"flights",c.fl.length==1?"volo":"voli")+"</i></span><span><b>"+lbHM(tT)+"</b><i>"+tt("since ","dal ")+lbEsc(d0)+"</i></span><span><b>"+lbHM(nt)+"</b><i>"+tt("night","notte")+"</i></span></div></div>"
-  +"<div class='nxp'><i></i></div>"
-  +"<div class='lbhf'><span>"+(last?tt("Last","Ultimo")+": <b>"+lbEsc(last.f.fn)+"</b> "+lbEsc(last.f.from)+"→"+lbEsc(last.f.to):tt("No flights yet: import the duty plan","Nessun volo ancora: importa il duty plan"))+"</span>"
-  +(n?"<em class='lst w'>"+n+" "+tt("to complete","da completare")+"</em>":N?"<em class='lst ok'>✓ "+tt("All complete","Tutto completo")+"</em>":"")+"</div></div>";
- h+="<div class='hcs utg lbac'>"
-  +"<button class='hc' type='button' data-lt='c'><span>"+tt("To complete","Da completare")+LBIC.pen+"</span><b class='"+(n?"o":N?"g":"")+"'>"+(n||(N?"✓":"—"))+"</b><small>"+(n?tt(n==1?"flight with missing data":"flights with missing data",n==1?"volo con dati mancanti":"voli con dati mancanti"):N?tt("all flights complete","tutti i voli completi"):tt("no flights yet","nessun volo ancora"))+"</small></button>"
-  +"<button class='hc' type='button' data-lt='p'><span>"+tt("Logbook PDF","Logbook PDF")+LBIC.doc+"</span><b>"+(pg?pg+" "+tt(pg==1?"page":"pages",pg==1?"pagina":"pagine"):"—")+"</b><small>"+tt("EASA model, ready to print","modello EASA, da stampare")+"</small></button>"
-  +"<button class='hc' type='button' data-sadd='1'><span>"+tt("Simulator session","Sessione al simulatore")+LBIC.sim+"</span><b>"+tt("Add","Aggiungi")+"</b><small>"+tt("FSTD, logged time, remarks and TRE/TRI signature","FSTD, ore loggate, remarks e firma TRE/TRI")+"</small></button></div>";
+function lbDcJ(t0){const d=new Date(t0);return"<span class='lbjd' aria-hidden='true'><b>"+d.getUTCDate()+"</b><span>"+fmtD(d,{month:"short",timeZone:"UTC"}).replace(".","").toUpperCase()+"</span></span>"}
+function lbJRow(r){const lab=r.done?tt("Complete","Completo"):tt("To complete","Da completare"),k=r.sim?r.k:r.f.k,f=r.f;
+ const t=r.sim?tt("Simulator","Simulatore"):lbEsc(f.from)+" → "+lbEsc(f.to),sub=r.sim?lbEsc(r.st||"FSTD"):lbEsc(f.fn)+" · "+lbEsc(r.ac)+(r.role?" · "+lbEsc(r.role):""),v=r.sim?(r.sdur?fm(r.sdur):"—"):fm(r.tt);
+ return"<button class='row lbjr' type='button' data-lk='"+lbEsc(k)+"'>"+lbDcJ(r.t0)+"<span class='bd'><span class='t'>"+t+"</span><span class='s'>"+sub+"</span></span><span class='lbjv'>"+v+"<i class='"+(r.done?"ok":"w")+"' role='img' aria-label='"+lab+"' title='"+lab+"'></i></span></button>"}
+function lbHub(c){const S=c.S,P=k=>pm(S[k])||0,sm=k=>c.fl.reduce((a,r)=>a+(r[k]||0),0),nu=x=>parseInt(String(x||"").replace(/[.,\s]/g,""),10)||0,ct=k=>c.fl.filter(r=>r[k]=="D"||r[k]=="N").length;
+ const tot=P("tot")+sm("tt"),n=c.todo.length,N=c.rows.length,pg=Math.ceil(N/18),fn={PIC:"pic",COP:"cop",DUAL:"dual",INS:"ins"}[c.A.fn]||"cop";
+ const SG={pic:["PIC",P("pic")+sm("pf")],cop:[tt("Co-pilot","Copilota"),P("cop")+sm("cop")],dual:[tt("Dual","Doppio comando"),P("dual")+sm("dual")],ins:[tt("Instructor","Istruttore"),P("ins")+sm("ins")]};
+ const sg=[fn,...["pic","cop","dual","ins"].filter(k=>k!=fn)].map(k=>SG[k]).filter(x=>x[1]>0),rest=tot-sg.reduce((a,x)=>a+x[1],0),cl=i=>i?i==1?"b":"c":"a";
+ if(rest>0)sg.push([tt("Other","Altre"),rest]);
+ let h="<div class='grp lbj'><small>"+tt("Total time of flight","Totale ore di volo")+"</small><b>"+lbHM(tot)+"</b>";
+ h+=tot>0?"<div class='lbjbar' aria-hidden='true'>"+sg.map((x,i)=>"<i class='"+cl(i)+"' style='flex:"+x[1]+"'></i>").join("")+"</div>"
+  +"<div class='lbjlg'>"+sg.map((x,i)=>"<span><i class='"+cl(i)+"'></i>"+x[0]+"<b>"+lbHM(x[1])+"</b></span>").join("")+"</div>"
+  +"<div class='lbjm'><div><b>"+lbHM(P("night")+sm("night"))+"</b><span>"+tt("Night","Notte")+"</span></div><div><b>"+(nu(S.tod)+nu(S.ton)+ct("to"))+"</b><span>"+tt("Takeoffs","Decolli")+"</span></div><div><b>"+(nu(S.ldd)+nu(S.ldn)+ct("ld"))+"</b><span>"+tt("Landings","Atterraggi")+"</span></div></div>"
+  :"<p class='lbje'>"+tt("No flights yet: import the duty plan","Nessun volo ancora: importa il duty plan")+"</p>";
+ h+="</div><div class='lbja'>"
+  +"<button type='button' data-lt='c'><span class='ico'>"+LBIC.pen+(n?"<em>"+n+"</em>":"")+"</span><span>"+tt("To complete","Da completare")+"</span><small>"+(n?n+" "+tt(n==1?"flight":"flights",n==1?"volo":"voli"):N?tt("all done","tutto ok"):"—")+"</small></button>"
+  +"<button type='button' data-lt='p'><span class='ico'>"+LBIC.doc+"</span><span>Logbook PDF</span><small>"+(pg?pg+" "+tt(pg==1?"page":"pages",pg==1?"pagina":"pagine"):"—")+"</small></button>"
+  +"<button type='button' data-sadd='1'><span class='ico'>"+LBIC.sim+"</span><span>"+tt("Simulator","Simulatore")+"</span><small>"+tt("Add","Aggiungi")+"</small></button></div>";
  const rec=c.rows.slice(-5).reverse();
- if(rec.length)h+="<div class='hd'>"+tt("Latest flights","Ultimi voli")+"</div><div class='grp lbrl'>"+rec.map(lbRecRow).join("")
-  +"<button class='row nl lbrall' type='button' data-lt='c' data-lf='all'><span class='bd'><span class='t'>"+tt("All flights","Tutti i voli")+"</span></span><span class='v'>"+N+" ›</span></button></div>";
- return h+"<div class='grp lbcfg'><button class='row' type='button' data-lt='s'><span class='ic'>"+LBIC.set+"</span><span class='bd'><span class='t'>"+tt("Logbook settings","Impostazioni logbook")+"</span><span class='s'>"+tt("Previous totals, autoload, simulator","Totali precedenti, autoload, simulatore")+"</span></span></button></div>"}
+ if(rec.length)h+="<div class='hd'>"+tt("Latest flights","Ultimi voli")+"</div><div class='grp lbjl'>"+rec.map(lbJRow).join("")
+  +"<button class='row nl lbjall' type='button' data-lt='c' data-lf='all'><span class='bd'><span class='t'>"+tt("All flights","Tutti i voli")+"</span></span><span class='v'>"+N+" ›</span></button></div>";
+ return h+"<div class='grp lbcfg'><button class='row chev' type='button' data-lt='s'><span class='ic'>"+LBIC.set+"</span><span class='bd'><span class='t'>"+tt("Logbook settings","Impostazioni logbook")+"</span><span class='s'>"+tt("Previous totals, autoload, simulator","Totali precedenti, autoload, simulatore")+"</span></span></button></div>"}
 function lbSum(k,c){const{S,A,M}=c;
  if(k=="prev")return(c.mode=="file"?tt("File","File")+" · ":"")+(S.tot?"TOT "+S.tot+(S.night?" · Night "+S.night:""):"Not set");
  if(k=="auto")return[A.ac=="AUTO"?"Type from roster":lbEsc(A.ac),A.cls=="MP"?"Multi-pilot":A.cls=="SE"?"Single-pilot SE":"Single-pilot ME",A.ifr?"IFR":"",{PIC:"PIC",COP:"Co-pilot",DUAL:"Dual",INS:"Instructor"}[A.fn],A.nc=="6"?"Civil twilight":A.nc=="12"?"Nautical twilight":"Sunset–sunrise"].filter(Boolean).join(" · ");
@@ -3194,8 +3221,8 @@ function lbMiss(c){const n=c.todo.length,fil=lbFil||(n?"todo":"all"),list=fil=="
 function lbGen(c){const{S}=c,td=new Date(),tod=td.getFullYear()+"-"+p2(td.getMonth()+1)+"-"+p2(td.getDate()),tT=c.fl.reduce((a,r)=>a+r.tt,0),nt=c.fl.reduce((a,r)=>a+r.night,0),sm=c.rows.filter(r=>r.sim),smt=sm.reduce((a,r)=>a+r.sdur,0),n=c.todo.length;
  const pg=Math.ceil(c.rows.length/18),st=(v,l)=>"<div><b>"+v+"</b><span>"+l+"</span></div>",rv=(l,v)=>"<div class='row nl'><span class='bd'>"+l+"</span><span class='v'>"+v+"</span></div>";
  return"<div class='hd'>Period</div><div class='grp'><label class='row nl'><span class='bd'>From</span><input type='date' class='sv' data-s='start' value='"+lbEsc(S.start)+"' max='"+tod+"'></label>"+rv("To","Today · "+lbD0(tod))+"</div>"
- +"<div class='hd'>In this period</div><div class='lbk4'>"+st(c.fl.length,"Flights")+st(fm(tT),"Flight time")+st(fm(nt),"Night")+st(sm.length+" · "+fm(smt),"Simulator")+"</div>"
- +"<div class='hd'>Totals at the end</div><div class='grp'>"+rv("Total time of flight",fm((pm(S.tot)||0)+tT))+rv("Night",fm((pm(S.night)||0)+nt))+"</div>"
+ +"<div class='hd'>In this period</div><div class='grp lbj lbjp'><small>"+tt("Flight time","Ore di volo")+"</small><b>"+lbHM(tT)+"</b><div class='lbjm'>"+st(c.fl.length,tt("Flights","Voli"))+st(lbHM(nt),tt("Night","Notte"))+st(sm.length+" · "+fm(smt),tt("Simulator","Simulatore"))+"</div></div>"
+ +"<div class='hd'>Totals at the end</div><div class='grp'>"+rv("Total time of flight",lbHM((pm(S.tot)||0)+tT))+rv("Night",lbHM((pm(S.night)||0)+nt))+"</div>"
  +(n?"<div class='grp lbwarn'><button class='row chev' data-lt='c'><span class='ic'>!</span><span class='bd'><span class='t'>"+n+" with missing data</span><span class='s'>Complete them before generating</span></span></button></div>":"")
  +"<button class='lbgo2' id='lbgen'>"+LBIC.doc+"<span>Generate logbook (PDF)</span></button>"+(pg?"<p class='lbpg'>"+pg+" "+tt(pg==1?"page":"pages",pg==1?"pagina":"pagine")+" · "+tt("EASA model, 18 lines per page","modello EASA, 18 righe per pagina")+"</p>":"")
  +(c.skip?"<p class='ft'>"+c.skip+" "+tt("roster flights up to","voli del roster fino al")+" "+lbEsc(lbD0(S.thru))+" "+tt("are already in the previous totals.","sono già nei totali precedenti.")+"</p>":"")
@@ -6265,6 +6292,7 @@ function drUi(){const m=loadMeta(),n=(m.name||"").trim(),ini=n?n.split(/\s+/).ma
 
 /* ===== Changelog ===== */
 const CHLOG=[
+["v1.2.99","24/12/2026",["New Logbook look: total time by function, night, takeoffs and landings; quick buttons; latest flights.","Same style for the flight list and Generate logbook."],["Logbook con grafica nuova: totale ore per funzione, notte, decolli e atterraggi; tasti rapidi; ultimi voli.","Stesso stile per la lista dei voli e per Genera logbook."]],
 ["v1.2.98","23/12/2026",["New CrewLink page: three buttons (Main, Check-in with your next report time, Notifications), then Duties and Portals.","Duty plan › Open duty plan (PDF): with Userscripts the PDF downloads to your phone by itself, also after the CrewLink login. Save the script again first (Settings › CrewLink)."],["Nuova pagina CrewLink: tre tasti (Principale, Firma con l'orario della prossima presentazione, Notifiche), poi Turni e Portali.","Duty plan › Apri duty plan (PDF): con Userscripts il PDF si scarica da solo sul telefono, anche dopo il login di CrewLink. Prima salva di nuovo lo script (Impostazioni › CrewLink)."]],
 ["v1.2.97","23/12/2026",["Settings › CrewLink: Userscripts first, as recommended; the bookmark is the alternative.","With Userscripts the waiting bar and the notices no longer ask you to tap the bookmark."],["Impostazioni › CrewLink: prima Userscripts, consigliato; il segnalibro è l'alternativa.","Con Userscripts la barra di attesa e gli avvisi non chiedono più di toccare il segnalibro."]],
 ["v1.2.96","23/12/2026",["Settings › CrewLink › Userscripts: simpler guide in 3 steps (App Store, Safari extension, save the script) and how to start the download from Rotate."],["Impostazioni › CrewLink › Userscripts: guida più semplice in 3 passi (App Store, estensione di Safari, salva lo script) e come avviare il download da Rotate."]],
