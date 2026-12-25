@@ -1976,7 +1976,7 @@ main.wzm{padding-bottom:0}
 <div id="brief" role="dialog" aria-modal="true" aria-label="Flight briefing" hidden></div>
 <script>
 const VER="v1.2.101";
-const BUILD="202612250300";
+const BUILD="202612252108";
 let THEME="auto";try{THEME=localStorage.getItem("rot_theme")||"auto"}catch(e){}
 function themeApply(){const r=document.documentElement;if(THEME=="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",THEME);try{bgColors();bgDraw(performance.now())}catch(e){}}
 themeApply();
@@ -4197,7 +4197,7 @@ function homeRender(){{const v=$("#hVer");if(v)v.textContent=/^Beta/i.test(VER)?
  else if(!N)el.innerHTML='<div class="nxh"><span>'+tt("NEXT DUTY","PROSSIMO SERVIZIO")+'</span><b></b></div><div class="nxe"><b>'+tt("Nothing scheduled","Nessun turno in programma")+'</b><span>'+tt("Import the duty plan to see your next flight here.","Importa il duty plan per vedere qui il prossimo volo.")+'</span><i>'+tt("Import duty plan","Importa duty plan")+'</i></div>';
  else if(N.fl){const f=N.f,ac=ACT[f.ac]||f.ac||"";
   el.innerHTML=(PH?'<div class="nxph" style="--ph:url(img/dest/'+PH+'.webp)'+(DPHY[PH]!=null?';--phy:'+DPHY[PH]+'%':"")+'">':'<div>')+'<div class="nxh"><span>'+(f.dh?tt("NEXT · DEADHEAD","PROSSIMO · POSIZIONAMENTO"):tt("NEXT FLIGHT","PROSSIMO VOLO"))+'</span><b>'+esc(f.fn+(N.nf>1?" +"+(N.nf-1):"")+" · "+DW(N.k))+'</b></div>'
-   +'<div class="nxb"><div><small>'+esc(cityN(f.from))+'</small><span class="nxa">'+esc(f.from)+'</span><em>'+esc(f.dep)+'</em></div><div class="nxm">'+IC.plane.replace('class="ico pl"','width="22" height="22" style="transform:rotate(45deg)"')+'<i></i><small>'+esc(ac)+'</small><u class="nxbr">'+(isCC(pfRole())?tt("Weather","Meteo"):"Briefing")+' ›</u></div><div><small>'+esc(cityN(f.to))+'</small><span class="nxa">'+esc(f.to)+'</span><em>'+esc(f.arr)+(f.plus?hND(1):"")+'</em></div></div>'
+   +'<div class="nxb"><div><small>'+esc(cityN(f.from))+'</small><span class="nxa">'+esc(f.from)+'</span><em>'+esc(f.dep)+'</em></div><div class="nxm">'+IC.plane.replace('class="ico pl"','width="22" height="22" style="transform:rotate(45deg)"')+'<i></i><small>'+esc(ac)+'</small><u class="nxbr">'+(brPreDay(N.k)?tt("Weather","Meteo"):"Briefing")+' ›</u></div><div><small>'+esc(cityN(f.to))+'</small><span class="nxa">'+esc(f.to)+'</span><em>'+esc(f.arr)+(f.plus?hND(1):"")+'</em></div></div>'
    +'</div><div class="nxp"><i></i></div><div class="nxs"><div class="nxt"><small>'+tt("Report","Presentazione")+'</small><b>'+esc(N.rep||"—")+'</b></div><div class="nxt"><small>'+(N.ru&&N.ru<=Date.now()?tt("Status","Stato"):tt("In","Mancano"))+'</small><b class="ac">'+(N.ru&&N.ru<=Date.now()?tt("On duty","In servizio"):hLeft(N.ru?N.ru-Date.now():null))+'</b></div><div class="nxt"><small>'+(N.lay?"Layover · "+N.lay+" "+(N.lay==1?tt("night","notte"):tt("nights","notti")):tt("Sectors","Settori"))+'</small><b>'+(N.lay?(N.stay?(m=>Math.floor(m/60)+"h "+p2(m%60)+"m")(Math.round(N.stay/6e4)):N.lay+" "+(N.lay==1?tt("night","notte"):tt("nights","notti"))):N.nf)+'</b></div></div>'}
  else{const k=N.sm?null:gKind(N.g.c),col=N.sm?"var(--blue)":k=="sby"?"var(--org)":k=="rsv"?"var(--yel)":k=="gd"||k=="unk"?"var(--pur)":k=="trn"?"var(--ind)":"var(--red)",ic=N.sm?IC.pc:k=="sby"||k=="rsv"?IC.phone:k=="gd"||k=="unk"?IC.brief:k=="trn"?IC.pc:IC.cross;
   const ti=N.sm?(GL[N.sm.c]||tt("Simulator","Simulatore")):(GL[N.g.c]||hDayLabel(days[N.k]));
@@ -4881,7 +4881,15 @@ function briefClose(){const b=$("#brief");b.classList.remove("on");setTimeout(()
    il pannello e si toglie quando si chiude, così non lavora in sottofondo */
 function wxUrl(A){const la=A[1].toFixed(3),lo=A[2].toFixed(3);
  return"https://embed.windy.com/embed2.html?lat="+la+"&lon="+lo+"&detailLat="+la+"&detailLon="+lo+"&width=650&height=450&zoom=6&level=surface&overlay=wind&product=ecmwf&menu=&message=&marker=true&calendar=now&pressure=&type=map&location=coordinates&detail=true&metricWind=km%2Fh&metricTemp=%C2%B0C&metricRain=mm&radarRange=-1"}
-function briefCC(b,fl,f){const A=AIR[f.to],d=new Date(brDay+"T12:00:00");if(f.plus)d.setDate(d.getDate()+1);
+/* v1.2.101: piloti e comandanti, fino al giorno prima del servizio, vedono solo il meteo della destinazione, come la cabina ma senza Turbli.
+   Il briefing completo (OFP, METAR/TAF, NOTAM e Turbli) compare il giorno del servizio, dalla mezzanotte dell'aeroporto di partenza,
+   o prima se l'OFP di uno dei voli è già importato. 0 = briefing completo, 1 = cabina, 2 = piloti prima del giorno del servizio */
+function brPreDay(k){if(isCC(pfRole()))return 1;const D=days[k],fl=((D&&D.ev)||[]).filter(e=>e&&e.t=="fl");if(!fl.length)return 0;
+ let t0=0;try{const[y,m,d]=k.split("-").map(Number);t0=lbUtc(apTz(fl[0].from),y,m,d,0,0)}catch(e){}if(!t0||Date.now()>=t0)return 0;
+ const K=Date.parse(k),F=new Set(fl.map(x=>ofpFn(x.fn)));
+ for(const x of Object.values(ofpAll())){if(!x)continue;const dd=Date.parse(x.date)-K;if(F.has(ofpFn(x.fn))&&dd>=0&&dd<=864e5)return 0}
+ return 2}
+function briefCC(b,fl,f,np){const A=AIR[f.to],d=new Date(brDay+"T12:00:00");if(f.plus)d.setDate(d.getDate()+1);
  const dl=d.toLocaleDateString(LOC(),{weekday:"short",day:"numeric",month:"short"}).replace(/\./g,""),ok=A&&isFinite(A[1])&&isFinite(A[2]);
  b.innerHTML='<div class="brp brcc"><div class="brh"><button type="button" id="brX" aria-label="'+tt("Close","Chiudi")+'"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div><small>'+tt("WEATHER AT DESTINATION","METEO A DESTINAZIONE")+'</small><b>'+esc((c=>c.includes(f.to)?c:c+" · "+f.to)(String(cityN(f.to)||f.to)))+'</b></div></div>'
   +(fl.length>1?'<div class="brs">'+fl.map((x,i)=>'<button type="button" data-i="'+i+'"'+(i==brSel?' class="on"':'')+'>'+esc(x.from+"–"+x.to)+'</button>').join("")+'</div>':'')
@@ -4889,15 +4897,16 @@ function briefCC(b,fl,f){const A=AIR[f.to],d=new Date(brDay+"T12:00:00");if(f.pl
   +(!ok?'<div class="wxo">'+tt("No weather for this airport.","Meteo non disponibile per questo aeroporto.")+'</div>'
    :navigator.onLine===false?'<div class="wxo">'+tt("Offline: the weather loads when you're connected.","Senza connessione: il meteo si carica quando sei online.")+'</div>'
    :'<div class="wxw"><iframe src="'+wxUrl(A)+'" title="'+esc(tt("Windy forecast for ","Previsioni Windy per ")+cityN(f.to))+'"></iframe></div>')
-  +'<a class="brl wxtb" href="https://turbli.com/" target="_blank" rel="noopener noreferrer"><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8c3-3 5 3 9 0s6 3 9 0M3 15c3-3 5 3 9 0s6 3 9 0"/></svg></i><span><b>'+tt("Turbulence on your flight","Turbolenza sul volo")+'</b><small>'+tt("Turbli · search ","Turbli · cerca ")+esc(f.from+" → "+f.to)+'</small></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a>'
-  +'<p class="brf">'+tt("Forecast by Windy.com (ECMWF model).","Previsioni di Windy.com (modello ECMWF).")+'</p></div>';
+  +(np?'':'<a class="brl wxtb" href="https://turbli.com/" target="_blank" rel="noopener noreferrer"><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8c3-3 5 3 9 0s6 3 9 0M3 15c3-3 5 3 9 0s6 3 9 0"/></svg></i><span><b>'+tt("Turbulence on your flight","Turbolenza sul volo")+'</b><small>'+tt("Turbli · search ","Turbli · cerca ")+esc(f.from+" → "+f.to)+'</small></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a>')
+  +'<p class="brf">'+tt("Forecast by Windy.com (ECMWF model).","Previsioni di Windy.com (modello ECMWF).")+(np?" "+tt("Full briefing on the day of the flight.","Briefing completo il giorno del volo."):"")+'</p></div>';
  $("#brX").onclick=briefClose;b.querySelectorAll(".brs button").forEach(x=>x.onclick=()=>{brSel=+x.dataset.i;briefRender()})}
 function briefOpen(k){const N=hNext();if(!N||!N.fl)return;brDay=k||N.k;brSel=0;BRPG=0;briefRender();const b=$("#brief");b.hidden=false;requestAnimationFrame(()=>{b.classList.add("on");const x=$("#brX");if(x)x.focus()})}
 document.addEventListener("keydown",e=>{if(e.key=="Escape"&&!$("#brief").hidden)briefClose()});
 var BRO={},BRTOK=0,BRPG=0;
 function briefRender(){const b=$("#brief"),D=days[brDay]||{ev:[]},fl=(D.ev||[]).filter(e=>e.t=="fl"),f=fl[brSel]||fl[0];if(!f){briefClose();return}
- if(isCC(pfRole())){briefCC(b,fl,f);return}
+ const wx=brPreDay(brDay);if(wx==1){briefCC(b,fl,f);return}
  if(!briefRender.pg){briefRender.pg=1;setTimeout(ofpXPurge,1500)}
+ if(wx==2){briefCC(b,fl,f,1);return}
  let d0=0,a0=0;try{d0=hUtc(f.from,brDay,f.dep);a0=hUtc(f.to,brDay,f.arr,f.plus);if(a0<=d0)a0+=864e5}catch(e){}
  let O=ofpFor(brDay,f.fn),pv=false;if(!O&&OFPX){O=OFPX;pv=true}const tok=++BRTOK;BRO={O,pv,f};const sch=pv?null:{d0,a0};
  const OT=O?ofpTimes(O):null;if(OT&&OT.tko&&OT.ldg){d0=OT.tko;a0=OT.ldg}
@@ -4909,6 +4918,7 @@ function briefRender(){const b=$("#brief"),D=days[brDay]||{ev:[]},fl=(D.ev||[]).
  const hdr='<div class="brh"><button type="button" id="brX" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div><small>'+tt("FLIGHT BRIEFING","BRIEFING DEL VOLO")+'</small><b>'+esc(f.fn)+' · '+esc(f.from)+' → '+esc(f.to)+'</b></div></div>'
  +(fl.length>1?'<div class="brs">'+fl.map((x,i)=>'<button type="button" data-i="'+i+'"'+(i==brSel?' class="on"':'')+'>'+esc(x.from+"–"+x.to)+'</button>').join("")+'</div>':'');
  const gT='<div class="brg"><h4>'+tt("Turbulence","Turbolenza")+'</h4>'
+ +row(tt("Turbulence on your flight","Turbolenza sul volo"),tt("Turbli · search ","Turbli · cerca ")+f.from+" → "+f.to,"https://turbli.com/",icT)
  +row(tt("Turbulence forecast (GFA)","Previsione turbolenza (GFA)"),tt("Interactive map, by altitude and time","Mappa interattiva, per quota e orario"),AWC+"gfa/",icT)
  +row(tt("Significant weather charts (SIGWX)","Carte tempo significativo (SIGWX)"),tt("Turbulence, CB and jet streams along the route","Turbolenza, CB e correnti a getto lungo la rotta"),AWC+"sigwx/",icT)
  +row(tt("Pilot reports (PIREP)","Segnalazioni piloti (PIREP)"),tt("Turbulence actually reported","Turbolenza realmente segnalata"),AWC+"data/pirep/",icT)+'</div>';
@@ -6345,7 +6355,7 @@ function drUi(){const m=loadMeta(),n=(m.name||"").trim(),ini=n?n.split(/\s+/).ma
 
 /* ===== Changelog ===== */
 const CHLOG=[
-["v1.2.101","25/12/2026",["Payslip: flight hours are the scheduled ones, taken from the first duty plan imported for each flight. Updates with the actual block times no longer lower them.","After a swap only the scheduled hours of the new duty count."],["Busta paga: le ore di volo sono quelle schedulate, prese dal primo duty plan importato per ogni volo. Gli aggiornamenti con i blocchi effettivi non le abbassano più.","Dopo un cambio turno contano solo le ore schedulate del nuovo turno."]],
+["v1.2.101","25/12/2026",["Payslip: flight hours are the scheduled ones, taken from the first duty plan imported for each flight. Updates with the actual block times no longer lower them.","After a swap only the scheduled hours of the new duty count.","Pilots: until the day before the flight, the destination weather (Windy) replaces the briefing. The full briefing appears on the day of the flight, with a Turbli button."],["Busta paga: le ore di volo sono quelle schedulate, prese dal primo duty plan importato per ogni volo. Gli aggiornamenti con i blocchi effettivi non le abbassano più.","Dopo un cambio turno contano solo le ore schedulate del nuovo turno.","Piloti: fino al giorno prima del volo, al posto del briefing c'è il meteo della destinazione (Windy). Il briefing completo compare il giorno del volo, con il tasto Turbli."]],
 ["v1.2.100","24/12/2026",["Logbook: the third piece of the hours bar (e.g. dual) now shows correctly."],["Logbook: il terzo pezzo della barra delle ore (es. doppio comando) ora si vede bene."]],
 ["v1.2.99","24/12/2026",["New Logbook look: total time by function, night, takeoffs and landings; quick buttons; latest flights.","Same style for the flight list and Generate logbook."],["Logbook con grafica nuova: totale ore per funzione, notte, decolli e atterraggi; tasti rapidi; ultimi voli.","Stesso stile per la lista dei voli e per Genera logbook."]],
 ["v1.2.98","23/12/2026",["New CrewLink page: three buttons (Main, Check-in with your next report time, Notifications), then Duties and Portals.","Duty plan › Open duty plan (PDF): with Userscripts the PDF downloads to your phone by itself, also after the CrewLink login. Save the script again first (Settings › CrewLink)."],["Nuova pagina CrewLink: tre tasti (Principale, Firma con l'orario della prossima presentazione, Notifiche), poi Turni e Portali.","Duty plan › Apri duty plan (PDF): con Userscripts il PDF si scarica da solo sul telefono, anche dopo il login di CrewLink. Prima salva di nuovo lo script (Impostazioni › CrewLink)."]],
