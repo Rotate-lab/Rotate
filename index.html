@@ -1975,8 +1975,8 @@ main.wzm{padding-bottom:0}
 
 <div id="brief" role="dialog" aria-modal="true" aria-label="Flight briefing" hidden></div>
 <script>
-const VER="v1.2.100";
-const BUILD="202612241623";
+const VER="v1.2.101";
+const BUILD="202612250300";
 let THEME="auto";try{THEME=localStorage.getItem("rot_theme")||"auto"}catch(e){}
 function themeApply(){const r=document.documentElement;if(THEME=="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",THEME);try{bgColors();bgDraw(performance.now())}catch(e){}}
 themeApply();
@@ -2016,7 +2016,7 @@ function load(){try{days=JSON.parse(localStorage.getItem("turni_v1")||"{}")}catc
  // dati arrivati da backup/sync: giorni malformati fuori, niente markup nei campi che finiscono in innerHTML
  const cl=v=>typeof v=="string"?v.replace(/[<>"'&`]/g,""):v;
  for(const k of Object.keys(days)){const D=days[k];if(!/^\d{4}-\d\d-\d\d$/.test(k)||!D||typeof D!="object"){delete days[k];continue}if(!Array.isArray(D.ev))D.ev=[];
-  ["lay","FT","DT","RT"].forEach(x=>{if(x in D)D[x]=cl(D[x])});D.ev=D.ev.filter(e=>e&&typeof e=="object");D.ev.forEach(e=>{for(const f of ["t","fn","from","to","dep","arr","ac","ap","h","s","e","c","hc"])if(f in e)e[f]=cl(e[f])})}}
+  ["lay","FT","DT","RT"].forEach(x=>{if(x in D)D[x]=cl(D[x])});D.ev=D.ev.filter(e=>e&&typeof e=="object");D.ev.forEach(e=>{for(const f of ["t","fn","from","to","dep","arr","ac","ap","h","s","e","c","hc","sd","sa","sp","st"])if(f in e)e[f]=cl(e[f]);schOk(e)})}}
 function save(){try{localStorage.setItem("turni_v1",JSON.stringify(days));return true}catch(e){toast(tt("Not saved: storage full","Non salvato: memoria piena"),"!");return false}}
 function loadMeta(){let o={};try{o=JSON.parse(localStorage.getItem("turni_meta_v1")||"{}")||{}}catch(e){}o.sums=o.sums||{};return o}
 let _mS,_mO=null;function loadMetaRO(){let s=null;try{s=localStorage.getItem("turni_meta_v1")}catch(e){}if(_mO&&s===_mS)return _mO;_mS=s;_mO=null;let o={};try{o=JSON.parse(s||"{}")||{}}catch(e){}o.sums=o.sums||{};return _mO=o}
@@ -2107,17 +2107,67 @@ async function pdfLines(buf){
  return out;
 }
 
+/* v1.2.101 orari schedulati per la busta paga. Ogni volo tiene gli orari del primo duty plan che lo contiene (quello generato prima):
+   sd/sa partenza e arrivo, sp "+1", st destinazione, sg data del PDF. I duty plan importati dopo il volo cambiano dep/arr (logbook, statistiche), non questi.
+   Stesso volo = stesso giorno, numero volo e partenza (la destinazione può cambiare con un dirottamento); un volo nuovo, per esempio dopo un cambio turno, ha i suoi */
+const SCHF=["sd","sa","sp","st","sg"];
+function schOk(e){if(e.sd==null&&e.sa==null&&e.sg==null)return;if(!(/^\d\d:\d\d$/.test(e.sd)&&/^\d\d:\d\d$/.test(e.sa)&&typeof e.sg=="number"&&isFinite(e.sg))){SCHF.forEach(f=>delete e[f]);return}if(!/^\+\d$/.test(e.sp))e.sp="";if(!/^[A-Z0-9]{3}$/.test(e.st))delete e.st}
+const schOf=e=>e.sd?{d:e.sd,a:e.sa,p:e.sp||"",to:e.st||e.to}:{d:e.dep,a:e.arr,p:e.plus||"",to:e.to};
+function schSet(e,s,g){if(!s||!s.d||!s.a)return;e.sd=s.d;e.sa=s.a;e.sp=s.p||"";e.st=s.to||e.to;e.sg=g}
+/* coppie volo di A → volo di B dello stesso giorno: prima con la stessa destinazione, poi con lo stesso numero volo e partenza */
+function schPair(A,B){const m=new Map(),u=new Set();for(const s of [1,0])A.forEach(a=>{if(!a||a.t!="fl"||m.has(a))return;const b=B.find(x=>x&&x.t=="fl"&&!u.has(x)&&x.fn==a.fn&&x.from==a.from&&(!s||x.to==a.to));if(b){u.add(b);m.set(a,b)}});return m}
+/* voli di un giorno con gli orari schedulati (raw: quelli scritti nel PDF), in UTC: t0 partenza, m minuti di blocco, unc orari presi da un PDF di dopo la partenza.
+   Come lbFlights: un settore che parte dopo la mezzanotte locale nello stesso giorno di servizio va al giorno dopo */
+function schDay(k,D,raw){const out=[];if(!D||!Array.isArray(D.ev))return out;const[y,m,d]=k.split("-").map(Number);let pt=0;
+ D.ev.forEach(e=>{if(!e||e.t!="fl")return;const s=raw?{d:e.dep,a:e.arr,p:e.plus||"",to:e.to}:schOf(e);if(!/^\d\d:\d\d$/.test(s.d||"")||!/^\d\d:\d\d$/.test(s.a||""))return;
+  const[dh,dm]=s.d.split(":").map(Number),[ah,am]=s.a.split(":").map(Number);let t0=lbUtc(apTz(e.from),y,m,d,dh,dm),t1=lbUtc(apTz(s.to),y,m,d+(s.p?(+s.p.slice(1)||1):0),ah,am);
+  if(t1<=t0)t1+=864e5;if(pt&&t0<pt){t0+=864e5;t1+=864e5}pt=t1;const g=raw?0:e.sg||D.gen||D.imp||0;out.push({e,t0,m:Math.round((t1-t0)/6e4),unc:!!g&&g>=t0})});return out}
+/* il primo duty plan completo del mese: il suo "Flight time" e i blocchi dei suoi voli (giorno|volo|partenza) */
+function schBase(res,M,IT){const f={};Object.keys(res.days).forEach(k=>{if(k.slice(0,7)==M)schDay(k,res.days[k],1).forEach(x=>{if(!x.e.dh)f[k.slice(8)+"|"+x.e.fn+"|"+x.e.from]=x.m})});return{g:IT,ft:String(res.sum.ft),f}}
+const schHM=s=>{const a=String(s||"").split(":").map(Number);return(a[0]||0)*60+(a[1]||0)};
+/* ore di volo schedulate del mese (minuti). Con il primo duty plan completo del mese (meta.sch): il suo "Flight time", più i voli arrivati dopo
+   (cambi turno, voli aggiunti) con i loro orari schedulati, meno quelli che non ci sono più, e la differenza per i voli con orari da un PDF
+   ancora precedente (per esempio i primi giorni del mese nel duty plan del mese prima). Senza: la somma degli orari schedulati dei voli.
+   mg: tratte DH oltre 60 minuti; unc: voli con orari presi da un PDF generato dopo la partenza (quindi già effettivi) */
+function schMonth(ym){const B=(loadMetaRO().sch||{})[ym],cur=new Map();let mg=0,m=0,unc=0;
+ Object.keys(days).sort().forEach(k=>{if(k.slice(0,7)==ym)schDay(k,days[k]).forEach(x=>{if(x.e.dh){if(x.m>60)mg+=x.m}else cur.set(k.slice(8)+"|"+x.e.fn+"|"+x.e.from,x)})});
+ if(B&&B.ft&&B.f&&typeof B.f=="object"){m=schHM(B.ft);cur.forEach((x,q)=>{if(!(q in B.f))m+=x.m;else if(x.e.sg<B.g)m+=x.m-(+B.f[q]||0)});for(const q in B.f)if(!cur.has(q))m-=+B.f[q]||0}
+ else cur.forEach(x=>{m+=x.m});
+ cur.forEach(x=>{if(x.unc)unc++});
+ return{m:Math.max(0,m),n:cur.size,unc,mg}}
+/* dati di prima della v1.2.101: gli orari salvati diventano quelli schedulati, con la data del PDF da cui vengono (se era di dopo la partenza
+   sono già effettivi e la busta paga lo dice). Un mese scritto tutto da un solo duty plan completo prende come base il suo "Flight time",
+   se torna con la somma dei voli salvati (così il totale non cambia rispetto a prima); i totali prendono la data di quel PDF */
+function schMigrate(){let ch=0,ts0=null;const now=Date.now();try{ts0=localStorage.getItem("turni_ts")}catch(e){}
+ for(const k in days){const D=days[k];if(D&&Array.isArray(D.ev))D.ev.forEach(e=>{if(e&&e.t=="fl"&&!e.sd&&e.dep&&e.arr){schSet(e,schOf(e),D.gen||D.imp||now);ch=1}})}
+ if(ch)save();
+ const mt=loadMeta();let mc=0;
+ for(const M of Object.keys(mt.sums||{})){const su=mt.sums[M];if(!su||!su.ft||(mt.sch&&mt.sch[M]))continue;const ks=Object.keys(days).filter(k=>k.slice(0,7)==M);if(!ks.length)continue;
+  const g=days[ks[0]].gen;if(!g||(su.g&&su.g!==g)||ks.some(k=>days[k].gen!==g||!days[k].own))continue;const f={};let tot=0;
+  ks.forEach(k=>schDay(k,days[k],1).forEach(x=>{if(!x.e.dh){f[k.slice(8)+"|"+x.e.fn+"|"+x.e.from]=x.m;tot+=x.m}}));
+  if(Math.abs(tot-schHM(su.ft))<=5){(mt.sch=mt.sch||{})[M]={g,ft:String(su.ft),f};su.g=g;mc=1}}
+ if(mc)saveMeta(mt);
+ /* è una conversione dei dati già salvati, non una modifica: l'ora dell'ultima modifica (sincronizzazione, backup) resta quella di prima */
+ if(ch||mc)try{if(ts0==null)localStorage.removeItem("turni_ts");else localStorage.setItem("turni_ts",ts0)}catch(e){}}
+
 function ingest(res,label,ls){
  const ks=Object.keys(res.days).sort();
  if(!ks.length||!ks.some(k=>(res.days[k].ev||[]).length)){REPX=repRoster(tt("No duties recognised","Nessun turno riconosciuto"),ls,res);$("#msg").textContent=tt("No duties recognised. Check that it is the “Individual duty plan” PDF.","Nessun turno riconosciuto. Controlla che sia il PDF “Individual duty plan”.");if(ls){const q=document.createElement("pre");q.style.cssText="font-size:11px;white-space:pre-wrap";q.textContent=ls.length+" "+tt("lines read","righe lette")+":\n"+ls.slice(0,18).join("\n");setTimeout(()=>{$("#msg").appendChild(q);repBtn()})}else setTimeout(()=>repBtn());return 0}
  const IT=Math.min(Date.now(),(ls&&ls.gen)||Date.now()),P0=res.per,inPer=k=>!P0||(k>=key(P0.y,P0.m,P0.d)&&k<=key(P0.y2,P0.m2,P0.d2));
  // un PDF elenca anche i primi giorni del mese dopo: quei giorni non sostituiscono quelli importati dal loro duty plan
- Object.keys(res.days).forEach(k=>{const N=res.days[k];if(!N||typeof N!="object")return;N.imp=IT;N.gen=IT;N.own=inPer(k)?1:0;const O=days[k];if(!N.own&&O&&O.own)return;if(O&&O.gen&&O.gen>IT)return;
-  if(O&&Array.isArray(O.ev)&&Array.isArray(N.ev))N.ev.forEach(e=>{if(e.t!="fl"||e.crew)return;const oe=O.ev.find(x=>x.t=="fl"&&x.fn==e.fn&&x.crew);if(oe){e.crew=oe.crew;e.crewAt=oe.crewAt}});days[k]=N});try{lbMigrate()}catch(e){}if(!save()){$("#msg").textContent=tt("Not saved: this device's storage is full.","Non salvato: memoria del dispositivo piena.");return 0}
+ Object.keys(res.days).forEach(k=>{const N=res.days[k];if(!N||typeof N!="object")return;N.imp=IT;N.gen=IT;N.own=inPer(k)?1:0;const O=days[k],OE=O&&Array.isArray(O.ev)?O.ev:null,NE=Array.isArray(N.ev)?N.ev:[];
+  // il giorno resta quello salvato (PDF più vecchio, o giorno del mese dopo già importato dal suo duty plan): i suoi voli prendono solo orari schedulati più vecchi
+  if(!N.own&&O&&O.own||O&&O.gen&&O.gen>IT){if(OE)schPair(OE,NE).forEach((n,o)=>{if(!(o.sg<=IT))schSet(o,schOf(n),IT)});return}
+  if(OE)NE.forEach(e=>{if(e.t!="fl"||e.crew)return;const oe=OE.find(x=>x.t=="fl"&&x.fn==e.fn&&x.crew);if(oe){e.crew=oe.crew;e.crewAt=oe.crewAt}});
+  // orari schedulati: quelli già salvati per lo stesso volo, altrimenti (volo nuovo) quelli di questo PDF
+  const pr=OE?schPair(NE,OE):new Map();NE.forEach(e=>{if(!e||e.t!="fl")return;const o=pr.get(e);if(o&&o.sd&&o.sg<=IT)schSet(e,schOf(o),o.sg);else if(o&&!o.sd)schSet(e,schOf(o),O.gen||O.imp||IT);else schSet(e,schOf(e),IT)});
+  days[k]=N});try{lbMigrate()}catch(e){}if(!save()){$("#msg").textContent=tt("Not saved: this device's storage is full.","Non salvato: memoria del dispositivo piena.");return 0}
  const mt=loadMeta(),P=res.per;if(res.name)mt.name=res.name;if(res.idn)mt.id=res.idn;
  /* legenda dei codici (in fondo al duty plan): nomi e tipi dei codici di terra e di assenza */
  if(res.lg&&typeof res.lg=="object"){const o=Object.assign({},mt.lg&&typeof mt.lg=="object"?mt.lg:{});for(const[c,d]of Object.entries(res.lg))if(/^[A-Z][A-Z0-9\/-]{0,5}$/.test(c)&&typeof d=="string")o[c]=d.slice(0,60);const kk=Object.keys(o);kk.slice(0,Math.max(0,kk.length-150)).forEach(c=>delete o[c]);if(kk.length)mt.lg=o}
- if(P&&P.d==1&&P.m2===P.m&&P.y2===P.y&&P.d2===new Date(P.y,P.m+1,0).getDate()&&res.sum.ft)mt.sums[P.y+"-"+p2(P.m+1)]=res.sum;
+ if(P&&P.d==1&&P.m2===P.m&&P.y2===P.y&&P.d2===new Date(P.y,P.m+1,0).getDate()&&res.sum.ft){const M=P.y+"-"+p2(P.m+1),S0=mt.sums[M];
+  // totali del duty plan più recente (riepilogo del Roster); per la busta paga resta il primo duty plan completo del mese
+  if(!S0||!S0.g||S0.g<=IT)mt.sums[M]=Object.assign({},res.sum,{g:IT});const B=(mt.sch=mt.sch||{})[M];if(!B||!(B.g<=IT))mt.sch[M]=schBase(res,M,IT)}
  saveMeta(mt);
  const [y,m,d]=ks[0].split("-").map(Number);view=new Date(y,m-1,1);sel=null;
  const P2=res.per,cnt={};ks.forEach(k=>{const x=k.slice(0,7);cnt[x]=(cnt[x]||0)+1});const mk=P2&&P2.y!=null&&P2.m!=null?P2.y+"-"+p2(P2.m+1):Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];
@@ -2798,6 +2848,9 @@ SUF LICA 38.9054 16.2423 Europe/Rome
 ALG DAAG 36.6910 3.2154 Africa/Algiers
 TUN DTTA 36.8510 10.2272 Africa/Tunis`;
 const AIR={};{let z="Europe/Rome";for(const l of AIRT.split("\n")){const a=l.trim().split(/\s+/);if(a[4])z=a[4];AIR[a[0]]=[a[1],+a[2],+a[3],z]}}
+/* solo per le ore schedulate della busta paga: fuso degli aeroporti che non sono in AIR e non hanno l'ora dell'Italia (gli altri: Europe/Rome) */
+const AIRZ={};"Europe/London MAN EDI GLA BHX LGW STN LTN LCY BRS NCL ABZ BFS JER|Europe/Dublin DUB ORK SNN|Europe/Lisbon OPO FAO|Atlantic/Madeira FNC|Atlantic/Azores PDL|Atlantic/Canary LPA TFS TFN ACE FUE|Europe/Athens SKG HER CFU JMK JTR RHO KGS CHQ ZTH EFL KLX PVK JSI AOK MJT|Europe/Bucharest OTP CLJ TSR IAS|Europe/Sofia SOF VAR BOJ|Europe/Helsinki HEL|Europe/Riga RIX|Europe/Vilnius VNO|Europe/Tallinn TLL|Europe/Chisinau KIV|Asia/Nicosia LCA PFO|Asia/Beirut BEY|Asia/Amman AMM AQJ|Africa/Casablanca CMN RAK AGA TNG FEZ|Africa/Cairo SSH HRG RMF LXR HBE|Europe/Istanbul SAW ADB AYT ESB DLM BJV|Asia/Riyadh JED DMM MED|Asia/Dubai AUH|Asia/Kuwait KWI|Asia/Bahrain BAH|Asia/Muscat MCT|Asia/Baku GYD|Asia/Tbilisi TBS|Asia/Yerevan EVN|Indian/Maldives MLE|Indian/Mahe SEZ|Asia/Colombo CMB|Africa/Dar_es_Salaam ZNZ DAR JRO|Africa/Nairobi MBA|Africa/Johannesburg CPT DUR|Africa/Lagos LOS ABV|Africa/Tripoli TIP|America/Cancun CUN|America/Santo_Domingo SDQ LRM|America/Jamaica MBJ|America/Puerto_Rico SJU|America/Sao_Paulo VCP|America/Fortaleza FOR|America/Recife REC|America/Bahia SSA|America/Argentina/Buenos_Aires AEP|America/Montevideo MVD|America/New_York CLT DTW PIT TPA RDU BWI|America/Chicago MSP MSY|America/Phoenix PHX|America/Los_Angeles SAN|America/Toronto YOW|America/Vancouver YVR|America/Halifax YHZ|Asia/Kolkata BLR MAA|Europe/Helsinki RVN KTT IVL KAO|Atlantic/Reykjavik KEF|Atlantic/Cape_Verde SID BVC|America/Havana VRA HOG|America/Fortaleza NAT|Asia/Muscat SLL|Asia/Bangkok HKT USM KBV|Asia/Makassar DPS|Indian/Antananarivo NOS|Asia/Tashkent TAS|Asia/Almaty ALA".split("|").forEach(g=>{const[z,...a]=g.split(" ");a.forEach(c=>AIRZ[c]=z)});
+const apTz=c=>(AIR[c]&&AIR[c][3])||AIRZ[c]||"Europe/Rome";
 const ACT={"221":"BD-500-1A10","BCS1":"BD-500-1A10","223":"BD-500-1A11","BCS3":"BD-500-1A11","319":"A319-111","320":"A320-216","32A":"A320-216","32S":"A320-216","32N":"A320-271N","32Q":"A321-271NX","330":"A330-202","332":"A330-202","339":"A330-941","359":"A350-941"};
 const pm=s=>{const m=String(s).replace(/[.\s]/g,"").match(/^(\d+):(\d{1,2})$/);return m&&+m[2]<60?+m[1]*60+ +m[2]:null};
 const th=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,",");
@@ -3718,15 +3771,13 @@ function bpCalc(P,I,y){
  return{lordo,rit:ritT,netto:lordo-ritT,comp,ritL:rit,imp:H24,impI:H32,inps:H25,irpef,C47,H,R,E33,tfr:(B24+B25+I26-D24-D25)/13.5,B24,B25,ivgP,ivgR,fond:H26,ctr:H29,uni}}
 /* roster → inputs for a month */
 function bpAuto(y,m){const ym=y+"-"+p2(m+1),mt=loadMeta(),base=mt.base||"FCO",o={hh:0,mm:0,mgh:0,mgm:0,dn:0,dnh:0,de:0,deh:0,dx:0,aula:0,fad:0,sim:0,vis:0,uff:0,ris:0,fer:0};
- const su=mt.sums&&mt.sums[ym];let ftm=0;
- if(su&&su.ft){const a=su.ft.split(":").map(Number);ftm=a[0]*60+(a[1]||0)}
- else{try{lbFlights().forEach(f=>{if(!f.sim&&f.ds.slice(0,7)==ym)ftm+=f.blk})}catch(e){}}
+ /* v1.2.101: ore schedulate (il primo duty plan importato di ogni volo), non i blocchi effettivi arrivati con gli aggiornamenti */
+ const S=schMonth(ym),ftm=S.m;
  o.hh=Math.floor(ftm/60);o.mm=Math.floor(ftm%60/5)*5;
- let mg=0;const icao=a=>(AIR[a]||[""])[0],ita=a=>/^LI/.test(icao(a)),usca=a=>/^[KC]/.test(icao(a)),maxi=a=>/^(K|C|EG|LF)/.test(icao(a));
+ let mg=S.mg;const icao=a=>(AIR[a]||[""])[0],ita=a=>/^LI/.test(icao(a)),usca=a=>/^[KC]/.test(icao(a)),maxi=a=>/^(K|C|EG|LF)/.test(icao(a));
  markLay();
- for(const k of Object.keys(days).sort()){if(k.slice(0,7)!=ym)continue;const D=days[k],[yy,mo,dd]=k.split("-").map(Number);
+ for(const k of Object.keys(days).sort()){if(k.slice(0,7)!=ym)continue;const D=days[k];
   const fl=D.ev.filter(e=>e.t=="fl");
-  fl.filter(e=>e.dh&&e.dep&&e.arr&&AIR[e.from]&&AIR[e.to]).forEach(e=>{const[dh,dm]=e.dep.split(":").map(Number),[ah,am]=e.arr.split(":").map(Number),t0=lbUtc(AIR[e.from][3],yy,mo,dd,dh,dm);let t1=lbUtc(AIR[e.to][3],yy,mo,dd+(e.plus?1:0),ah,am);if(t1<=t0)t1+=864e5;const mn=(t1-t0)/6e4;if(mn>60)mg+=mn});
   if(fl.length||D.lay){const aps=fl.length?fl.flatMap(e=>[e.from,e.to]):[D.lay],first=fl.length&&fl[0].from==base,last=fl.length&&fl[fl.length-1].to==base,fr=aps.some(a=>!ita(a));
    if(first&&fl.length&&maxi(fl[fl.length-1].to)||last&&!first&&usca(fl[0].from))o.dx++;
    else if(fr){if(first)o.de++;else o.deh++}else{if(first)o.dn++;else o.dnh++}}
@@ -3756,7 +3807,7 @@ function bpRender(){if(!bpView){const n=new Date();bpView=new Date(n.getFullYear
  /* le voci: id, icona, colore, titolo, sottotitolo, importo, contenuto della pagina, modificata */
  const G=[
   {id:"fl",ic:IC.plane.replace('class="ico pl"','width="18" height="18" style="color:#fff"'),col:"var(--blue)",t:tt("Flying","Volato"),s:fmt(I.hh,I.mm)+" h"+(I.mgh||I.mgm?" · must go "+fmt(I.mgh,I.mgm):""),a:eur(c.E33),
-   b:hm("hh","mm",tt("Flight hours","Ore di volo"),tt("Block time of ","Ore blocco di ")+am2.toLowerCase())+hm("mgh","mgm",tt("Must go hours","Ore must go"),tt("Deadhead legs over 60 min, paid at 35%","Tratte DH oltre 60 min, valorizzate al 35%")),
+   b:hm("hh","mm",tt("Flight hours","Ore di volo"),(n=>tt(am2+" schedule","Schedulate di "+am2.toLowerCase())+(n?" · "+n+" "+(n==1?tt("flight with actual times","volo con orari effettivi"):tt("flights with actual times","voli con orari effettivi")):""))(schMonth(ym).unc))+hm("mgh","mgm",tt("Must go hours","Ore must go"),tt("Deadhead legs over 60 min, paid at 35%","Tratte DH oltre 60 min, valorizzate al 35%")),
    x:'<p class="bpin">IVO: '+(Math.round(c.C47*100)/100).toLocaleString(LOC())+' '+tt("paid hours","ore valorizzate")+(c.E33?' · '+c.H.map((x,i)=>x?(Math.round(x*100)/100).toLocaleString(LOC())+" h × "+c.R[i].toLocaleString(LOC(),{minimumFractionDigits:2})+" €":"").filter(Boolean).join(" + "):"")+'</p>',m:any(["hh","mm","mgh","mgm"])},
   {id:"di",ic:UIC('<path d="M4 7h16v10H4z"/><path d="M8 12h8"/>'),col:"var(--org)",t:tt("Daily allowances","Diarie"),s:dsum+" "+tt("days","giorni"),a:eur(dAmt),
    b:st("dn",tt("Italy","Nazionale"),tt("First day of the trip · 47 €","Primo giorno del turno · 47 €"))+st("dnh",tt("Italy + hotel","Nazionale + hotel"),tt("From the second day · 47 €","Dal secondo giorno · 47 €"))
@@ -6059,7 +6110,7 @@ async function syncPush(){if(!SY.col||!SY.ready)return;if(SY.busy){SY.again=true
   await SY.col.doc("meta").set({s:ms,ts});SY.last=Date.now();SY.err=0}catch(e){SY.err=1}
  SY.busy=false;syncUi();if(SY.again)setTimeout(syncPush,500)}
 SY.h={};
-function syncDirty(){try{localStorage.setItem("turni_ts",String(Date.now()))}catch(e){}if(typeof gdDirty=="function")gdDirty();if(!SY.col)return;clearTimeout(SY.tm);SY.tm=setTimeout(syncPush,2500)}
+function syncDirty(){try{localStorage.setItem("turni_ts",String(Date.now()))}catch(e){}/* all'avvio (migrazioni) il backup Drive non è ancora pronto */try{if(typeof gdDirty=="function")gdDirty()}catch(e){}if(!SY.col)return;clearTimeout(SY.tm);SY.tm=setTimeout(syncPush,2500)}
 const _save=save;save=function(){const r=_save();if(r)syncDirty();return r};
 const _saveMeta=saveMeta;saveMeta=function(o){const r=_saveMeta(o);if(r)syncDirty();return r};
 async function syncInit(){
@@ -6069,14 +6120,14 @@ async function syncInit(){
   if(mr.exists&&(rts>lts||!hasLocal)){
    const q=await SY.col.get(),all={};q.docs.forEach(dc=>{if(dc.id.startsWith("m-")){try{Object.assign(all,JSON.parse(dc.data().s));SY.h[dc.id]=dc.data().s}catch(e){}}});
    localStorage.setItem("turni_v1",JSON.stringify(all));localStorage.setItem("turni_meta_v1",mr.data().s||"{}");localStorage.setItem("turni_ts",String(rts));
-   load();const ks=Object.keys(days).sort();if(ks.length){const[a,b]=ks[ks.length-1].split("-").map(Number);view=new Date(a,b-1,1)}render();SY.ready=true;SY.last=Date.now();syncUi();return}
+   load();try{schMigrate()}catch(e){}const ks=Object.keys(days).sort();if(ks.length){const[a,b]=ks[ks.length-1].split("-").map(Number);view=new Date(a,b-1,1)}render();SY.ready=true;SY.last=Date.now();syncUi();return}
   SY.ready=true;if(hasLocal||lts){await syncPush()}else syncUi()
  }catch(e){SY.err=1;SY.ready=false;syncUi();setTimeout(syncInit,60000)}}
 async function syncWipe(){if(!SY.col)return;try{const q=await SY.col.get();for(const dc of q.docs)await SY.col.doc(dc.id).delete()}catch(e){}}
 $("#syn").onclick=async()=>{if(!SY.col){syncUi();return}await syncPush()};
 
 links();
-load();lbMigrate();
+load();lbMigrate();try{schMigrate()}catch(e){}
 const ks=Object.keys(days).sort();
 if(ks.length){const t=new Date(),tk=key(t.getFullYear(),t.getMonth(),t.getDate());const k0=days[tk]?tk:ks[0];const[a,b]=k0.split("-").map(Number);view=new Date(a,b-1,1)}
 render();
@@ -6294,6 +6345,7 @@ function drUi(){const m=loadMeta(),n=(m.name||"").trim(),ini=n?n.split(/\s+/).ma
 
 /* ===== Changelog ===== */
 const CHLOG=[
+["v1.2.101","25/12/2026",["Payslip: flight hours are the scheduled ones, taken from the first duty plan imported for each flight. Updates with the actual block times no longer lower them.","After a swap only the scheduled hours of the new duty count."],["Busta paga: le ore di volo sono quelle schedulate, prese dal primo duty plan importato per ogni volo. Gli aggiornamenti con i blocchi effettivi non le abbassano più.","Dopo un cambio turno contano solo le ore schedulate del nuovo turno."]],
 ["v1.2.100","24/12/2026",["Logbook: the third piece of the hours bar (e.g. dual) now shows correctly."],["Logbook: il terzo pezzo della barra delle ore (es. doppio comando) ora si vede bene."]],
 ["v1.2.99","24/12/2026",["New Logbook look: total time by function, night, takeoffs and landings; quick buttons; latest flights.","Same style for the flight list and Generate logbook."],["Logbook con grafica nuova: totale ore per funzione, notte, decolli e atterraggi; tasti rapidi; ultimi voli.","Stesso stile per la lista dei voli e per Genera logbook."]],
 ["v1.2.98","23/12/2026",["New CrewLink page: three buttons (Main, Check-in with your next report time, Notifications), then Duties and Portals.","Duty plan › Open duty plan (PDF): with Userscripts the PDF downloads to your phone by itself, also after the CrewLink login. Save the script again first (Settings › CrewLink)."],["Nuova pagina CrewLink: tre tasti (Principale, Firma con l'orario della prossima presentazione, Notifiche), poi Turni e Portali.","Duty plan › Apri duty plan (PDF): con Userscripts il PDF si scarica da solo sul telefono, anche dopo il login di CrewLink. Prima salva di nuovo lo script (Impostazioni › CrewLink)."]],
