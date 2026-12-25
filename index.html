@@ -588,6 +588,17 @@ details[open]>summary .brhint{display:none}
 .obsw::-webkit-scrollbar{display:none}
 .obpg{flex:0 0 100%;min-width:0;box-sizing:border-box;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;scroll-snap-align:start;scroll-snap-stop:always;padding:2px 16px calc(var(--sab) + 24px);-webkit-overflow-scrolling:touch}
 .obpg>.brg:first-child{margin-top:0}
+/* v1.2.101: pagine del meteo dei layover, da scorrere di lato come quelle dell'OFP; la barra dei giorni ha tanti passi quanti i layover */
+.obst.wxst{grid-template-columns:repeat(var(--n),minmax(0,1fr));margin-top:2px}
+.obst.wxst:before,.obst.wxst:after{left:calc(50% / var(--n))}
+.obst.wxst:before{right:calc(50% / var(--n))}
+.obst.wxst:after{width:calc(var(--i) * 100% / var(--n))}
+.wxst span{display:flex;flex-direction:column;align-items:center;line-height:1.2}
+.wxst b{font:700 13px var(--ff);color:inherit}
+.wxst small{font-size:11px;font-weight:600;color:var(--tx2)}
+.wxsw{flex:1 0 auto;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;margin:0 -16px;scrollbar-width:none}
+.wxsw::-webkit-scrollbar{display:none}
+.wxpg{flex:0 0 100%;min-width:0;box-sizing:border-box;display:flex;flex-direction:column;padding:0 16px;scroll-snap-align:start;scroll-snap-stop:always}
 .obh{background:var(--hero);color:#fff;border-radius:22px;padding:14px 16px;box-shadow:0 10px 28px rgba(11,37,69,.18);margin:0 0 8px}
 .obh .obt0{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font:600 11px var(--fb);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.62)}
 .obh .obt0 b{color:#fff;font-weight:700}
@@ -1976,7 +1987,7 @@ main.wzm{padding-bottom:0}
 <div id="brief" role="dialog" aria-modal="true" aria-label="Flight briefing" hidden></div>
 <script>
 const VER="v1.2.101";
-const BUILD="202612252108";
+const BUILD="202612252129";
 let THEME="auto";try{THEME=localStorage.getItem("rot_theme")||"auto"}catch(e){}
 function themeApply(){const r=document.documentElement;if(THEME=="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",THEME);try{bgColors();bgDraw(performance.now())}catch(e){}}
 themeApply();
@@ -4197,7 +4208,7 @@ function homeRender(){{const v=$("#hVer");if(v)v.textContent=/^Beta/i.test(VER)?
  else if(!N)el.innerHTML='<div class="nxh"><span>'+tt("NEXT DUTY","PROSSIMO SERVIZIO")+'</span><b></b></div><div class="nxe"><b>'+tt("Nothing scheduled","Nessun turno in programma")+'</b><span>'+tt("Import the duty plan to see your next flight here.","Importa il duty plan per vedere qui il prossimo volo.")+'</span><i>'+tt("Import duty plan","Importa duty plan")+'</i></div>';
  else if(N.fl){const f=N.f,ac=ACT[f.ac]||f.ac||"";
   el.innerHTML=(PH?'<div class="nxph" style="--ph:url(img/dest/'+PH+'.webp)'+(DPHY[PH]!=null?';--phy:'+DPHY[PH]+'%':"")+'">':'<div>')+'<div class="nxh"><span>'+(f.dh?tt("NEXT · DEADHEAD","PROSSIMO · POSIZIONAMENTO"):tt("NEXT FLIGHT","PROSSIMO VOLO"))+'</span><b>'+esc(f.fn+(N.nf>1?" +"+(N.nf-1):"")+" · "+DW(N.k))+'</b></div>'
-   +'<div class="nxb"><div><small>'+esc(cityN(f.from))+'</small><span class="nxa">'+esc(f.from)+'</span><em>'+esc(f.dep)+'</em></div><div class="nxm">'+IC.plane.replace('class="ico pl"','width="22" height="22" style="transform:rotate(45deg)"')+'<i></i><small>'+esc(ac)+'</small><u class="nxbr">'+(brPreDay(N.k)?tt("Weather","Meteo"):"Briefing")+' ›</u></div><div><small>'+esc(cityN(f.to))+'</small><span class="nxa">'+esc(f.to)+'</span><em>'+esc(f.arr)+(f.plus?hND(1):"")+'</em></div></div>'
+   +'<div class="nxb"><div><small>'+esc(cityN(f.from))+'</small><span class="nxa">'+esc(f.from)+'</span><em>'+esc(f.dep)+'</em></div><div class="nxm">'+IC.plane.replace('class="ico pl"','width="22" height="22" style="transform:rotate(45deg)"')+'<i></i><small>'+esc(ac)+'</small><u class="nxbr">'+(brWxMode(N.k)?tt("Weather","Meteo"):tt("Read OFP","Leggi OFP"))+' ›</u></div><div><small>'+esc(cityN(f.to))+'</small><span class="nxa">'+esc(f.to)+'</span><em>'+esc(f.arr)+(f.plus?hND(1):"")+'</em></div></div>'
    +'</div><div class="nxp"><i></i></div><div class="nxs"><div class="nxt"><small>'+tt("Report","Presentazione")+'</small><b>'+esc(N.rep||"—")+'</b></div><div class="nxt"><small>'+(N.ru&&N.ru<=Date.now()?tt("Status","Stato"):tt("In","Mancano"))+'</small><b class="ac">'+(N.ru&&N.ru<=Date.now()?tt("On duty","In servizio"):hLeft(N.ru?N.ru-Date.now():null))+'</b></div><div class="nxt"><small>'+(N.lay?"Layover · "+N.lay+" "+(N.lay==1?tt("night","notte"):tt("nights","notti")):tt("Sectors","Settori"))+'</small><b>'+(N.lay?(N.stay?(m=>Math.floor(m/60)+"h "+p2(m%60)+"m")(Math.round(N.stay/6e4)):N.lay+" "+(N.lay==1?tt("night","notte"):tt("nights","notti"))):N.nf)+'</b></div></div>'}
  else{const k=N.sm?null:gKind(N.g.c),col=N.sm?"var(--blue)":k=="sby"?"var(--org)":k=="rsv"?"var(--yel)":k=="gd"||k=="unk"?"var(--pur)":k=="trn"?"var(--ind)":"var(--red)",ic=N.sm?IC.pc:k=="sby"||k=="rsv"?IC.phone:k=="gd"||k=="unk"?IC.brief:k=="trn"?IC.pc:IC.cross;
   const ti=N.sm?(GL[N.sm.c]||tt("Simulator","Simulatore")):(GL[N.g.c]||hDayLabel(days[N.k]));
@@ -4874,39 +4885,74 @@ let brSel=0,brDay=null;
 function brIcao(a){const m=loadMeta();return (m.icao&&m.icao[a])||ICAO[a]||""}
 function brZ(ms){const d=new Date(ms);return p2(d.getUTCHours())+":"+p2(d.getUTCMinutes())+"Z"}
 function brD(ms){return new Date(ms).toLocaleDateString(LOC(),{day:"numeric",month:"short",timeZone:"UTC"})}
-function briefClose(){const b=$("#brief");b.classList.remove("on");setTimeout(()=>{if(b.classList.contains("on"))return;b.hidden=true;const w=b.querySelector(".wxw");if(w)w.remove()},260)}
+function briefClose(){const b=$("#brief");b.classList.remove("on");setTimeout(()=>{if(b.classList.contains("on"))return;b.hidden=true;b.querySelectorAll(".wxw").forEach(w=>w.remove())},260)}
 /* v1.2.90: assistenti di volo, P1 e P2 vedono solo il meteo della destinazione: la mappa di Windy con le previsioni del punto sull'aeroporto
    di arrivo (Windy.com, modello ECMWF) e un tasto per la turbolenza su Turbli. Turbli non si può mettere dentro l'app: non lo permette
    (X-Frame-Options) e le sue condizioni d'uso consentono solo i link. Niente OFP, METAR/TAF, NOTAM e LIDO, che servono ai piloti. Windy si carica solo quando si apre
    il pannello e si toglie quando si chiude, così non lavora in sottofondo */
 function wxUrl(A){const la=A[1].toFixed(3),lo=A[2].toFixed(3);
  return"https://embed.windy.com/embed2.html?lat="+la+"&lon="+lo+"&detailLat="+la+"&detailLon="+lo+"&width=650&height=450&zoom=6&level=surface&overlay=wind&product=ecmwf&menu=&message=&marker=true&calendar=now&pressure=&type=map&location=coordinates&detail=true&metricWind=km%2Fh&metricTemp=%C2%B0C&metricRain=mm&radarRange=-1"}
-/* v1.2.101: piloti e comandanti, fino al giorno prima del servizio, vedono solo il meteo della destinazione, come la cabina ma senza Turbli.
-   Il briefing completo (OFP, METAR/TAF, NOTAM e Turbli) compare il giorno del servizio, dalla mezzanotte dell'aeroporto di partenza,
-   o prima se l'OFP di uno dei voli è già importato. 0 = briefing completo, 1 = cabina, 2 = piloti prima del giorno del servizio */
-function brPreDay(k){if(isCC(pfRole()))return 1;const D=days[k],fl=((D&&D.ev)||[]).filter(e=>e&&e.t=="fl");if(!fl.length)return 0;
- let t0=0;try{const[y,m,d]=k.split("-").map(Number);t0=lbUtc(apTz(fl[0].from),y,m,d,0,0)}catch(e){}if(!t0||Date.now()>=t0)return 0;
- const K=Date.parse(k),F=new Set(fl.map(x=>ofpFn(x.fn)));
- for(const x of Object.values(ofpAll())){if(!x)continue;const dd=Date.parse(x.date)-K;if(F.has(ofpFn(x.fn))&&dd>=0&&dd<=864e5)return 0}
- return 2}
-function briefCC(b,fl,f,np){const A=AIR[f.to],d=new Date(brDay+"T12:00:00");if(f.plus)d.setDate(d.getDate()+1);
- const dl=d.toLocaleDateString(LOC(),{weekday:"short",day:"numeric",month:"short"}).replace(/\./g,""),ok=A&&isFinite(A[1])&&isFinite(A[2]);
- b.innerHTML='<div class="brp brcc"><div class="brh"><button type="button" id="brX" aria-label="'+tt("Close","Chiudi")+'"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div><small>'+tt("WEATHER AT DESTINATION","METEO A DESTINAZIONE")+'</small><b>'+esc((c=>c.includes(f.to)?c:c+" · "+f.to)(String(cityN(f.to)||f.to)))+'</b></div></div>'
-  +(fl.length>1?'<div class="brs">'+fl.map((x,i)=>'<button type="button" data-i="'+i+'"'+(i==brSel?' class="on"':'')+'>'+esc(x.from+"–"+x.to)+'</button>').join("")+'</div>':'')
-  +'<p class="brn wxa">'+esc(f.fn)+' · '+tt("arrives ","arrivo ")+esc(dl)+' <b>'+esc(f.arr)+'</b> '+tt("local time","ora locale")+'</p>'
-  +(!ok?'<div class="wxo">'+tt("No weather for this airport.","Meteo non disponibile per questo aeroporto.")+'</div>'
-   :navigator.onLine===false?'<div class="wxo">'+tt("Offline: the weather loads when you're connected.","Senza connessione: il meteo si carica quando sei online.")+'</div>'
-   :'<div class="wxw"><iframe src="'+wxUrl(A)+'" title="'+esc(tt("Windy forecast for ","Previsioni Windy per ")+cityN(f.to))+'"></iframe></div>')
-  +(np?'':'<a class="brl wxtb" href="https://turbli.com/" target="_blank" rel="noopener noreferrer"><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8c3-3 5 3 9 0s6 3 9 0M3 15c3-3 5 3 9 0s6 3 9 0"/></svg></i><span><b>'+tt("Turbulence on your flight","Turbolenza sul volo")+'</b><small>'+tt("Turbli · search ","Turbli · cerca ")+esc(f.from+" → "+f.to)+'</small></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a>')
-  +'<p class="brf">'+tt("Forecast by Windy.com (ECMWF model).","Previsioni di Windy.com (modello ECMWF).")+(np?" "+tt("Full briefing on the day of the flight.","Briefing completo il giorno del volo."):"")+'</p></div>';
- $("#brX").onclick=briefClose;b.querySelectorAll(".brs button").forEach(x=>x.onclick=()=>{brSel=+x.dataset.i;briefRender()})}
+/* v1.2.101: piloti e comandanti vedono il meteo (come la cabina, senza Turbli) fino a 4 ore prima dello sblocco del primo volo del servizio,
+   quando di solito esce l'OFP: allora sulla carta d'imbarco compare Leggi OFP, con il briefing completo (OFP, METAR/TAF, NOTAM e Turbli).
+   Prima, se l'OFP di uno dei voli è già importato. brWxMode: 0 = briefing completo, 1 = cabina, 2 = piloti prima dell'OFP */
+const BRLEAD=4*36e5,LIDO_URL="https://ity.lido.aero/lido/lsc/application-center-ui/login?redirectURL=https:%2F%2Fity.lido.aero%2Flido%2Flsc%2Fapplication-center-ui%2FstartCenter";
+/* sblocco del primo volo del giorno k (orario del roster all'aeroporto di partenza) in ms UTC; presentazione la sera e volo dopo mezzanotte: il giorno dopo */
+function brOff(k){const E=(days[k]&&days[k].ev)||[],f=E.find(e=>e&&e.t=="fl"),c=E.find(e=>e&&e.t=="ci")||E.find(e=>e&&e.t=="pr");if(!f||!/^\d\d:\d\d$/.test(f.dep||""))return 0;
+ const[y,m,d]=k.split("-").map(Number),[hh,mm]=f.dep.split(":").map(Number),nx=c&&/^\d\d:\d\d$/.test(c.h||"")&&c.h>="18:00"&&f.dep<"06:00"?1:0;
+ try{return lbUtc(apTz(f.from),y,m,d+nx,hh,mm)}catch(e){return 0}}
+function brOfp(k){const fl=((days[k]&&days[k].ev)||[]).filter(e=>e&&e.t=="fl");if(!fl.length)return false;const K=Date.parse(k),F=new Set(fl.map(x=>ofpFn(x.fn)));
+ for(const x of Object.values(ofpAll())){if(!x)continue;const dd=Date.parse(x.date)-K;if(F.has(ofpFn(x.fn))&&dd>=0&&dd<=864e5)return true}return false}
+function brWxMode(k){if(isCC(pfRole()))return 1;const fl=((days[k]&&days[k].ev)||[]).filter(e=>e&&e.t=="fl");if(!fl.length)return 0;
+ const t=brOff(k);return!t||Date.now()>=t-BRLEAD||brOfp(k)?0:2}
+/* v1.2.101: il meteo ha una pagina per ogni posto da guardare. Nelle giornate con più tratte il layover (dove finisce la giornata, se non è la base);
+   in un blocco di più giorni i layover uno dopo l'altro fino al rientro in base (due notti di fila nello stesso posto sono una pagina), da scorrere
+   di lato, con il giorno sopra nella barra, come le pagine dell'OFP. Una giornata senza layover (andata e ritorno) mostra gli aeroporti fuori base;
+   se non ce ne sono, la destinazione del primo volo. Sulla mappa il dito muove Windy: le pagine si cambiano toccando i giorni o scorrendo sopra la
+   mappa. Windy si carica solo sulla pagina che si vede (e resta su quella accanto), così non pesa sul telefono */
+function brStops(k){try{markLay()}catch(e){}const base=loadMeta().base||"FCO",P=[],fls=d=>((days[d]&&days[d].ev)||[]).filter(e=>e&&e.t=="fl"),
+  nx=d=>{const[y,m,dd]=d.split("-").map(Number),t=new Date(y,m-1,dd+1);return key(t.getFullYear(),t.getMonth(),t.getDate())};
+ for(let d=k,i=0;i<14;i++,d=nx(d)){const fl=fls(d);
+  if(!fl.length){if(P.length&&days[d]&&days[d].lay)continue;break}
+  const l=fl[fl.length-1];
+  if(l.to==base){if(!P.length){const seen=new Set();fl.forEach(x=>{if(x.to!=base&&!seen.has(x.to)){seen.add(x.to);P.push({k:d,f:x,fl})}})}break}
+  const q=P[P.length-1];if(!(q&&q.lay&&q.f.to==l.to))P.push({k:d,f:l,fl,lay:1})}
+ if(!P.length){const fl=fls(k);if(fl.length)P.push({k,f:fl[0],fl})}
+ return P}
+function briefCC(b,np){const P=brStops(brDay);if(!P.length){briefClose();return}
+ const city=a=>(c=>c.includes(a)?c:c+" · "+a)(String(cityN(a)||a)),dt=p=>{const d=new Date(p.k+"T12:00:00");if(p.f.plus)d.setDate(d.getDate()+1);return d},
+  fd=(d,o)=>d.toLocaleDateString(LOC(),o).replace(/\./g,""),
+  pg=(p,i)=>{const A=AIR[p.f.to],ok=A&&isFinite(A[1])&&isFinite(A[2]);
+   return'<section class="wxpg" data-i="'+i+'"><p class="brn wxa">'+esc(p.f.fn)+' · '+tt("arrives ","arrivo ")+esc(fd(dt(p),{weekday:"short",day:"numeric",month:"short"}))+' <b>'+esc(p.f.arr)+'</b> '+tt("local time","ora locale")+'</p>'
+    +(!ok?'<div class="wxo">'+tt("No weather for this airport.","Meteo non disponibile per questo aeroporto.")+'</div>'
+     :navigator.onLine===false?'<div class="wxo">'+tt("Offline: the weather loads when you're connected.","Senza connessione: il meteo si carica quando sei online.")+'</div>'
+     :'<div class="wxw" data-src="'+esc(wxUrl(A))+'" data-t="'+esc(tt("Windy forecast for ","Previsioni Windy per ")+cityN(p.f.to))+'"></div>')
+    +(np?'':'<a class="brl wxtb" href="https://turbli.com/" target="_blank" rel="noopener noreferrer"><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8c3-3 5 3 9 0s6 3 9 0M3 15c3-3 5 3 9 0s6 3 9 0"/></svg></i><span><b>'+tt("Turbulence on your flight","Turbolenza sul volo")+'</b><small>'+tt("Turbli · search ","Turbli · cerca ")+esc(p.fl.map(x=>x.from+" → "+x.to).join(" · "))+'</small></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a>')
+    +'</section>'};
+ b.innerHTML='<div class="brp brcc"><div class="brh"><button type="button" id="brX" aria-label="'+tt("Close","Chiudi")+'"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div><small>'+tt("WEATHER AT DESTINATION","METEO A DESTINAZIONE")+'</small><b id="wxT">'+esc(city(P[0].f.to))+'</b></div></div>'
+  +(P.length>1?'<div class="obst wxst" style="--n:'+P.length+'">'+P.map((p,i)=>'<button type="button" data-i="'+i+'" aria-label="'+esc(cityN(p.f.to)+", "+fd(dt(p),{weekday:"long",day:"numeric",month:"long"}))+'"><i></i><span><b>'+esc(p.f.to)+'</b><small>'+esc(fd(dt(p),{weekday:"short"})+" "+dt(p).getDate())+'</small></span></button>').join("")+'</div>':'')
+  +'<div class="wxsw">'+P.map(pg).join("")+'</div>'
+  +'<p class="brf">'+tt("Forecast by Windy.com (ECMWF model).","Previsioni di Windy.com (modello ECMWF).")+(np?" "+tt("Read OFP appears 4 hours before off-block.","Leggi OFP compare 4 ore prima dello sblocco."):"")+'</p></div>';
+ $("#brX").onclick=briefClose;wxBind(b,P,city)}
+function wxBind(b,P,city){const sw=b.querySelector(".wxsw"),st=b.querySelector(".wxst"),T=b.querySelector("#wxT"),G=sw?[...sw.children]:[],B=st?[...st.children]:[];if(!G.length)return;let cur=-1,tgt=null,tm=0;
+ const load=i=>G.forEach((g,j)=>{const w=g.querySelector(".wxw");if(!w)return;const f=w.querySelector("iframe");
+  if(j==i&&!f){const x=document.createElement("iframe");x.src=w.dataset.src;x.title=w.dataset.t;w.appendChild(x)}else if(f&&Math.abs(j-i)>1)f.remove()});
+ const set=i=>{i=Math.max(0,Math.min(G.length-1,i));if(i==cur)return;cur=i;
+  B.forEach((x,j)=>{x.classList.toggle("on",j==i);x.classList.toggle("done",j<i);if(j==i)x.setAttribute("aria-current","step");else x.removeAttribute("aria-current")});
+  if(st)st.style.setProperty("--i",i);if(T)T.textContent=city(P[i].f.to);load(i)};
+ const to=i=>{i=Math.max(0,Math.min(G.length-1,i));set(i);tgt=i;clearTimeout(tm);tm=setTimeout(()=>tgt=null,800);sw.scrollTo({left:i*sw.clientWidth,behavior:"smooth"})};
+ B.forEach((x,i)=>x.onclick=()=>to(i));
+ sw.addEventListener("scroll",()=>{if(!sw.clientWidth)return;const k=Math.round(sw.scrollLeft/sw.clientWidth);if(tgt!=null){if(k!=tgt)return;tgt=null}set(k)},{passive:true});
+ if(G.length>1)[b.querySelector(".brh"),st].forEach(el=>{if(!el)return;let x0=null,y0=0;
+  el.addEventListener("touchstart",e=>{const t=e.touches[0];x0=t.clientX;y0=t.clientY},{passive:true});
+  el.addEventListener("touchend",e=>{if(x0==null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Math.abs(dx)>40&&Math.abs(dx)>1.5*Math.abs(dy))to(cur+(dx<0?1:-1))},{passive:true})});
+ set(0)}
 function briefOpen(k){const N=hNext();if(!N||!N.fl)return;brDay=k||N.k;brSel=0;BRPG=0;briefRender();const b=$("#brief");b.hidden=false;requestAnimationFrame(()=>{b.classList.add("on");const x=$("#brX");if(x)x.focus()})}
 document.addEventListener("keydown",e=>{if(e.key=="Escape"&&!$("#brief").hidden)briefClose()});
 var BRO={},BRTOK=0,BRPG=0;
 function briefRender(){const b=$("#brief"),D=days[brDay]||{ev:[]},fl=(D.ev||[]).filter(e=>e.t=="fl"),f=fl[brSel]||fl[0];if(!f){briefClose();return}
- const wx=brPreDay(brDay);if(wx==1){briefCC(b,fl,f);return}
+ const wx=brWxMode(brDay);if(wx==1){briefCC(b);return}
  if(!briefRender.pg){briefRender.pg=1;setTimeout(ofpXPurge,1500)}
- if(wx==2){briefCC(b,fl,f,1);return}
+ if(wx==2){briefCC(b,1);return}
  let d0=0,a0=0;try{d0=hUtc(f.from,brDay,f.dep);a0=hUtc(f.to,brDay,f.arr,f.plus);if(a0<=d0)a0+=864e5}catch(e){}
  let O=ofpFor(brDay,f.fn),pv=false;if(!O&&OFPX){O=OFPX;pv=true}const tok=++BRTOK;BRO={O,pv,f};const sch=pv?null:{d0,a0};
  const OT=O?ofpTimes(O):null;if(OT&&OT.tko&&OT.ldg){d0=OT.tko;a0=OT.ldg}
@@ -5622,7 +5668,7 @@ function brWxPg(res,o,nt){const C=res.map(r=>Object.assign(brAp(r),{r})),H={w:{}
   const nts=(first?(o.note||""):"")+(L.some(x=>x.r.src)?nt:"");first=0;
   H[g]=g=="en"?body+nts:'<div class="brd obwx"><div class="obhd"><small>METAR + TAF</small><span class="obr2">'+(one?wxChip(c.cw)+(c.hz.length?'<u>!</u>':''):L.length+' '+tt("airports","aeroporti"))+'</span></div>'+body+nts+'</div>'});
  return H}
-function obDots(w){const st=$("#brief .obst");if(!st)return;[["dep",1],["en",2],["arr",3],["alt",4]].forEach(([g,i])=>{const s=st.children[i]&&st.children[i].querySelector("span");if(!s)return;const u=s.querySelector("u");if(w[g]&&!u)s.insertAdjacentHTML("beforeend",'<u aria-hidden="true"></u>');if(!w[g]&&u)u.remove()})}
+function obDots(w){const st=$("#brief .obst:not(.wxst)");if(!st)return;[["dep",1],["en",2],["arr",3],["alt",4]].forEach(([g,i])=>{const s=st.children[i]&&st.children[i].querySelector("span");if(!s)return;const u=s.querySelector("u");if(w[g]&&!u)s.insertAdjacentHTML("beforeend",'<u aria-hidden="true"></u>');if(!w[g]&&u)u.remove()})}
 /* schede meteo a tendina: chiuse all'apertura, restano come le lasci finché l'app è aperta */
 const BROPEN={};
 const brDZ=ms=>p2(new Date(ms).getUTCDate())+"/"+brZ(ms);
@@ -6028,7 +6074,7 @@ async function bkImport(f,say){let d=null;try{d=JSON.parse(await f.text())}catch
 $("#bki").onchange=async e=>{const f=e.target.files[0],o=$("#bkm");if(!f)return;
  await bkImport(f,k=>o.textContent=k=="bad"?"Invalid file.":k=="ok"?"Backup restored.":tt("Not restored: storage full","Non ripristinato: memoria piena"));e.target.value=""};
 let bkc=0;$("#bkd").onclick=()=>{if(!bkc){bkc=1;$("#bkds").textContent="Tap again to confirm";setTimeout(()=>{bkc=0;$("#bkds").textContent="Remove duties and logbook from this device"},4000);return}
- (async()=>{await syncWipe();await cgWipe();try{localStorage.removeItem("turni_v1");localStorage.removeItem("turni_meta_v1");localStorage.removeItem("turni_ts");localStorage.removeItem("turni_lbf_v1");localStorage.removeItem("rot_setup");localStorage.removeItem("rot_ack");localStorage.removeItem("rot_ctk");localStorage.removeItem("rot_cm");localStorage.removeItem("rot_cmi")}catch(e){}
+ (async()=>{await syncWipe();await cgWipe();try{localStorage.removeItem("turni_v1");localStorage.removeItem("turni_meta_v1");localStorage.removeItem("turni_ts");localStorage.removeItem("turni_lbf_v1");localStorage.removeItem("rot_setup");localStorage.removeItem("rot_ack");localStorage.removeItem("rot_ctk");localStorage.removeItem("rot_cm");localStorage.removeItem("rot_cmi");localStorage.removeItem("rot_lido")}catch(e){}
   try{const vid=localStorage.getItem("rot_vid");if(vid)localStorage.setItem("rot_vx",vid);localStorage.removeItem("rot_vid");localStorage.removeItem("rot_vd")}catch(e){}
   try{const l=JSON.parse(localStorage.getItem("rot_gdl")||"{}");if(l.t){l.r="?";localStorage.setItem("rot_gdl",JSON.stringify(l))}}catch(e){}reloadApp()})()};
 const PGS={home:"Rotate",ut:"Utilities",roster:"Roster",log:"Logbook",stats:"Stats",rc:"Recency",rest:"In-flight rest",ftl:"FTL limits",bp:"Payslip",cg:"Colleagues",ct:"Contacts",av:"Pairings",cm:"Commuting",cl:"CrewLink",acc:"Account",set:"Settings",setapp:"Settings",dp:"Duty plan",setlb:"Settings",setcl:"Settings",setcm:"Settings",dati:"Backup",wz:"Setup"},dr=$("#dr"),bk=$("#bk"),mb=$("#mb");
@@ -6355,7 +6401,7 @@ function drUi(){const m=loadMeta(),n=(m.name||"").trim(),ini=n?n.split(/\s+/).ma
 
 /* ===== Changelog ===== */
 const CHLOG=[
-["v1.2.101","25/12/2026",["Payslip: flight hours are the scheduled ones, taken from the first duty plan imported for each flight. Updates with the actual block times no longer lower them.","After a swap only the scheduled hours of the new duty count.","Pilots: until the day before the flight, the destination weather (Windy) replaces the briefing. The full briefing appears on the day of the flight, with a Turbli button."],["Busta paga: le ore di volo sono quelle schedulate, prese dal primo duty plan importato per ogni volo. Gli aggiornamenti con i blocchi effettivi non le abbassano più.","Dopo un cambio turno contano solo le ore schedulate del nuovo turno.","Piloti: fino al giorno prima del volo, al posto del briefing c'è il meteo della destinazione (Windy). Il briefing completo compare il giorno del volo, con il tasto Turbli."]],
+["v1.2.101","25/12/2026",["Payslip: flight hours are the scheduled ones, taken from the first duty plan imported for each flight. Updates with the actual block times no longer lower them.","After a swap only the scheduled hours of the new duty count.","Pilots: on the boarding pass Briefing becomes Read OFP and appears 4 hours before off-block, when the OFP is usually out. Before that you see the weather (Windy). The briefing has a Turbli button.","Weather: on multi-sector days it shows the layover; over a block of several days, swipe sideways through the layovers, with the day above each one.","Pilots with ITA Airways: after signing in, when you come back to Rotate, LIDO opens; when you return from LIDO, Read OFP is already open."],["Busta paga: le ore di volo sono quelle schedulate, prese dal primo duty plan importato per ogni volo. Gli aggiornamenti con i blocchi effettivi non le abbassano più.","Dopo un cambio turno contano solo le ore schedulate del nuovo turno.","Piloti: sulla carta d'imbarco Briefing diventa Leggi OFP e compare 4 ore prima dello sblocco, quando di solito esce l'OFP. Prima c'è il meteo (Windy). Nel briefing c'è il tasto Turbli.","Meteo: nelle giornate con più tratte mostra il layover; in un blocco di più giorni si scorrono di lato i layover, con il giorno sopra.","Piloti con ITA Airways: dopo la firma, quando torni su Rotate si apre LIDO; al ritorno da LIDO trovi Leggi OFP già aperto."]],
 ["v1.2.100","24/12/2026",["Logbook: the third piece of the hours bar (e.g. dual) now shows correctly."],["Logbook: il terzo pezzo della barra delle ore (es. doppio comando) ora si vede bene."]],
 ["v1.2.99","24/12/2026",["New Logbook look: total time by function, night, takeoffs and landings; quick buttons; latest flights.","Same style for the flight list and Generate logbook."],["Logbook con grafica nuova: totale ore per funzione, notte, decolli e atterraggi; tasti rapidi; ultimi voli.","Stesso stile per la lista dei voli e per Genera logbook."]],
 ["v1.2.98","23/12/2026",["New CrewLink page: three buttons (Main, Check-in with your next report time, Notifications), then Duties and Portals.","Duty plan › Open duty plan (PDF): with Userscripts the PDF downloads to your phone by itself, also after the CrewLink login. Save the script again first (Settings › CrewLink)."],["Nuova pagina CrewLink: tre tasti (Principale, Firma con l'orario della prossima presentazione, Notifiche), poi Turni e Portali.","Duty plan › Apri duty plan (PDF): con Userscripts il PDF si scarica da solo sul telefono, anche dopo il login di CrewLink. Prima salva di nuovo lo script (Impostazioni › CrewLink)."]],
@@ -7091,6 +7137,19 @@ function cmiOpen(){if(document.getElementById("cmiBg"))return;const d=document.c
  document.body.appendChild(d);requestAnimationFrame(()=>d.classList.add("on"));
  d.querySelector("#cmiGo").onclick=()=>close(1);d.querySelector("#cmiNo").onclick=()=>close(0);
  try{d.querySelector("#cmiT").focus({preventScroll:true})}catch(e){}}
+/* v1.2.101: dopo la firma (presentazione) e fino allo sblocco del primo volo, la prima volta che si apre Rotate o ci si torna si apre LIDO, per
+   prendere l'OFP; al ritorno c'è Leggi OFP già aperto. Solo piloti con ITA Airways nel profilo, una volta per servizio (rot_lido, fuori dal
+   backup). Con l'OFP del servizio già importato si salta LIDO e si apre solo Leggi OFP; senza rete LIDO non si apre */
+const LIDOK="rot_lido";let lidoGo=0;
+function lidoFlow(){if(window.claude||navigator.webdriver&&!/[?&]lido\b/.test(location.search)||Date.now()-lidoGo<5000)return;
+ try{if(document.hidden||isCC(pfRole())||!itaOn()||!dcOk()||document.getElementById("dcBg")||document.getElementById("cmiBg")||PG=="wz")return;
+  const N=hNext();if(!N||!N.fl||!N.ru)return;const now=Date.now(),off=brOff(N.k);if(now<N.ru||!off||now>=off)return;
+  const id=N.k+"|"+N.f.fn;let S=null;try{S=JSON.parse(localStorage.getItem(LIDOK)||"null")}catch(e){}if(!S||S.d!=id)S={d:id,s:0};if(S.s>=2)return;
+  const save=()=>{try{localStorage.setItem(LIDOK,JSON.stringify(S))}catch(e){}},open=()=>{if($("#brief").hidden)briefOpen(N.k)};
+  if(S.s==1||brOfp(N.k)){S.s=2;save();open();return}
+  if(navigator.onLine===false)return;
+  S.s=1;save();open();lidoGo=Date.now();setTimeout(()=>{location.href=LIDO_URL},300)}catch(e){}}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(lidoFlow,600)});window.addEventListener("pageshow",e=>{if(e.persisted)setTimeout(lidoFlow,600)});
 function cmiBoot(){if(window.claude||navigator.webdriver&&!/[?&]cmi\b/.test(location.search))return;
  try{if(+localStorage.getItem("rot_cmi")>=2)return}catch(e){return}
  if(!loadMetaRO().comm||!dcOk()||document.getElementById("dcBg")||document.getElementById("cmiBg")||PG=="wz")return;cmiOpen()}
@@ -7282,7 +7341,7 @@ async function bootDrive(){
  try{await gdFetch(f);sessionStorage.setItem("rot_spl_gd",f.modifiedTime);SPL.reload()}catch(e){}}
 if(window.SPL&&SPL.on){SPL.wait(bootUpd(),9000);SPL.wait(bootDrive(),7000)}
 wzBoot();
-const bootPop=()=>{dcBoot();cmiBoot()};if(window.SPL&&SPL.on)SPL.end.push(bootPop);else bootPop();
+const bootPop=()=>{dcBoot();cmiBoot();setTimeout(lidoFlow,700)};if(window.SPL&&SPL.on)SPL.end.push(bootPop);else bootPop();
 </script>
 <script>
 // offline (PWA): only on the real website, not inside Claude's preview
