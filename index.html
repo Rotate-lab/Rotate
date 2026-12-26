@@ -1991,8 +1991,8 @@ main.wzm{padding-bottom:0}
 
 <div id="brief" role="dialog" aria-modal="true" aria-label="Flight briefing" hidden></div>
 <script>
-const VER="v1.2.102";
-const BUILD="202612261900";
+const VER="v1.2.103";
+const BUILD="202612262030";
 let THEME="auto";try{THEME=localStorage.getItem("rot_theme")||"auto"}catch(e){}
 function themeApply(){const r=document.documentElement;if(THEME=="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",THEME);try{bgColors();bgDraw(performance.now())}catch(e){}}
 themeApply();
@@ -4575,10 +4575,11 @@ function cmCur(c,now){const T=cmTrips(c),F=(d,A,z)=>A.find(x=>now<(cmEnd(d,x)||z
    fornitore la conosce, se no quella in orario (scritta anche nella scelta, se i voli non ci sono più). Non conta un volo cancellato
    né, al rientro, uno che parte prima che tu sia pronto (cmRef: il tuo volo arriva tardi e lo perdi): ne sceglierai un altro.
    0 = nessun volo scelto che conti: valgono i limiti di cmCur. Con «L'ho preso» (cmTk) mai prima dell'atterraggio previsto (cmArr):
-   su una tratta di quasi 2 ore il viaggio non si chiude mentre sei ancora in volo */
-function cmEnd(d,x){const k=cmSel(d,x.t),m=/^[A-Z0-9]{3,8}\|(\d{9,14})$/.exec(k);if(!m)return 0;const f=cmFind(k);
- if(f&&cmX(f)||d=="r"&&(f?f.dep.e||f.dep.s:+m[1])<cmRef(x).ready)return 0;
- const e=(f?f.dep.r||f.dep.e||f.dep.s:+m[1])+CM_END*6e4;return f&&cmTk(d,x.t,k)?Math.max(e,cmArr(f)):e}
+   su una tratta di quasi 2 ore il viaggio non si chiude mentre sei ancora in volo; e conta anche il volo «Troppo tardi» (ti hanno
+   liberato prima e l'hai preso: lo dici tu) */
+function cmEnd(d,x){const k=cmSel(d,x.t),m=/^[A-Z0-9]{3,8}\|(\d{9,14})$/.exec(k);if(!m)return 0;const f=cmFind(k),tk=cmTk(d,x.t,k);
+ if(f&&cmX(f)||d=="r"&&!tk&&(f?f.dep.e||f.dep.s:+m[1])<cmRef(x).ready)return 0;
+ const e=(f?f.dep.r||f.dep.e||f.dep.s:+m[1])+CM_END*6e4;return tk&&f?Math.max(e,cmArr(f)):e}
 /* il volo k ("AZ1725|partenza") dalla risposta più recente che lo contiene: {f, e} (e = la risposta, per l'ora della copia) */
 function cmFindE(k){let f=null,E=null;for(const q in CMD){const e=CMD[q];if(q=="sel"||!e||!Array.isArray(e.f))continue;const y=e.f.find(z=>z&&z.dep&&z.fn+"|"+z.dep.s==k);if(y&&(!E||+e.t>+E.t)){f=y;E=e}}return f?{f,e:E}:null}
 const cmFind=k=>{const r=cmFindE(k);return r?r.f:null},
@@ -4715,7 +4716,7 @@ async function cmLoad(){let c;try{c=cmCfg()}catch(e){return}if(!c.on||cmBusy||do
    dell'andata), non l'ora del volo: senza voli dell'andata caricati vale l'inizio della fascia, che può venire prima
    del volo per casa dello stesso giorno. È la riga della Home e il viaggio che mostra la pagina Commuting */
 function cmNext(c,now){const{r,o}=cmCur(c,now),H=36e5,L=[];
- if(r){const P=cmPlanR(c,r),s=cmPick("r",r.t,P.S.f),v=s&&!cmX(s)&&(s.dep.e||s.dep.s)>=P.ready,g=v?s:P.f0,f=v||(g&&!P.gone(g))?g:null;if(f||(!g&&now<P.ready+2*H))L.push({k:hpK(new Date(f?f.dep.s:P.ready)),t:f?f.dep.s:P.ready,q:r.t,cm:{d:"r",c,P,f,s:!!v,tk:!!v&&cmTk("r",r.t,s.fn+"|"+s.dep.s)}})}
+ if(r){const P=cmPlanR(c,r),s=cmPick("r",r.t,P.S.f),v=s&&!cmX(s)&&((s.dep.e||s.dep.s)>=P.ready||cmTk("r",r.t,cmK(s))),g=v?s:P.f0,f=v||(g&&!P.gone(g))?g:null;if(f||(!g&&now<P.ready+2*H))L.push({k:hpK(new Date(f?f.dep.s:P.ready)),t:f?f.dep.s:P.ready,q:r.t,cm:{d:"r",c,P,f,s:!!v,tk:!!v&&cmTk("r",r.t,s.fn+"|"+s.dep.s)}})}
  if(o){const P=cmPlanO(c,o),s=cmPick("o",o.t,P.S.f),v=s&&!cmX(s),g=v?s:P.rec,f=v||(g&&!P.gone(g))?g:null,t=f?f.dep.s:P.t0;
   if(t>0&&(f||(!g&&now<Math.min(P.t0+12*H,P.dl)-2*H)))L.push({k:hpK(new Date(t)),t,q:o.t,cm:{d:"o",c,P,f,s:!!v,tk:!!v&&cmTk("o",o.t,s.fn+"|"+s.dep.s)}})}
  return L.sort((a,b)=>a.q-b.q)[0]||null}
@@ -4753,7 +4754,7 @@ function cmRowH(x,g,c,K,T,on,tk,ch,ex){const gt=cmGate(x,g),aa=c.al?"":x.aln||""
  return'<div class="cmr"><button type="button" class="row nl cmf'+(on?" on":"")+(g||cmX(x)?" cmg":"")+'" data-cmk="'+esc(K)+'"'+(T!=null?' data-cmt="'+esc(String(T))+'"':'')+(on?' aria-current="true"':'')+'><span class="bd"><span class="t">'+(cmX(x)?"<s>"+t+"</s>":t)+'</span><span class="s">'+(tk?cmTkC():"")+(ch||"")+s+'</span></span><span class="utcv" aria-hidden="true">›</span></button></div>'}
 function cmRow(x,dir,sel,best,P,c,tk){const g=P.gone(x),k=cmK(x),on=k==sel;
  const ex=dir=="o"&&x==P.rec?[P.sd?esc(hpHM((P.o.t-(x.arr.e||x.arr.s))/6e4)+tt(" before report"," prima della pres.")):"",P.ri<c.r?'<b class="cmlt">'+esc(cmFew(P.ri))+'</b>':""]:[];
- return cmRowH(x,g,c,dir+"|"+k,tk,on,on&&cmTk(dir,tk,k),cmChip(x,dir,P,best),ex)}
+ const t=on&&cmTk(dir,tk,k);return cmRowH(x,g,c,dir+"|"+k,tk,on,t,t?"":cmChip(x,dir,P,best),ex)}
 /* «Check Loads» (fino alla v1.2.101 «Flight Search»): apre FlightSearch sul volo scelto, o su quello proposto (cmFsUrl), e il toast dice quale.
    Senza voli (o se il volo non ha un collegamento) apre FlightSearch e sul tasto c'è la tratta con il giorno del viaggio, da cercare lì */
 function cmSeat(dir,P,c,x){const from=x?x.from:dir=="r"?c.base:c.home,to=x?x.to:dir=="r"?c.home:c.base,day=(x?cmDay(x.dep.s,x.from):dir=="r"?cmDay(P.from,c.base):P.day)||"";let w="";
@@ -4856,13 +4857,13 @@ function cmTodayH(c,now,leg,R,O){const d=cmDay(now,c.base);if(!d)return"";
  if(!S.f.length)return h+"<div class='grp'><div class='row nl'><span class='bd'><span class='s'>"+esc(S.miss&&!S.err?tt("Looking for flights…","Cerco i voli…"):S.err?cmErr(S.err):tt("No "+(c.al?c.al+" ":"")+"flights from "+hpCity(A)+" to "+hpCity(B)+" today.","Nessun volo "+(c.al?c.al+" ":"")+"oggi da "+hpCity(A)+" per "+hpCity(B)+"."))+"</span></span></div></div>";
  const T=cmTT(c,v,d),sk=T?cmSel(T.d,T.t):"",IN=new Set(T?T.P.S.f.map(cmK):[]),best=T?T.d=="r"?T.P.fu:T.P.lu:null;
  return h+"<div class='grp'>"+S.f.map(x=>{const k=cmK(x),g=(x.dep.e||x.dep.s)<now-5*6e4,i=IN.has(k),on=!!T&&k==sk;
-   return cmRowH(x,g,c,(i?T.d:"x")+"|"+k,i?T.t:null,on,on&&cmTk(T.d,T.t,k),i?cmChip(x,T.d,T.P,best):"",[])}).join("")+"</div>"
+   const t=on&&cmTk(T.d,T.t,k);return cmRowH(x,g,c,(i?T.d:"x")+"|"+k,i?T.t:null,on,t,i&&!t?cmChip(x,T.d,T.P,best):"",[])}).join("")+"</div>"
   +(S.err?"<p class='ft'>"+esc(cmErr(S.err))+"</p>":"")}
 /* v1.2.102: la pagina del volo, aperta toccando un volo della lista (diventa il tuo) o la riga del commuting in Home. In cima la scheda
    scura come quella del Commuting: partenza, durata, arrivo (con il ritardo l'orario stimato e sotto il previsto), la barra dalla partenza
    all'arrivo (con l'aereo quando il fornitore lo dà in volo), lo stato, il gate e l'ora dei dati. Sotto Check Loads, Track Flight e Link
-   ADR (solo da Fiumicino), poi «L'ho preso»: solo sui voli del viaggio (non cancellati; al rientro non prima che tu sia pronto), da 3 ore
-   prima della partenza. Preso: il viaggio si chiude 1h 30 dopo la partenza, mai prima dell'atterraggio (cmEnd); «Annulla» lo toglie.
+   ADR (solo da Fiumicino), poi «L'ho preso»: sui voli del viaggio non cancellati («Troppo tardi» compreso: ti hanno liberato prima),
+   da 3 ore prima della partenza. Preso: il viaggio si chiude 1h 30 dopo la partenza, mai prima dell'atterraggio (cmEnd); «Annulla» lo toglie.
    CMF = {d: "r"/"o" il viaggio, "x" solo da vedere; t: il viaggio; k: il volo} */
 let CMF=null;
 function cmFOpen(o){CMF=o;if(!(PG=="ut"&&UTS=="cm")){go("ut");utShow("cm")}utSubGo("cm","f")}
@@ -4878,7 +4879,7 @@ function cmFPage(c,now){const F=CMF,E=cmFindE(F.k),x=E&&E.f;
   fl=!la&&!cmX(x)&&(!!x.dep.r||/depart|route|approach|airborne/i.test(x.st||"")),dur=Math.round((x.arr.s-x.dep.s)/6e4),
   K=(k,t)=>"<span style='color:"+k+"'>"+esc(t)+"</span>",
   st=cmX(x)?K("#ff9a9a",tt("Cancelled","Cancellato")):cmDv(x)?K("#ff9a9a",tt("Diverted","Dirottato")):la?K("#6fdc9b",tt("Landed","Atterrato")):g?K("#6fdc9b",tt("Departed","Partito")):dl>=10?K("#f5c451",tt("Delayed +","Ritardo +")+dl+" min"):x.dep.s-now<6*36e5?K("#6fdc9b",tt("On time","In orario")):"",
-  gt=cmGate(x,g),up=E.e.p?tt("Likely times","Orari probabili"):E.e.at?tt("Updated ","Aggiornato ")+cmAgo(E.e.at):"",ch=T?cmChip(x,T.d,T.P,T.d=="r"?T.P.fu:T.P.lu):"";
+  gt=cmGate(x,g),up=E.e.p?tt("Likely times","Orari probabili"):E.e.at?tt("Updated ","Aggiornato ")+cmAgo(E.e.at):"",ch=T&&!cmTk(T.d,T.t,F.k)?cmChip(x,T.d,T.P,T.d=="r"?T.P.fu:T.P.lu):"";
  let h=utSubHd("Commuting",cmFn(x.fn),esc([x.aln||"",op?tt("operated by ","operato da ")+(op.aln||cmFn(op.fn)):""].filter(Boolean).join(" · "))+(ch?"<span class='cmfch'>"+ch+"</span>":""))
   +"<div class='ut3w cmw cmfc'><span class='ut3wh'><span>"+esc(x.from+" → "+x.to+" · "+cmDD(day))+"</span><svg viewBox='0 0 24 24' width='17' height='17' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>"+CMI+"</svg></span>"
   +cmJ([{l:esc(tt("Departure","Partenza")),v:hpTm(ds,x.from),s:Math.abs(ds-x.dep.s)>=5*6e4?esc(tt("sched. ","previsto ")+hpTm(x.dep.s,x.from)):""},
@@ -4893,7 +4894,7 @@ function cmFPage(c,now){const F=CMF,E=cmFindE(F.k),x=E&&E.f;
   +(fr?B("data-cmo='"+esc(fr.u)+"' data-cmq='Flightradar24' data-cms='"+esc(cmFn(fr.fn)+" · "+dv+" · "+x.from+" → "+x.to)+"'",cmIcR,"Track Flight","Flightradar24"+(op?" · "+cmFn(fr.fn):"")):"")
   +(a?B("data-cmo='"+esc(a.u)+"' data-cmq='"+esc(cmFn(x.fn)+" · "+hpTm(x.dep.s,x.from))+"' data-cms='"+esc(tt("Fiumicino departures on adr.it","Partenze di Fiumicino su adr.it"))+"'",cmIcA,tt("ADR link","Link ADR"),tt("Fiumicino departures","Partenze di Fiumicino")):"")
   +"</div>";
- const tk=!!T&&cmTk(T.d,T.t,F.k),ok=!!T&&!cmX(x)&&T.P.S.f.some(y=>cmK(y)==F.k)&&(T.d!="r"||ds>=T.P.ready);
+ const tk=!!T&&cmTk(T.d,T.t,F.k),ok=!!T&&!cmX(x)&&T.P.S.f.some(y=>cmK(y)==F.k);
  if(tk){const e=cmEnd(T.d,T.x);h+="<div class='cmtk'><span class='cmtki'>"+cmOkI+"</span><span class='bd'><b>"+esc(tt("Taken","Preso"))+"</b><small>"+esc(e>now?tt("Commuting until ","Commuting fino alle ")+hpTm(e,x.to):tt("Commuting closed","Commuting chiuso"))+"</small></span><button type='button' class='cmtkx' data-cmtk='0'>"+esc(tt("Undo","Annulla"))+"</button></div>"}
  else if(ok&&ds-now<=3*36e5)h+="<button type='button' class='dpb cmtkb' data-cmtk='1'>"+esc(tt("I took it","L'ho preso"))+"</button>";
  return h}
@@ -6516,6 +6517,7 @@ function drUi(){const m=loadMeta(),n=(m.name||"").trim(),ini=n?n.split(/\s+/).ma
 
 /* ===== Changelog ===== */
 const CHLOG=[
+["v1.2.103","26/12/2026",["Commuting: «I took it» also on the «Too late» flight: if you were released early and took it, the trip closes after that flight."],["Commuting: «L'ho preso» anche sul volo «Troppo tardi»: se ti hanno liberato prima e l'hai preso, il viaggio si chiude dopo quel volo."]],
 ["v1.2.102","26/12/2026",["Commuting: tap a flight to open its page, with the summary (times, status, gate) and the Check Loads, Track Flight (Flightradar24) and Link ADR buttons. Link ADR only from Fiumicino; Flight Search is now called Check Loads.","Commuting: «I took it» on the flight page. The trip closes 1h 30 after departure, never before landing. With a chosen flight that you don't confirm, it closes 1h 30 after departure.","Commuting: today's flights between base and home, both ways, are always on the page, even when the trip has moved on.","Read OFP: Open LIDO button next to Import OFP. Back in Rotate you find Read OFP again, from 4 hours before off-block."],["Commuting: tocca un volo per aprire la sua pagina, con il riepilogo (orari, stato, gate) e i tasti Check Loads, Track Flight (Flightradar24) e Link ADR. Link ADR solo da Fiumicino; Flight Search ora si chiama Check Loads.","Commuting: «L'ho preso» nella pagina del volo. Il viaggio si chiude 1h 30 dopo la partenza, mai prima dell'atterraggio. Con un volo scelto ma non confermato si chiude 1h 30 dopo la partenza.","Commuting: i voli di oggi tra base e casa, nei due sensi, sono sempre nella pagina, anche quando il viaggio è passato al successivo.","Leggi OFP: tasto Apri LIDO accanto a Importa OFP. Tornando su Rotate ritrovi Leggi OFP, da 4 ore prima dello sblocco."]],
 ["v1.2.101","25/12/2026",["Payslip: flight hours are the scheduled ones, taken from the first duty plan imported for each flight. Updates with the actual block times no longer lower them.","After a swap only the scheduled hours of the new duty count.","Pilots: on the boarding pass Briefing becomes Read OFP and appears 4 hours before off-block, when the OFP is usually out. Before that you see the weather (Windy). The briefing has a Turbli button.","Weather: on multi-sector days it shows the layover; over a block of several days, swipe sideways through the layovers, with the day above each one.","Pilots with ITA Airways: after signing in, when you come back to Rotate, LIDO opens; when you return from LIDO, Read OFP is already open."],["Busta paga: le ore di volo sono quelle schedulate, prese dal primo duty plan importato per ogni volo. Gli aggiornamenti con i blocchi effettivi non le abbassano più.","Dopo un cambio turno contano solo le ore schedulate del nuovo turno.","Piloti: sulla carta d'imbarco Briefing diventa Leggi OFP e compare 4 ore prima dello sblocco, quando di solito esce l'OFP. Prima c'è il meteo (Windy). Nel briefing c'è il tasto Turbli.","Meteo: nelle giornate con più tratte mostra il layover; in un blocco di più giorni si scorrono di lato i layover, con il giorno sopra.","Piloti con ITA Airways: dopo la firma, quando torni su Rotate si apre LIDO; al ritorno da LIDO trovi Leggi OFP già aperto."]],
 ["v1.2.100","24/12/2026",["Logbook: the third piece of the hours bar (e.g. dual) now shows correctly."],["Logbook: il terzo pezzo della barra delle ore (es. doppio comando) ora si vede bene."]],
