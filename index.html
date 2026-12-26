@@ -1325,6 +1325,16 @@ details[open]>summary .brhint{display:none}
 /* v1.2.102: «Preso» (chip e Home), i voli di oggi (pillole come nel briefing), la pagina del volo (tasti con icona blu notte, «L'ho preso») */
 .hpy small.hptk{color:var(--cmg)}.cmtkc{display:inline-flex;align-items:center;gap:3px;background:var(--cmg)}.cmtkc svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .cmtd{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.cmtd button{border:0;border-radius:999px;padding:7px 13px;background:var(--card);color:var(--tx);font:600 13px var(--fb);white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}.cmtd button.on{background:var(--hero);color:#fff}
+/* v1.2.104: sullo sfondo del Commuting il modello bianco della torre di controllo e di un pezzo del terminal di Fiumicino (render originale, niente foto né loghi).
+   L'immagine è fissa e la pagina ci scorre sopra; le schede bianche la lasciano trasparire, quella blu resta piena; in basso il terminal sfuma
+   e i titoli hanno un alone del colore di fondo per restare leggibili. Su schermi larghi (iPad) l'immagine prende l'altezza e sfuma ai lati */
+#p-cm::before{content:"";position:fixed;top:0;right:0;bottom:0;left:0;z-index:0;pointer-events:none;background:url(img/fco-model.webp?v=1) center bottom/cover no-repeat;opacity:.9;-webkit-mask-image:linear-gradient(180deg,#000 80%,rgba(0,0,0,.35));mask-image:linear-gradient(180deg,#000 80%,rgba(0,0,0,.35))}
+@media (min-aspect-ratio:3/4){#p-cm::before{background-size:auto 100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent);mask-image:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent)}}
+:root[data-theme="dark"] #p-cm::before{opacity:.2}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #p-cm::before{opacity:.2}}
+#p-cm>#cmx{position:relative;z-index:1}
+#p-cm .grp,#p-cm .cmtd button:not(.on){background:color-mix(in srgb,var(--card) 74%,transparent)}
+#p-cm .hd,#p-cm .ft{text-shadow:0 0 3px var(--bg),0 0 8px var(--bg),0 0 14px var(--bg)}
 .cmfch{display:inline-block;margin-left:8px;vertical-align:1px}.cmfch .cmc{margin:0}.cmfbs{margin-top:14px}.cmfb{min-height:62px}.cmfb:active{background:var(--sel)}.cmfb .clx-e{flex:none;color:var(--tx2)}
 .cmfb .ic{width:36px;height:36px;border-radius:11px;background:var(--hero);color:#fff}.cmfb .ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}.cmfb .ic svg.cmip{fill:currentColor;stroke:none;transform:rotate(45deg)}
 .cmtkb{margin-top:18px}.cmtk{display:flex;align-items:center;gap:12px;margin-top:18px;padding:12px 12px 12px 14px;border-radius:14px;background:color-mix(in srgb,var(--cmg) 13%,var(--card));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--cmg) 45%,transparent)}
@@ -1991,8 +2001,8 @@ main.wzm{padding-bottom:0}
 
 <div id="brief" role="dialog" aria-modal="true" aria-label="Flight briefing" hidden></div>
 <script>
-const VER="v1.2.103";
-const BUILD="202612262030";
+const VER="v1.2.104";
+const BUILD="202612262100";
 let THEME="auto";try{THEME=localStorage.getItem("rot_theme")||"auto"}catch(e){}
 function themeApply(){const r=document.documentElement;if(THEME=="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",THEME);try{bgColors();bgDraw(performance.now())}catch(e){}}
 themeApply();
@@ -6517,6 +6527,7 @@ function drUi(){const m=loadMeta(),n=(m.name||"").trim(),ini=n?n.split(/\s+/).ma
 
 /* ===== Changelog ===== */
 const CHLOG=[
+["v1.2.104","26/12/2026",["Commuting: new background with a white model of the Fiumicino control tower and terminal."],["Commuting: nuovo sfondo con il modello bianco della torre di controllo e del terminal di Fiumicino."]],
 ["v1.2.103","26/12/2026",["Commuting: «I took it» also on the «Too late» flight: if you were released early and took it, the trip closes after that flight."],["Commuting: «L'ho preso» anche sul volo «Troppo tardi»: se ti hanno liberato prima e l'hai preso, il viaggio si chiude dopo quel volo."]],
 ["v1.2.102","26/12/2026",["Commuting: tap a flight to open its page, with the summary (times, status, gate) and the Check Loads, Track Flight (Flightradar24) and Link ADR buttons. Link ADR only from Fiumicino; Flight Search is now called Check Loads.","Commuting: «I took it» on the flight page. The trip closes 1h 30 after departure, never before landing. With a chosen flight that you don't confirm, it closes 1h 30 after departure.","Commuting: today's flights between base and home, both ways, are always on the page, even when the trip has moved on.","Read OFP: Open LIDO button next to Import OFP. Back in Rotate you find Read OFP again, from 4 hours before off-block."],["Commuting: tocca un volo per aprire la sua pagina, con il riepilogo (orari, stato, gate) e i tasti Check Loads, Track Flight (Flightradar24) e Link ADR. Link ADR solo da Fiumicino; Flight Search ora si chiama Check Loads.","Commuting: «L'ho preso» nella pagina del volo. Il viaggio si chiude 1h 30 dopo la partenza, mai prima dell'atterraggio. Con un volo scelto ma non confermato si chiude 1h 30 dopo la partenza.","Commuting: i voli di oggi tra base e casa, nei due sensi, sono sempre nella pagina, anche quando il viaggio è passato al successivo.","Leggi OFP: tasto Apri LIDO accanto a Importa OFP. Tornando su Rotate ritrovi Leggi OFP, da 4 ore prima dello sblocco."]],
 ["v1.2.101","25/12/2026",["Payslip: flight hours are the scheduled ones, taken from the first duty plan imported for each flight. Updates with the actual block times no longer lower them.","After a swap only the scheduled hours of the new duty count.","Pilots: on the boarding pass Briefing becomes Read OFP and appears 4 hours before off-block, when the OFP is usually out. Before that you see the weather (Windy). The briefing has a Turbli button.","Weather: on multi-sector days it shows the layover; over a block of several days, swipe sideways through the layovers, with the day above each one.","Pilots with ITA Airways: after signing in, when you come back to Rotate, LIDO opens; when you return from LIDO, Read OFP is already open."],["Busta paga: le ore di volo sono quelle schedulate, prese dal primo duty plan importato per ogni volo. Gli aggiornamenti con i blocchi effettivi non le abbassano più.","Dopo un cambio turno contano solo le ore schedulate del nuovo turno.","Piloti: sulla carta d'imbarco Briefing diventa Leggi OFP e compare 4 ore prima dello sblocco, quando di solito esce l'OFP. Prima c'è il meteo (Windy). Nel briefing c'è il tasto Turbli.","Meteo: nelle giornate con più tratte mostra il layover; in un blocco di più giorni si scorrono di lato i layover, con il giorno sopra.","Piloti con ITA Airways: dopo la firma, quando torni su Rotate si apre LIDO; al ritorno da LIDO trovi Leggi OFP già aperto."]],
