@@ -1296,7 +1296,7 @@ details[open]>summary .brhint{display:none}
 .cmbt{display:flex;gap:8px;margin:10px 0 0}
 .cmbt>button{flex:1;min-width:0;margin:0;min-height:48px;padding:5px 10px;border-radius:12px;border:1.5px solid var(--tx2,#888);background:none;color:var(--tx);font:inherit;font-size:15px;font-weight:600;white-space:nowrap;display:flex;flex-direction:column;gap:1px;align-items:center;justify-content:center}.cmbt .cmbs{max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;font-weight:500;color:var(--tx2)}@media (max-width:360px){.cmbt>button{font-size:13.5px;padding:5px 6px}}/* v1.2.81: il Commuting come nel disegno: nella scheda scura i passi del viaggio, sotto la barra che avanza da sola (un pezzo per tratto,
    pieno fino ad adesso, con l'aereo se sei in volo o un punto) e in fondo l'ora dell'aggiornamento; le colonne dei passi e i pezzi della barra stanno sulla
-   stessa griglia (subgrid), così ogni passo comincia sul suo pallino. Nella lista «Flight Search» (e «Link ADR» sotto) sta accanto al volo scelto (o al proposto),
+   stessa griglia (subgrid), così ogni passo comincia sul suo pallino. Nella lista «Check Loads» (e sotto «Track Flight» e «Link ADR») sta accanto al volo scelto (o al proposto),
    con il numero del volo sopra e gli orari sotto; i voli di un altro giorno stanno sotto il loro giorno */
 .cmj{display:grid;align-items:start;margin-top:11px}
 .cmjc{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding-right:6px;font:500 11px/1.3 var(--fb);color:#b9c5d6}
@@ -1987,7 +1987,7 @@ main.wzm{padding-bottom:0}
 <div id="brief" role="dialog" aria-modal="true" aria-label="Flight briefing" hidden></div>
 <script>
 const VER="v1.2.102";
-const BUILD="202612260915";
+const BUILD="202612261130";
 let THEME="auto";try{THEME=localStorage.getItem("rot_theme")||"auto"}catch(e){}
 function themeApply(){const r=document.documentElement;if(THEME=="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",THEME);try{bgColors();bgDraw(performance.now())}catch(e){}}
 themeApply();
@@ -4325,8 +4325,8 @@ function hpNts(k,ap){let n=0;while(n<9&&(days[hpAdd(k,n+1)]||{}).lay)n++;return(
 function hpRow(it,cont){const now=Date.now(),d=hpD0(it.k),wd=d.toLocaleDateString(LOC(),{weekday:"short"}).replace(".","").toUpperCase(),u=it.u,base=loadMetaRO().base||"FCO";let kind,ti,su,sh="",rl="",rv="",x2="",rg="";
  const rel=k=>{const n=Math.round((hpD0(k)-hpD0(hpK(new Date())))/864e5);return n<=0?tt("today","oggi"):n==1?tt("tomorrow","domani"):tt("in "+n+" days","tra "+n+" giorni")};
  if(it.cm){const z=it.cm,f=z.f,c=z.c;kind="cm";ti=z.d=="r"?tt("Flight home · ","Volo per casa · ")+hpCity(c.home):tt("Flight to base · ","Volo per la base · ")+hpCity(c.base);
-  if(f){const lt=cmDly(f),gt=cmGate(f,0);su=cmFn(f.fn)+" · "+tt("arrives ","arrivo ")+hpTm(f.arr.e||f.arr.s,f.to);if(lt>=10){sh=esc(su)+' <span class="cmlt">+'+lt+'</span>';su+=" +"+lt}
-   if(z.d=="o"&&!z.s&&z.P.ri<c.r){x2=cmFew(z.P.ri);sh=sh||esc(su);su+=" · "+x2}rl=tt("Departs","Parte");rv=hpTm(f.dep.s,f.from);rg=gt}
+  if(f){const gn=z.P.gone(f),lt=cmDly(f),gt=cmGate(f,gn);su=cmFn(f.fn)+" · "+tt("arrives ","arrivo ")+hpTm(f.arr.e||f.arr.s,f.to);if(lt>=10){sh=esc(su)+' <span class="cmlt">+'+lt+'</span>';su+=" +"+lt}
+   if(z.d=="o"&&!z.s&&z.P.ri<c.r){x2=cmFew(z.P.ri);sh=sh||esc(su);su+=" · "+x2}rl=gn?tt("Departed","Partito"):tt("Departs","Parte");rv=hpTm(f.dep.s,f.from);rg=gt}
   else su=z.d=="r"?(!z.P.S.miss&&!z.P.S.err&&!z.P.S.far?tt("no more flights","nessun altro volo"):tt("departures from ","partenze dalle ")+hpTm(z.P.ready,c.base)):z.P.sd?tt("flights on the day","voli in giornata")+" · "+tt("at base by ","in base entro le ")+hpTm(z.P.dl,c.base):tt("afternoon flights","voli del pomeriggio")}
  else if(it.ret){const l=it.ret,ow=hpSf(()=>cmCfg().on?cmOwn(l):null),lt=ow&&!cmX(ow.x)?ow.late:0;kind="ret";ti=tt("Back in ","Rientro a ")+hpCity(it.ap);
   su=(l.dh?"DH ":"")+l.fn+" · "+(Math.abs(lt)>=5?tt("lands ","atterra ")+hpTm(ow.e,l.to):tt("lands ","atterraggio ")+hpTm(l.t1,l.to));
@@ -4531,7 +4531,7 @@ function ftRender(){const X=$("#ftx");if(!X)return;const t=new Date(),now=Date.n
    tabellone della base (scaricato ogni notte per 7 giorni, poi orari probabili fino al 13° giorno) e l'app chiede da sola,
    senza tasto, solo quello che serve al viaggio che si vede (cmLoad). In Home una sola riga e solo quando serve;
    tutto il resto in Utilities › Commuting. ===== */
-const FLY="https://rotate-fly.locaoneshot.workers.dev",CM_RT=70,CM_OB=30,CM_SD=14,CM_GAP=20*36e5,CM_FS="https://flightsearch.app/";
+const FLY="https://rotate-fly.locaoneshot.workers.dev",CM_RT=70,CM_OB=30,CM_END=90,CM_SD=14,CM_GAP=20*36e5,CM_FS="https://flightsearch.app/";
 /* il link di FlightSearch che apre un volo, come quello che l'app condivide: /df/da/a/compagnia/numero/data di partenza locale (es. /df/FCO/CTA/AZ/1709/2026-12-20).
    Su iPhone apre l'app, se c'è (link universale); altrimenti il sito */
 function cmFsUrl(x){const m=String(x&&x.fn||"").toUpperCase().replace(/\s+/g,"").match(/^([A-Z0-9]{2})(\d{1,4}[A-Z]?)$/),d=m&&x.dep?cmDay(x.dep.s,x.from):"";
@@ -4562,8 +4562,18 @@ function cmTrips(c){const DU=hpSf(hpDuties)||[],R=[],O=[],same=(a,b)=>a==b||hpCi
   if(same(eAp(u),c.base)&&(!nx||nx.start-u.end>=CM_GAP))R.push({u,t:u.end,last:u.kind=="fl"&&u.fl.length?u.fl[u.fl.length-1]:null});
   if(same(sAp(u),c.base)&&(!pv||u.start-pv.end>=CM_GAP))O.push({u,t:u.start})});
  return{R,O}}
-/* il rientro resta "in corso" fino a 12 ore dopo il fine servizio, l'andata fino all'ora in cui devi essere in base */
-function cmCur(c,now){const T=cmTrips(c);return{r:T.R.find(x=>now<x.t+12*36e5)||null,o:T.O.find(x=>now<x.t-CM_OB*6e4)||null}}
+/* il rientro resta "in corso" fino a 12 ore dopo il fine servizio, l'andata fino all'ora in cui devi essere in base; con un volo
+   scelto fino a 1h 30 dopo la sua partenza (cmEnd), anche se è prima o dopo questi limiti. Poi si passa al viaggio dopo */
+function cmCur(c,now){const T=cmTrips(c),F=(d,A,z)=>A.find(x=>now<(cmEnd(d,x)||z(x)))||null;
+ return{r:F("r",T.R,x=>x.t+12*36e5),o:F("o",T.O,x=>x.t-CM_OB*6e4)}}
+/* v1.2.102: con un volo scelto (toccandolo) il viaggio finisce 1h 30 (CM_END) dopo la sua partenza: quella vera o stimata se il
+   fornitore la conosce, se no quella in orario (scritta anche nella scelta, se i voli non ci sono più). Non conta un volo cancellato
+   né, al rientro, uno che parte prima che tu sia pronto (cmRef: il tuo volo arriva tardi e lo perdi): ne sceglierai un altro.
+   0 = nessun volo scelto che conti: valgono i limiti di cmCur */
+function cmEnd(d,x){const k=cmSel(d,x.t),m=/^[A-Z0-9]{3,8}\|(\d{9,14})$/.exec(k);if(!m)return 0;let f=null,ft=-1;
+ for(const q in CMD){const e=CMD[q];if(q=="sel"||!e||!Array.isArray(e.f))continue;const y=e.f.find(z=>z&&z.dep&&z.fn+"|"+z.dep.s==k);if(y&&+e.t>ft){f=y;ft=+e.t}}
+ if(f&&cmX(f)||d=="r"&&(f?f.dep.e||f.dep.s:+m[1])<cmRef(x).ready)return 0;
+ return(f?f.dep.r||f.dep.e||f.dep.s:+m[1])+CM_END*6e4}
 /* v1.2.91: i voli li dà il server (rotate-fly /day) dal tabellone della base, la stessa copia per tutti: scaricato ogni notte
    per oggi e i 6 giorni dopo; dal 7° al 13° giorno orari probabili, presi dalla settimana prima; più avanti non c'è ancora niente.
    L'app chiede da sola (niente tasto Aggiorna) le metà di giornata della base (0 = 00-12, 1 = 12-24) che servono al viaggio che
@@ -4639,13 +4649,15 @@ function cmOwn(l){const now=Date.now(),c=cmCfg(),q=cmOwnQ(c,l);if(!q||now<l.t0-3
 /* rientro: ref = atterraggio del tuo ultimo volo (lo stimato se c'è, se no il previsto; senza volo il fine servizio);
    ready = ref + 1h10 (30 minuti per scendere, 40 al banco): il primo volo che parte da lì è il primo utile; pv = quello
    subito prima, «Troppo tardi». I voli partono da un'ora prima dell'atterraggio, così c'è anche il volo appena perso.
-   Solo i voli del giorno dell'atterraggio (day, ora della base), fino a mezzanotte (end): quelli del giorno dopo non servono */
-function cmPlanR(c,r){const now=Date.now(),l=r.last,own=l?cmOwn(l):null,oc=own&&!cmX(own.x),late=oc?Math.max(0,own.late):0,co=r.t+late*6e4,
-  land=l?(oc?own.e:l.t1):0,ref=land||co,ready=ref+CM_RT*6e4,day=cmDay(ref,c.base),end=day?cmAt(cmAddD(day,1),0,c.base):0,
-  Q=end?cmPaths(c,cmHalves(c,ref-36e5,end),l?cmOwnQ(c,l):null):{P:[],far:""},S=cmRead(c,Q,"r",ref-36e5,end);
+   Solo i voli del giorno dell'atterraggio (day, ora della base), fino a mezzanotte (end): quelli del giorno dopo non servono.
+   Dei voli partiti restano l'ultimo e quello scelto (fino alla fine del viaggio, cmEnd) */
+function cmRef(r){const l=r.last,own=l?cmOwn(l):null,oc=own&&!cmX(own.x),late=oc?Math.max(0,own.late):0,co=r.t+late*6e4,land=l?(oc?own.e:l.t1):0,ref=land||co;
+ return{l,own,late,co,land,ref,ready:ref+CM_RT*6e4}}
+function cmPlanR(c,r){const now=Date.now(),{l,own,late,co,land,ref,ready}=cmRef(r),day=cmDay(ref,c.base),end=day?cmAt(cmAddD(day,1),0,c.base):0,
+  Q=end?cmPaths(c,cmHalves(c,ref-36e5,end),l?cmOwnQ(c,l):null):{P:[],far:""},S=cmRead(c,Q,"r",ref-36e5,end),sk=cmSel("r",r.t);
  const gone=x=>(x.dep.e||x.dep.s)<now-5*6e4,ok=S.f.filter(x=>!cmX(x)&&x.dep.s>=ready),f0=ok[0]||null,fu=ok.find(x=>!gone(x))||null,
   pv=[...S.f].reverse().find(x=>x.dep.s<ready)||null,lg=[...S.f].reverse().find(gone);
- S.f=S.f.filter(x=>(x.dep.s>=ready||x==pv)&&(!gone(x)||x==lg));
+ S.f=S.f.filter(x=>(x.dep.s>=ready||x==pv)&&(!gone(x)||x==lg||x.fn+"|"+x.dep.s==sk));
  return{r,own,late,co,land,ref,ready,day,end,from:Math.max(ready,now),S,Q,fu,f0,pv,gone}}
 /* andata: il giorno lo decide l'orario di presentazione. Dall'ora scelta in Impostazioni (c.s, di base le 14) si va il
    giorno stesso: i voli delle 12 ore prima della presentazione (dalla mezzanotte), fino a 30 minuti prima; prima di quell'ora
@@ -4673,13 +4685,14 @@ async function cmLoad(){let c;try{c=cmCfg()}catch(e){return}if(!c.on||cmBusy||do
  catch(e){console.log(e)}finally{cmBusy=0}
  if(n)cmPaint()}
 /* il prossimo viaggio tra il volo per casa dopo il servizio e quello per la base prima, finché il volo non è partito;
-   il volo scelto se c'è, se no il proposto. L'ordine è quello dei servizi (fine servizio del rientro, presentazione
+   il volo scelto se c'è, se no il proposto. Quello scelto resta anche dopo la partenza, fino alla fine del viaggio (cmEnd);
+   se è cancellato o, al rientro, parte prima che tu sia pronto (perso), vale come se non ce ne fosse uno: il proposto (v1.2.102). L'ordine è quello dei servizi (fine servizio del rientro, presentazione
    dell'andata), non l'ora del volo: senza voli dell'andata caricati vale l'inizio della fascia, che può venire prima
    del volo per casa dello stesso giorno. È la riga della Home e il viaggio che mostra la pagina Commuting */
 function cmNext(c,now){const{r,o}=cmCur(c,now),H=36e5,L=[];
- if(r){const P=cmPlanR(c,r),s=cmPick("r",r.t,P.S.f),g=s||P.f0,f=g&&!P.gone(g)?g:null;if(f||(!g&&now<P.ready+2*H))L.push({k:hpK(new Date(f?f.dep.s:P.ready)),t:f?f.dep.s:P.ready,q:r.t,cm:{d:"r",c,P,f,s:!!s}})}
- if(o){const P=cmPlanO(c,o),s=cmPick("o",o.t,P.S.f),g=s||P.rec,f=g&&!P.gone(g)?g:null,t=f?f.dep.s:P.t0;
-  if(t>0&&(f||(!g&&now<Math.min(P.t0+12*H,P.dl)-2*H)))L.push({k:hpK(new Date(t)),t,q:o.t,cm:{d:"o",c,P,f,s:!!s}})}
+ if(r){const P=cmPlanR(c,r),s=cmPick("r",r.t,P.S.f),v=s&&!cmX(s)&&(s.dep.e||s.dep.s)>=P.ready,g=v?s:P.f0,f=v||(g&&!P.gone(g))?g:null;if(f||(!g&&now<P.ready+2*H))L.push({k:hpK(new Date(f?f.dep.s:P.ready)),t:f?f.dep.s:P.ready,q:r.t,cm:{d:"r",c,P,f,s:!!v}})}
+ if(o){const P=cmPlanO(c,o),s=cmPick("o",o.t,P.S.f),v=s&&!cmX(s),g=v?s:P.rec,f=v||(g&&!P.gone(g))?g:null,t=f?f.dep.s:P.t0;
+  if(t>0&&(f||(!g&&now<Math.min(P.t0+12*H,P.dl)-2*H)))L.push({k:hpK(new Date(t)),t,q:o.t,cm:{d:"o",c,P,f,s:!!v}})}
  return L.sort((a,b)=>a.q-b.q)[0]||null}
 /* il viaggio che si vede nella pagina Commuting: quello della riga in Home (cmNext); se la Home non ne ha, l'andata se c'è,
    se no il rientro. L'app chiede solo i voli di questo */
@@ -4700,7 +4713,7 @@ const cmPos=i=>[tt("Last useful","Ultimo utile"),tt("2nd-last useful","Penultimo
 const cmWhen=(c,P)=>P&&P.sd?tt("Same day","Giorno stesso"):tt("Day before","Giorno prima")+" · "+tt("afternoon","pomeriggio");
 /* una riga della lista: il volo scelto (toccandolo) è evidenziato (sfondo e bordo); i chip dicono primo utile, ultimo/penultimo utile o troppo tardi.
    Rientro: «Troppo tardi» è il volo subito prima del primo utile; andata: quelli che atterrano dopo le "presentazione - 30 minuti".
-   sb = il tasto «Flight Search» del volo scelto (o del proposto): sta a destra del numero del volo e gli orari vanno sotto.
+   sb = i tasti («Check Loads», «Track Flight», «Link ADR») del volo scelto (o del proposto): sta a destra del numero del volo e gli orari vanno sotto.
    Sotto il numero: la compagnia (solo se non ne è scelta una), lo stato e il gate; il tipo di aereo no (v1.2.84) */
 function cmRow(x,dir,sel,best,P,c,tk,sb){const g=P.gone(x),k=x.fn+"|"+x.dep.s,on=k==sel,oi=dir=="o"?P.ok.indexOf(x):-1,tl=!cmX(x)&&!g&&(dir=="r"?x==P.pv:P.late(x));
  const chip=tl?'<span class="cmc cmc3">'+esc(tt("Too late","Troppo tardi"))+'</span>':dir=="r"?(x==best?'<span class="cmc" style="background:var(--cmg)">'+esc(tt("First useful","Primo utile"))+'</span>':"")
@@ -4710,33 +4723,33 @@ function cmRow(x,dir,sel,best,P,c,tk,sb){const g=P.gone(x),k=x.fn+"|"+x.dep.s,on
   t=esc(cmFn(x.fn))+'<span class="cmtm"><span class="cmsp"> · </span>'+esc(hpTm(x.dep.s,x.from)+" → "+hpTm(x.arr.s,x.to))+'</span>';
  const nb=sb?(sb.match(/<button/g)||[]).length:0;
  return'<div class="cmr'+(nb?" hb":"")+(nb>1?" hb"+Math.min(nb,3):"")+'"><button type="button" class="row nl cmf'+(on?" on":"")+(g||cmX(x)?" cmg":"")+'" data-cmk="'+esc(dir+"|"+k)+'" data-cmt="'+esc(String(tk))+'" aria-pressed="'+on+'"><span class="bd"><span class="t">'+(cmX(x)?"<s>"+t+"</s>":t)+'</span><span class="s">'+chip+s+'</span></span></button>'+(sb||"")+'</div>'}
-/* «Flight Search»: apre FlightSearch sul volo scelto, o su quello proposto (cmFsUrl), e il toast dice quale.
+/* «Check Loads» (fino alla v1.2.101 «Flight Search»): apre FlightSearch sul volo scelto, o su quello proposto (cmFsUrl), e il toast dice quale.
    Senza voli (o se il volo non ha un collegamento) apre FlightSearch e sul tasto c'è la tratta con il giorno del viaggio, da cercare lì */
 function cmSeat(dir,P,c,x){const from=x?x.from:dir=="r"?c.base:c.home,to=x?x.to:dir=="r"?c.home:c.base,day=(x?cmDay(x.dep.s,x.from):dir=="r"?cmDay(P.from,c.base):P.day)||"";let w="";
  if(day)try{w=new Date(day+"T12:00:00Z").toLocaleDateString(LOC(),{weekday:"short",timeZone:"UTC"}).replace(/\.$/,"")}catch(e){}
  return{from,to,d:day?day.split("-").reverse().join("."):"",w}}
 /* il tasto accanto al volo (cmSb) e quello grande sotto la lista (cmSeatBt), che resta solo se nessun volo della lista lo porta */
-function cmSb(dir,P,c,x){const s=cmSeat(dir,P,c,x),u=cmFsUrl(x),L="Flight Search",
+function cmSb(dir,P,c,x){const s=cmSeat(dir,P,c,x),u=cmFsUrl(x),L="Check Loads",
   v=u?cmFn(x.fn)+" · "+(s.w?s.w+" ":"")+s.d+" · "+hpTm(x.dep.s,x.from):s.from+" → "+s.to+(s.d?" · "+(s.w?s.w+" ":"")+s.d:"");
- const b='<button type="button" class="cmsb" data-cml="'+dir+'"'+(u?' data-cmw="'+esc(u)+'" data-cmq="Flight Search" data-cms="'+esc(v)+'"':' data-cmq="'+esc(v)+'"')+' aria-label="'+esc(L+" · "+v)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg><span>'+esc(L)+'</span></button>',a=cmAdr(x),
+ const b='<button type="button" class="cmsb" data-cml="'+dir+'"'+(u?' data-cmw="'+esc(u)+'" data-cmq="FlightSearch" data-cms="'+esc(v)+'"':' data-cmq="'+esc(v)+'"')+' aria-label="'+esc(L+" · "+v)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg><span>'+esc(L)+'</span></button>',a=cmAdr(x),
   fr=cmFr(x),fv=fr?cmFn(fr.fn)+" · "+(s.w?s.w+" ":"")+s.d+" · "+x.from+" → "+x.to:"",
-  fb=fr?'<button type="button" class="cmsb cmfr" data-cmo="'+esc(fr.u)+'" data-cmq="Flightradar24" data-cms="'+esc(fv)+'" aria-label="'+esc("Flightradar24 · "+fv)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="3.4"/><path d="M12 12l6.1-6.1"/></svg><span>Flightradar24</span></button>':"";
+  fb=fr?'<button type="button" class="cmsb cmfr" data-cmo="'+esc(fr.u)+'" data-cmq="Flightradar24" data-cms="'+esc(fv)+'" aria-label="'+esc("Track Flight · "+fv)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="3.4"/><path d="M12 12l6.1-6.1"/></svg><span>Track Flight</span></button>':"";
  if(!a&&!fb)return b;
  if(!a)return'<span class="cmsbs">'+b+fb+'</span>';
- const t=cmFn(x.fn)+" · "+(a.d?hpTm(x.dep.s,x.from):hpTm(x.arr.s,x.to)),n=a.ap=="FCO"?"Fiumicino":"Ciampino",w=a.d?tt(n+" departures on adr.it","Partenze di "+n+" su adr.it"):tt(n+" arrivals on adr.it","Arrivi a "+n+" su adr.it");
+ const t=cmFn(x.fn)+" · "+hpTm(x.dep.s,x.from),w=tt("Fiumicino departures on adr.it","Partenze di Fiumicino su adr.it");
  return'<span class="cmsbs">'+b+fb+'<button type="button" class="cmsb cmad" data-cmo="'+esc(a.u)+'" data-cmq="'+esc(t)+'" data-cms="'+esc(w)+'" aria-label="'+esc(tt("ADR link","Link ADR")+" · "+w+" · "+t)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-8.5 8.5M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></svg><span>'+esc(tt("ADR link","Link ADR"))+'</span></button></span>'}
-/* v1.2.102: «Flightradar24» sotto «Flight Search»: apre la pagina del numero del volo su Flightradar24 (nell'app, se c'è: link universale);
+/* v1.2.102: «Track Flight» sotto «Check Loads»: apre la pagina del numero del volo su Flightradar24 (nell'app, se c'è: link universale);
    lì si tocca la tratta del giorno e «Info aeromobile» per vedere dov'è ora l'aereo. Per un volo in codeshare (AZ 1745 operato da Volotea)
    usa il numero di chi lo opera, preso dallo stesso tabellone (stessa tratta e stessa partenza): Flightradar24 segue quello */
 function cmFr(x){if(!x||!x.dep)return null;const N=v=>String(v||"").toUpperCase().replace(/\s+/g,"");let fn=N(x.fn);
  if(x.cs)for(const k in CMD){const e=CMD[k],y=e&&Array.isArray(e.f)?e.f.find(z=>z&&!z.cs&&z.from==x.from&&z.to==x.to&&z.dep&&z.dep.s==x.dep.s):null;if(y){fn=N(y.fn);break}}
  return/^[A-Z0-9]{2}\d{1,4}[A-Z]?$/.test(fn)?{fn,u:"https://www.flightradar24.com/data/flights/"+fn.toLowerCase()}:null}
-/* il tasto «Link ADR» sotto «Flight Search», solo per i voli da o per Fiumicino e Ciampino: apre i voli in tempo reale dell'aeroporto sul
-   sito di Aeroporti di Roma (la pagina del singolo volo usa un numero interno di ADR che l'app non ha); l'avviso dice quale volo cercare */
-function cmAdr(x){const A=/^(FCO|CIA)$/,ap=!x?"":A.test(x.from)?x.from:A.test(x.to)?x.to:"";return ap?{ap,d:ap==x.from,u:"https://www.adr.it/pax-"+ap.toLowerCase()+"-voli-in-tempo-reale"}:null}
-function cmSeatBt(dir,P,c,x){const s=cmSeat(dir,P,c,x),u=x?cmFsUrl(x):"",L="Flight Search";
+/* il tasto «Link ADR», l'ultimo, solo per i voli in partenza da Fiumicino (v1.2.102): apre le partenze in tempo reale sul sito di
+   Aeroporti di Roma (la pagina del singolo volo usa un numero interno di ADR che l'app non ha); l'avviso dice quale volo cercare */
+function cmAdr(x){return x&&x.from=="FCO"?{u:"https://www.adr.it/pax-fco-voli-in-tempo-reale"}:null}
+function cmSeatBt(dir,P,c,x){const s=cmSeat(dir,P,c,x),u=x?cmFsUrl(x):"",L="Check Loads";
  if(u){const v=cmFn(x.fn)+" · "+(s.w?s.w+" ":"")+s.d+" · "+hpTm(x.dep.s,x.from);
-  return'<div class="cmbt"><button type="button" data-cml="'+dir+'" data-cmw="'+esc(u)+'" data-cmq="Flight Search" data-cms="'+esc(v)+'"><span>'+L+'</span><span class="cmbs">'+esc(v)+'</span></button></div>'}
+  return'<div class="cmbt"><button type="button" data-cml="'+dir+'" data-cmw="'+esc(u)+'" data-cmq="FlightSearch" data-cms="'+esc(v)+'"><span>'+L+'</span><span class="cmbs">'+esc(v)+'</span></button></div>'}
  const q=s.from+" → "+s.to+(s.d?" · "+(s.w?s.w+" ":"")+s.d:"");
  return'<div class="cmbt"><button type="button" data-cml="'+dir+'" data-cmq="'+esc(q)+'"><span>'+L+'</span><span class="cmbs">'+esc(q)+'</span></button></div>'}
 /* la lista di un viaggio: i voli di un altro giorno (andata il giorno prima: tutti) stanno sotto il loro giorno */
@@ -4814,7 +4827,7 @@ function cmWire(X){X.querySelectorAll("[data-cmpf]").forEach(b=>b.onclick=()=>{a
  X.querySelectorAll("[data-cmk]").forEach(b=>b.onclick=()=>{const[d,...k]=b.dataset.cmk.split("|"),f=k.join("|"),t=b.dataset.cmt||"";cmSelSet(d,t,cmSel(d,t)==f?"":f);cmRender(1)});
  X.querySelectorAll("[data-cml]").forEach(b=>b.onclick=()=>{const w=b.dataset.cmw||"",q=b.dataset.cmq||"";
   try{window.open(w||CM_FS,"_blank","noopener")}catch(e){}
-  if(w)toast(q,b.dataset.cms||"");else toast(tt("Search ","Cerca ")+q,"in Flight Search")});
+  if(w)toast(q,b.dataset.cms||"");else toast(tt("Search ","Cerca ")+q,"in FlightSearch")});
  X.querySelectorAll("[data-cmo]").forEach(b=>b.onclick=()=>{try{window.open(b.dataset.cmo,"_blank","noopener")}catch(e){}toast(b.dataset.cmq||"",b.dataset.cms||"")});
  X.querySelectorAll("[data-cmset]").forEach(b=>b.onclick=()=>{setFrom="cm";go("setcm")})}
 /* ogni minuto e al ritorno nell'app ridisegna (voli partiti, "N minuti fa") e chiede al server quello che è vecchio (cmLoad);
@@ -6411,7 +6424,7 @@ function drUi(){const m=loadMeta(),n=(m.name||"").trim(),ini=n?n.split(/\s+/).ma
 
 /* ===== Changelog ===== */
 const CHLOG=[
-["v1.2.102","26/12/2026",["Commuting: Flightradar24 button on the chosen flight. It opens the flight number in Flightradar24 (in the app, if you have it): tap the day's leg, then Aircraft info, to see where the aircraft is now."],["Commuting: tasto Flightradar24 sul volo scelto. Apre il numero del volo su Flightradar24 (nell'app, se ce l'hai): tocca la tratta del giorno e poi Info aeromobile per vedere dov'è ora l'aereo."]],
+["v1.2.102","26/12/2026",["Commuting: new Track Flight button on the chosen flight. It opens the flight number in Flightradar24 (in the app, if you have it): tap the day's leg, then Aircraft info, to see where the aircraft is now.","Commuting: Flight Search is now called Check Loads; ADR link only on flights departing from Fiumicino.","Commuting: with a chosen flight, the trip (Home and page) stays until 1h 30 after its departure, then moves on to the next one."],["Commuting: nuovo tasto Track Flight sul volo scelto. Apre il numero del volo su Flightradar24 (nell'app, se ce l'hai): tocca la tratta del giorno e poi Info aeromobile per vedere dov'è ora l'aereo.","Commuting: Flight Search ora si chiama Check Loads; Link ADR solo sui voli in partenza da Fiumicino.","Commuting: con un volo scelto, il viaggio (Home e pagina) resta fino a 1h 30 dopo la sua partenza, poi passa al successivo."]],
 ["v1.2.101","25/12/2026",["Payslip: flight hours are the scheduled ones, taken from the first duty plan imported for each flight. Updates with the actual block times no longer lower them.","After a swap only the scheduled hours of the new duty count.","Pilots: on the boarding pass Briefing becomes Read OFP and appears 4 hours before off-block, when the OFP is usually out. Before that you see the weather (Windy). The briefing has a Turbli button.","Weather: on multi-sector days it shows the layover; over a block of several days, swipe sideways through the layovers, with the day above each one.","Pilots with ITA Airways: after signing in, when you come back to Rotate, LIDO opens; when you return from LIDO, Read OFP is already open."],["Busta paga: le ore di volo sono quelle schedulate, prese dal primo duty plan importato per ogni volo. Gli aggiornamenti con i blocchi effettivi non le abbassano più.","Dopo un cambio turno contano solo le ore schedulate del nuovo turno.","Piloti: sulla carta d'imbarco Briefing diventa Leggi OFP e compare 4 ore prima dello sblocco, quando di solito esce l'OFP. Prima c'è il meteo (Windy). Nel briefing c'è il tasto Turbli.","Meteo: nelle giornate con più tratte mostra il layover; in un blocco di più giorni si scorrono di lato i layover, con il giorno sopra.","Piloti con ITA Airways: dopo la firma, quando torni su Rotate si apre LIDO; al ritorno da LIDO trovi Leggi OFP già aperto."]],
 ["v1.2.100","24/12/2026",["Logbook: the third piece of the hours bar (e.g. dual) now shows correctly."],["Logbook: il terzo pezzo della barra delle ore (es. doppio comando) ora si vede bene."]],
 ["v1.2.99","24/12/2026",["New Logbook look: total time by function, night, takeoffs and landings; quick buttons; latest flights.","Same style for the flight list and Generate logbook."],["Logbook con grafica nuova: totale ore per funzione, notte, decolli e atterraggi; tasti rapidi; ultimi voli.","Stesso stile per la lista dei voli e per Genera logbook."]],
