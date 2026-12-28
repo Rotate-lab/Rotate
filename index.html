@@ -2006,7 +2006,7 @@ html.andr,html.andr body{overscroll-behavior-y:contain}
 <div id="brief" role="dialog" aria-modal="true" aria-label="Flight briefing" hidden></div>
 <script>
 const VER="v1.2.107";
-const BUILD="202612281348";
+const BUILD="202612281351";
 let THEME="auto";try{THEME=localStorage.getItem("rot_theme")||"auto"}catch(e){}
 function themeApply(){const r=document.documentElement;if(THEME=="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",THEME);try{bgColors();bgDraw(performance.now())}catch(e){}}
 themeApply();
@@ -5107,7 +5107,7 @@ function brGlass(b,ic){if(BRACK)return;const p=b.querySelector(".brp");if(!p)ret
  for(const e of p.children)if(!e.classList.contains("brh"))e.setAttribute("inert","");
  p.insertAdjacentHTML("beforeend",'<div class="brgl"><div class="brack" role="alertdialog" aria-modal="true" aria-labelledby="brkT" aria-describedby="brkS"><i>'+ic+'</i><b id="brkT">'+tt("Important","Attenzione")+'</b><span id="brkS">'
   +'<span>'+tt("This OFP reader is only an aid: its content may be incomplete, out of date or wrong.","Questo lettore dell'OFP è solo un ausilio: il contenuto potrebbe essere incompleto, non aggiornato o non corretto.")+'</span>'
-  +'<span>'+tt("It is not an approved EFB: using an EFB in flight operations requires approval from the authority (ENAC in Italy).","Non è un EFB approvato: l'uso di un EFB nelle operazioni di volo richiede l'approvazione dell'autorità (in Italia l'ENAC).")+'</span>'
+  +'<span>'+tt("It is not an approved EFB: using an EFB in flight operations requires approval from the competent authority.","Non è un EFB approvato: l'uso di un EFB nelle operazioni di volo richiede l'approvazione dell'autorità competente.")+'</span>'
   +'<span class="brk3">'+tt("Always refer to your airline's official tools to make any decision.","Per prendere qualsiasi decisione fai sempre riferimento agli strumenti ufficiali della tua compagnia.")+'</span>'
   +'<small>'+tt("To the extent permitted by law, we are not liable for errors or omissions.","Nei limiti consentiti dalla legge, non rispondiamo di errori od omissioni.")+'</small>'
   +'</span><button type="button" class="dpb" id="brOk">'+tt("I understand","Ho capito")+'</button></div></div>');
