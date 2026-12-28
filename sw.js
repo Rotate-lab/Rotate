@@ -3,10 +3,10 @@
 // - librerie e caratteri (in lib/ e fonts/, serviti da Rotate stessa: nessuna CDN esterna): copia salvata, aggiornata in background
 // - foto delle destinazioni, mappa della rotta, globo, cielo e sfondo del Commuting: in una cache a parte che gli aggiornamenti non cancellano
 // - meteo, Google Drive, portali: sempre e solo dalla rete (mai in cache)
-const CACHE = "rotate-v1.2.105"; // keep equal to VER in index.html
+const CACHE = "rotate-v1.2.106"; // keep equal to VER in index.html
 const IMG = "rotate-img-1";     // immagini e dati di mappa: restano tra una versione e l'altra
 const WARM = ["./img/map/terrain.webp?v=1", "./img/map/world.json?v=1", "./img/earth-night.webp?v=1", "./img/sky/stars.bin?v=1", "./img/sky/b.webp?v=1", "./img/fco-model.webp?v=1"];
-const CORE = ["./", "./manifest.json", "./icon-180.png", "./icon-192.png", "./icon-512.png"];
+const CORE = ["./", "./manifest.json", "./icon-180.png", "./icon-192.png", "./icon-512.png", "./badge-96.png"];
 const LIBS = [
   "./lib/pdf-lib.min.js",
   "./lib/pdf.min.js",
@@ -73,11 +73,13 @@ self.addEventListener("fetch", e => {
   // tutto il resto (meteo, Google, portali) passa direttamente alla rete
 });
 
+// Android mostra nella barra in alto solo la sagoma dell'icona piccola: serve quella bianca su fondo trasparente
+const AND = /Android/i.test(self.navigator && navigator.userAgent || "");
 // notifiche push: il Worker di Rotate avvisa quando duty plan ed equipaggio sono pronti (il contenuto non ha dati personali)
 self.addEventListener("push", e => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (_) { try { d = { body: e.data && e.data.text() }; } catch (__) {} }
-  e.waitUntil(self.registration.showNotification(d.title || "Rotate", { body: d.body || "CrewLink ✓", tag: d.tag || "rotate", icon: "icon-192.png", badge: "icon-192.png", data: { url: "./" } }));
+  e.waitUntil(self.registration.showNotification(d.title || "Rotate", { body: d.body || "CrewLink ✓", tag: d.tag || "rotate", icon: "icon-192.png", badge: AND ? "badge-96.png" : "icon-192.png", data: { url: "./" } }));
 });
 self.addEventListener("notificationclick", e => {
   e.notification.close();

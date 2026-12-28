@@ -13,8 +13,10 @@
   const C = window.__rotate || {}, H = "crewlink.ita-airways.com", AUTO = !!C.a, BV = 9;
   let IT = /^it/i.test(C.l || navigator.language || "");
   const T = (e, i) => (IT ? i : e);
+  /* Android: il segnalibro si apre dalla barra degli indirizzi di Chrome */
+  const AN = /Android/i.test(navigator.userAgent), BR = AN ? "Chrome" : "Safari", TAP = AN ? T("open", "apri") : T("tap", "tocca");
   if (window.__rotateRun) return;
-  if (location.hostname !== H) { if (!AUTO) alert(T("Rotate: open CrewLink (" + H + "), log in, then tap the bookmark again.", "Rotate: apri CrewLink (" + H + "), fai il login, poi tocca di nuovo il segnalibro.")); return; }
+  if (location.hostname !== H) { if (!AUTO) alert(T("Rotate: open CrewLink (" + H + "), log in, then " + TAP + " the bookmark again.", "Rotate: apri CrewLink (" + H + "), fai il login, poi " + TAP + " di nuovo il segnalibro.")); return; }
   if (!C.b || !C.i || !C.w || !C.k) { if (!AUTO) alert(T("Rotate: this bookmark is incomplete. Create it again in Rotate › Duty plan › CrewLink link.", "Rotate: segnalibro incompleto. Ricrealo in Rotate › Duty plan › Collegamento CrewLink.")); return; }
   window.__rotateRun = 1;
 
@@ -174,7 +176,7 @@
     const name = "Duty plan " + (whole ? lbl : b + "-" + e) + ".pdf";
     const drop = () => { try { sessionStorage.removeItem(PK); } catch (x) {} try { if (/rotate-pdf=/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search); } catch (x) {} };
     step = "duty plan";
-    ui.msg(T("Downloading the duty plan", "Scarico il duty plan"), [lbl, T("Keep Safari open until it is done", "Non chiudere Safari finché non ha finito")], 0.4);
+    ui.msg(T("Downloading the duty plan", "Scarico il duty plan"), [lbl, T("Keep " + BR + " open until it is done", "Non chiudere " + BR + " finché non ha finito")], 0.4);
     let buf;
     try { buf = await retry(() => dutyPlan({ b, e })); }
     catch (x) {
@@ -204,10 +206,10 @@
     if (raw) { try { sessionStorage.setItem("rotate-req", raw); } catch (e) {} }
     else { try { raw = sessionStorage.getItem("rotate-req") || ""; } catch (e) {} }
     if (AUTO) { if (!raw) return; try { if (sessionStorage.getItem("rotate-done") === raw) return; } catch (e) {} }
-    if (loginPage()) { if (!AUTO) alert(T("Rotate: log in to CrewLink first, then tap the bookmark again.", "Rotate: fai prima il login a CrewLink, poi tocca di nuovo il segnalibro.")); return; }
+    if (loginPage()) { if (!AUTO) alert(T("Rotate: log in to CrewLink first, then " + TAP + " the bookmark again.", "Rotate: fai prima il login a CrewLink, poi " + TAP + " di nuovo il segnalibro.")); return; }
     if (!raw) {
       /* aperto senza passare da Rotate, o la richiesta si è persa con il login: si recupera dalla cassetta e si torna qui */
-      alert(T("Rotate fetches its request now. When CrewLink reloads, tap the Rotate bookmark again.", "Rotate recupera la sua richiesta. Quando CrewLink si ricarica, tocca di nuovo il segnalibro Rotate."));
+      alert(T("Rotate fetches its request now. When CrewLink reloads, " + TAP + " the Rotate bookmark again.", "Rotate recupera la sua richiesta. Quando CrewLink si ricarica, " + TAP + " di nuovo il segnalibro Rotate."));
       submit("/hop", { t: C.w, back: HOME });
       return;
     }
@@ -217,7 +219,7 @@
     if (!rq) { const t = new Date(); rq = { id: "", dp: [0, 1].map(i => ({ b: cl(new Date(t.getFullYear(), t.getMonth() + i, 1)), e: cl(new Date(t.getFullYear(), t.getMonth() + i + 1, 0)) })), fl: [] }; }
     const dps = Array.isArray(rq.dp) ? rq.dp.slice(0, 3) : [], fl = Array.isArray(rq.fl) ? rq.fl.slice(0, 80) : [];
     const out = { v: 1, bv: BV, t: "bundle", rid: rq.id || "", at: Date.now(), dp: dps.map(p => ({ b: p.b, e: p.e })), asked: fl.map(f => f.k || ""), files: [], crew: { items: [] }, miss: [] };
-    const keep = T("Keep Safari open until it is done", "Non chiudere Safari finché non ha finito"), tot = dps.length + fl.length + 1;
+    const keep = T("Keep " + BR + " open until it is done", "Non chiudere " + BR + " finché non ha finito"), tot = dps.length + fl.length + 1;
 
     /* 2. duty plan */
     for (const p of dps) {
