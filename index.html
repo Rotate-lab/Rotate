@@ -2006,7 +2006,7 @@ html.andr,html.andr body{overscroll-behavior-y:contain}
 <div id="brief" role="dialog" aria-modal="true" aria-label="Flight briefing" hidden></div>
 <script>
 const VER="v1.2.108";
-const BUILD="202612290639";
+const BUILD="202612290647";
 let THEME="auto";try{THEME=localStorage.getItem("rot_theme")||"auto"}catch(e){}
 function themeApply(){const r=document.documentElement;if(THEME=="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",THEME);try{bgColors();bgDraw(performance.now())}catch(e){}}
 themeApply();
@@ -4804,11 +4804,14 @@ function cmFr(x){if(!x||!x.dep)return null;const N=v=>String(v||"").toUpperCase(
 /* chi opera un volo in codeshare: lo stesso volo nel tabellone con il numero di chi lo opera (stessa tratta e stessa partenza) */
 function cmOp(x){if(!x||!x.cs||!x.dep)return null;for(const k in CMD){const e=CMD[k],y=k!="sel"&&e&&Array.isArray(e.f)?e.f.find(z=>z&&!z.cs&&z.from==x.from&&z.to==x.to&&z.dep&&z.dep.s==x.dep.s):null;if(y)return y}return null}
 /* v1.2.108: «Chatbot ADR» al posto di «Link ADR», l'ultimo tasto, solo per i voli in partenza da Fiumicino: apre su WhatsApp l'assistente
-   virtuale di Aeroporti di Roma (+39 348 999 1111, il numero pubblicato da ADR) con la domanda sul volo già scritta (numero, giorno, ora).
+   virtuale di Aeroporti di Roma (+39 348 999 1111, il numero pubblicato da ADR) con il volo già scritto come lo scrive il chatbot nella sua
+   lista «Scegli Volo», così lo riconosce subito: «AZ1709 - FCO -> CTA 29-12 08:10 (ITA AIRWAYS)», con l'ora di Fiumicino. Per un volo in
+   codeshare numero e compagnia di chi lo opera (come Track Flight): ADR lo elenca così, con i codeshare sotto.
    Il messaggio lo mandi tu da WhatsApp: Rotate non manda niente ad ADR e non legge la chat */
 const ADR_WA="393489991111";
-function cmAdrWa(x){if(!x||x.from!="FCO"||!x.fn||!x.dep)return null;const d=cmDay(x.dep.s,x.from)||"",dd=d?d.slice(8,10)+"/"+d.slice(5,7):"",n=cmFn(x.fn),h=hpTm(x.dep.s,x.from);
- return tt("Hi, flight "+n+(dd?" on "+dd:"")+" at "+h+" departing from Fiumicino: gate and flight status?","Ciao, volo "+n+(dd?" del "+dd:"")+" delle "+h+" in partenza da Fiumicino: gate e stato del volo?")}
+function cmAdrWa(x){if(!x||x.from!="FCO"||!x.dep)return null;const y=cmOp(x)||x,n=String(y.fn||"").toUpperCase().replace(/\s+/g,"");if(!n)return null;
+ const d=cmDay(x.dep.s,x.from)||"",a=String(y.aln||"").trim().toUpperCase();
+ return n+" - "+x.from+" -> "+x.to+(d?" "+d.slice(8,10)+"-"+d.slice(5,7):"")+" "+hpTm(x.dep.s,x.from)+(a?" ("+a+")":"")}
 function cmAdrChat(m){const q=encodeURIComponent(m||"");waGo("whatsapp://send?phone="+ADR_WA+"&text="+q,"https://wa.me/"+ADR_WA+"?text="+q)}
 function cmSeatBt(dir,P,c,x){const s=cmSeat(dir,P,c,x),u=x?cmFsUrl(x):"",L="Check Loads";
  if(u){const v=cmFn(x.fn)+" · "+(s.w?s.w+" ":"")+s.d+" · "+hpTm(x.dep.s,x.from);
@@ -6573,7 +6576,7 @@ function drUi(){const m=loadMeta(),n=(m.name||"").trim(),ini=n?n.split(/\s+/).ma
 
 /* ===== Changelog ===== */
 const CHLOG=[
-["v1.2.108","29/12/2026",["Commuting: “ADR chatbot” replaces “ADR link” on the page of a flight departing from Fiumicino. It opens ADR's virtual assistant on WhatsApp with the question on gate and flight status already written: you send it."],["Commuting: «Chatbot ADR» al posto di «Link ADR» nella pagina dei voli in partenza da Fiumicino. Apre su WhatsApp l'assistente virtuale di ADR con la domanda su gate e stato del volo già scritta: la mandi tu."]],
+["v1.2.108","29/12/2026",["Commuting: “ADR chatbot” replaces “ADR link” on the page of a flight departing from Fiumicino. It opens ADR's virtual assistant on WhatsApp with the flight already written the way the chatbot recognises it (for example AZ1709 - FCO -> CTA 29-12 08:10 (ITA AIRWAYS)): you send it."],["Commuting: «Chatbot ADR» al posto di «Link ADR» nella pagina dei voli in partenza da Fiumicino. Apre su WhatsApp l'assistente virtuale di ADR con il volo già scritto come lo riconosce il chatbot (per esempio AZ1709 - FCO -> CTA 29-12 08:10 (ITA AIRWAYS)): lo mandi tu."]],
 ["v1.2.107","28/12/2026",["Read OFP: the page opens under frosted glass with the notice (an aid only, not an approved EFB, always use your airline's official tools); tap the notice to read it."],["Leggi OFP: la pagina si apre sotto un vetro satinato con l'avviso (solo un ausilio, non è un EFB approvato, decidi sempre con gli strumenti ufficiali della compagnia); tocca l'avviso per leggerla."]],
 ["v1.2.106","28/12/2026",["Android: the phone's Back button works in Rotate: it closes what is open or goes back a page (on Home, press it twice to exit).","Android: Install Rotate in the guided setup, and an icon made for Android.","Android: CrewLink with the Rotate bookmark in Chrome, with the steps for Chrome; the duty plan PDF goes to Downloads and is imported from Import.","The WhatsApp invite works for iPhone and Android.","Read OFP: each time it opens, confirm “For reference only: the official OFP prevails”."],["Android: il tasto Indietro del telefono funziona in Rotate: chiude quello che è aperto o torna alla pagina prima (in Home premilo due volte per uscire).","Android: Installa Rotate nella configurazione guidata e un'icona fatta per Android.","Android: CrewLink con il segnalibro Rotate in Chrome, con i passi per Chrome; il PDF del duty plan va in Download e si importa da Import.","L'invito WhatsApp vale per iPhone e Android.","Leggi OFP: a ogni apertura va confermato «Solo consultazione: fa fede l'OFP ufficiale»."]],
 ["v1.2.105","27/12/2026",["Utilities: with Commuting on, Commuting is the first button and opens when you go to Utilities."],["Utilities: con il commuting acceso, Commuting è il primo tasto e si apre entrando in Utilities."]],
