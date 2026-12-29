@@ -2005,8 +2005,8 @@ html.andr,html.andr body{overscroll-behavior-y:contain}
 
 <div id="brief" role="dialog" aria-modal="true" aria-label="Flight briefing" hidden></div>
 <script>
-const VER="v1.2.108";
-const BUILD="202612290647";
+const VER="v1.2.109";
+const BUILD="202612291447";
 let THEME="auto";try{THEME=localStorage.getItem("rot_theme")||"auto"}catch(e){}
 function themeApply(){const r=document.documentElement;if(THEME=="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",THEME);try{bgColors();bgDraw(performance.now())}catch(e){}}
 themeApply();
@@ -2171,20 +2171,43 @@ function schPair(A,B){const m=new Map(),u=new Set();for(const s of [1,0])A.forEa
 function schDay(k,D,raw){const out=[];if(!D||!Array.isArray(D.ev))return out;const[y,m,d]=k.split("-").map(Number);let pt=0;
  D.ev.forEach(e=>{if(!e||e.t!="fl")return;const s=raw?{d:e.dep,a:e.arr,p:e.plus||"",to:e.to}:schOf(e);if(!/^\d\d:\d\d$/.test(s.d||"")||!/^\d\d:\d\d$/.test(s.a||""))return;
   const[dh,dm]=s.d.split(":").map(Number),[ah,am]=s.a.split(":").map(Number);let t0=lbUtc(apTz(e.from),y,m,d,dh,dm),t1=lbUtc(apTz(s.to),y,m,d+(s.p?(+s.p.slice(1)||1):0),ah,am);
-  if(t1<=t0)t1+=864e5;if(pt&&t0<pt){t0+=864e5;t1+=864e5}pt=t1;const g=raw?0:e.sg||D.gen||D.imp||0;out.push({e,t0,m:Math.round((t1-t0)/6e4),unc:!!g&&g>=t0})});return out}
+  if(t1<=t0)t1+=864e5;if(pt&&t0<pt){t0+=864e5;t1+=864e5}pt=t1;const g=raw?0:e.sg||D.gen||D.imp||0;out.push({e,t0,t1,to:s.to,m:Math.round((t1-t0)/6e4),unc:!!g&&g>=t0})});return out}
 /* il primo duty plan completo del mese: il suo "Flight time" e i blocchi dei suoi voli (giorno|volo|partenza) */
 function schBase(res,M,IT){const f={};Object.keys(res.days).forEach(k=>{if(k.slice(0,7)==M)schDay(k,res.days[k],1).forEach(x=>{if(!x.e.dh)f[k.slice(8)+"|"+x.e.fn+"|"+x.e.from]=x.m})});return{g:IT,ft:String(res.sum.ft),f}}
 const schHM=s=>{const a=String(s||"").split(":").map(Number);return(a[0]||0)*60+(a[1]||0)};
+/* v1.2.109 regola del contratto: una tratta che decolla entro le 23:59 dell'ultimo giorno del mese conta tutta in quel mese, anche se atterra
+   il mese dopo. Il mese della tratta è quello del decollo, nell'ora locale dell'aeroporto di partenza (come nel roster) */
+const apDC=new Map();
+function apDay(t,ap){if(!isFinite(t))return"";const tz=apTz(ap),ck=tz+"|"+t,h=apDC.get(ck);if(h)return h;
+ const df=lbDF[tz]||(lbDF[tz]=new Intl.DateTimeFormat("en-US",{timeZone:tz,hourCycle:"h23",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric"}));
+ const f=df.formatToParts(new Date(t)).reduce((o,p)=>(o[p.type]=p.value,o),{}),v=f.year+"-"+p2(+f.month)+"-"+p2(+f.day);if(apDC.size>20000)apDC.clear();apDC.set(ck,v);return v}
+const ymAdd=(ym,n)=>{const d=new Date(Date.UTC(+ym.slice(0,4),+ym.slice(5,7)-1+n,1));return d.getUTCFullYear()+"-"+p2(d.getUTCMonth()+1)};
+/* tutte le tratte del roster (raw: orari del duty plan più recente), con k giorno del roster e dd giorno del decollo */
+function schAll(raw){const out=[];Object.keys(days).sort().forEach(k=>schDay(k,days[k],raw).forEach(x=>{x.k=k;x.dd=apDay(x.t0,x.e.from);out.push(x)}));return out}
+/* la tratta è in volo alla mezzanotte del primo giorno di ym: UTC, Roma, ora locale di partenza o di arrivo (il "Flight time" del duty plan la può dividere lì) */
+function schTouch(x,ym){const y=+ym.slice(0,4),m=+ym.slice(5,7),c=[Date.UTC(y,m-1,1),lbUtc("Europe/Rome",y,m,1,0,0),lbUtc(apTz(x.e.from),y,m,1,0,0),lbUtc(apTz(x.to||x.e.to),y,m,1,0,0)];
+ return x.t0<Math.max(...c)&&x.t1>Math.min(...c)}
+/* mesi con una tratta a cavallo (il suo e quello dopo), o con una tratta scritta l'ultimo giorno che decolla dopo mezzanotte */
+function schCut(L){const A=new Set();L.forEach(x=>{if(x.e.dh)return;const dm=x.dd.slice(0,7),km=x.k.slice(0,7),nm=ymAdd(dm,1);if(dm!=km){A.add(dm);A.add(km)}
+ if(schTouch(x,dm)){A.add(dm);A.add(ymAdd(dm,-1))}if(schTouch(x,nm)){A.add(dm);A.add(nm)}});return A}
 /* ore di volo schedulate del mese (minuti). Con il primo duty plan completo del mese (meta.sch): il suo "Flight time", più i voli arrivati dopo
    (cambi turno, voli aggiunti) con i loro orari schedulati, meno quelli che non ci sono più, e la differenza per i voli con orari da un PDF
    ancora precedente (per esempio i primi giorni del mese nel duty plan del mese prima). Senza: la somma degli orari schedulati dei voli.
-   mg: tratte DH oltre 60 minuti; unc: voli con orari presi da un PDF generato dopo la partenza (quindi già effettivi) */
-function schMonth(ym){const B=(loadMetaRO().sch||{})[ym],cur=new Map();let mg=0,m=0,unc=0;
- Object.keys(days).sort().forEach(k=>{if(k.slice(0,7)==ym)schDay(k,days[k]).forEach(x=>{if(x.e.dh){if(x.m>60)mg+=x.m}else cur.set(k.slice(8)+"|"+x.e.fn+"|"+x.e.from,x)})});
- if(B&&B.ft&&B.f&&typeof B.f=="object"){m=schHM(B.ft);cur.forEach((x,q)=>{if(!(q in B.f))m+=x.m;else if(x.e.sg<B.g)m+=x.m-(+B.f[q]||0)});for(const q in B.f)if(!cur.has(q))m-=+B.f[q]||0}
- else cur.forEach(x=>{m+=x.m});
- cur.forEach(x=>{if(x.unc)unc++});
- return{m:Math.max(0,m),n:cur.size,unc,mg}}
+   Nei mesi con una tratta a cavallo (cut) il "Flight time" del duty plan la divide a mezzanotte: lì contano le tratte che decollano nel mese,
+   ognuna intera con i suoi orari schedulati (E: quelle che atterrano il mese dopo, S: quelle del mese prima che atterrano in questo).
+   mg: tratte DH oltre 60 minuti, anche loro nel mese del decollo; unc: voli con orari presi da un PDF generato dopo la partenza (quindi già effettivi) */
+function schMonth(ym){const B=(loadMetaRO().sch||{})[ym],L=schAll(),cut=schCut(L).has(ym),cur=new Map(),nm=ymAdd(ym,1),pm=ymAdd(ym,-1),E=[],S=[];let mg=0,m=0,unc=0,n=0;
+ L.forEach(x=>{const dm=x.dd.slice(0,7);if(x.e.dh){if(dm==ym&&x.m>60)mg+=x.m;return}
+  if(!cut){if(x.k.slice(0,7)==ym)cur.set(x.k.slice(8)+"|"+x.e.fn+"|"+x.e.from,x);return}
+  if(dm==ym){m+=x.m;n++;if(x.unc)unc++;if(schTouch(x,nm))E.push(x)}else if(dm==pm&&schTouch(x,ym))S.push(x)});
+ if(!cut){if(B&&B.ft&&B.f&&typeof B.f=="object"){m=schHM(B.ft);cur.forEach((x,q)=>{if(!(q in B.f))m+=x.m;else if(x.e.sg<B.g)m+=x.m-(+B.f[q]||0)});for(const q in B.f)if(!cur.has(q))m-=+B.f[q]||0}
+  else cur.forEach(x=>{m+=x.m});
+  cur.forEach(x=>{if(x.unc)unc++});n=cur.size}
+ return{m:Math.max(0,m),n,unc,mg,cut,E,S}}
+/* "Ore di volo" del riepilogo del Roster e del PDF del mese: il "Flight time" del duty plan più recente; nei mesi con una tratta a cavallo
+   la somma dei blocchi delle tratte che decollano nel mese, con gli orari del duty plan più recente */
+function ftMon(ym){const su=loadMetaRO().sums[ym];if(!su||!su.ft)return"";const L=schAll(1);if(!schCut(L).has(ym))return String(su.ft);
+ const m=L.reduce((a,x)=>a+(!x.e.dh&&x.dd.slice(0,7)==ym?x.m:0),0);return Math.floor(m/60)+":"+p2(m%60)}
 /* dati di prima della v1.2.101: gli orari salvati diventano quelli schedulati, con la data del PDF da cui vengono (se era di dopo la partenza
    sono già effettivi e la busta paga lo dice). Un mese scritto tutto da un solo duty plan completo prende come base il suo "Flight time",
    se torna con la somma dei voli salvati (così il totale non cambia rispetto a prima); i totali prendono la data di quel PDF */
@@ -2337,8 +2360,8 @@ function detail(){
 function monthStats(y0,m0){const n=new Date(y0,m0+1,0).getDate(),mt=loadMeta();let fd=0,lay=0,lib=0,fer=0,sby=0,rsv=0,sk=0,gdd=0,trd=0,sec=0,mat=0;markLay();
  for(let d=1;d<=n;d++){const D=days[key(y0,m0,d)];if(!D)continue;const K=D.ev.filter(e=>e.t=="gr").map(e=>gKind(e.c)),has=k=>K.includes(k);sec+=D.ev.filter(e=>e.t=="fl"&&!e.dh).length;
   if(D.ev.some(e=>e.t=="fl"))fd++;else if(D.lay)lay++;else if(has("leave"))fer++;else if(has("gd"))gdd++;else if(has("trn"))trd++;else if(has("sby"))sby++;else if(has("rsv"))rsv++;else if(has("sick"))sk++;else if(has("mat"))mat++;else if(K.some(k=>k!="med"&&k!="unk"))lib++}
- const su=mt.sums[y0+"-"+p2(m0+1)],st=[];
- if(su&&su.ft)st.push([su.ft,tt("Flight time","Ore di volo"),"Flight time","ft"]);if(su&&su.dt)st.push([su.dt,tt("Duty time","Ore di servizio"),"Duty time","dt"]);
+ const su=mt.sums[y0+"-"+p2(m0+1)],ftm=ftMon(y0+"-"+p2(m0+1)),st=[];
+ if(ftm)st.push([ftm,tt("Flight time","Ore di volo"),"Flight time","ft"]);if(su&&su.dt)st.push([su.dt,tt("Duty time","Ore di servizio"),"Duty time","dt"]);
  st.push([fd,tt("Flight days","Giorni di volo"),"Flight days"],[sec,tt("Sectors","Settori"),"Sectors"],[lay,tt("Layovers","Layover"),"Layovers"],[lib,tt("Days off","Giorni liberi"),"Days off"]);
  if(sby)st.push([sby,"Standby","Standby"]);if(rsv)st.push([rsv,tt("Reserve","Riserva"),"Reserve"]);if(sk)st.push([sk,tt("Sick","Malattia"),"Sick"]);if(gdd)st.push([gdd,tt("Ground duty","Servizio a terra"),"Ground duty"]);if(trd)st.push([trd,tt("Training","Addestramento"),"Training"]);if(fer)st.push([fer,tt("Vacation","Ferie"),"Vacation"]);if(mat)st.push([mat,tt("Maternity leave","Maternità"),"Maternity"]);
  return st}
@@ -2553,7 +2576,7 @@ async function buildPdf(){markLay();
  /* type bars, continuous per trip / run */
  segs.forEach(s=>{const a=rows[s.d0-1],b=rows[s.d1-1],col=s.g=="trip"?KC.fl:KC[s.g]||KC.none,quiet=s.g=="rest"||s.g=="off"||s.g=="none";RR(X0,a.y+.7,1.5,b.y+b.h-a.y-1.4,.75,col,quiet?(s.g=="none"?.6:.55):1)});
  /* ---------- totals ---------- */
- y+=6;const gap=2.5,w4=(TW-3*gap)/4,t1=[[tt("Flight hours","Ore di volo"),fh.ft||"—"],[tt("Duty hours","Ore di servizio"),fh.dt||"—"],[tt("Flight days","Giorni di volo"),String(K.fd)],[tt("Flights","Voli"),String(K.sec)+(K.dh?" + "+K.dh+" DH":"")]];
+ y+=6;const gap=2.5,w4=(TW-3*gap)/4,t1=[[tt("Flight hours","Ore di volo"),ftMon(y0+"-"+p2(m0+1))||"—"],[tt("Duty hours","Ore di servizio"),fh.dt||"—"],[tt("Flight days","Giorni di volo"),String(K.fd)],[tt("Flights","Voli"),String(K.sec)+(K.dh?" + "+K.dh+" DH":"")]];
  t1.forEach(([l,v],i)=>{const x=X0+i*(w4+gap),hero=i==0;
   RR(x,y,w4,15,2.6,hero?NAV:SOFT);TS(l.toUpperCase(),x+4,y+5.3,5.6,F,hero?PALE:MUT,.35);T(v,x+4,y+12.2,fitZ(v,B,15,w4-8),B,hero?[150,190,255]:INK)});
  y+=15+gap;const w6=(TW-5*gap)/6,t2=[["lay",tt("Nights away","Notti fuori"),K.lay],["off",tt("Days off","Giorni liberi"),K.off],["rest",tt("Rest days","Riposi"),K.rest],["sby",tt("Standby","Standby"),K.sby],["leave",tt("Vacation","Ferie"),K.leave],["sim",tt("Training / other","Corsi / altro"),K.trn+K.sick]];
@@ -3857,7 +3880,12 @@ function bpRender(){if(!bpView){const n=new Date();bpView=new Date(n.getFullYear
  /* le voci: id, icona, colore, titolo, sottotitolo, importo, contenuto della pagina, modificata */
  const G=[
   {id:"fl",ic:IC.plane.replace('class="ico pl"','width="18" height="18" style="color:#fff"'),col:"var(--blue)",t:tt("Flying","Volato"),s:fmt(I.hh,I.mm)+" h"+(I.mgh||I.mgm?" · must go "+fmt(I.mgh,I.mgm):""),a:eur(c.E33),
-   b:hm("hh","mm",tt("Flight hours","Ore di volo"),(n=>tt(am2+" schedule","Schedulate di "+am2.toLowerCase())+(n?" · "+n+" "+(n==1?tt("flight with actual times","volo con orari effettivi"):tt("flights with actual times","voli con orari effettivi")):""))(schMonth(ym).unc))+hm("mgh","mgm",tt("Must go hours","Ore must go"),tt("Deadhead legs over 60 min, paid at 35%","Tratte DH oltre 60 min, valorizzate al 35%")),
+   b:hm("hh","mm",tt("Flight hours","Ore di volo"),(S=>{const n=S.unc,dd=x=>+x.dd.slice(8),od=d=>d+(d%10==1&&d!=11?"st":d%10==2&&d!=12?"nd":d%10==3&&d!=13?"rd":"th"),
+    dl=(x,l)=>new Date(+x.dd.slice(0,4),+x.dd.slice(5,7)-1,dd(x)).toLocaleDateString(l,{day:"numeric",month:"long"});
+   /* v1.2.109: la tratta a cavallo del mese conta tutta nel mese del decollo */
+   return tt(am2+" schedule","Schedulate di "+am2.toLowerCase())+(n?" · "+n+" "+(n==1?tt("flight with actual times","volo con orari effettivi"):tt("flights with actual times","voli con orari effettivi")):"")
+    +S.E.map(x=>" · "+tt(esc(x.e.fn)+" of the "+od(dd(x))+" in full","con "+esc(x.e.fn)+" del "+dd(x)+" intera")).join("")
+    +S.S.map(x=>" · "+tt("without "+esc(x.e.fn)+" of "+dl(x,"en-GB"),"senza "+esc(x.e.fn)+" del "+dl(x,"it-IT"))).join("")})(schMonth(ym)))+hm("mgh","mgm",tt("Must go hours","Ore must go"),tt("Deadhead legs over 60 min, paid at 35%","Tratte DH oltre 60 min, valorizzate al 35%")),
    x:'<p class="bpin">IVO: '+(Math.round(c.C47*100)/100).toLocaleString(LOC())+' '+tt("paid hours","ore valorizzate")+(c.E33?' · '+c.H.map((x,i)=>x?(Math.round(x*100)/100).toLocaleString(LOC())+" h × "+c.R[i].toLocaleString(LOC(),{minimumFractionDigits:2})+" €":"").filter(Boolean).join(" + "):"")+'</p>',m:any(["hh","mm","mgh","mgm"])},
   {id:"di",ic:UIC('<path d="M4 7h16v10H4z"/><path d="M8 12h8"/>'),col:"var(--org)",t:tt("Daily allowances","Diarie"),s:dsum+" "+tt("days","giorni"),a:eur(dAmt),
    b:st("dn",tt("Italy","Nazionale"),tt("First day of the trip · 47 €","Primo giorno del turno · 47 €"))+st("dnh",tt("Italy + hotel","Nazionale + hotel"),tt("From the second day · 47 €","Dal secondo giorno · 47 €"))
@@ -4387,8 +4415,9 @@ function hpRow(it,cont){const now=Date.now(),d=hpD0(it.k),wd=d.toLocaleDateStrin
   +'<span class="hpd">'+(cont?'<small></small><b></b>':'<small>'+esc(wd)+'</small><b>'+d.getDate()+'</b>')+'</span><span class="hpi2" style="background:'+(hpCol[kind]||"var(--ac)")+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+(hpIco[kind]||hpIco.gd)+'</svg></span>'
   +'<span class="hpx2"><b>'+esc(ti)+'</b><small>'+(sh||esc(su))+'</small>'+(x2?'<small class="cmlt">'+esc(x2)+'</small>':'')+'</span>'+(rv?'<span class="hpy"><small'+(tk?' class="hptk"':'')+'>'+esc(rl)+'</small><b>'+esc(rv)+'</b>'+(rg?'<small class="hpg">'+esc(rg)+'</small>':'')+'</span>':'')+'</button>'}
 /* ore di volo del mese, striscia sottile sotto la settimana: volate (blu pieno) su programmate nel roster (blu chiaro); il volo in corso conta per la parte già volata */
-function hpHours(){const t=new Date(),now=Date.now(),a=Date.UTC(t.getFullYear(),t.getMonth(),1),b=Date.UTC(t.getFullYear(),t.getMonth()+1,1);
- let F=[];try{F=lbFlights().filter(f=>!f.sim&&f.t0>=a&&f.t0<b)}catch(e){}
+function hpHours(){const t=new Date(),now=Date.now(),ym=t.getFullYear()+"-"+p2(t.getMonth()+1);
+ /* v1.2.109: le tratte del mese sono quelle che decollano nel mese (ora locale della partenza), ognuna intera */
+ let F=[];try{F=lbFlights().filter(f=>!f.sim&&apDay(f.t0,f.from).slice(0,7)==ym)}catch(e){}
  const plan=F.reduce((x,f)=>x+f.blk,0);if(!plan)return"";
  const done=Math.min(plan,Math.round(F.reduce((x,f)=>x+(f.t1<=now?f.blk:f.t0<now?(now-f.t0)/6e4:0),0))),mn=t.toLocaleDateString(LOC(),{month:"long"});
  return'<button type="button" class="hpb2" aria-label="'+esc(tt("Flight hours in "+mn+": "+fm(done)+" flown of "+fm(plan)+" scheduled","Ore di volo di "+mn+": "+fm(done)+" volate su "+fm(plan)+" programmate"))+'">'
@@ -6135,7 +6164,7 @@ const stFam=a=>{a=String(a||"?").toUpperCase();return/^BD-500/.test(a)?"A220":a.
    La parte chiara della colonna sono i voli del roster ancora da fare */
 const STH={v:"m",k:null,D:null},STH_H=116,STH_T=16,STH_W=26;
 function stHrsData(fl,pl){const M={},Y={},n=new Date(),cur=n.getUTCFullYear()*12+n.getUTCMonth(),cy=Math.floor(cur/12),z=()=>({f:0,p:0,n:0,np:0});
- const add=(f,p)=>{const d=new Date(f.t0),y=d.getUTCFullYear();[M[y*12+d.getUTCMonth()]||(M[y*12+d.getUTCMonth()]=z()),Y[y]||(Y[y]=z())].forEach(e=>{if(p){e.p+=f.blk;e.np++}else{e.f+=f.blk;e.n++}})};
+ const add=(f,p)=>{const q=apDay(f.t0,f.from);if(!q)return;const y=+q.slice(0,4),mi=y*12+ +q.slice(5,7)-1;[M[mi]||(M[mi]=z()),Y[y]||(Y[y]=z())].forEach(e=>{if(p){e.p+=f.blk;e.np++}else{e.f+=f.blk;e.n++}})};
  fl.forEach(f=>add(f,0));pl.forEach(f=>add(f,1));const ks=Object.keys(M).map(Number),ys=Object.keys(Y).map(Number),f0=ks.filter(k=>M[k].n).sort((a,b)=>a-b)[0];
  return{M,Y,cur,cy,f0:f0==null?cur:f0,k0:Math.min(cur-11,...ks),k1:Math.max(cur+6,...ks),y0:Math.min(cy,...ys),y1:Math.max(cy,...ys)}}
 /* riga sopra il grafico: il mese o l'anno scelto, le ore e il dettaglio */
@@ -6576,6 +6605,7 @@ function drUi(){const m=loadMeta(),n=(m.name||"").trim(),ini=n?n.split(/\s+/).ma
 
 /* ===== Changelog ===== */
 const CHLOG=[
+["v1.2.109","29/12/2026",["Flight hours: a leg that takes off by 23:59 on the last day of the month now counts in full in that month, even if it lands the next month (contract rule): month summary and PDF, payslip, Home and Statistics. Until now the month total split it at midnight."],["Ore di volo: la tratta che decolla entro le 23:59 dell'ultimo giorno del mese ora conta tutta in quel mese, anche se atterra il mese dopo (regola del contratto): riepilogo e PDF del mese, busta paga, Home e Statistiche. Finora il totale del mese la divideva a mezzanotte."]],
 ["v1.2.108","29/12/2026",["Commuting: “ADR chatbot” replaces “ADR link” on the page of a flight departing from Fiumicino. It opens ADR's virtual assistant on WhatsApp with the flight already written the way the chatbot recognises it (for example AZ1709 - FCO -> CTA 29-12 08:10 (ITA AIRWAYS)): you send it."],["Commuting: «Chatbot ADR» al posto di «Link ADR» nella pagina dei voli in partenza da Fiumicino. Apre su WhatsApp l'assistente virtuale di ADR con il volo già scritto come lo riconosce il chatbot (per esempio AZ1709 - FCO -> CTA 29-12 08:10 (ITA AIRWAYS)): lo mandi tu."]],
 ["v1.2.107","28/12/2026",["Read OFP: the page opens under frosted glass with the notice (an aid only, not an approved EFB, always use your airline's official tools); tap the notice to read it."],["Leggi OFP: la pagina si apre sotto un vetro satinato con l'avviso (solo un ausilio, non è un EFB approvato, decidi sempre con gli strumenti ufficiali della compagnia); tocca l'avviso per leggerla."]],
 ["v1.2.106","28/12/2026",["Android: the phone's Back button works in Rotate: it closes what is open or goes back a page (on Home, press it twice to exit).","Android: Install Rotate in the guided setup, and an icon made for Android.","Android: CrewLink with the Rotate bookmark in Chrome, with the steps for Chrome; the duty plan PDF goes to Downloads and is imported from Import.","The WhatsApp invite works for iPhone and Android.","Read OFP: each time it opens, confirm “For reference only: the official OFP prevails”."],["Android: il tasto Indietro del telefono funziona in Rotate: chiude quello che è aperto o torna alla pagina prima (in Home premilo due volte per uscire).","Android: Installa Rotate nella configurazione guidata e un'icona fatta per Android.","Android: CrewLink con il segnalibro Rotate in Chrome, con i passi per Chrome; il PDF del duty plan va in Download e si importa da Import.","L'invito WhatsApp vale per iPhone e Android.","Leggi OFP: a ogni apertura va confermato «Solo consultazione: fa fede l'OFP ufficiale»."]],
