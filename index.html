@@ -2005,8 +2005,8 @@ html.andr,html.andr body{overscroll-behavior-y:contain}
 
 <div id="brief" role="dialog" aria-modal="true" aria-label="Flight briefing" hidden></div>
 <script>
-const VER="v1.2.107";
-const BUILD="202612281351";
+const VER="v1.2.108";
+const BUILD="202612290639";
 let THEME="auto";try{THEME=localStorage.getItem("rot_theme")||"auto"}catch(e){}
 function themeApply(){const r=document.documentElement;if(THEME=="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",THEME);try{bgColors();bgDraw(performance.now())}catch(e){}}
 themeApply();
@@ -4803,9 +4803,13 @@ function cmFr(x){if(!x||!x.dep)return null;const N=v=>String(v||"").toUpperCase(
  return/^[A-Z0-9]{2}\d{1,4}[A-Z]?$/.test(fn)?{fn,u:"https://www.flightradar24.com/data/flights/"+fn.toLowerCase()}:null}
 /* chi opera un volo in codeshare: lo stesso volo nel tabellone con il numero di chi lo opera (stessa tratta e stessa partenza) */
 function cmOp(x){if(!x||!x.cs||!x.dep)return null;for(const k in CMD){const e=CMD[k],y=k!="sel"&&e&&Array.isArray(e.f)?e.f.find(z=>z&&!z.cs&&z.from==x.from&&z.to==x.to&&z.dep&&z.dep.s==x.dep.s):null;if(y)return y}return null}
-/* il tasto «Link ADR», l'ultimo, solo per i voli in partenza da Fiumicino (v1.2.102): apre le partenze in tempo reale sul sito di
-   Aeroporti di Roma (la pagina del singolo volo usa un numero interno di ADR che l'app non ha); l'avviso dice quale volo cercare */
-function cmAdr(x){return x&&x.from=="FCO"?{u:"https://www.adr.it/pax-fco-voli-in-tempo-reale"}:null}
+/* v1.2.108: «Chatbot ADR» al posto di «Link ADR», l'ultimo tasto, solo per i voli in partenza da Fiumicino: apre su WhatsApp l'assistente
+   virtuale di Aeroporti di Roma (+39 348 999 1111, il numero pubblicato da ADR) con la domanda sul volo già scritta (numero, giorno, ora).
+   Il messaggio lo mandi tu da WhatsApp: Rotate non manda niente ad ADR e non legge la chat */
+const ADR_WA="393489991111";
+function cmAdrWa(x){if(!x||x.from!="FCO"||!x.fn||!x.dep)return null;const d=cmDay(x.dep.s,x.from)||"",dd=d?d.slice(8,10)+"/"+d.slice(5,7):"",n=cmFn(x.fn),h=hpTm(x.dep.s,x.from);
+ return tt("Hi, flight "+n+(dd?" on "+dd:"")+" at "+h+" departing from Fiumicino: gate and flight status?","Ciao, volo "+n+(dd?" del "+dd:"")+" delle "+h+" in partenza da Fiumicino: gate e stato del volo?")}
+function cmAdrChat(m){const q=encodeURIComponent(m||"");waGo("whatsapp://send?phone="+ADR_WA+"&text="+q,"https://wa.me/"+ADR_WA+"?text="+q)}
 function cmSeatBt(dir,P,c,x){const s=cmSeat(dir,P,c,x),u=x?cmFsUrl(x):"",L="Check Loads";
  if(u){const v=cmFn(x.fn)+" · "+(s.w?s.w+" ":"")+s.d+" · "+hpTm(x.dep.s,x.from);
   return'<div class="cmbt"><button type="button" data-cml="'+dir+'" data-cmw="'+esc(u)+'" data-cmq="FlightSearch" data-cms="'+esc(v)+'"><span>'+L+'</span><span class="cmbs">'+esc(v)+'</span></button></div>'}
@@ -4896,8 +4900,8 @@ function cmTodayH(c,now,leg,R,O){const d=cmDay(now,c.base);if(!d)return"";
   +(S.err?"<p class='ft'>"+esc(cmErr(S.err))+"</p>":"")}
 /* v1.2.102: la pagina del volo, aperta toccando un volo della lista (diventa il tuo) o la riga del commuting in Home. In cima la scheda
    scura come quella del Commuting: partenza, durata, arrivo (con il ritardo l'orario stimato e sotto il previsto), la barra dalla partenza
-   all'arrivo (con l'aereo quando il fornitore lo dà in volo), lo stato, il gate e l'ora dei dati. Sotto Check Loads, Track Flight e Link
-   ADR (solo da Fiumicino), poi «L'ho preso»: sui voli del viaggio non cancellati («Troppo tardi» compreso: ti hanno liberato prima),
+   all'arrivo (con l'aereo quando il fornitore lo dà in volo), lo stato, il gate e l'ora dei dati. Sotto Check Loads, Track Flight e
+   Chatbot ADR (solo da Fiumicino; fino alla v1.2.107 Link ADR), poi «L'ho preso»: sui voli del viaggio non cancellati («Troppo tardi» compreso: ti hanno liberato prima),
    da 3 ore prima della partenza. Preso: il viaggio si chiude 1h 30 dopo la partenza, mai prima dell'atterraggio (cmEnd); «Annulla» lo toglie.
    CMF = {d: "r"/"o" il viaggio, "x" solo da vedere; t: il viaggio; k: il volo} */
 let CMF=null;
@@ -4905,7 +4909,7 @@ function cmFOpen(o){CMF=o;if(!(PG=="ut"&&UTS=="cm")){go("ut");utShow("cm")}utSub
 function cmTripOf(c,d,t){if(d!="r"&&d!="o"||!t)return null;const T=cmTrips(c),x=(d=="r"?T.R:T.O).find(y=>String(y.t)==String(t));return x?{d,t:x.t,x,P:d=="r"?cmPlanR(c,x):cmPlanO(c,x)}:null}
 const cmIcP='<svg viewBox="0 0 24 24" aria-hidden="true" class="cmip"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>',
  cmIcR='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="3.4"/><path d="M12 12l6.1-6.1"/></svg>',
- cmIcA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-8.5 8.5M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></svg>',
+ cmIcW='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14a1.5 1.5 0 0 1 1.5 1.5v8.5a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3.5V16H5a1.5 1.5 0 0 1-1.5-1.5V6A1.5 1.5 0 0 1 5 4.5zM8 9h8M8 12.5h5"/></svg>',
  cmIcE='<svg class="clx-e" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
 function cmFPage(c,now){const F=CMF,E=cmFindE(F.k),x=E&&E.f;
  if(!x)return utSubHd("Commuting",tt("Flight","Volo"),"")+"<div class='grp'><div class='row nl'><span class='bd'><span class='s'>"+esc(tt("This flight is no longer in the timetable.","Questo volo non è più nell'orario."))+"</span></span></div></div>";
@@ -4922,12 +4926,12 @@ function cmFPage(c,now){const F=CMF,E=cmFindE(F.k),x=E&&E.f;
     {l:esc(tt("Arrival","Arrivo")),v:hpTm(as,x.to),s:Math.abs(as-x.arr.s)>=5*6e4?esc(tt("sched. ","previsto ")+hpTm(x.arr.s,x.to)):"",a:"r"}],
    cmX(x)?[]:[{c:"1/4",t:"fl",a:x.dep.r||ds,b:x.arr.r||as,pl:fl,n:tt("flight in progress","volo in corso")}],"minmax(min-content,3fr) minmax(min-content,2fr) minmax(min-content,3fr)",now)
   +"<div class='cmup'><span class='cmus'>"+[st,gt?esc(gt):"",up?esc(up):""].filter(Boolean).join(" · ")+"</span></div></div>";
- const s=cmSeat("r",null,c,x),dv=(s.w?s.w+" ":"")+s.d,u=cmFsUrl(x),fr=cmFr(x),a=cmAdr(x),v=cmFn(x.fn)+" · "+dv+" · "+hpTm(x.dep.s,x.from),
+ const s=cmSeat("r",null,c,x),dv=(s.w?s.w+" ":"")+s.d,u=cmFsUrl(x),fr=cmFr(x),a=cmAdrWa(x),v=cmFn(x.fn)+" · "+dv+" · "+hpTm(x.dep.s,x.from),
   B=(at,ic,t,s2)=>"<button type='button' class='row nl cmfb' "+at+" aria-label='"+esc(t+" · "+s2)+"'><span class='ic'>"+ic+"</span><span class='bd'><span class='t'>"+esc(t)+"</span><span class='s'>"+esc(s2)+"</span></span>"+cmIcE+"</button>";
  h+="<div class='grp cmfbs'>"
   +B(u?"data-cml='"+F.d+"' data-cmw='"+esc(u)+"' data-cmq='FlightSearch' data-cms='"+esc(v)+"'":"data-cml='"+F.d+"' data-cmq='"+esc(x.from+" → "+x.to+" · "+dv)+"'",cmIcP,"Check Loads","FlightSearch")
   +(fr?B("data-cmo='"+esc(fr.u)+"' data-cmq='Flightradar24' data-cms='"+esc(cmFn(fr.fn)+" · "+dv+" · "+x.from+" → "+x.to)+"'",cmIcR,"Track Flight","Flightradar24"+(op?" · "+cmFn(fr.fn):"")):"")
-  +(a?B("data-cmo='"+esc(a.u)+"' data-cmq='"+esc(cmFn(x.fn)+" · "+hpTm(x.dep.s,x.from))+"' data-cms='"+esc(tt("Fiumicino departures on adr.it","Partenze di Fiumicino su adr.it"))+"'",cmIcA,tt("ADR link","Link ADR"),tt("Fiumicino departures","Partenze di Fiumicino")):"")
+  +(a?B("data-cmwa='"+esc(a)+"'",cmIcW,tt("ADR chatbot","Chatbot ADR"),"WhatsApp"):"")
   +"</div>";
  const tk=!!T&&cmTk(T.d,T.t,F.k),ok=!!T&&!cmX(x)&&T.P.S.f.some(y=>cmK(y)==F.k);
  if(tk){const e=cmEnd(T.d,T.x);h+="<div class='cmtk'><span class='cmtki'>"+cmOkI+"</span><span class='bd'><b>"+esc(tt("Taken","Preso"))+"</b><small>"+esc(e>now?tt("Commuting until ","Commuting fino alle ")+hpTm(e,x.to):tt("Commuting closed","Commuting chiuso"))+"</small></span><button type='button' class='cmtkx' data-cmtk='0'>"+esc(tt("Undo","Annulla"))+"</button></div>"}
@@ -4957,6 +4961,7 @@ function cmWire(X){X.querySelectorAll("[data-cmpf]").forEach(b=>b.onclick=()=>{a
   try{window.open(w||CM_FS,"_blank","noopener")}catch(e){}
   if(w)toast(q,b.dataset.cms||"");else toast(tt("Search ","Cerca ")+q,"in FlightSearch")});
  X.querySelectorAll("[data-cmo]").forEach(b=>b.onclick=()=>{try{window.open(b.dataset.cmo,"_blank","noopener")}catch(e){}toast(b.dataset.cmq||"",b.dataset.cms||"")});
+ X.querySelectorAll("[data-cmwa]").forEach(b=>b.onclick=()=>cmAdrChat(b.dataset.cmwa));
  X.querySelectorAll("[data-cmset]").forEach(b=>b.onclick=()=>{setFrom="cm";go("setcm")})}
 /* ogni minuto e al ritorno nell'app ridisegna (voli partiti, "N minuti fa") e chiede al server quello che è vecchio (cmLoad);
    anche all'apertura e quando torna la rete (fine modalità aereo: si riprova subito quello che non era arrivato) */
@@ -6292,9 +6297,11 @@ function donClose(){const d=document.getElementById("donBg");if(d){d.classList.r
    Dall'app sulla schermata Home di iPhone con whatsapp:// (se WhatsApp non si apre, dopo un attimo la pagina wa.me), altrimenti wa.me */
 const APP_URL="https://rotate-lab.github.io/Rotate/";
 function shareMsg(){return tt("*Rotate!* The new app for your roster, your logbook, your stats and utilities, like never before!\nMade by crew, for crew. And it's free: 4ever 🚀🚀🚀\nOpen it in Safari (iPhone) or Chrome (Android) and add it to your Home Screen:","*Rotate!* La nuova app per i tuoi turni, il tuo logbook, le tue statistiche e utilities, come mai visto prima!\nFatta da chi vola, per chi vola. Ed è gratis: 4ever 🚀🚀🚀\nAprila in Safari (iPhone) o in Chrome (Android) e aggiungila alla schermata Home:")+"\n"+APP_URL}
-function waShare(){const q=encodeURIComponent(shareMsg()),web="https://wa.me/?text="+q;
+function waShare(){const q=encodeURIComponent(shareMsg());waGo("whatsapp://send?text="+q,"https://wa.me/?text="+q)}
+/* apre WhatsApp (anche per il Chatbot ADR del Commuting): app = link whatsapp://, web = la stessa cosa su wa.me */
+function waGo(app,web){
  if(IOS&&isStandalone()){let left=false;const h=()=>{if(document.hidden)left=true};document.addEventListener("visibilitychange",h);
-  try{const a=document.createElement("a");a.href="whatsapp://send?text="+q;document.body.appendChild(a);a.click();a.remove()}catch(x){}
+  try{const a=document.createElement("a");a.href=app;document.body.appendChild(a);a.click();a.remove()}catch(x){}
   setTimeout(()=>{document.removeEventListener("visibilitychange",h);if(!left&&!document.hidden)window.open(web,"_blank")},1300)}
  else window.open(web,"_blank","noopener")}
 function menu(o){if(o&&typeof drUi=="function")drUi();const was=dr.classList.contains("open");dr.classList.toggle("open",o);bk.hidden=!o;dr.inert=!o;mb.setAttribute("aria-expanded",o);if(o)(dr.querySelector(".cur")||dr.querySelector(".row")).focus();else if(was)mb.focus()}
@@ -6566,6 +6573,7 @@ function drUi(){const m=loadMeta(),n=(m.name||"").trim(),ini=n?n.split(/\s+/).ma
 
 /* ===== Changelog ===== */
 const CHLOG=[
+["v1.2.108","29/12/2026",["Commuting: “ADR chatbot” replaces “ADR link” on the page of a flight departing from Fiumicino. It opens ADR's virtual assistant on WhatsApp with the question on gate and flight status already written: you send it."],["Commuting: «Chatbot ADR» al posto di «Link ADR» nella pagina dei voli in partenza da Fiumicino. Apre su WhatsApp l'assistente virtuale di ADR con la domanda su gate e stato del volo già scritta: la mandi tu."]],
 ["v1.2.107","28/12/2026",["Read OFP: the page opens under frosted glass with the notice (an aid only, not an approved EFB, always use your airline's official tools); tap the notice to read it."],["Leggi OFP: la pagina si apre sotto un vetro satinato con l'avviso (solo un ausilio, non è un EFB approvato, decidi sempre con gli strumenti ufficiali della compagnia); tocca l'avviso per leggerla."]],
 ["v1.2.106","28/12/2026",["Android: the phone's Back button works in Rotate: it closes what is open or goes back a page (on Home, press it twice to exit).","Android: Install Rotate in the guided setup, and an icon made for Android.","Android: CrewLink with the Rotate bookmark in Chrome, with the steps for Chrome; the duty plan PDF goes to Downloads and is imported from Import.","The WhatsApp invite works for iPhone and Android.","Read OFP: each time it opens, confirm “For reference only: the official OFP prevails”."],["Android: il tasto Indietro del telefono funziona in Rotate: chiude quello che è aperto o torna alla pagina prima (in Home premilo due volte per uscire).","Android: Installa Rotate nella configurazione guidata e un'icona fatta per Android.","Android: CrewLink con il segnalibro Rotate in Chrome, con i passi per Chrome; il PDF del duty plan va in Download e si importa da Import.","L'invito WhatsApp vale per iPhone e Android.","Leggi OFP: a ogni apertura va confermato «Solo consultazione: fa fede l'OFP ufficiale»."]],
 ["v1.2.105","27/12/2026",["Utilities: with Commuting on, Commuting is the first button and opens when you go to Utilities."],["Utilities: con il commuting acceso, Commuting è il primo tasto e si apre entrando in Utilities."]],
