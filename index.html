@@ -1343,6 +1343,22 @@ details[open]>summary .brhint{display:none}
 .cmtki{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--cmg);color:var(--cmct)}.cmtki svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
 .cmtk .bd{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.cmtk b{font:700 16px/1.2 var(--fb);color:var(--cmg)}.cmtk small{font:500 13px/1.3 var(--fb);color:var(--tx2)}
 .cmtkx{flex:none;min-height:36px;border:1.5px solid var(--tx2);background:none;color:var(--tx);border-radius:999px;padding:0 14px;font:600 13px var(--fb);cursor:pointer}.cmtkx:active{background:var(--sel)}
+/* v1.2.111: «Previous leg», «Present leg» e «Future leg» sotto la scheda scura: tre tasti uguali, con sotto il nome la tratta e il
+   giorno su due righe; quello della tratta che si vede è pieno come i tasti dei voli di oggi (on); senza tratta il tasto è spento */
+.cmlgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0 0}
+.cmlg{min-width:0;min-height:58px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;padding:8px 6px;border:0;border-radius:14px;background:var(--card);color:var(--tx);font:inherit;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cmlg b{max-width:100%;overflow:hidden;text-overflow:ellipsis;font:600 14px/1.2 var(--fb);white-space:nowrap}
+.cmlg small{display:flex;flex-direction:column;align-items:center;max-width:100%;font:500 12px/1.3 var(--fb);color:var(--tx2);font-variant-numeric:tabular-nums}
+.cmlg small>span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cmlg.on{background:var(--hero);color:#fff;cursor:default}.cmlg.on small{color:rgba(255,255,255,.78)}
+.cmlg:not(.on):active{background:var(--sel)}.cmlg:disabled{opacity:.45;cursor:default}.cmlg:disabled:active{background:var(--card)}
+#p-cm .cmlg:not(.on),#p-cm .cmlg:disabled:active{background:color-mix(in srgb,var(--card) 74%,transparent)}#p-cm .cmlg:not(.on):not(:disabled):active{background:var(--sel)}
+@media (max-width:359px){.cmlg{padding:8px 5px}.cmlg b{font-size:13px}.cmlg small{font-size:11.5px}}
+/* v1.2.111: il riquadro GATE a destra della riga in fondo alla scheda scura (pagina Commuting e pagina del volo) */
+.cmgb{flex:none;display:flex;flex-direction:column;align-items:center;min-width:60px;padding:4px 10px 5px;border:1px solid rgba(255,255,255,.24);border-radius:10px;background:rgba(255,255,255,.06)}
+.cmgb small{font:700 9.5px/1.2 var(--fb);letter-spacing:.14em;color:#b9c5d6}
+.cmgb b{margin-top:1px;font:700 18px/1.1 var(--ff);color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cmgb b.nd{color:#8b9bb1}
 .cmdv{display:flex;align-items:center;gap:10px;margin:16px 6px 8px;font:700 11px var(--fb);letter-spacing:.08em;text-transform:uppercase;color:var(--tx2)}.cmdv::after{content:"";flex:1;height:1px;background:var(--sep)}
 .hpd{flex:none;width:34px;text-align:center}
 .hpd small{display:block;font:700 9.5px/1.2 var(--fb);letter-spacing:.08em;color:var(--tx2)}
@@ -2005,8 +2021,8 @@ html.andr,html.andr body{overscroll-behavior-y:contain}
 
 <div id="brief" role="dialog" aria-modal="true" aria-label="Flight briefing" hidden></div>
 <script>
-const VER="v1.2.110";
-const BUILD="202612291507";
+const VER="v1.2.111";
+const BUILD="202612311335";
 let THEME="auto";try{THEME=localStorage.getItem("rot_theme")||"auto"}catch(e){}
 function themeApply(){const r=document.documentElement;if(THEME=="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",THEME);try{bgColors();bgDraw(performance.now())}catch(e){}}
 themeApply();
@@ -4319,9 +4335,10 @@ function hpOff(ms,ap){try{const P=new Intl.DateTimeFormat("en-US",{timeZone:hpTz
 /* alba e tramonto (sole a −0,83°) in un aeroporto fra t0 e t1 */
 function hpRS(ap,t0,t1){const A=AIR[ap]||AIR[loadMetaRO().base||"FCO"];if(!A)return{};const o={};let pe=lbSun(A[1],A[2],t0);
  for(let t=t0+3e5;t<=t1;t+=3e5){const e=lbSun(A[1],A[2],t),z=-.83;if((pe-z)*(e-z)<0){const x=t-3e5+3e5*(z-pe)/(e-pe);if(e>pe&&!o.r)o.r=x;else if(e<pe&&!o.s)o.s=x}pe=e}return o}
-function hpDuties(){const t=new Date(),k0=hpK(new Date(t.getFullYear(),t.getMonth(),t.getDate()-3)),base=loadMetaRO().base||"FCO",out=[],sf=f=>{try{return f()}catch(e){return null}};let cur=null;
+/* v1.2.111: back = quanti giorni indietro (3 se non detto); il Commuting ne chiede 10 per la tratta precedente */
+function hpDuties(back){const t=new Date(),bk=back>3?Math.min(30,Math.round(back)):3,k0=hpK(new Date(t.getFullYear(),t.getMonth(),t.getDate()-bk)),base=loadMetaRO().base||"FCO",out=[],sf=f=>{try{return f()}catch(e){return null}};let cur=null;
  const lastT=u=>u.fl[u.fl.length-1].t1,close=e=>{cur.end=e;out.push(cur);cur=null};
- for(const k of Object.keys(days).filter(k=>k>=k0).sort().slice(0,50)){const D=days[k];if(!D||!D.ev)continue;const E=D.ev;
+ for(const k of Object.keys(days).filter(k=>k>=k0).sort().slice(0,47+bk)){const D=days[k];if(!D||!D.ev)continue;const E=D.ev;
   const fe=E.filter(e=>e.t=="fl"&&e.dep&&e.arr),ci=E.find(e=>e.t=="ci")||E.find(e=>e.t=="pr"),co=E.find(e=>e.t=="co");
   if(fe.length){let pt=0;const L=[];
    for(const e of fe){let t0=sf(()=>hUtc(e.from,k,e.dep)),t1=sf(()=>hUtc(e.to,k,e.arr,e.plus));if(t0==null||t1==null)continue;if(t1<=t0)t1+=864e5;if(pt&&t0<pt){t0+=864e5;t1+=864e5}pt=t1;
@@ -4508,11 +4525,16 @@ function utSubHd(back,title,sub){return'<div class="utsh"><button type="button" 
 const utRow=(id,ic,col,t,s,v)=>'<button type="button" class="row utlr" data-usub="'+id+'">'+(ic?'<span class="ic" style="background:'+col+'">'+ic+'</span>':'')+'<span class="bd"><span class="t">'+t+'</span>'+(s?'<span class="s">'+s+'</span>':'')+'</span>'+(v?'<span class="v">'+v+'</span>':'')+'<span class="utcv" aria-hidden="true">›</span></button>';
 function utSubRe(k){try{if(k=="rest")rsAll(1);else if(k=="rc")rcRender();else if(k=="bp")bpRender();else if(k=="stats")stRender();else if(k=="ct")ctRender();else if(k=="av")avRender();else if(k=="cm")cmRender(1)}catch(e){console.log(e)}}
 var UTSCR={};
-function utSubGo(k,id){const y=window.scrollY||0;UTSUB[k]=id||null;utSubRe(k);if(id){UTSCR[k]=y;window.scrollTo(0,0)}else{window.scrollTo(0,UTSCR[k]||0);UTSCR[k]=0}hbSync()}
+/* v1.2.111: up = si torna indietro a una pagina di dettaglio (la pagina di una tratta sotto quella di un volo): riprende dove era.
+   UTSCR[k] = dove era il riepilogo, UTSCR[k+":"+pagina] = dove era una pagina di dettaglio sotto un'altra */
+function utSubGo(k,id,up){const y=window.scrollY||0,was=UTSUB[k];UTSUB[k]=id||null;utSubRe(k);
+ if(id&&up){window.scrollTo(0,UTSCR[k+":"+id]||0);delete UTSCR[k+":"+id]}else if(id){if(was)UTSCR[k+":"+was]=y;else UTSCR[k]=y;window.scrollTo(0,0)}else{window.scrollTo(0,UTSCR[k]||0);UTSCR[k]=0}hbSync()}
+/* la pagina sotto quella aperta (null = il riepilogo): la pagina di un volo aperta dalla pagina di una tratta del Commuting torna lì */
+const utSubUp=k=>k=="cm"&&UTSUB.cm=="f"&&CMF&&CMF.up=="l"&&CML?"l":null;
 function utSubReset(){for(const k in UTSUB)UTSUB[k]=null}
 function hbSync(){const b=$("#hb");if(!b)return;const k=utSubK(),on=!!(k&&UTSUB[k])||b.dataset.par=="1";b.classList.toggle("back",on);b.setAttribute("aria-label",on?"Back":"Home")}
 document.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;const k=utSubK();if(!k)return;
- if(t.closest("[data-utbk]")){utSubGo(k,null);return}const o=t.closest("[data-usub]");if(o)utSubGo(k,o.dataset.usub)});
+ if(t.closest("[data-utbk]")){utSubGo(k,utSubUp(k),1);return}const o=t.closest("[data-usub]");if(o)utSubGo(k,o.dataset.usub)});
 function utRender(){const X=$("#utx");if(!X)return;
  X.innerHTML='<nav class="utr" aria-label="Utilities">'+UTI.filter(x=>utOn(x[0])).map(([k,l,ic])=>{const n=esc(l().replace(/\u00ad/g,""));return'<button type="button" data-ut="'+k+'" aria-label="'+n+'" title="'+n+'"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ic+'</svg></button>'}).join("")+'</nav>';
  X.querySelectorAll("[data-ut]").forEach(b=>b.onclick=()=>{const k=b.dataset.ut;if(k!=UTS){utShow(k);return}
@@ -4633,7 +4655,7 @@ function cmAddD(d,n){const t=Date.parse(d+"T12:00:00Z");return isFinite(t)?new D
 /* l'istante dell'ora h:00 del giorno d (AAAA-MM-GG) nel fuso dell'aeroporto ap */
 function cmAt(d,h,ap){const g=Date.parse(d+"T"+p2(h)+":00:00Z");let t=g;if(!isFinite(g))return 0;for(let i=0;i<3;i++){const l=Date.parse(cmDay(t,ap)+"T"+hpTm(t,ap)+":00Z");if(!isFinite(l)||l==g)break;t+=g-l}return t}
 /* i viaggi: rientro dopo un servizio che finisce in base, andata prima di uno che parte dalla base, solo attorno a un riposo lungo */
-function cmTrips(c){const DU=hpSf(hpDuties)||[],R=[],O=[],same=(a,b)=>a==b||hpCity(a)==hpCity(b),
+function cmTrips(c,back){const DU=hpSf(()=>hpDuties(back))||[],R=[],O=[],same=(a,b)=>a==b||hpCity(a)==hpCity(b),
   eAp=u=>u.kind=="fl"&&u.fl.length?u.fl[u.fl.length-1].to:u.ap||c.base,sAp=u=>u.kind=="fl"&&u.fl.length?u.fl[0].from:u.ap||c.base;
  DU.forEach((u,i)=>{const nx=DU[i+1],pv=DU[i-1];
   if(same(eAp(u),c.base)&&(!nx||nx.start-u.end>=CM_GAP))R.push({u,t:u.end,last:u.kind=="fl"&&u.fl.length?u.fl[u.fl.length-1]:null});
@@ -4663,14 +4685,15 @@ const cmFind=k=>{const r=cmFindE(k);return r?r.f:null},
    si vede, con il tuo volo se atterra in base; il server manda solo i voli tra la base e casa.
    CMD["/day?…"] = {t: quando è arrivata la risposta, at: ora della copia del server (la più vecchia), f, own, p (probabili),
    stale, err}: resta sul telefono per non chiedere di nuovo subito (10 minuti dal giorno del viaggio, 2 ore prima: il server
-   riscarica dal fornitore al massimo ogni ora) e al massimo 7 giorni, come la copia del server (al massimo 20). Non va nel backup.
+   riscarica dal fornitore al massimo ogni ora) e al massimo 7 giorni, come la copia del server (al massimo 30; dalla v1.2.111 anche
+   quelle dei giorni passati, per «Previous leg»: il server dà solo da ieri). Non va nel backup.
    CMD.sel = il volo scelto toccandolo, uno per viaggio ("r|" + fine servizio, "o|" + presentazione → {f:"AZ1751|partenza",at});
    f vuoto = nessuno. Resta fino a 3 giorni dopo il viaggio (al massimo 20) ed è la sola parte del commuting nel backup */
 const CMD={},cmLE={},CM_K=13,CM_P=/^\/day\?[\w=&%.+-]{1,200}$/;let cmBusy=0;try{Object.assign(CMD,JSON.parse(localStorage.getItem("rot_cm")||"{}")||{})}catch(e){}
 try{localStorage.removeItem("rot_cma")}catch(e){}
 const cmQ=p=>new URLSearchParams(String(p).split("?")[1]||"");
-function cmKeep(){try{const now=Date.now(),S=CMD.sel&&typeof CMD.sel=="object"?CMD.sel:{},s={},o={},y=cmAddD(cmDay(now,cmCfg().base),-1),K=Object.keys(CMD).filter(k=>k!="sel");
- const ok=K.filter(k=>{const e=CMD[k];return CM_P.test(k)&&e&&typeof e=="object"&&+e.t>now-7*864e5&&!(+e.at&&+e.at<now-7*864e5)&&(cmQ(k).get("d")||"")>=y}).sort((a,b)=>CMD[b].t-CMD[a].t).slice(0,20);
+function cmKeep(){try{const now=Date.now(),S=CMD.sel&&typeof CMD.sel=="object"?CMD.sel:{},s={},o={},y=cmAddD(cmDay(now,cmCfg().base),-7),K=Object.keys(CMD).filter(k=>k!="sel");
+ const ok=K.filter(k=>{const e=CMD[k];return CM_P.test(k)&&e&&typeof e=="object"&&+e.t>now-7*864e5&&!(+e.at&&+e.at<now-7*864e5)&&(cmQ(k).get("d")||"")>=y}).sort((a,b)=>CMD[b].t-CMD[a].t).slice(0,30);
  for(const k of K)if(!ok.includes(k))delete CMD[k];ok.forEach(k=>o[k]=CMD[k]);
  Object.keys(S).filter(k=>/^[ro]\|\d+$/.test(k)&&S[k]&&+k.slice(2)>now-3*864e5).sort((a,b)=>S[b].at-S[a].at).slice(0,20).forEach(k=>s[k]=S[k]);
  CMD.sel=s;if(Object.keys(s).length)o.sel=s;localStorage.setItem("rot_cm",JSON.stringify(o))}catch(e){}}
@@ -4707,13 +4730,14 @@ function cmHalves(c,lo,hi){const L=[];if(!(hi>lo))return L;let d=cmDay(lo,c.base
 function cmOwnQ(c,l){const fn=String(l&&l.fn||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
  return l&&l.to==c.base&&l.from!=c.base&&/^[A-Z0-9]{2}\d{1,4}[A-Z]?$/.test(fn)&&/^[A-Z]{3}$/.test(l.from||"")&&isFinite(+l.t1)&&+l.t1>0?{fn,ff:l.from,ft:Math.round(+l.t1)}:null}
 /* le richieste di un viaggio: una per giorno della base (con h se basta mezza giornata); il tuo volo va con il giorno del suo
-   atterraggio. Fino a 13 giorni dopo oggi (prima non c'è niente: far = il primo giorno che non si vede ancora); da ieri */
-function cmPaths(c,H,own){const now=Date.now(),t0=cmDay(now,c.base),out=[],tz=encodeURIComponent(hpTz(c.base)),od=own?cmDay(own.ft,c.base):"";let far="";
+   atterraggio. Fino a 13 giorni dopo oggi (prima non c'è niente: far = il primo giorno che non si vede ancora); da ieri.
+   v1.2.111: i giorni prima di ieri (old) non si chiedono: si leggono solo le risposte rimaste sul telefono (tratta precedente) */
+function cmPaths(c,H,own){const now=Date.now(),t0=cmDay(now,c.base),out=[],old=[],tz=encodeURIComponent(hpTz(c.base)),od=own?cmDay(own.ft,c.base):"";let far="";
  if(od&&!H.some(x=>x.d==od))H=H.concat([{d:od,h:own.ft<cmAt(od,12,c.base)?0:1}]);
  for(const x of H){const k=Math.round((Date.parse(x.d+"T12:00:00Z")-Date.parse(t0+"T12:00:00Z"))/864e5);
-  if(!isFinite(k)||k<-1)continue;if(k>CM_K){if(!far||x.d<far)far=x.d;continue}
-  out.push("/day?b="+c.base+"&o="+c.home+"&d="+x.d+"&tz="+tz+(x.h>=0?"&h="+x.h:"")+(own&&x.d==od?"&fn="+own.fn+"&ff="+own.ff+"&ft="+own.ft:""))}
- return{P:out,far}}
+  if(!isFinite(k))continue;if(k>CM_K){if(!far||x.d<far)far=x.d;continue}
+  (k<-1?old:out).push("/day?b="+c.base+"&o="+c.home+"&d="+x.d+"&tz="+tz+(x.h>=0?"&h="+x.h:"")+(own&&x.d==od?"&fn="+own.fn+"&ff="+own.ff+"&ft="+own.ft:""))}
+ return{P:out,far,old}}
 /* i voli di un viaggio dalle risposte salvate: r = dalla base a casa, o = da casa alla base, con la partenza tra lo e hi.
    miss = manca ancora una risposta; at = l'ora della copia più vecchia; p = orari probabili; far = vedi cmPaths */
 /* v1.2.102: le risposte della stessa giornata della base (b, o, d, tz) hanno gli stessi voli, con o senza il tuo volo (&fn…): cmDK è
@@ -4723,12 +4747,12 @@ const cmDK=k=>String(k).replace(/&(h|fn|ff|ft)=[^&]*/g,""),cmDH=k=>{const m=/&h=
 function cmEntry(k){const dk=cmDK(k),h=cmDH(k),T=e=>+(e.at||e.t||0);let b=CMD[k]&&CMD[k].f?CMD[k]:null;
  for(const q in CMD){const e=CMD[q];if(q=="sel"||q==k||!e||!e.f||cmDK(q)!=dk)continue;const hq=cmDH(q);if(hq>=0&&hq!=h)continue;if(!b||T(e)>T(b))b=e}
  return b||CMD[k]||null}
-function cmRead(c,Q,dir,lo,hi){const out=[],A=dir=="r"?c.base:c.home,B=dir=="r"?c.home:c.base;let err="",at=0,stale=0,p=0,miss=0;
- for(const k of Q.P){const e=cmEntry(k);if(!e){miss=1;continue}
-  if(!e.f){err=err||e.err||"x";continue}if(e.err){err=err||e.err;stale=1}if(e.stale)stale=1;if(e.p)p=1;if(e.at)at=at?Math.min(at,e.at):e.at;
+function cmRead(c,Q,dir,lo,hi){const out=[],A=dir=="r"?c.base:c.home,B=dir=="r"?c.home:c.base,O=Q.old||[];let err="",at=0,stale=0,p=0,miss=0,gone=0;
+ for(const k of Q.P.concat(O)){const e=cmEntry(k),o=O.includes(k);if(!e||o&&!e.f){if(o)gone=1;else miss=1;continue}
+  if(!e.f){err=err||e.err||"x";continue}if(e.err){if(!o)err=err||e.err;stale=1}if(e.stale)stale=1;if(e.p)p=1;if(e.at)at=at?Math.min(at,e.at):e.at;
   for(const x of e.f)if(x&&x.dep&&x.arr&&x.from==A&&x.to==B&&cmAlOk(c,x)&&x.dep.s>=lo&&x.dep.s<hi)out.push(x)}
- return{f:cmUniq(out).sort((a,b)=>a.dep.s-b.dep.s),err,at,stale,p,miss,far:Q.far}}
-const cmS0={f:[],err:"",at:0,stale:0,p:0,miss:0,far:""};
+ return{f:cmUniq(out).sort((a,b)=>a.dep.s-b.dep.s),err,at,stale,p,miss,far:Q.far,gone}}
+const cmS0={f:[],err:"",at:0,stale:0,p:0,miss:0,far:"",gone:0};
 /* quale numero tenere di ogni volo: con la compagnia scelta (AZ per ITA) i suoi numeri, anche in codeshare (AZ 1745 operato da Volotea);
    senza, solo il numero di chi lo opera (niente doppioni dello stesso aereo) */
 function cmAlOk(c,x){return c.al?x.al==c.al:!x.cs}
@@ -4745,11 +4769,11 @@ function cmOwn(l){const now=Date.now(),c=cmCfg(),q=cmOwnQ(c,l);if(!q||now<l.t0-3
    Dei voli partiti restano l'ultimo e quello scelto (fino alla fine del viaggio, cmEnd) */
 function cmRef(r){const l=r.last,own=l?cmOwn(l):null,oc=own&&!cmX(own.x),late=oc?Math.max(0,own.late):0,co=r.t+late*6e4,land=l?(oc?own.e:l.t1):0,ref=land||co;
  return{l,own,late,co,land,ref,ready:ref+CM_RT*6e4}}
-function cmPlanR(c,r){const now=Date.now(),{l,own,late,co,land,ref,ready}=cmRef(r),day=cmDay(ref,c.base),end=day?cmAt(cmAddD(day,1),0,c.base):0,
+function cmPlanR(c,r,all){const now=Date.now(),{l,own,late,co,land,ref,ready}=cmRef(r),day=cmDay(ref,c.base),end=day?cmAt(cmAddD(day,1),0,c.base):0,
   Q=end?cmPaths(c,cmHalves(c,ref-36e5,end),l?cmOwnQ(c,l):null):{P:[],far:""},S=cmRead(c,Q,"r",ref-36e5,end),sk=cmSel("r",r.t);
  const gone=x=>(x.dep.e||x.dep.s)<now-5*6e4,ok=S.f.filter(x=>!cmX(x)&&x.dep.s>=ready),f0=ok[0]||null,fu=ok.find(x=>!gone(x))||null,
   pv=[...S.f].reverse().find(x=>x.dep.s<ready)||null,lg=[...S.f].reverse().find(gone);
- S.f=S.f.filter(x=>(x.dep.s>=ready||x==pv)&&(!gone(x)||x==lg||x.fn+"|"+x.dep.s==sk));
+ S.f=S.f.filter(x=>(x.dep.s>=ready||x==pv)&&(all||!gone(x)||x==lg||x.fn+"|"+x.dep.s==sk));
  return{r,own,late,co,land,ref,ready,day,end,from:Math.max(ready,now),S,Q,fu,f0,pv,gone}}
 /* andata: il giorno lo decide l'orario di presentazione. Dall'ora scelta in Impostazioni (c.s, di base le 14) si va il
    giorno stesso: i voli delle 12 ore prima della presentazione (dalla mezzanotte), fino a 30 minuti prima; prima di quell'ora
@@ -4774,7 +4798,9 @@ function cmLegQ(c,now){const{r,o}=cmCur(c,now),leg=cmLeg(c,now);return leg=="r"&
 /* v1.2.102: con la pagina Commuting aperta anche la giornata di oggi della base (una richiesta, i due sensi), se si vedono i voli
    di oggi o se la pagina del volo è di un volo di oggi */
 function cmWantQ(c,now){const Q=cmLegQ(c,now).slice();if(!(PG=="ut"&&UTS=="cm"))return Q;const d=cmDay(now,c.base),f=UTSUB.cm=="f"&&CMF?cmFind(CMF.k):null;
- if(UTSUB.cm=="f"?f&&cmDay(f.dep.s,c.base)==d:cmTV(c,now,cmLegToday(c,now)))for(const p of cmTQ(c,now).P)if(!Q.some(q=>q==p||cmDK(q)==cmDK(p)&&cmDH(q)<0))Q.push(p);
+ if(UTSUB.cm=="f"?f&&cmDay(f.dep.s,c.base)==d:UTSUB.cm!="l"&&cmTV(c,now,cmLegToday(c,now)))for(const p of cmTQ(c,now).P)if(!Q.some(q=>q==p||cmDK(q)==cmDK(p)&&cmDH(q)<0))Q.push(p);
+ /* v1.2.111: con la pagina di una tratta aperta (anche sotto la pagina di un suo volo) i giorni di quella tratta */
+ if(CML&&(UTSUB.cm=="l"||UTSUB.cm=="f"&&CMF&&CMF.up=="l")){const T=cmTripL(c,CML.d,CML.t);if(T)for(const p of T.P.Q.P)if(!Q.includes(p))Q.push(p)}
  return Q}
 async function cmLoad(){let c;try{c=cmCfg()}catch(e){return}if(!c.on||cmBusy||document.hidden||navigator.onLine===false)return;cmBusy=1;let n=0;
  try{cmKeep();for(let i=0;i<6;i++){const now=Date.now(),today=cmDay(now,c.base),Q=cmWantQ(c,now);
@@ -4806,6 +4832,9 @@ function cmSt(x,gone){const d=cmDly(x),now=Date.now();
  return x.dep.s-now<6*36e5?'<span class="cmok">'+esc(tt("on time","in orario"))+'</span>':""}
 /* il gate di partenza, se il fornitore lo conosce: solo per i voli non ancora partiti né cancellati (il terminal non serve) */
 function cmGate(x,gone){return x&&x.dep&&x.dep.g&&!gone&&!cmX(x)?"gate "+x.dep.g:""}
+/* v1.2.111: il riquadro GATE della scheda scura: il gate del volo, «—» finché il fornitore non lo dà; niente a volo partito o cancellato */
+function cmGateB(x){if(!x||!x.dep||cmX(x)||(x.dep.e||x.dep.s)<Date.now()-5*6e4)return"";const g=x.dep.g?String(x.dep.g):"";
+ return"<span class='cmgb'><small>GATE</small><b"+(g?"":" class='nd'")+">"+esc(g||"—")+"</b></span>"}
 const cmPos=i=>[tt("Last useful","Ultimo utile"),tt("2nd-last useful","Penultimo utile"),tt("3rd-last useful","Terzultimo utile")][i]||"",
  cmFew=ri=>ri?tt("only 1 backup","una sola riserva"):tt("no backup","nessuna riserva");
 const cmWhen=(c,P)=>P&&P.sd?tt("Same day","Giorno stesso"):tt("Day before","Giorno prima")+" · "+tt("afternoon","pomeriggio");
@@ -4824,9 +4853,9 @@ const cmOkI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.
 function cmRowH(x,g,c,K,T,on,tk,ch,ex){const gt=cmGate(x,g),aa=c.al?"":x.aln||"",s=[aa?esc(aa):"",cmSt(x,()=>g),gt?esc(gt):"",...(ex||[])].filter(Boolean).join(" · "),
   t=esc(cmFn(x.fn))+'<span class="cmtm"><span class="cmsp"> · </span>'+esc(hpTm(x.dep.s,x.from)+" → "+hpTm(x.arr.s,x.to))+'</span>';
  return'<div class="cmr"><button type="button" class="row nl cmf'+(on?" on":"")+(g||cmX(x)?" cmg":"")+'" data-cmk="'+esc(K)+'"'+(T!=null?' data-cmt="'+esc(String(T))+'"':'')+(on?' aria-current="true"':'')+'><span class="bd"><span class="t">'+(cmX(x)?"<s>"+t+"</s>":t)+'</span><span class="s">'+(tk?cmTkC():"")+(ch||"")+s+'</span></span><span class="utcv" aria-hidden="true">›</span></button></div>'}
-function cmRow(x,dir,sel,best,P,c,tk){const g=P.gone(x),k=cmK(x),on=k==sel;
- const ex=dir=="o"&&x==P.rec?[P.sd?esc(hpHM((P.o.t-(x.arr.e||x.arr.s))/6e4)+tt(" before report"," prima della pres.")):"",P.ri<c.r?'<b class="cmlt">'+esc(cmFew(P.ri))+'</b>':""]:[];
- const t=on&&cmTk(dir,tk,k);return cmRowH(x,g,c,dir+"|"+k,tk,on,t,t?"":cmChip(x,dir,P,best),ex)}
+function cmRow(x,dir,sel,best,P,c,tk,vo){const g=P.gone(x),k=cmK(x),on=k==sel;
+ const ex=dir=="o"&&x==P.rec?[P.sd?esc(hpHM((P.o.t-(x.arr.e||x.arr.s))/6e4)+tt(" before report"," prima della pres.")):"",!vo&&P.ri<c.r?'<b class="cmlt">'+esc(cmFew(P.ri))+'</b>':""]:[];
+ const t=on&&cmTk(dir,tk,k);return cmRowH(x,g,c,(vo?"x":dir)+"|"+k,vo?null:tk,on,t,t?"":cmChip(x,dir,P,best),ex)}
 /* «Check Loads» (fino alla v1.2.101 «Flight Search»): apre FlightSearch sul volo scelto, o su quello proposto (cmFsUrl), e il toast dice quale.
    Senza voli (o se il volo non ha un collegamento) apre FlightSearch e sul tasto c'è la tratta con il giorno del viaggio, da cercare lì */
 function cmSeat(dir,P,c,x){const from=x?x.from:dir=="r"?c.base:c.home,to=x?x.to:dir=="r"?c.home:c.base,day=(x?cmDay(x.dep.s,x.from):dir=="r"?cmDay(P.from,c.base):P.day)||"";let w="";
@@ -4860,20 +4889,21 @@ function cmSeatBt(dir,P,c,x){const s=cmSeat(dir,P,c,x),u=x?cmFsUrl(x):"",L="Chec
 /* oltre i 13 giorni dopo oggi il server non ha ancora i voli: compaiono 13 giorni prima (orari probabili fino a 7 giorni prima) */
 const cmFar=d=>tt("Not visible yet: the flights show up from "+cmDD(cmAddD(d,-CM_K))+".","Per ora non si vede: i voli compaiono dal "+cmDD(cmAddD(d,-CM_K))+".");
 const cmNoR=(c,P)=>tt("No more "+(c.al?c.al+" ":"")+"flights to "+hpCity(c.home)+" on "+cmDD(P.day)+".","Nessun altro volo "+(c.al?c.al+" ":"")+"per "+hpCity(c.home)+" "+cmDD(P.day)+".");
-function cmList(dir,P,c){const tk=dir=="r"?P.r.t:P.o.t,L=dir=="r"?P.S.f.slice(0,P.pv&&P.S.f.includes(P.pv)?6:5):P.S.f,best=dir=="r"?P.fu:P.lu,sk=cmSel(dir,tk);
- const nt=dir=="o"&&!P.ok.length&&L.some(y=>!cmX(y)&&P.late(y));let h="";
+/* v1.2.111: o.all = tutti i voli (pagina di una tratta: anche oltre i primi 5 del rientro, primo utile anche se partito); o.vo = tratta finita, solo da guardare */
+function cmList(dir,P,c,o){o=o||{};const tk=dir=="r"?P.r.t:P.o.t,L=dir=="r"&&!o.all?P.S.f.slice(0,P.pv&&P.S.f.includes(P.pv)?6:5):P.S.f,best=dir=="r"?P.fu||(o.all?P.f0:null):P.lu,sk=cmSel(dir,tk);
+ const nt=!o.vo&&dir=="o"&&!P.ok.length&&L.some(y=>!cmX(y)&&P.late(y));let h="";
  if(L.length){const ref=cmDay(dir=="r"?P.ref:P.o.t,c.base);let d0=null,g="";
   for(const y of L){const d=cmDay(y.dep.s,y.from);
    if(d!==d0){if(g)h+='<div class="grp">'+g+'</div>';g="";d0=d;
     if(d!=ref){const n=Math.round((Date.parse(d+"T12:00:00Z")-Date.parse(ref+"T12:00:00Z"))/864e5);
      h+='<div class="cmdv">'+esc(cmDD(d)+(n==1?tt(" · next day"," · giorno dopo"):n==-1?tt(" · day before"," · giorno prima"):""))+'</div>'}}
-   g+=cmRow(y,dir,sk,best,P,c,tk)}
+   g+=cmRow(y,dir,sk,best,P,c,tk,o.vo)}
   h+='<div class="grp">'+g+'</div>'}
- else h='<div class="grp"><div class="row nl"><span class="bd"><span class="s">'+esc(P.S.far?cmFar(P.S.far):P.S.miss&&!P.S.err?tt("Looking for flights…","Cerco i voli…"):P.S.err?cmErr(P.S.err):dir=="r"?cmNoR(c,P):tt("No "+(c.al?c.al+" ":"")+"flight from "+hpCity(c.home)+" to "+hpCity(c.base)+" on "+cmDD(P.day)+(P.sd?" before report.":" in the afternoon."),"Nessun volo "+(c.al?c.al+" ":"")+"da "+hpCity(c.home)+" per "+hpCity(c.base)+" "+cmDD(P.day)+(P.sd?" prima della presentazione.":" di pomeriggio.")))+'</span></span></div></div>';
+ else h='<div class="grp"><div class="row nl"><span class="bd"><span class="s">'+esc(P.S.far?cmFar(P.S.far):P.S.miss&&!P.S.err?tt("Looking for flights…","Cerco i voli…"):P.S.err?cmErr(P.S.err):P.S.gone?tt("Flights of this leg are no longer available.","I voli di questa tratta non sono più disponibili."):dir=="r"?cmNoR(c,P):tt("No "+(c.al?c.al+" ":"")+"flight from "+hpCity(c.home)+" to "+hpCity(c.base)+" on "+cmDD(P.day)+(P.sd?" before report.":" in the afternoon."),"Nessun volo "+(c.al?c.al+" ":"")+"da "+hpCity(c.home)+" per "+hpCity(c.base)+" "+cmDD(P.day)+(P.sd?" prima della presentazione.":" di pomeriggio.")))+'</span></span></div></div>';
  return h+(P.S.err&&L.length?'<p class="ft">'+esc(cmErr(P.S.err))+'</p>':"")
   +(nt?'<p class="ft">'+esc(tt("None lands 30 min before report: go the day before (Settings › Commuting).","Nessuno atterra 30 min prima della presentazione: vai il giorno prima (Impostazioni › Commuting)."))+'</p>':"")
-  +(dir=="r"&&L.length&&!P.fu&&!P.S.miss&&!P.S.err?'<p class="ft">'+esc(cmNoR(c,P))+'</p>':"")
-  +(L.length?"":cmSeatBt(dir,P,c,null))}
+  +(!o.vo&&dir=="r"&&L.length&&!P.fu&&!P.S.miss&&!P.S.err?'<p class="ft">'+esc(cmNoR(c,P))+'</p>':"")
+  +(L.length||o.vo?"":cmSeatBt(dir,P,c,null))}
 /* i passi del viaggio nella scheda: colonne con etichetta, valore e riga sotto (C); sotto, sulla stessa griglia, la barra (G): un pezzo
    per tratto (fl volo, wt attesa a righe, go partenze), dal momento a al momento b, pieno fino ad adesso; senza b (nessun volo da
    prendere) si accende tutto appena comincia. Il segno di adesso è l'aereo se sei in volo (pl, solo con lo stato vero del volo), se no
@@ -4891,7 +4921,8 @@ function cmJ(C,G,fr,now){let h="<div class='cmj' style='grid-template-columns:"+
  return h+"</div>"}
 /* la scheda scura in cima: rientro = il tuo volo (con lo stato), l'atterraggio (lo stimato, con il previsto sotto), + 1h 10 e da che ora
    partono i voli utili, o senza volo il fine servizio; andata = giorno dei voli (il giorno prima dalle 12), in base entro (giorno stesso) e la presentazione.
-   La barra va fino al volo scelto (o al proposto); in fondo l'ora dell'ultimo aggiornamento dei voli (o «orari probabili») */
+   La barra va fino al volo scelto (o al proposto); in fondo l'ora dell'ultimo aggiornamento dei voli (o «orari probabili») e, con un
+   volo scelto, a destra il suo gate nel riquadro GATE (v1.2.111) */
 function cmCard(c,R,O){const now=Date.now(),SP=R&&(!O||R.r.t<=O.o.t)?R:O,C3="minmax(min-content,3fr) minmax(min-content,2.2fr) minmax(min-content,3fr)";
  let h="<div class='ut3w cmw'><span class='ut3wh'><span>COMMUTING · "+esc(c.base)+" → "+esc(c.home)+"</span><svg viewBox='0 0 24 24' width='17' height='17' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>"+CMI+"</svg></span>";
  if(R&&(!O||R.r.t<=O.o.t)){const r=R.r,l=r.last,ow=R.own,f=cmPick("r",r.t,R.S.f)||R.fu,fe=f&&f.dep.s>R.ready?f.dep.s:0,
@@ -4908,12 +4939,12 @@ function cmCard(c,R,O){const now=Date.now(),SP=R&&(!O||R.r.t<=O.o.t)?R:O,C3="min
     {l:sd?esc(tt("At base by","In base entro")):"",v:sd?hpTm(O.dl,c.base):"",k:"b"},{l:esc(tt("Report","Presentazione")),v:hpTm(O.o.t,O.o.u.ap||c.base),s:sd?"":esc(cmDL(O.o.t)),a:"r",k:"b"}],
    O.t0>0?[{c:"1",t:"fl",a:O.t0,b:we,n:tt("in the flights' time of day","nella fascia dei voli")},{c:"2/4",t:"wt",a:we,b:O.o.t,e:"rp",n:tt("waiting for report","in attesa della presentazione")}]:[],C3,now)}
  else h+="<span class='ut3ws'><span>"+esc(tt("No trip in sight: import the roster","Nessun viaggio in vista: importa il roster"))+"</span></span>";
- return h+(SP?cmUpBar(SP):"")+"</div>"}
+ const sx=SP?SP==R?cmPick("r",R.r.t,R.S.f):cmPick("o",O.o.t,O.S.f):null;
+ return h+(SP?cmUpBar(SP,cmGateB(sx)):"")+"</div>"}
 /* sotto la scheda: da quando sono i voli (l'ora della copia del server, uguale per tutti) o che sono orari probabili; i voli
    li chiede l'app da sola (cmLoad), quindi niente tasto. Senza voli la riga non c'è: lo dice la lista */
-function cmUpBar(P){const S=P&&P.S;if(!S||!S.f.length&&!S.at)return"";
- const s=S.p?tt("Likely times, from the week before · real ones from ","Orari probabili, dalla settimana prima · veri dal ")+cmDD(cmAddD(P.day,-6)):S.at?tt("Flights updated ","Voli aggiornati ")+cmAgo(S.at):"";
- return s?'<div class="cmup"><span class="cmus">'+esc(s)+'</span></div>':""}
+function cmUpBar(P,gb){const S=P&&P.S,s=!S||!S.f.length&&!S.at?"":S.p?tt("Likely times, from the week before · real ones from ","Orari probabili, dalla settimana prima · veri dal ")+cmDD(cmAddD(P.day,-6)):S.at?tt("Flights updated ","Voli aggiornati ")+cmAgo(S.at):"";
+ return s||gb?'<div class="cmup"><span class="cmus">'+esc(s)+'</span>'+(gb||"")+'</div>':""}
 /* v1.2.102: i voli di oggi tra la base e casa, nei due sensi, sempre nella pagina: anche quando il viaggio è finito o non è quello che
    stai facendo davvero. Chiusi se il viaggio che si vede è di oggi (la sua lista ha già i voli che servono); se no aperti sul senso del
    viaggio di oggi (anche finito), o del prossimo. Toccandone uno si apre la sua pagina; se è uno dei voli del viaggio di oggi (cmTT)
@@ -4938,9 +4969,38 @@ function cmTodayH(c,now,leg,R,O){const d=cmDay(now,c.base);if(!d)return"";
  return h+"<div class='grp'>"+S.f.map(x=>{const k=cmK(x),g=(x.dep.e||x.dep.s)<now-5*6e4,i=IN.has(k),on=!!T&&k==sk;
    const t=on&&cmTk(T.d,T.t,k);return cmRowH(x,g,c,(i?T.d:"x")+"|"+k,i?T.t:null,on,t,i&&!t?cmChip(x,T.d,T.P,best):"",[])}).join("")+"</div>"
   +(S.err?"<p class='ft'>"+esc(cmErr(S.err))+"</p>":"")}
+/* v1.2.111: le tratte del commuting in ordine di tempo, rientri e andate insieme, da 10 giorni fa (CM_BK; i voli restano al massimo
+   7 giorni). I tre tasti sotto la scheda sono sempre riferiti alla tratta di adesso, cmCurT = quella della pagina Commuting (cmLeg):
+   cmNb dà «Previous leg» (quella prima), «Present leg» (lei) e «Future leg» (quella dopo); senza tratta di adesso la prima è l'ultima
+   già passata e dopo non c'è niente */
+const CM_BK=10;
+function cmLegs(c){const T=cmTrips(c,CM_BK);return T.R.map(x=>({d:"r",t:x.t,x})).concat(T.O.map(x=>({d:"o",t:x.t,x}))).sort((a,b)=>a.t-b.t)}
+function cmCurT(c,now){const{r,o}=cmCur(c,now),l=cmLeg(c,now);return l=="r"&&r?{d:"r",t:r.t,x:r}:l=="o"&&o?{d:"o",t:o.t,x:o}:null}
+function cmNb(c,now){const u=cmCurT(c,now),t=u?+u.t:now;let pv=null,nx=null;for(const y of cmLegs(c)){if(y.t<t)pv=y;else if(u&&y.t>t&&!nx)nx=y}return{pv,cu:u,nx}}
+/* sotto il nome del tasto, su due righe, la tratta e il giorno dei voli: rientro = giorno dell'atterraggio, andata = il giorno prima o lo stesso */
+function cmLegS(c,y){const r=y.d=="r",d=r?cmDay(cmRef(y.x).ref,c.base):cmOD(c,y.x).day;return[r?c.base+" → "+c.home:c.home+" → "+c.base].concat(d?[cmDD(d)]:[])}
+/* una tratta della lista lunga con tutti i suoi voli (anche quelli partiti) */
+function cmTripL(c,d,t){const y=cmLegs(c).find(z=>z.d==d&&String(z.t)==String(t));return y?{d,t:y.t,x:y.x,P:d=="r"?cmPlanR(c,y.x,1):cmPlanO(c,y.x)}:null}
+/* i tre tasti sotto la scheda scura (nella pagina Commuting e in quella di una tratta): quello della tratta che si vede (v) è pieno e
+   non fa niente; senza tratta il tasto è spento; niente tasti se non c'è né la tratta prima né quella dopo */
+function cmNavH(c,now,v){const{pv,cu,nx}=cmNb(c,now);if(!pv&&!nx)return"";
+ const B=(y,l)=>{const s=y?cmLegS(c,y):[tt("none","nessuna")],on=!!(y&&v&&y.d==v.d&&+y.t==+v.t);
+  return"<button type='button' class='cmlg"+(on?" on":"")+"'"+(y?" data-cmlg='"+y.d+"|"+y.t+"'":" disabled")+(on?" aria-current='page'":"")+" aria-label='"+esc([l].concat(s).join(" · "))+"'><b>"+l+"</b><small>"+s.map(x=>"<span>"+esc(x)+"</span>").join("")+"</small></button>"};
+ return"<div class='cmlgs'>"+B(pv,"Previous leg")+B(cu,"Present leg")+B(nx,"Future leg")+"</div>"}
+/* il titolo sopra la lista di una tratta */
+function cmLegHd(c,d,P){return d=="r"?"<div class='hd'>"+esc(tt("Back to ","Rientro a ")+hpCity(c.home)+" · ")+"<span style='white-space:nowrap'>"+esc(cmDL(P.ref))+"</span></div>"
+ :"<div class='hd'>"+esc(tt("To ","Andata a ")+hpCity(c.base)+" · ")+"<span style='white-space:nowrap'>"+esc(cmDL(P.o.t))+"</span> · <span style='white-space:nowrap'>"+esc(tt("report ","pres. ")+hpTm(P.o.t,P.o.u.ap||c.base))+"</span></div>"}
+/* la pagina di una tratta: la scheda scura, i tre tasti (la tratta di adesso è la pagina Commuting) e tutti i voli. Una tratta finita si guarda soltanto: toccando un volo si apre la sua pagina ma non diventa il tuo (vo); in una che
+   deve ancora venire lo scegli, come nella pagina Commuting. CML = {d: "r"/"o", t: il viaggio} */
+let CML=null;
+const cmLTi=(c,now)=>{const u=cmCurT(c,now);return!u||+CML.t<+u.t?"Previous leg":+CML.t==+u.t&&CML.d==u.d?"Present leg":"Future leg"};
+function cmLPage(c,now){const X=CML,T=cmTripL(c,X.d,X.t),ti=cmLTi(c,now);
+ if(!T)return utSubHd("Commuting",ti,"")+"<div class='grp'><div class='row nl'><span class='bd'><span class='s'>"+esc(tt("This leg is no longer in the roster.","Questa tratta non è più nel roster."))+"</span></span></div></div>";
+ const C=cmCur(c,now),u=T.d=="r"?C.r:C.o,vo=!u||+T.t<+u.t;
+ return utSubHd("Commuting",ti,"")+cmCard(c,T.d=="r"?T.P:null,T.d=="o"?T.P:null)+cmNavH(c,now,T)+cmLegHd(c,T.d,T.P)+cmList(T.d,T.P,c,{all:1,vo})}
 /* v1.2.102: la pagina del volo, aperta toccando un volo della lista (diventa il tuo) o la riga del commuting in Home. In cima la scheda
    scura come quella del Commuting: partenza, durata, arrivo (con il ritardo l'orario stimato e sotto il previsto), la barra dalla partenza
-   all'arrivo (con l'aereo quando il fornitore lo dà in volo), lo stato, il gate e l'ora dei dati. Sotto Check Loads, Track Flight e
+   all'arrivo (con l'aereo quando il fornitore lo dà in volo), lo stato e l'ora dei dati, a destra il riquadro GATE (v1.2.111). Sotto Check Loads, Track Flight e
    Chatbot ADR (solo da Fiumicino; fino alla v1.2.107 Link ADR), poi «L'ho preso»: sui voli del viaggio non cancellati («Troppo tardi» compreso: ti hanno liberato prima),
    da 3 ore prima della partenza. Preso: il viaggio si chiude 1h 30 dopo la partenza, mai prima dell'atterraggio (cmEnd); «Annulla» lo toglie.
    CMF = {d: "r"/"o" il viaggio, "x" solo da vedere; t: il viaggio; k: il volo} */
@@ -4951,21 +5011,21 @@ const cmIcP='<svg viewBox="0 0 24 24" aria-hidden="true" class="cmip"><path d="M
  cmIcR='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="3.4"/><path d="M12 12l6.1-6.1"/></svg>',
  cmIcW='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14a1.5 1.5 0 0 1 1.5 1.5v8.5a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3.5V16H5a1.5 1.5 0 0 1-1.5-1.5V6A1.5 1.5 0 0 1 5 4.5zM8 9h8M8 12.5h5"/></svg>',
  cmIcE='<svg class="clx-e" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
-function cmFPage(c,now){const F=CMF,E=cmFindE(F.k),x=E&&E.f;
- if(!x)return utSubHd("Commuting",tt("Flight","Volo"),"")+"<div class='grp'><div class='row nl'><span class='bd'><span class='s'>"+esc(tt("This flight is no longer in the timetable.","Questo volo non è più nell'orario."))+"</span></span></div></div>";
+function cmFPage(c,now){const F=CMF,E=cmFindE(F.k),x=E&&E.f,bl=F.up=="l"&&CML?cmLTi(c,now):"Commuting";
+ if(!x)return utSubHd(bl,tt("Flight","Volo"),"")+"<div class='grp'><div class='row nl'><span class='bd'><span class='s'>"+esc(tt("This flight is no longer in the timetable.","Questo volo non è più nell'orario."))+"</span></span></div></div>";
  const T=cmTripOf(c,F.d,F.t),g=(x.dep.e||x.dep.s)<now-5*6e4,op=cmOp(x),dl=cmDly(x),day=cmDay(x.dep.s,x.from),
   ds=x.dep.e||x.dep.s,as=x.arr.e||x.arr.s,la=/arrived|landed/i.test(x.st||"")||!!x.arr.r&&now>=x.arr.r,
   fl=!la&&!cmX(x)&&(!!x.dep.r||/depart|route|approach|airborne/i.test(x.st||"")),dur=Math.round((x.arr.s-x.dep.s)/6e4),
   K=(k,t)=>"<span style='color:"+k+"'>"+esc(t)+"</span>",
   st=cmX(x)?K("#ff9a9a",tt("Cancelled","Cancellato")):cmDv(x)?K("#ff9a9a",tt("Diverted","Dirottato")):la?K("#6fdc9b",tt("Landed","Atterrato")):g?K("#6fdc9b",tt("Departed","Partito")):dl>=10?K("#f5c451",tt("Delayed +","Ritardo +")+dl+" min"):x.dep.s-now<6*36e5?K("#6fdc9b",tt("On time","In orario")):"",
-  gt=cmGate(x,g),up=E.e.p?tt("Likely times","Orari probabili"):E.e.at?tt("Updated ","Aggiornato ")+cmAgo(E.e.at):"",ch=T&&!cmTk(T.d,T.t,F.k)?cmChip(x,T.d,T.P,T.d=="r"?T.P.fu:T.P.lu):"";
- let h=utSubHd("Commuting",cmFn(x.fn),esc([x.aln||"",op?tt("operated by ","operato da ")+(op.aln||cmFn(op.fn)):""].filter(Boolean).join(" · "))+(ch?"<span class='cmfch'>"+ch+"</span>":""))
+  up=E.e.p?tt("Likely times","Orari probabili"):E.e.at?tt("Updated ","Aggiornato ")+cmAgo(E.e.at):"",ch=T&&!cmTk(T.d,T.t,F.k)?cmChip(x,T.d,T.P,T.d=="r"?T.P.fu:T.P.lu):"";
+ let h=utSubHd(bl,cmFn(x.fn),esc([x.aln||"",op?tt("operated by ","operato da ")+(op.aln||cmFn(op.fn)):""].filter(Boolean).join(" · "))+(ch?"<span class='cmfch'>"+ch+"</span>":""))
   +"<div class='ut3w cmw cmfc'><span class='ut3wh'><span>"+esc(x.from+" → "+x.to+" · "+cmDD(day))+"</span><svg viewBox='0 0 24 24' width='17' height='17' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>"+CMI+"</svg></span>"
   +cmJ([{l:esc(tt("Departure","Partenza")),v:hpTm(ds,x.from),s:Math.abs(ds-x.dep.s)>=5*6e4?esc(tt("sched. ","previsto ")+hpTm(x.dep.s,x.from)):""},
     {v:dur>0?Math.floor(dur/60)+"h "+p2(dur%60):"",k:"m",a:"c"},
     {l:esc(tt("Arrival","Arrivo")),v:hpTm(as,x.to),s:Math.abs(as-x.arr.s)>=5*6e4?esc(tt("sched. ","previsto ")+hpTm(x.arr.s,x.to)):"",a:"r"}],
    cmX(x)?[]:[{c:"1/4",t:"fl",a:x.dep.r||ds,b:x.arr.r||as,pl:fl,n:tt("flight in progress","volo in corso")}],"minmax(min-content,3fr) minmax(min-content,2fr) minmax(min-content,3fr)",now)
-  +"<div class='cmup'><span class='cmus'>"+[st,gt?esc(gt):"",up?esc(up):""].filter(Boolean).join(" · ")+"</span></div></div>";
+  +"<div class='cmup'><span class='cmus'>"+[st,up?esc(up):""].filter(Boolean).join(" · ")+"</span>"+cmGateB(x)+"</div></div>";
  const s=cmSeat("r",null,c,x),dv=(s.w?s.w+" ":"")+s.d,u=cmFsUrl(x),fr=cmFr(x),a=cmAdrWa(x),v=cmFn(x.fn)+" · "+dv+" · "+hpTm(x.dep.s,x.from),
   B=(at,ic,t,s2)=>"<button type='button' class='row nl cmfb' "+at+" aria-label='"+esc(t+" · "+s2)+"'><span class='ic'>"+ic+"</span><span class='bd'><span class='t'>"+esc(t)+"</span><span class='s'>"+esc(s2)+"</span></span>"+cmIcE+"</button>";
  h+="<div class='grp cmfbs'>"
@@ -4979,22 +5039,27 @@ function cmFPage(c,now){const F=CMF,E=cmFindE(F.k),x=E&&E.f;
  return h}
 function cmRender(soft){const X=$("#cmx");if(!X)return;const c=cmCfg(),now=Date.now(),m=loadMetaRO();let h="";
  if(!c.on){X.innerHTML="<div class='grp'><button type='button' class='row nl' data-cmpf='1'><span class='bd'><span class='t'>"+esc(tt("Airport nearest home","Aeroporto più vicino a casa"))+"</span><span class='s'>"+esc(tt("Write it in Profile › Commuting: the flights home are worked out from it.","Scrivilo in Profilo › Commuting: i voli per casa si calcolano da lì."))+"</span></span><span class='utcv' aria-hidden='true'>›</span></button></div>";cmWire(X);return}
- const ae=document.activeElement,fe=ae&&ae.closest&&ae.closest("#cmx [data-cmk],#cmx [data-cmtd],#cmx [data-cmtk]"),fa=fe?["cmk","cmtd","cmtk"].find(a=>fe.dataset[a]!=null):"",fv=fa?fe.dataset[fa]:"",
+ const ae=document.activeElement,fe=ae&&ae.closest&&ae.closest("#cmx [data-cmk],#cmx [data-cmtd],#cmx [data-cmtk],#cmx [data-cmlg]"),fa=fe?["cmk","cmtd","cmtk","cmlg"].find(a=>fe.dataset[a]!=null):"",fv=fa?fe.dataset[fa]:"",
   ft="<p class='ft'>"+esc(tt("Times and delays from AeroDataBox, indicative: always check with the airline.","Orari e ritardi AeroDataBox, indicativi: verifica sempre con la compagnia."))+"</p>";
  if(UTSUB.cm=="f"&&CMF)h=cmFPage(c,now)+ft;
+ else if(UTSUB.cm=="l"&&CML)h=cmLPage(c,now)+ft;
  else{
   /* un viaggio alla volta (cmLeg): quello della riga in Home; se la Home non ne ha, l'andata se c'è, se no il rientro. Sotto, i voli di oggi */
   const{r,o}=cmCur(c,now),R=r?cmPlanR(c,r):null,O=o?cmPlanO(c,o):null,leg=cmLeg(c,now);
-  h+=cmCard(c,leg=="r"?R:null,leg=="o"?O:null);
-  if(leg=="r")h+="<div class='hd'>"+esc(tt("Back to ","Rientro a ")+hpCity(c.home)+" · ")+"<span style='white-space:nowrap'>"+esc(cmDL(R.ref))+"</span></div>"+cmList("r",R,c);
-  else if(leg=="o")h+="<div class='hd'>"+esc(tt("To ","Andata a ")+hpCity(c.base)+" · ")+"<span style='white-space:nowrap'>"+esc(cmDL(O.o.t))+"</span> · <span style='white-space:nowrap'>"+esc(tt("report ","pres. ")+hpTm(O.o.t,O.o.u.ap||c.base))+"</span></div>"+cmList("o",O,c);
+  h+=cmCard(c,leg=="r"?R:null,leg=="o"?O:null)+cmNavH(c,now,leg=="r"&&r?{d:"r",t:r.t}:leg=="o"&&o?{d:"o",t:o.t}:null);
+  if(leg=="r")h+=cmLegHd(c,"r",R)+cmList("r",R,c);
+  else if(leg=="o")h+=cmLegHd(c,"o",O)+cmList("o",O,c);
   h+=cmTodayH(c,now,leg,R,O);
   h+="<div class='grp' style='margin-top:22px'><button type='button' class='row nl' data-cmset='1'><span class='bd'><span class='t'>"+esc(tt("Commuting settings","Impostazioni del commuting"))+"</span><span class='s'>"+esc(tt("Flight to base and day","Volo per la base e giorno"))+"</span></span><span class='utcv' aria-hidden='true'>›</span></button></div>"+ft}
  X.innerHTML=h;cmWire(X);if(fa){const b=[...X.querySelectorAll("[data-"+fa+"]")].find(y=>y.dataset[fa]==fv);if(b)b.focus({preventScroll:true})}
  if(!cmBusy)cmLoad()}
 /* toccare un volo: se è di un viaggio diventa il tuo (lo stesso volo resta com'è, anche preso) e si apre la sua pagina */
 function cmWire(X){X.querySelectorAll("[data-cmpf]").forEach(b=>b.onclick=()=>{accFrom="cm";go("acc")});
- X.querySelectorAll("[data-cmk]").forEach(b=>b.onclick=()=>{const[d,...k]=b.dataset.cmk.split("|"),f=k.join("|"),t=b.dataset.cmt||"";if((d=="r"||d=="o")&&t&&cmSel(d,t)!=f)cmSelSet(d,t,f);cmFOpen({d,t,k:f})});
+ X.querySelectorAll("[data-cmk]").forEach(b=>b.onclick=()=>{const[d,...k]=b.dataset.cmk.split("|"),f=k.join("|"),t=b.dataset.cmt||"";if((d=="r"||d=="o")&&t&&cmSel(d,t)!=f)cmSelSet(d,t,f);cmFOpen({d,t,k:f,up:UTSUB.cm=="l"&&CML?"l":""})});
+ /* v1.2.111: «Previous leg» / «Future leg»: la pagina di quella tratta; «Present leg», la tratta di adesso, è la pagina Commuting.
+    Il tasto della tratta che si vede non fa niente */
+ X.querySelectorAll("[data-cmlg]").forEach(b=>b.onclick=()=>{if(b.classList.contains("on"))return;const[d,t]=b.dataset.cmlg.split("|"),u=cmCurT(cmCfg(),Date.now());
+  if(u&&u.d==d&&String(u.t)==t){utSubGo("cm",null);return}CML={d,t:+t};utSubGo("cm","l")});
  X.querySelectorAll("[data-cmtd]").forEach(b=>b.onclick=()=>{const d=cmDay(Date.now(),cmCfg().base),v=b.dataset.cmtd;cmTD={d,v:b.classList.contains("on")?"-":v};cmRender(1)});
  X.querySelectorAll("[data-cmtk]").forEach(b=>b.onclick=()=>{const F=CMF;if(!F||F.d!="r"&&F.d!="o")return;cmSelSet(F.d,F.t,F.k,b.dataset.cmtk=="1");cmRender(1)});
  X.querySelectorAll("[data-cml]").forEach(b=>b.onclick=()=>{const w=b.dataset.cmw||"",q=b.dataset.cmq||"";
@@ -6357,7 +6422,7 @@ $("#sm").onclick=e=>{e.stopPropagation();ddo($("#dd").hidden)};
 document.addEventListener("click",e=>{if(!e.target.closest(".dd,#sm"))ddo(false)});
 
 document.querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>{if(b.dataset.st!=PG){setFrom=null;go(b.dataset.st);window.scrollTo(0,0)}});
-$("#hb").onclick=()=>{{const k=utSubK();if(k&&UTSUB[k]){utSubGo(k,null);return}}if(PG=="setapp"&&GATE&&GATE.nt){go("setcl");return}if(utFrom&&UTP.includes(PG)){go("ut");return}if(PG=="log"&&lbTab){lbGo("");return}if(PG=="dp"){go("cl");return}if(PG=="bp"||PG=="cg"){go("roster");return}if(PG=="setlb"||PG=="setcl"||PG=="setcm"){const f=setFrom;setFrom=null;if(f=="cm"){cmOpen();return}go(f||"home");return}if(PG=="acc"&&accFrom){const f=accFrom;accFrom=null;go(f);return}go("home")};
+$("#hb").onclick=()=>{{const k=utSubK();if(k&&UTSUB[k]){utSubGo(k,utSubUp(k),1);return}}if(PG=="setapp"&&GATE&&GATE.nt){go("setcl");return}if(utFrom&&UTP.includes(PG)){go("ut");return}if(PG=="log"&&lbTab){lbGo("");return}if(PG=="dp"){go("cl");return}if(PG=="bp"||PG=="cg"){go("roster");return}if(PG=="setlb"||PG=="setcl"||PG=="setcm"){const f=setFrom;setFrom=null;if(f=="cm"){cmOpen();return}go(f||"home");return}if(PG=="acc"&&accFrom){const f=accFrom;accFrom=null;go(f);return}go("home")};
 mb.onclick=()=>menu(!dr.classList.contains("open"));bk.onclick=()=>menu(false);
 document.addEventListener("keydown",e=>{if(e.key=="Escape"&&dr.classList.contains("open"))menu(false)});
 dr.querySelectorAll(".row").forEach(b=>b.onclick=()=>go(b.dataset.p));
@@ -6613,6 +6678,7 @@ function drUi(){const m=loadMeta(),n=(m.name||"").trim(),ini=n?n.split(/\s+/).ma
 
 /* ===== Changelog ===== */
 const CHLOG=[
+["v1.2.111","31/12/2026",["Commuting: under the card, «Previous leg» and «Future leg» show all the flights of the leg before and of the one after; «Present leg» takes you back to the current one.","Commuting: the gate of the chosen flight in a «GATE» box on the card, also on the flight's page."],["Commuting: sotto la scheda, «Previous leg» e «Future leg» mostrano tutti i voli della tratta prima e di quella dopo; «Present leg» torna a quella di adesso.","Commuting: il gate del volo scelto in un riquadro «GATE» sulla scheda, anche nella pagina del volo."]],
 ["v1.2.110","29/12/2026",["Flight hours: the takeoff time that decides the month is Italian time, also for flights departing abroad. In the payslip the note also lists the legs that count in a different month from the roster."],["Ore di volo: l'orario di decollo che decide il mese è quello italiano, anche per i voli in partenza dall'estero. In busta paga la nota indica anche le tratte che contano in un mese diverso da quello del roster."]],
 ["v1.2.109","29/12/2026",["Flight hours: a leg that takes off by 23:59 on the last day of the month now counts in full in that month, even if it lands the next month (contract rule): month summary and PDF, payslip, Home and Statistics. Until now the month total split it at midnight."],["Ore di volo: la tratta che decolla entro le 23:59 dell'ultimo giorno del mese ora conta tutta in quel mese, anche se atterra il mese dopo (regola del contratto): riepilogo e PDF del mese, busta paga, Home e Statistiche. Finora il totale del mese la divideva a mezzanotte."]],
 ["v1.2.108","29/12/2026",["Commuting: “ADR chatbot” replaces “ADR link” on the page of a flight departing from Fiumicino. It opens ADR's virtual assistant on WhatsApp with the flight already written the way the chatbot recognises it (for example AZ1709 - FCO -> CTA 29-12 08:10 (ITA AIRWAYS)): you send it."],["Commuting: «Chatbot ADR» al posto di «Link ADR» nella pagina dei voli in partenza da Fiumicino. Apre su WhatsApp l'assistente virtuale di ADR con il volo già scritto come lo riconosce il chatbot (per esempio AZ1709 - FCO -> CTA 29-12 08:10 (ITA AIRWAYS)): lo mandi tu."]],
