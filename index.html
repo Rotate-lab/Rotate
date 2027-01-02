@@ -2021,8 +2021,8 @@ html.andr,html.andr body{overscroll-behavior-y:contain}
 
 <div id="brief" role="dialog" aria-modal="true" aria-label="Flight briefing" hidden></div>
 <script>
-const VER="v1.2.111";
-const BUILD="202612311335";
+const VER="v1.2.112";
+const BUILD="202701021530";
 let THEME="auto";try{THEME=localStorage.getItem("rot_theme")||"auto"}catch(e){}
 function themeApply(){const r=document.documentElement;if(THEME=="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",THEME);try{bgColors();bgDraw(performance.now())}catch(e){}}
 themeApply();
@@ -6678,6 +6678,7 @@ function drUi(){const m=loadMeta(),n=(m.name||"").trim(),ini=n?n.split(/\s+/).ma
 
 /* ===== Changelog ===== */
 const CHLOG=[
+["v1.2.112","02/01/2027",["Roster › Show crew: one tap downloads the crew of every leg of the trip, outbound, return and the legs in between. Update does the same.","The crew of a return flight is found also when CrewLink files it under the local day of departure. Save the Userscripts script (or copy the bookmark) again: Settings › CrewLink.","Roster wheel: the crew of the trips that cross the start or end of the month comes too."],["Roster › Mostra equipaggio: con un tocco scarica l'equipaggio di tutte le tratte della rotazione, andata, ritorno e quelle in mezzo. Aggiorna fa lo stesso.","L'equipaggio del volo di ritorno si trova anche quando CrewLink lo mette sotto il giorno locale della partenza. Salva di nuovo lo script di Userscripts (o ricopia il segnalibro): Impostazioni › CrewLink.","Rotella del Roster: arriva anche l'equipaggio delle rotazioni a cavallo dell'inizio o della fine del mese."]],
 ["v1.2.111","31/12/2026",["Commuting: under the card, «Previous leg» and «Future leg» show all the flights of the leg before and of the one after; «Present leg» takes you back to the current one.","Commuting: the gate of the chosen flight in a «GATE» box on the card, also on the flight's page."],["Commuting: sotto la scheda, «Previous leg» e «Future leg» mostrano tutti i voli della tratta prima e di quella dopo; «Present leg» torna a quella di adesso.","Commuting: il gate del volo scelto in un riquadro «GATE» sulla scheda, anche nella pagina del volo."]],
 ["v1.2.110","29/12/2026",["Flight hours: the takeoff time that decides the month is Italian time, also for flights departing abroad. In the payslip the note also lists the legs that count in a different month from the roster."],["Ore di volo: l'orario di decollo che decide il mese è quello italiano, anche per i voli in partenza dall'estero. In busta paga la nota indica anche le tratte che contano in un mese diverso da quello del roster."]],
 ["v1.2.109","29/12/2026",["Flight hours: a leg that takes off by 23:59 on the last day of the month now counts in full in that month, even if it lands the next month (contract rule): month summary and PDF, payslip, Home and Statistics. Until now the month total split it at midnight."],["Ore di volo: la tratta che decolla entro le 23:59 dell'ultimo giorno del mese ora conta tutta in quel mese, anche se atterra il mese dopo (regola del contratto): riepilogo e PDF del mese, busta paga, Home e Statistiche. Finora il totale del mese la divideva a mezzanotte."]],
@@ -6976,7 +6977,7 @@ async function clbApply(P){
 function clbDone(r){if(clbOld){const c=boxCfg(),us=clbOld=="box"&&!!c&&c.us>0&&c.us<CLB_V&&!(c.bk===undefined||c.bk>0&&c.bk<CLB_V);
   setTimeout(()=>us?toast(tt("Your Userscripts script is out of date","Lo script di Userscripts è vecchio"),tt("Save it again: Settings › CrewLink › Save script","Salvalo di nuovo: Impostazioni › CrewLink › Salva script")):toast(tt("Your Rotate bookmark is out of date","Il segnalibro Rotate è vecchio"),tt("Copy it again: Settings › CrewLink › Copy bookmark","Ricopialo: Impostazioni › CrewLink › Copia segnalibro")),3800)}
  if(r&&r.diag){clbDiag(r.diag);return}
- const nc=r&&r.crew||0,ms=(r&&r.miss?" · "+r.miss+" "+tt("crew lists not found","liste equipaggio non trovate"):"")+(r&&r.next?" · "+tt("crew of "+r.next+" new flights at the next bookmark","equipaggio di "+r.next+" nuovi voli al prossimo segnalibro"):"");
+ const nc=r&&r.crew||0,ms=(r&&r.miss?" · "+r.miss+" "+(r.miss>1?tt("crew lists not found","liste equipaggio non trovate"):tt("crew list not found","lista equipaggio non trovata")):"")+(r&&r.next?" · "+tt("crew of "+r.next+" new flights at the next bookmark","equipaggio di "+r.next+" nuovi voli al prossimo segnalibro"):"");
  if(!r||(!r.ok&&!nc)){if(r&&r.bad){toast(tt("Duty plan not read","Duty plan non letto"),tt("Tap here to report it to us","Tocca qui per segnalarcelo"),1,()=>repOpen(REPX||repRoster(tt("Duty plan from CrewLink not read","Duty plan da CrewLink non letto"))));return}if(r&&r.crew===0)toast(tt("No matching flight in your roster","Nessun volo corrispondente nel roster"),tt("Reload the duty plan first","Prima ricarica il duty plan")+ms);else toast(tt("Nothing from CrewLink","Niente da CrewLink"),tt("Run the Rotate bookmark on CrewLink first","Prima usa il segnalibro Rotate su CrewLink"));return}
  const crewTxt=nc?tt("crew of "+nc+(nc>1?" flights":" flight"),"equipaggio di "+nc+(nc>1?" voli":" volo")):"";
  if(r.ok){const today=dpIso(new Date()),fut=(r.ch||[]).filter(k=>k>=today);
@@ -7020,10 +7021,14 @@ function crewFromRows(rows){const items=[];let cur=null,xr=null,xn=null;
 const fnN=x=>String(x||"").replace(/\s+/g,"").replace(/^([A-Z]+)0+/,"$1").toUpperCase();
 /* "DE ROSSI, MARIO" → "DE ROSSI Mario" (come nel PDF) */
 const crewNm=x=>{const i=x.indexOf(",");if(i<0)return x.trim();const a=x.slice(0,i).trim(),b=x.slice(i+1).trim().toLowerCase().replace(/(^|[\s'-])(\S)/g,(m,p,c)=>p+c.toUpperCase());return a+(b?" "+b:"")};
-function crewIngest(P){let n=0;(Array.isArray(P.items)?P.items:[]).slice(0,200).forEach(it=>{const fn=fnN(it.fn),d=String(it.d||"");if(!/^\d{4}-\d\d-\d\d$/.test(d))return;
-  const dt=new Date(d+"T12:00:00Z"),near=[0,-1,1].map(o=>new Date(dt.getTime()+o*864e5).toISOString().slice(0,10));
-  for(const k of near){const f=((days[k]||{}).ev||[]).find(e=>e.t=="fl"&&fnN(e.fn)==fn);if(!f)continue;
-   f.crew=(Array.isArray(it.crew)?it.crew:[]).slice(0,30).map(c=>({r:String(c.r||"").replace(/[<>"'&]/g,"").slice(0,6),n:crewNm(String(c.n||"").replace(/[<>"&]/g,"")).slice(0,48)})).filter(c=>c.n);f.crewAt=Date.now();n++;break}});
+/* v1.2.112: con lo script nuovo ogni lista dice a quale volo del roster risponde (it.k = "giorno|volo") e va proprio su quel volo.
+   Senza (script vecchio o PDF) si cerca il volo con lo stesso numero nel giorno della lista, in quello prima o in quello dopo */
+function crewIngest(P){let n=0;(Array.isArray(P.items)?P.items:[]).slice(0,200).forEach(it=>{const fn=fnN(it.fn),d=String(it.d||""),kk=String(it.k||"").split("|");
+  let f=/^\d{4}-\d\d-\d\d$/.test(kk[0])&&fnN(kk[1])==fn?((days[kk[0]]||{}).ev||[]).find(e=>e.t=="fl"&&!e.dh&&fnN(e.fn)==fn):null;
+  if(!f){if(!/^\d{4}-\d\d-\d\d$/.test(d))return;const dt=new Date(d+"T12:00:00Z");
+   for(const k of [0,-1,1].map(o=>new Date(dt.getTime()+o*864e5).toISOString().slice(0,10))){f=((days[k]||{}).ev||[]).find(e=>e.t=="fl"&&fnN(e.fn)==fn);if(f)break}}
+  if(!f)return;
+  f.crew=(Array.isArray(it.crew)?it.crew:[]).slice(0,30).map(c=>({r:String(c.r||"").replace(/[<>"'&]/g,"").slice(0,6),n:crewNm(String(c.n||"").replace(/[<>"&]/g,"")).slice(0,48)})).filter(c=>c.n);f.crewAt=Date.now();n++});
  if(n){save();lbCrewPic()}return n}
 /* v1.2.68: nome del PIC del logbook dalla lista equipaggio del volo (Mostra equipaggio): il comandante è il grado CP.
    Con un solo CP (tolto il pilota stesso, se il nome è nel Profilo) il nome si compila da solo; con più CP si sceglie con un tocco; senza lista si scrive a mano.
@@ -7046,13 +7051,30 @@ function crewHtml(e,k){if(!itaOn())return"";if(e.crew&&e.crew.length)return'<det
 function clbDiag(P){let o=document.getElementById("clbS");if(o)o.remove();o=document.createElement("div");o.id="clbS";o.className="clbs";const txt=JSON.stringify(P.diag||{}).slice(0,3000)+" "+(P.url||"");
  o.innerHTML='<div class="clbsp"><b>'+tt("Crew list not recognised","Lista equipaggio non riconosciuta")+'</b><p>'+tt("Send this page description (no names) to the developer to adapt the reader.","Manda questa descrizione (senza nomi) allo sviluppatore per adattare la lettura.")+'</p><textarea readonly rows="5" style="width:100%;box-sizing:border-box">'+esc(txt)+'</textarea><button class="repl" type="button" id="clbSr">'+REP_IC+'<span>'+tt("Report it to us","Segnalacelo")+'</span></button><button class="clbsl" type="button" id="clbSx">'+tt("Close","Chiudi")+'</button></div>';
  document.body.appendChild(o);$("#clbSx").onclick=()=>o.remove();$("#clbSr").onclick=()=>{o.remove();const h=tt("Crew list not recognised","Lista equipaggio non riconosciuta");repOpen({h,s:h,l:repScrub([txt],null,3000)})}}
-/* volo del roster → chiave di ricerca di Show Crew: compagnia|numero|data di partenza UTC (ddMonyy)|aeroporto */
+/* volo del roster → chiave di ricerca di Show Crew: compagnia|numero|data di partenza UTC (ddMonyy)|aeroporto|data di partenza locale (ddMonyy) */
 function crewQ(k,fn){const f=((days[k]||{}).ev||[]).find(e=>e.t=="fl"&&e.fn==fn);if(!f)return"";const m=String(fn).match(/^([A-Z0-9]{2})\s*0*(\d{1,4})/);if(!m)return"";
  let d=new Date(k+"T12:00:00Z");try{const A=AIR[f.from],[y,mo,dd]=k.split("-").map(Number),[h,mi]=f.dep.split(":").map(Number);if(A)d=new Date(lbUtc(A[3],y,mo,dd,h,mi))}catch(e){}
- return m[1]+"|"+m[2]+"|"+p2(d.getUTCDate())+DPM[d.getUTCMonth()]+String(d.getUTCFullYear()).slice(2)+"|"+f.from}
+ if(isNaN(d))d=new Date(k+"T12:00:00Z");
+ return m[1]+"|"+m[2]+"|"+p2(d.getUTCDate())+DPM[d.getUTCMonth()]+String(d.getUTCFullYear()).slice(2)+"|"+f.from+"|"+k.slice(8)+DPM[+k.slice(5,7)-1]+k.slice(2,4)}
+/* un volo del roster come lo cerca lo script su CrewLink; dl = giorno locale della partenza, solo se diverso da quello UTC */
+function crewF(k,fn){const q=crewQ(k,fn);if(!q)return null;const[a,n,d,ap,dl]=q.split("|");return Object.assign({a,n,d,ap,k:k+"|"+fn},dl&&dl!=d?{dl}:{})}
+/* v1.2.112: le tratte della rotazione del volo, per scaricare in una volta l'equipaggio di tutte: dal giorno in cui si parte dalla
+   base a quello in cui si torna, con i layover in mezzo (al massimo 8 giorni fra due giorni di volo, 6 giorni di volo prima e dopo).
+   Nei giorni con più voli li prende tutti; i voli da passeggero (DH) servono solo a seguire il giro */
+function crewTrip(k,fn){const base=loadMetaRO().base||"FCO",FL=x=>((days[x]||{}).ev||[]).filter(e=>e&&e.t=="fl"&&e.fn&&e.from&&e.to),
+  fd=Object.keys(days).filter(x=>/^\d{4}-\d\d-\d\d$/.test(x)&&FL(x).length).sort(),i=fd.indexOf(k),gap=(x,y)=>(Date.parse(y)-Date.parse(x))/864e5,
+  first=x=>FL(x)[0],last=x=>{const L=FL(x);return L[L.length-1]};
+ if(i<0)return[[k,fn]];let a=i,b=i;
+ while(a>0&&i-a<6&&first(fd[a]).from!=base&&last(fd[a-1]).to!=base&&gap(fd[a-1],fd[a])<=8)a--;
+ while(b<fd.length-1&&b-i<6&&last(fd[b]).to!=base&&first(fd[b+1]).from!=base&&gap(fd[b],fd[b+1])<=8)b++;
+ const out=[];fd.slice(a,b+1).forEach(x=>FL(x).forEach(e=>{if(!e.dh&&!out.some(y=>y[0]==x&&y[1]==e.fn))out.push([x,e.fn])}));
+ if(!out.some(y=>y[0]==k&&y[1]==fn))out.unshift([k,fn]);return out.slice(0,12)}
+/* nome del pilota in parole ordinate (come lbTok), dal duty plan: lo script lo cerca nella lista per riconoscere il volo giusto */
+function crewMe(){try{const m=loadMetaRO();return lbTok(m.name||Object.assign({},LBD,m.lbS||{}).name)}catch(e){return""}}
+const crewLbl=(k,fn)=>{const L=[...new Set(crewTrip(k,fn).map(y=>y[1]))];return(L.length>1?tt("Crew of ","Equipaggio di "):tt("Crew of ","Equipaggio del "))+L.slice(0,4).join(" · ")+(L.length>4?"…":"")};
 document.addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest(".crwb");if(b&&boxReady())boxPrep("cr:"+b.dataset.crk+":"+b.dataset.crf,()=>crewReq(b.dataset.crk,b.dataset.crf))});
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".crwb");if(!b)return;e.preventDefault();
- const k=b.dataset.crk,f=b.dataset.crf,key="cr:"+k+":"+f,rqf=()=>crewReq(k,f);if(boxNeedSetup({key,rqf,what:"crew",lbl:tt("Crew of ","Equipaggio del ")+f}))return;boxGo(key,rqf,"crew")});
+ const k=b.dataset.crk,f=b.dataset.crf,key="cr:"+k+":"+f,rqf=()=>crewReq(k,f);if(boxNeedSetup({key,rqf,what:"crew",lbl:crewLbl(k,f)}))return;boxGo(key,rqf,"crew")});
 function clbOpen(u){if(IOS){let left=false;const h=()=>{if(document.hidden)left=true};document.addEventListener("visibilitychange",h);
   try{const a=document.createElement("a");a.href="x-safari-"+u;document.body.appendChild(a);a.click();a.remove()}catch(x){}
   setTimeout(()=>{document.removeEventListener("visibilitychange",h);if(!left&&!document.hidden)window.open(u,"_blank")},1300)}else window.open(u,"_blank","noopener")}
@@ -7097,7 +7119,7 @@ clbBar();lbCrewPic();
    Chiave e codici restano su questo telefono (rot_box), mai nel backup. */
 const BOX_DEF="https://rotate-box.locaoneshot.workers.dev";
 /* il segnalibro contiene tutto il codice di clb.js: funziona da solo, senza file da scaricare */
-const CLB_URL=new URL("clb.js",location.href).href,CLB_V=9;var CLB_SRC=null;
+const CLB_URL=new URL("clb.js",location.href).href,CLB_V=10;var CLB_SRC=null;
 function clbSrc(){if(CLB_SRC)return Promise.resolve(CLB_SRC);return fetch(CLB_URL,{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.text()}).then(t=>{let m=t.replace(/\/\*[\s\S]*?\*\//g,"").replace(/^\s+/gm,"").replace(/\n{2,}/g,"\n");try{new Function(m)}catch(e){m=t}CLB_SRC=m;return m})}
 const b64std=u=>{let s="";for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
 const b64url=u=>b64std(u).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
@@ -7119,18 +7141,20 @@ const boxConf=(c,a)=>JSON.stringify({b:c.b,i:c.i,w:c.w,k:c.k,l:LANG,a:a?1:0});
 const boxBookmark=c=>"javascript:"+encodeURIComponent("window.__rotate="+boxConf(c)+";"+CLB_SRC);
 const boxUserscript=c=>["// ==UserScript==","// @name         Rotate · CrewLink","// @description  Duty plan and crew from CrewLink to Rotate","// @match        https://crewlink.ita-airways.com/*","// @run-at       document-end","// @inject-into  page","// @noframes","// ==/UserScript==","window.__rotate="+boxConf(c,1)+";",CLB_SRC].join("\n");
 
-/* richieste: duty plan di un periodo + equipaggio dei suoi voli (data di partenza UTC, come in Show Crew) */
-function crewList(a,b){const out=[],lim=dpIso(new Date(Date.now()-30*864e5));
- for(const k of Object.keys(days).sort()){if(k<a||k>b||k<lim)continue;((days[k]||{}).ev||[]).forEach(e=>{if(e.t!="fl"||e.dh||!e.fn||out.some(x=>x.k==k+"|"+e.fn))return;const q=crewQ(k,e.fn);if(!q)return;const[al,n,d,ap]=q.split("|");out.push({a:al,n,d,ap,k:k+"|"+e.fn})})}return out}
+/* richieste: duty plan di un periodo + equipaggio dei suoi voli (data di partenza UTC, come in Show Crew).
+   v1.2.112: con tutte le tratte delle rotazioni che iniziano o finiscono nel periodo (per esempio il ritorno il mese dopo) */
+function crewList(a,b){const out=[],lim=dpIso(new Date(Date.now()-30*864e5)),add=(x,fn)=>{if(x<lim||out.some(y=>y.k==x+"|"+fn))return;const f=crewF(x,fn);if(f)out.push(f)};
+ for(const k of Object.keys(days).sort()){if(k<a||k>b||k<lim)continue;((days[k]||{}).ev||[]).forEach(e=>{if(e.t!="fl"||e.dh||!e.fn||out.some(x=>x.k==k+"|"+e.fn))return;crewTrip(k,e.fn).forEach(([x,fn])=>add(x,fn))})}return out}
 const perLbl=(a,b)=>{const A=new Date(a+"T12:00:00"),B=new Date(b+"T12:00:00");return a.slice(8)=="01"&&a.slice(0,7)==b.slice(0,7)&&new Date(B.getTime()+864e5).getDate()==1?A.toLocaleDateString(LOC(),{month:"long",year:"numeric"}):dpLbl(a)+" – "+dpLbl(b)};
 const perReq=(a,b)=>({dp:[{b:dpCL(a),e:dpCL(b),lbl:perLbl(a,b)}],fl:crewList(a,b)});
 const rosterKey=()=>"ro:"+view.getFullYear()+"-"+view.getMonth();
 const rosterReq=()=>{const y=view.getFullYear(),m=view.getMonth();return perReq(dpIso(new Date(y,m,1)),dpIso(new Date(y,m+1,0)))};
-const crewReq=(k,fn)=>{const q=crewQ(k,fn);if(!q)return{fl:[]};const[a,n,d,ap]=q.split("|");return{fl:[{a,n,d,ap,k:k+"|"+fn}]}};
+/* v1.2.112: Mostra equipaggio e Aggiorna chiedono tutte le tratte della rotazione */
+const crewReq=(k,fn)=>({fl:crewTrip(k,fn).map(([x,f])=>crewF(x,f)).filter(Boolean)});
 /* la richiesta si cifra prima del tocco (al rendering e al dito sul pulsante) e parte con sendBeacon nello stesso istante in cui si apre
    CrewLink: iOS può mettere in pausa Rotate appena si apre Safari, sendBeacon consegna comunque */
 var BOXPRE=new Map();
-async function boxPrep(key,rqf){const c=boxCfg();if(!c)return null;const rq=rqf();rq.v=1;rq.id=rnd(9);rq.at=Date.now();rq.l=LANG;
+async function boxPrep(key,rqf){const c=boxCfg();if(!c)return null;const rq=rqf();rq.v=1;rq.id=rnd(9);rq.at=Date.now();rq.l=LANG;if(Array.isArray(rq.fl)&&rq.fl.length&&!rq.me){const me=crewMe();if(me)rq.me=me}
  const sl=await boxSeal(c,rq),uu=x=>x.replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
  const p={rid:rq.id,at:Date.now(),url:c.b+"/box/"+c.i+"/req",body:JSON.stringify(Object.assign({t:c.r},sl)),h:"v1."+uu(sl.iv)+"."+uu(sl.ct)};BOXPRE.set(key,p);return p}
 function boxPrepSoon(){clearTimeout(window.__bps);window.__bps=setTimeout(()=>{try{if(PG=="roster"&&boxCfg())boxPrep(rosterKey(),rosterReq)}catch(e){}},400)}

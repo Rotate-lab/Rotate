@@ -10,7 +10,7 @@
  */
 (() => {
   "use strict";
-  const C = window.__rotate || {}, H = "crewlink.ita-airways.com", AUTO = !!C.a, BV = 9;
+  const C = window.__rotate || {}, H = "crewlink.ita-airways.com", AUTO = !!C.a, BV = 10;
   let IT = /^it/i.test(C.l || navigator.language || "");
   const T = (e, i) => (IT ? i : e);
   /* Android: il segnalibro si apre dalla barra degli indirizzi di Chrome */
@@ -93,19 +93,36 @@
     return items.filter(x => x.crew.length);
   }
   const isoOf = d => "20" + d.slice(5) + "-" + p2(MO[d.slice(2, 5)]) + "-" + d.slice(0, 2);
-  const pick = (items, f) => items.find(x => fnN(x.fn) === fnN(f.a + f.n) && x.d === isoOf(f.d)) || (items.length === 1 && fnN(items[0].fn) === fnN(f.a + f.n) ? items[0] : null);
+  const same = (x, f) => fnN(x.fn) === fnN(f.a + f.n);
+  const pick = (items, f, d) => items.find(x => same(x, f) && x.d === isoOf(d)) || (items.length === 1 && same(items[0], f) ? items[0] : null);
+  /* v10: me = nome del pilota in parole ordinate, mandato da Rotate: la lista del suo volo contiene il suo nome */
+  const tok = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/[^A-Z]+/g, " ").trim().split(" ").filter(Boolean);
+  const hasMe = (x, me) => { const W = tok(me); return W.length > 1 && x.crew.some(c => { const N = tok(c.n); return W.every(w => N.includes(w)) || (N.length > 1 && N.every(w => W.includes(w))); }); };
   const legForms = D => [...D.forms].filter(F => F.querySelector("[name=crewlinkOperation][value=exploreFlight]"));
   const fields = F => { const o = {}; [...F.elements].forEach(x => { if (x.name) o[x.name] = x.value; }); return o; };
   const clear = () => post({ crewlinkService: "showCrew", crewlinkOperation: "clearCrewList", crewlinkSourcePage: "spCrew" }).catch(() => {});
-  async function crewFor(f) {
+  /* liste equipaggio dei voli trovati cercando il numero di volo nel giorno d (ddMonyy) */
+  async function legsOf(f, d) {
     await clear();
-    let d = await html(await post({ depDatePeriodBegin: f.d, depDatePeriodEnd: f.d, fnAirline: f.a, fnNumber: f.n, depAp: f.ap || "", arrAp: "", crewlinkService: "showCrew", crewlinkOperation: "showCrew", crewlinkSourcePage: "spCrew" }));
-    let fs = legForms(d);
-    if (!fs.length) { d = await html(await get("/crewlink/clApp?crewlinkService=showCrew&crewlinkOperation=legList")); fs = legForms(d); }
-    if (!fs.length) return null;
+    let D = await html(await post({ depDatePeriodBegin: d, depDatePeriodEnd: d, fnAirline: f.a, fnNumber: f.n, depAp: f.ap || "", arrAp: "", crewlinkService: "showCrew", crewlinkOperation: "showCrew", crewlinkSourcePage: "spCrew" }));
+    let fs = legForms(D);
+    if (!fs.length) { D = await html(await get("/crewlink/clApp?crewlinkService=showCrew&crewlinkOperation=legList")); fs = legForms(D); }
+    if (!fs.length) return [];
     let got = [];
     for (const F of fs.slice(0, 3)) got = got.concat(crewOf([await html(await post(fields(F)))]));
-    return pick(got, f) || pick(crewOf([await html(await get("/crewlink/clApp?crewlinkService=showCrew&crewlinkOperation=crewOnFlight"))]), f);
+    if (!pick(got, f, d)) got = got.concat(crewOf([await html(await get("/crewlink/clApp?crewlinkService=showCrew&crewlinkOperation=crewOnFlight"))]));
+    return got;
+  }
+  /* prima col giorno UTC della partenza, come sempre. Se la lista trovata non contiene il pilota e il giorno locale della partenza
+     è diverso (ritorni della sera dalle Americhe, partenze del mattino dall'Asia) si cerca anche il giorno locale: vale solo una
+     lista con il pilota dentro. k dice a Rotate a quale volo del roster risponde la lista */
+  async function crewFor(f, me) {
+    const L = await legsOf(f, f.d);
+    let it = me ? L.find(x => same(x, f) && hasMe(x, me)) || null : null;
+    const p = it || pick(L, f, f.d);
+    if (!it && me && f.dl && f.dl !== f.d) it = (await legsOf(f, f.dl)).find(x => same(x, f) && hasMe(x, me)) || null;
+    const r = it || p;
+    return r ? Object.assign({}, r, { k: String(f.k || "") }) : null;
   }
   const retry = async (fn, n = 2) => { for (let i = 0; ; i++) { try { return await fn(); } catch (e) { if (e.message === "login" || i >= n) throw e; await sleep(900); } } };
 
@@ -217,7 +234,7 @@
     if (raw !== "none") { const pp = raw.split("."); rq = await unseal({ iv: pp[1], ct: pp[2] }); }
     if (rq && rq.l) IT = rq.l === "it";
     if (!rq) { const t = new Date(); rq = { id: "", dp: [0, 1].map(i => ({ b: cl(new Date(t.getFullYear(), t.getMonth() + i, 1)), e: cl(new Date(t.getFullYear(), t.getMonth() + i + 1, 0)) })), fl: [] }; }
-    const dps = Array.isArray(rq.dp) ? rq.dp.slice(0, 3) : [], fl = Array.isArray(rq.fl) ? rq.fl.slice(0, 80) : [];
+    const dps = Array.isArray(rq.dp) ? rq.dp.slice(0, 3) : [], fl = Array.isArray(rq.fl) ? rq.fl.slice(0, 80) : [], me = typeof rq.me === "string" ? rq.me.slice(0, 80) : "";
     const out = { v: 1, bv: BV, t: "bundle", rid: rq.id || "", at: Date.now(), dp: dps.map(p => ({ b: p.b, e: p.e })), asked: fl.map(f => f.k || ""), files: [], crew: { items: [] }, miss: [] };
     const keep = T("Keep " + BR + " open until it is done", "Non chiudere " + BR + " finché non ha finito"), tot = dps.length + fl.length + 1;
 
@@ -231,7 +248,7 @@
     for (let i = 0; i < fl.length; i++) {
       const f = fl[i]; step = T("crew ", "equipaggio ") + f.a + f.n;
       ui.msg(T("Crew ", "Equipaggio ") + (i + 1) + T(" of ", " di ") + fl.length, [f.a + " " + f.n + " · " + f.d, keep], (dps.length + i + 0.5) / tot);
-      try { const it = await retry(() => crewFor(f)); if (it) out.crew.items.push(it); else out.miss.push(f.k || f.a + f.n); }
+      try { const it = await retry(() => crewFor(f, me)); if (it) out.crew.items.push(it); else out.miss.push(f.k || f.a + f.n); }
       catch (e) { if (e.message === "login") throw e; out.miss.push(f.k || f.a + f.n); }
     }
     if (fl.length) await clear();
